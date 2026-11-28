@@ -244,9 +244,16 @@ input[type="text"], input[type="tel"], input[type="url"], textarea{ border-radiu
   .tb-pills span{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#E7F0FE; }
 }
 </style>
+<style id="aeun-i18n">
+/* ===== Language toggle (বাংলা | EN) ===== */
+.lang-row{display:flex;justify-content:flex-end;flex:1 1 100%;margin-top:12px}
+.lang-toggle{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:var(--input);border:1px solid var(--line)}
+.lang-btn{border:none;background:transparent;color:var(--muted);font-family:inherit;font-weight:700;font-size:.88rem;padding:6px 15px;border-radius:99px;min-height:34px;line-height:1.2;cursor:pointer}
+.lang-btn.active{background:var(--blue);color:#fff;box-shadow:0 4px 10px rgba(29,111,242,.30)}
+</style>
 </head>
 <body>
-<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
+<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html" data-i18n="navAllTools">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
 <div class="wrap">
 
   <!-- Top bar -->
@@ -257,21 +264,22 @@ input[type="text"], input[type="tel"], input[type="url"], textarea{ border-radiu
       </div>
       <div>
         <h1>QR Maker <span class="en">by AEUN</span></h1>
-        <p>দোকানের জন্য প্রিন্ট-রেডি QR স্ট্যান্ড — সম্পূর্ণ ফ্রি</p>
+        <p data-i18n="brandSub">দোকানের জন্য প্রিন্ট-রেডি QR স্ট্যান্ড — সম্পূর্ণ ফ্রি</p>
       </div>
     </div>
-    <button class="btn btn-download" id="btnDownloadPage" type="button">📥 ডাউনলোড করুন</button>
-  <div class="tb-pills"><span>✓ সম্পূর্ণ ফ্রি</span><span>✓ অফলাইনেও চলে</span><span>✓ ডেটা আপনার ফোনেই থাকে</span></div>
+    <button class="btn btn-download" id="btnDownloadPage" type="button" data-i18n="dlBtn">📥 ডাউনলোড করুন</button>
+  <div class="tb-pills"><span data-i18n="pillFree">✓ সম্পূর্ণ ফ্রি</span><span data-i18n="pillOffline">✓ অফলাইনেও চলে</span><span data-i18n="pillPrivate">✓ ডেটা আপনার ফোনেই থাকে</span></div>
+<div class="lang-row"><div class="lang-toggle"><button type="button" id="langBn" class="lang-btn active" aria-pressed="true">বাংলা</button><button type="button" id="langEn" class="lang-btn" aria-pressed="false">EN</button></div></div>
 </div>
 
   <!-- Hero -->
   <section class="hero">
-    <h2>ক্যাশ কাউন্টারে বসানোর মতো <em>QR স্ট্যান্ড</em> বানান মাত্র ১ মিনিটে</h2>
-    <p>বিকাশ, নগদ, WhatsApp বা Facebook পেজ — তথ্য লিখলেই সুন্দর স্ট্যান্ড তৈরি। ছবি ডাউনলোড করে যেকোনো দোকান থেকে প্রিন্ট করে নিন। ইন্টারনেট ছাড়াই কাজ করে।</p>
+    <h2><span data-i18n="heroTitleA">ক্যাশ কাউন্টারে বসানোর মতো </span><em data-i18n="heroTitleB">QR স্ট্যান্ড</em><span data-i18n="heroTitleC"> বানান মাত্র ১ মিনিটে</span></h2>
+    <p data-i18n="heroText">বিকাশ, নগদ, WhatsApp বা Facebook পেজ — তথ্য লিখলেই সুন্দর স্ট্যান্ড তৈরি। ছবি ডাউনলোড করে যেকোনো দোকান থেকে প্রিন্ট করে নিন। ইন্টারনেট ছাড়াই কাজ করে।</p>
     <div class="steps">
-      <span class="step"><b>১</b> তথ্য লিখুন</span>
-      <span class="step"><b>২</b> প্রিভিউ দেখুন</span>
-      <span class="step"><b>৩</b> ছবি ডাউনলোড করে প্রিন্ট করুন</span>
+      <span class="step"><b data-i18n="stepNum1">১</b> <span data-i18n="step1">তথ্য লিখুন</span></span>
+      <span class="step"><b data-i18n="stepNum2">২</b> <span data-i18n="step2">প্রিভিউ দেখুন</span></span>
+      <span class="step"><b data-i18n="stepNum3">৩</b> <span data-i18n="step3">ছবি ডাউনলোড করে প্রিন্ট করুন</span></span>
     </div>
   </section>
 
@@ -279,54 +287,54 @@ input[type="text"], input[type="tel"], input[type="url"], textarea{ border-radiu
     <!-- ============ FORM ============ -->
     <div class="form-col">
       <section class="card" aria-labelledby="h-form">
-        <h3 id="h-form"><span class="dot"></span>স্ট্যান্ডের তথ্য</h3>
-        <p class="sub">লিখতে লিখতেই পাশে (মোবাইলে নিচে) লাইভ প্রিভিউ বদলে যাবে।</p>
+        <h3 id="h-form"><span class="dot"></span><span data-i18n="formTitle">স্ট্যান্ডের তথ্য</span></h3>
+        <p class="sub" data-i18n="formSub">লিখতে লিখতেই পাশে (মোবাইলে নিচে) লাইভ প্রিভিউ বদলে যাবে।</p>
 
-        <label class="f-label" id="typeLabel">QR-এর ধরন বেছে নিন</label>
+        <label class="f-label" id="typeLabel" data-i18n="typeLabel">QR-এর ধরন বেছে নিন</label>
         <div class="type-grid" role="radiogroup" aria-labelledby="typeLabel">
           <label class="type-card sel" data-type="bkash">
             <input type="radio" name="qrtype" value="bkash" checked>
             <span class="ic ic-bkash">bK</span>
-            <span><span class="t">বিকাশ / নগদ</span><span class="d" style="display:block">পেমেন্ট নম্বরের QR</span></span>
+            <span><span class="t" data-i18n="typeBkashT">বিকাশ / নগদ</span><span class="d" style="display:block" data-i18n="typeBkashD">পেমেন্ট নম্বরের QR</span></span>
           </label>
           <label class="type-card" data-type="whatsapp">
             <input type="radio" name="qrtype" value="whatsapp">
             <span class="ic ic-wa">W</span>
-            <span><span class="t">WhatsApp</span><span class="d" style="display:block">স্ক্যানেই চ্যাট শুরু</span></span>
+            <span><span class="t" data-i18n="typeWaT">WhatsApp</span><span class="d" style="display:block" data-i18n="typeWaD">স্ক্যানেই চ্যাট শুরু</span></span>
           </label>
           <label class="type-card" data-type="facebook">
             <input type="radio" name="qrtype" value="facebook">
             <span class="ic ic-fb">f</span>
-            <span><span class="t">Facebook পেজ</span><span class="d" style="display:block">পেজের লিংকের QR</span></span>
+            <span><span class="t" data-i18n="typeFbT">Facebook পেজ</span><span class="d" style="display:block" data-i18n="typeFbD">পেজের লিংকের QR</span></span>
           </label>
           <label class="type-card" data-type="custom">
             <input type="radio" name="qrtype" value="custom">
             <span class="ic ic-any">✎</span>
-            <span><span class="t">যেকোনো লিংক / লেখা</span><span class="d" style="display:block">ওয়েবসাইট, মেনু, যেকোনো কিছু</span></span>
+            <span><span class="t" data-i18n="typeCustomT">যেকোনো লিংক / লেখা</span><span class="d" style="display:block" data-i18n="typeCustomD">ওয়েবসাইট, মেনু, যেকোনো কিছু</span></span>
           </label>
         </div>
 
-        <label class="f-label" for="shopName">দোকান / ব্যবসার নাম</label>
-        <input type="text" id="shopName" placeholder="যেমন: রহিম স্টোর" maxlength="60" autocomplete="off">
-        <div class="hint">এই নামটা স্ট্যান্ডের একদম উপরে বড় করে দেখাবে।</div>
+        <label class="f-label" for="shopName" data-i18n="shopLbl">দোকান / ব্যবসার নাম</label>
+        <input type="text" id="shopName" placeholder="যেমন: রহিম স্টোর" maxlength="60" autocomplete="off" data-i18n-ph="shopPh">
+        <div class="hint" data-i18n="shopHint">এই নামটা স্ট্যান্ডের একদম উপরে বড় করে দেখাবে।</div>
 
         <label class="f-label" for="valueInput" id="valueLabel">বিকাশ / নগদ নম্বর</label>
         <input type="tel" id="valueInput" placeholder="01XXXXXXXXX" autocomplete="off">
         <div class="hint" id="valueHint">যে নম্বরে ক্রেতা টাকা পাঠাবেন — নম্বরটা স্ট্যান্ডে QR-এর নিচেও লেখা থাকবে।</div>
 
-        <label class="f-label" for="tagline">ছোট স্লোগান / অতিরিক্ত লাইন <span style="color:var(--muted);font-weight:400">(না চাইলে খালি রাখুন)</span></label>
-        <input type="text" id="tagline" placeholder="যেমন: সকাল ৯টা — রাত ১০টা খোলা" maxlength="60" autocomplete="off">
+        <label class="f-label" for="tagline"><span data-i18n="taglineLbl">ছোট স্লোগান / অতিরিক্ত লাইন </span><span style="color:var(--muted);font-weight:400" data-i18n="taglineOpt">(না চাইলে খালি রাখুন)</span></label>
+        <input type="text" id="tagline" placeholder="যেমন: সকাল ৯টা — রাত ১০টা খোলা" maxlength="60" autocomplete="off" data-i18n-ph="taglinePh">
 
-        <label class="f-label">স্ট্যান্ডের রঙ</label>
-        <div class="sw-wrap" role="radiogroup" aria-label="স্ট্যান্ডের রঙ">
-          <button type="button" class="swatch sel" data-theme="navy" style="background:#0B1F3A" aria-label="নেভি"><span>নেভি</span></button>
-          <button type="button" class="swatch" data-theme="teal" style="background:#00A88F" aria-label="টিল"><span>টিল</span></button>
-          <button type="button" class="swatch" data-theme="blue" style="background:#1D6FF2" aria-label="নীল"><span>নীল</span></button>
-          <button type="button" class="swatch" data-theme="pink" style="background:#D1105A" aria-label="বিকাশ গোলাপি"><span>গোলাপি</span></button>
+        <label class="f-label" data-i18n="themeLbl">স্ট্যান্ডের রঙ</label>
+        <div class="sw-wrap" role="radiogroup" aria-label="স্ট্যান্ডের রঙ" data-i18n-aria="themeLbl">
+          <button type="button" class="swatch sel" data-theme="navy" style="background:#0B1F3A" aria-label="নেভি" data-i18n-aria="themeNavy"><span data-i18n="themeNavy">নেভি</span></button>
+          <button type="button" class="swatch" data-theme="teal" style="background:#00A88F" aria-label="টিল" data-i18n-aria="themeTeal"><span data-i18n="themeTeal">টিল</span></button>
+          <button type="button" class="swatch" data-theme="blue" style="background:#1D6FF2" aria-label="নীল" data-i18n-aria="themeBlue"><span data-i18n="themeBlue">নীল</span></button>
+          <button type="button" class="swatch" data-theme="pink" style="background:#D1105A" aria-label="বিকাশ গোলাপি" data-i18n-aria="themePink"><span data-i18n="themePink">গোলাপি</span></button>
         </div>
 
         <div class="toggle-row">
-          <div><div class="tt">নিচে নম্বর / লিংক দেখান</div><div class="td">QR স্ক্যান না হলে হাতে লিখে ব্যবহার করা যাবে</div></div>
+          <div><div class="tt" data-i18n="showValueT">নিচে নম্বর / লিংক দেখান</div><div class="td" data-i18n="showValueD">QR স্ক্যান না হলে হাতে লিখে ব্যবহার করা যাবে</div></div>
           <label class="switch"><input type="checkbox" id="showValue" checked><span class="track"></span></label>
         </div>
 
@@ -334,25 +342,25 @@ input[type="text"], input[type="tel"], input[type="url"], textarea{ border-radiu
         <div class="okmsg" id="okBox" role="status"></div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
-          <button class="btn btn-ghost" id="btnClear" type="button">🗑 সব মুছুন</button>
-          <button class="btn btn-teal" id="btnSave" type="button">💾 স্ট্যান্ড সেভ করুন</button>
+          <button class="btn btn-ghost" id="btnClear" type="button" data-i18n="btnClear">🗑 সব মুছুন</button>
+          <button class="btn btn-teal" id="btnSave" type="button" data-i18n="btnSave">💾 স্ট্যান্ড সেভ করুন</button>
         </div>
       </section>
 
       <section class="card saved-card" aria-labelledby="h-saved">
-        <h3 id="h-saved"><span class="dot"></span>সেভ করা স্ট্যান্ড</h3>
-        <p class="sub">সেভ করা স্ট্যান্ড এই ফোনের ব্রাউজারেই থাকে — পরে যেকোনো সময় আবার খুলে ছবি ডাউনলোড করা যাবে।</p>
+        <h3 id="h-saved"><span class="dot"></span><span data-i18n="savedTitle">সেভ করা স্ট্যান্ড</span></h3>
+        <p class="sub" data-i18n="savedSub">সেভ করা স্ট্যান্ড এই ফোনের ব্রাউজারেই থাকে — পরে যেকোনো সময় আবার খুলে ছবি ডাউনলোড করা যাবে।</p>
         <div id="savedList"></div>
       </section>
 
       <section class="card tips-card" aria-labelledby="h-tips">
-        <h3 id="h-tips"><span class="dot"></span>প্রিন্ট করার টিপস</h3>
-        <p class="sub">ভালো ফল পেতে এই কয়েকটা কথা মাথায় রাখুন:</p>
+        <h3 id="h-tips"><span class="dot"></span><span data-i18n="tipsTitle">প্রিন্ট করার টিপস</span></h3>
+        <p class="sub" data-i18n="tipsSub">ভালো ফল পেতে এই কয়েকটা কথা মাথায় রাখুন:</p>
         <ul class="tips">
-          <li><b>A5 বা A4 সাইজে</b> প্রিন্ট করুন — কাউন্টারে A5-ই সবচেয়ে মানানসই।</li>
-          <li>লেমিনেশন করালে স্ট্যান্ড অনেকদিন টিকবে, পানি-ধুলোয় নষ্ট হবে না।</li>
-          <li>প্রিন্টের পর নিজের ফোন দিয়ে একবার স্ক্যান করে পরীক্ষা করুন।</li>
-          <li>স্ট্যান্ডটা ক্রেতার চোখের সামনে, আলো পড়ে এমন জায়গায় রাখুন।</li>
+          <li><b data-i18n="tip1B">A5 বা A4 সাইজে</b><span data-i18n="tip1"> প্রিন্ট করুন — কাউন্টারে A5-ই সবচেয়ে মানানসই।</span></li>
+          <li data-i18n="tip2">লেমিনেশন করালে স্ট্যান্ড অনেকদিন টিকবে, পানি-ধুলোয় নষ্ট হবে না।</li>
+          <li data-i18n="tip3">প্রিন্টের পর নিজের ফোন দিয়ে একবার স্ক্যান করে পরীক্ষা করুন।</li>
+          <li data-i18n="tip4">স্ট্যান্ডটা ক্রেতার চোখের সামনে, আলো পড়ে এমন জায়গায় রাখুন।</li>
         </ul>
       </section>
     </div>
@@ -360,15 +368,15 @@ input[type="text"], input[type="tel"], input[type="url"], textarea{ border-radiu
     <!-- ============ PREVIEW ============ -->
     <div class="preview-col">
       <section class="card" aria-labelledby="h-preview">
-        <h3 id="h-preview"><span class="dot"></span>লাইভ প্রিভিউ</h3>
-        <p class="sub">ঠিক এমনটাই প্রিন্ট হবে। ছবিটা হাই-রেজোলিউশনে ডাউনলোড হয়।</p>
+        <h3 id="h-preview"><span class="dot"></span><span data-i18n="previewTitle">লাইভ প্রিভিউ</span></h3>
+        <p class="sub" data-i18n="previewSub">ঠিক এমনটাই প্রিন্ট হবে। ছবিটা হাই-রেজোলিউশনে ডাউনলোড হয়।</p>
         <div class="preview-frame">
-          <canvas id="standCanvas" width="1000" height="1420" aria-label="QR স্ট্যান্ডের প্রিভিউ"></canvas>
+          <canvas id="standCanvas" width="1000" height="1420" aria-label="QR স্ট্যান্ডের প্রিভিউ" data-i18n-aria="canvasAria"></canvas>
         </div>
-        <div class="qr-value-box" id="qrValueBox"><b>QR-এ যা থাকছে</b><span id="qrValueText">—</span></div>
+        <div class="qr-value-box" id="qrValueBox"><b data-i18n="qrValueLbl">QR-এ যা থাকছে</b><span id="qrValueText">—</span></div>
         <div class="preview-actions">
-          <button class="btn btn-primary wide" id="btnPng" type="button">🖼 ছবি ডাউনলোড (PNG)</button>
-          <button class="btn btn-ghost wide" id="btnCopy" type="button">🔗 লিংক কপি করুন</button>
+          <button class="btn btn-primary wide" id="btnPng" type="button" data-i18n="btnPng">🖼 ছবি ডাউনলোড (PNG)</button>
+          <button class="btn btn-ghost wide" id="btnCopy" type="button" data-i18n="btnCopy">🔗 লিংক কপি করুন</button>
         </div>
       </section>
     </div>
@@ -376,7 +384,7 @@ input[type="text"], input[type="tel"], input[type="url"], textarea{ border-radiu
 
   <footer class="page">
     <span class="brandline">AEUN</span> — AI Engineering &amp; Utility Network<br>
-    ছোট ব্যবসার জন্য সহজ বাংলা টুল · এই টুলের সব কাজ আপনার ফোনেই হয়, কোনো তথ্য বাইরে যায় না
+    <span data-i18n="footLine">ছোট ব্যবসার জন্য সহজ বাংলা টুল · এই টুলের সব কাজ আপনার ফোনেই হয়, কোনো তথ্য বাইরে যায় না</span>
   </footer>
 </div>
 
@@ -401,7 +409,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 /* ---------- helpers ---------- */
 var $ = function(id){ return document.getElementById(id); };
 var BN = "০১২৩৪৫৬৭৮৯";
-function toBn(s){ return String(s).replace(/[0-9]/g, function(d){ return BN[+d]; }); }
+var LANG_KEY = "aeun_qr_lang_v1";
+var lang = "bn";
+try{ if(localStorage.getItem(LANG_KEY) === "en") lang = "en"; }catch(e){}
+var T = {"bn": {"docTitle": "QR Maker by AEUN — দোকানের QR স্ট্যান্ড বানান", "navAllTools": "← সব টুল", "brandSub": "দোকানের জন্য প্রিন্ট-রেডি QR স্ট্যান্ড — সম্পূর্ণ ফ্রি", "dlBtn": "📥 ডাউনলোড করুন", "pillFree": "✓ সম্পূর্ণ ফ্রি", "pillOffline": "✓ অফলাইনেও চলে", "pillPrivate": "✓ ডেটা আপনার ফোনেই থাকে", "heroTitleA": "ক্যাশ কাউন্টারে বসানোর মতো ", "heroTitleB": "QR স্ট্যান্ড", "heroTitleC": " বানান মাত্র ১ মিনিটে", "heroText": "বিকাশ, নগদ, WhatsApp বা Facebook পেজ — তথ্য লিখলেই সুন্দর স্ট্যান্ড তৈরি। ছবি ডাউনলোড করে যেকোনো দোকান থেকে প্রিন্ট করে নিন। ইন্টারনেট ছাড়াই কাজ করে।", "stepNum1": "১", "stepNum2": "২", "stepNum3": "৩", "step1": "তথ্য লিখুন", "step2": "প্রিভিউ দেখুন", "step3": "ছবি ডাউনলোড করে প্রিন্ট করুন", "formTitle": "স্ট্যান্ডের তথ্য", "formSub": "লিখতে লিখতেই পাশে (মোবাইলে নিচে) লাইভ প্রিভিউ বদলে যাবে।", "typeLabel": "QR-এর ধরন বেছে নিন", "typeBkashT": "বিকাশ / নগদ", "typeBkashD": "পেমেন্ট নম্বরের QR", "typeWaT": "WhatsApp", "typeWaD": "স্ক্যানেই চ্যাট শুরু", "typeFbT": "Facebook পেজ", "typeFbD": "পেজের লিংকের QR", "typeCustomT": "যেকোনো লিংক / লেখা", "typeCustomD": "ওয়েবসাইট, মেনু, যেকোনো কিছু", "shopLbl": "দোকান / ব্যবসার নাম", "shopPh": "যেমন: রহিম স্টোর", "shopHint": "এই নামটা স্ট্যান্ডের একদম উপরে বড় করে দেখাবে।", "taglineLbl": "ছোট স্লোগান / অতিরিক্ত লাইন ", "taglineOpt": "(না চাইলে খালি রাখুন)", "taglinePh": "যেমন: সকাল ৯টা — রাত ১০টা খোলা", "themeLbl": "স্ট্যান্ডের রঙ", "themeNavy": "নেভি", "themeTeal": "টিল", "themeBlue": "নীল", "themePink": "গোলাপি", "showValueT": "নিচে নম্বর / লিংক দেখান", "showValueD": "QR স্ক্যান না হলে হাতে লিখে ব্যবহার করা যাবে", "btnClear": "🗑 সব মুছুন", "btnSave": "💾 স্ট্যান্ড সেভ করুন", "savedTitle": "সেভ করা স্ট্যান্ড", "savedSub": "সেভ করা স্ট্যান্ড এই ফোনের ব্রাউজারেই থাকে — পরে যেকোনো সময় আবার খুলে ছবি ডাউনলোড করা যাবে।", "tipsTitle": "প্রিন্ট করার টিপস", "tipsSub": "ভালো ফল পেতে এই কয়েকটা কথা মাথায় রাখুন:", "tip1B": "A5 বা A4 সাইজে", "tip1": " প্রিন্ট করুন — কাউন্টারে A5-ই সবচেয়ে মানানসই।", "tip2": "লেমিনেশন করালে স্ট্যান্ড অনেকদিন টিকবে, পানি-ধুলোয় নষ্ট হবে না।", "tip3": "প্রিন্টের পর নিজের ফোন দিয়ে একবার স্ক্যান করে পরীক্ষা করুন।", "tip4": "স্ট্যান্ডটা ক্রেতার চোখের সামনে, আলো পড়ে এমন জায়গায় রাখুন।", "previewTitle": "লাইভ প্রিভিউ", "previewSub": "ঠিক এমনটাই প্রিন্ট হবে। ছবিটা হাই-রেজোলিউশনে ডাউনলোড হয়।", "canvasAria": "QR স্ট্যান্ডের প্রিভিউ", "qrValueLbl": "QR-এ যা থাকছে", "btnPng": "🖼 ছবি ডাউনলোড (PNG)", "btnCopy": "🔗 লিংক কপি করুন", "footLine": "ছোট ব্যবসার জন্য সহজ বাংলা টুল · এই টুলের সব কাজ আপনার ফোনেই হয়, কোনো তথ্য বাইরে যায় না", "footPrivacy": "আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।", "bkLabel": "বিকাশ / নগদ নম্বর", "bkHint": "যে নম্বরে ক্রেতা টাকা পাঠাবেন — নম্বরটা স্ট্যান্ডে QR-এর নিচেও লেখা থাকবে।", "bkBadge": "বিকাশ / নগদ পেমেন্ট", "bkScan": "পেমেন্ট করতে স্ক্যান করুন", "bkValue": "বিকাশ / নগদ নম্বর", "waLabel": "WhatsApp নম্বর", "waHint": "ক্রেতা স্ক্যান করলেই আপনার WhatsApp চ্যাট খুলবে। 01 দিয়ে শুরু মোবাইল নম্বর লিখুন।", "waBadge": "WhatsApp-এ অর্ডার করুন", "waScan": "চ্যাট করতে স্ক্যান করুন", "waValue": "WhatsApp নম্বর", "fbLabel": "Facebook পেজের লিংক", "fbHint": "আপনার Facebook পেজের পুরো লিংকটা বসান — পেজ খুলে লিংক কপি করে আনুন।", "fbBadge": "আমাদের Facebook পেজ", "fbScan": "পেজে যেতে স্ক্যান করুন", "fbValue": "Facebook পেজ", "cuLabel": "লিংক বা লেখা", "cuPh": "https://… অথবা যেকোনো লেখা", "cuHint": "ওয়েবসাইটের লিংক, মেনুর লিংক, Wi-Fi তথ্য — যেকোনো লিংক বা লেখা বসাতে পারেন।", "cuBadge": "স্ক্যান করুন", "cuScan": "দেখতে স্ক্যান করুন", "cuValue": "লিংক / লেখা", "shopFallback": "আপনার দোকানের নাম", "qrEmpty1": "তথ্য লিখলেই", "qrEmpty2": "এখানে QR আসবে", "qrFail": "QR তৈরি হয়নি", "qrTooBig": "লেখাটা অনেক বড় — QR-এ ধরছে না। একটু ছোট করে লিখুন।", "scanSub": "ফোনের ক্যামেরা দিয়ে কোডটি স্ক্যান করুন", "standFooter": "QR Maker by AEUN দিয়ে তৈরি · AEUN — AI Engineering & Utility Network", "errShop": "আগে দোকান / ব্যবসার নাম লিখুন।", "errValueTpl": "আগে {label} লিখুন।", "errPhone": "মোবাইল নম্বরটা ঠিকমতো লিখুন — 11 ডিজিটের নম্বর দরকার (যেমন 01XXXXXXXXX)।", "errFb": "Facebook পেজের পুরো লিংকটা বসান (https://facebook.com/… দিয়ে)।", "savedEmpty": "এখনো কোনো স্ট্যান্ড সেভ করা হয়নি।<br>উপরে তথ্য দিয়ে “স্ট্যান্ড সেভ করুন” চাপুন।", "savedNoName": "(নাম নেই)", "loadTitle": "খুলুন", "loadAria": "সেভ করা স্ট্যান্ড খুলুন", "delTitle": "মুছুন", "delAria": "সেভ করা স্ট্যান্ড মুছুন", "toastOpened": "সেভ করা স্ট্যান্ড খোলা হয়েছে ✓", "toastDeleted": "স্ট্যান্ড মোছা হয়েছে", "okSaved": "✓ স্ট্যান্ড সেভ হয়েছে — নিচের তালিকায় পাবেন।", "toastSaved": "স্ট্যান্ড সেভ হয়েছে ✓", "toastCleared": "সব তথ্য মোছা হয়েছে", "errQrFail": "QR তৈরি হয়নি — তথ্য ঠিক করে আবার চেষ্টা করুন।", "toastPng": "ছবি ডাউনলোড হচ্ছে — প্রিন্ট করে কাউন্টারে বসান 🖨", "toastCopied": "কপি হয়েছে ✓", "toastCopyFail": "কপি হয়নি — নিচের বাক্স থেকে লিংকটা নিন", "toastDlPage": "ডাউনলোড হচ্ছে — ফাইলটা ফোনে রেখে যেকোনো সময় খুলুন 📥", "toastDlFail": "ডাউনলোড হয়নি — ব্রাউজারের মেনু থেকে পেজটা সেভ করুন"}, "en": {"docTitle": "QR Maker by AEUN — Make a QR Stand for Your Shop", "navAllTools": "← All Tools", "brandSub": "Print-ready QR stands for your shop — completely free", "dlBtn": "📥 Download", "pillFree": "✓ Completely free", "pillOffline": "✓ Works offline", "pillPrivate": "✓ Your data stays on your phone", "heroTitleA": "Build a print-ready ", "heroTitleB": "QR stand", "heroTitleC": " for your cash counter in just 1 minute", "heroText": "bKash, Nagad, WhatsApp or your Facebook Page — just enter the details and a beautiful stand is ready. Download the image and print it at any print shop. It works without internet too.", "stepNum1": "1", "stepNum2": "2", "stepNum3": "3", "step1": "Enter the details", "step2": "See the preview", "step3": "Download the image and print it", "formTitle": "Stand Details", "formSub": "The live preview beside it (below on mobile) updates as you type.", "typeLabel": "Choose the QR type", "typeBkashT": "bKash / Nagad", "typeBkashD": "QR for your payment number", "typeWaT": "WhatsApp", "typeWaD": "Chat opens on scan", "typeFbT": "Facebook Page", "typeFbD": "QR for your Page link", "typeCustomT": "Any link / text", "typeCustomD": "Website, menu — anything", "shopLbl": "Shop / business name", "shopPh": "e.g. Rahim Store", "shopHint": "This name appears in large letters at the very top of the stand.", "taglineLbl": "Short tagline / extra line ", "taglineOpt": "(leave blank if you don't need it)", "taglinePh": "e.g. Open 9am — 10pm", "themeLbl": "Stand colour", "themeNavy": "Navy", "themeTeal": "Teal", "themeBlue": "Blue", "themePink": "Pink", "showValueT": "Show number / link below the QR", "showValueD": "So customers can type it manually if the QR won't scan", "btnClear": "🗑 Clear All", "btnSave": "💾 Save Stand", "savedTitle": "Saved Stands", "savedSub": "Saved stands stay in this phone's browser — reopen one any time to download its image again.", "tipsTitle": "Printing Tips", "tipsSub": "Keep these in mind for the best result:", "tip1B": "At A5 or A4 size", "tip1": " — A5 fits a shop counter best.", "tip2": "Laminate the stand and it will last much longer, safe from water and dust.", "tip3": "After printing, scan it once with your own phone to test it.", "tip4": "Place the stand where customers can easily see it, in good light.", "previewTitle": "Live Preview", "previewSub": "This is exactly how it will print. The image downloads in high resolution.", "canvasAria": "QR stand preview", "qrValueLbl": "What's inside the QR", "btnPng": "🖼 Download Image (PNG)", "btnCopy": "🔗 Copy Link", "footLine": "Easy tools for small businesses · Everything runs on your phone — no data ever leaves it", "footPrivacy": "All your data stays on this phone — it is never sent anywhere.", "bkLabel": "bKash / Nagad number", "bkHint": "The number customers will send money to — it is also printed under the QR on the stand.", "bkBadge": "bKash / Nagad Payment", "bkScan": "Scan to Pay", "bkValue": "bKash / Nagad number", "waLabel": "WhatsApp number", "waHint": "Scanning opens a WhatsApp chat with you. Enter a mobile number starting with 01.", "waBadge": "Order on WhatsApp", "waScan": "Scan to Chat", "waValue": "WhatsApp number", "fbLabel": "Facebook Page link", "fbHint": "Paste the full link to your Facebook Page — open the Page and copy its link.", "fbBadge": "Our Facebook Page", "fbScan": "Scan to Visit Our Page", "fbValue": "Facebook Page", "cuLabel": "Link or text", "cuPh": "https://… or any text", "cuHint": "A website link, a menu link, Wi-Fi details — any link or text works.", "cuBadge": "Scan Me", "cuScan": "Scan to View", "cuValue": "Link / text", "shopFallback": "Your Shop Name", "qrEmpty1": "Enter your details", "qrEmpty2": "and the QR appears here", "qrFail": "QR could not be created", "qrTooBig": "The text is too long to fit in a QR code. Please shorten it a little.", "scanSub": "Scan the code with your phone camera", "standFooter": "Made with QR Maker by AEUN · AEUN — AI Engineering & Utility Network", "errShop": "Please enter your shop / business name first.", "errValueTpl": "Please enter the {label} first.", "errPhone": "Please enter a valid mobile number — an 11-digit number is required (e.g. 01XXXXXXXXX).", "errFb": "Please paste the full Facebook Page link (starting with https://facebook.com/…).", "savedEmpty": "No stand saved yet.<br>Fill in the details above and tap “Save Stand”.", "savedNoName": "(no name)", "loadTitle": "Open", "loadAria": "Open saved stand", "delTitle": "Delete", "delAria": "Delete saved stand", "toastOpened": "Saved stand opened ✓", "toastDeleted": "Stand deleted", "okSaved": "✓ Stand saved — you'll find it in the list below.", "toastSaved": "Stand saved ✓", "toastCleared": "All details cleared", "errQrFail": "The QR could not be created — check the details and try again.", "toastPng": "Image downloading — print it and place it at your counter 🖨", "toastCopied": "Copied ✓", "toastCopyFail": "Copy failed — take the link from the box below", "toastDlPage": "Downloading — keep the file on your phone and open it any time 📥", "toastDlFail": "Download failed — save the page from your browser menu"}};
+function t(key){ var d = T[lang] || T.bn; return (key in d) ? d[key] : (T.bn[key] || key); }
+function tf(key, vals){ var s = t(key); for(var k in vals) s = s.split("{" + k + "}").join(String(vals[k])); return s; }
+function toBn(s){ if(lang === "en") return String(s); return String(s).replace(/[0-9]/g, function(d){ return BN[+d]; }); }
 function toast(msg){
   var t = $("toast"); t.textContent = msg; t.classList.add("show");
   clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
@@ -422,28 +436,28 @@ var state = { type:"bkash", shop:"", value:"", tagline:"", theme:"navy", showVal
 
 var TYPES = {
   bkash: {
-    label:"বিকাশ / নগদ নম্বর", inputType:"tel", placeholder:"01XXXXXXXXX",
-    hint:"যে নম্বরে ক্রেতা টাকা পাঠাবেন — নম্বরটা স্ট্যান্ডে QR-এর নিচেও লেখা থাকবে।",
-    badge:"বিকাশ / নগদ পেমেন্ট", scan:"পেমেন্ট করতে স্ক্যান করুন",
-    valueLabel:"বিকাশ / নগদ নম্বর", icon:"💳"
+    label:"bkLabel", inputType:"tel", placeholder:"01XXXXXXXXX",
+    hint:"bkHint",
+    badge:"bkBadge", scan:"bkScan",
+    valueLabel:"bkValue", icon:"💳"
   },
   whatsapp: {
-    label:"WhatsApp নম্বর", inputType:"tel", placeholder:"01XXXXXXXXX",
-    hint:"ক্রেতা স্ক্যান করলেই আপনার WhatsApp চ্যাট খুলবে। 01 দিয়ে শুরু মোবাইল নম্বর লিখুন।",
-    badge:"WhatsApp-এ অর্ডার করুন", scan:"চ্যাট করতে স্ক্যান করুন",
-    valueLabel:"WhatsApp নম্বর", icon:"💬"
+    label:"waLabel", inputType:"tel", placeholder:"01XXXXXXXXX",
+    hint:"waHint",
+    badge:"waBadge", scan:"waScan",
+    valueLabel:"waValue", icon:"💬"
   },
   facebook: {
-    label:"Facebook পেজের লিংক", inputType:"url", placeholder:"https://facebook.com/yourpage",
-    hint:"আপনার Facebook পেজের পুরো লিংকটা বসান — পেজ খুলে লিংক কপি করে আনুন।",
-    badge:"আমাদের Facebook পেজ", scan:"পেজে যেতে স্ক্যান করুন",
-    valueLabel:"Facebook পেজ", icon:"👍"
+    label:"fbLabel", inputType:"url", placeholder:"https://facebook.com/yourpage",
+    hint:"fbHint",
+    badge:"fbBadge", scan:"fbScan",
+    valueLabel:"fbValue", icon:"👍"
   },
   custom: {
-    label:"লিংক বা লেখা", inputType:"text", placeholder:"https://… অথবা যেকোনো লেখা",
-    hint:"ওয়েবসাইটের লিংক, মেনুর লিংক, Wi-Fi তথ্য — যেকোনো লিংক বা লেখা বসাতে পারেন।",
-    badge:"স্ক্যান করুন", scan:"দেখতে স্ক্যান করুন",
-    valueLabel:"লিংক / লেখা", icon:"🔗"
+    label:"cuLabel", inputType:"text", placeholder:"cuPh", phKey:true,
+    hint:"cuHint",
+    badge:"cuBadge", scan:"cuScan",
+    valueLabel:"cuValue", icon:"🔗"
   }
 };
 var THEMES = {
@@ -533,7 +547,7 @@ function drawStand(){
   ctx.restore();
 
   /* badge pill */
-  var badge = meta.badge;
+  var badge = t(meta.badge);
   ctx.font = "600 34px 'Hind Siliguri',sans-serif";
   var bw = ctx.measureText(badge).width + 64;
   ctx.fillStyle = th.accent;
@@ -542,7 +556,7 @@ function drawStand(){
   ctx.fillText(badge, W/2, 85);
 
   /* shop name */
-  var shop = state.shop.trim() || "আপনার দোকানের নাম";
+  var shop = state.shop.trim() || t("shopFallback");
   var lines = wrapLines(shop, W-140, 78, "700", 2);
   ctx.fillStyle = "#FFFFFF";
   var startY = lines.length===1 ? 218 : 192;
@@ -575,27 +589,27 @@ function drawStand(){
         if(qr.isDark(r,c)) ctx.fillRect(ox + c*cell, oy + r*cell, Math.ceil(cell), Math.ceil(cell));
       }
       qrOk = true;
-    }catch(e){ qrErr = "লেখাটা অনেক বড় — QR-এ ধরছে না। একটু ছোট করে লিখুন।"; }
+    }catch(e){ qrErr = t("qrTooBig"); }
   }
   if(!content){
     ctx.fillStyle="#94A3B8"; ctx.textAlign="center";
     ctx.font="600 40px 'Hind Siliguri',sans-serif";
-    ctx.fillText("তথ্য লিখলেই", W/2, cardY+cardS/2-28);
-    ctx.fillText("এখানে QR আসবে", W/2, cardY+cardS/2+30);
+    ctx.fillText(t("qrEmpty1"), W/2, cardY+cardS/2-28);
+    ctx.fillText(t("qrEmpty2"), W/2, cardY+cardS/2+30);
   } else if(!qrOk){
     ctx.fillStyle="#DC2626"; ctx.textAlign="center";
     ctx.font="600 36px 'Hind Siliguri',sans-serif";
-    ctx.fillText("QR তৈরি হয়নি", W/2, cardY+cardS/2);
+    ctx.fillText(t("qrFail"), W/2, cardY+cardS/2);
   }
 
   /* scan instruction */
   var y = cardY + cardS + 78;
   ctx.fillStyle = th.main; ctx.textAlign="center";
   ctx.font="700 62px 'Hind Siliguri',sans-serif";
-  ctx.fillText("📱 "+meta.scan, W/2, y);
+  ctx.fillText("📱 "+t(meta.scan), W/2, y);
   y += 66;
   ctx.fillStyle="#64748B"; ctx.font="500 33px 'Hind Siliguri',sans-serif";
-  ctx.fillText("ফোনের ক্যামেরা দিয়ে কোডটি স্ক্যান করুন", W/2, y);
+  ctx.fillText(t("scanSub"), W/2, y);
 
   /* tagline */
   if(state.tagline.trim()){
@@ -613,7 +627,7 @@ function drawStand(){
     ctx.fillStyle="#F4F7FB"; roundRect(90, boxY, W-180, 118, 18); ctx.fill();
     ctx.strokeStyle="#DCE4EE"; ctx.lineWidth=2; roundRect(90, boxY, W-180, 118, 18); ctx.stroke();
     ctx.fillStyle="#64748B"; ctx.font="600 28px 'Hind Siliguri',sans-serif"; ctx.textAlign="center";
-    ctx.fillText(meta.valueLabel, W/2, boxY+34);
+    ctx.fillText(t(meta.valueLabel), W/2, boxY+34);
     ctx.fillStyle="#0B1F3A";
     var vtxt = dv || "— — —";
     fitFont(vtxt, W-240, 50, "700");
@@ -622,7 +636,7 @@ function drawStand(){
 
   /* footer */
   ctx.fillStyle="#94A3B8"; ctx.font="500 27px 'Hind Siliguri',sans-serif"; ctx.textAlign="center";
-  ctx.fillText("QR Maker by AEUN দিয়ে তৈরি · AEUN — AI Engineering & Utility Network", W/2, H-56);
+  ctx.fillText(t("standFooter"), W/2, H-56);
 
   /* status UI */
   $("qrValueText").textContent = content || "—";
@@ -640,17 +654,17 @@ function persist(){
 }
 function render(){ drawStand(); persist(); }
 
-function setType(t, focusVal){
-  state.type = t;
-  var meta = TYPES[t];
+function setType(tp, focusVal){
+  state.type = tp;
+  var meta = TYPES[tp];
   document.querySelectorAll(".type-card").forEach(function(card){
-    var on = card.getAttribute("data-type")===t;
+    var on = card.getAttribute("data-type")===tp;
     card.classList.toggle("sel", on);
     card.querySelector("input").checked = on;
   });
-  $("valueLabel").textContent = meta.label;
-  $("valueHint").textContent = meta.hint;
-  valEl.placeholder = meta.placeholder;
+  $("valueLabel").textContent = t(meta.label);
+  $("valueHint").textContent = t(meta.hint);
+  valEl.placeholder = meta.phKey ? t(meta.placeholder) : meta.placeholder;
   valEl.type = meta.inputType;
   valEl.inputMode = meta.inputType==="tel" ? "tel" : (meta.inputType==="url" ? "url" : "text");
   if(focusVal) valEl.focus();
@@ -676,14 +690,14 @@ document.querySelectorAll(".swatch").forEach(function(sw){
 /* ---------- validation ---------- */
 function validate(forSave){
   var v = state.value.trim();
-  if(!state.shop.trim()){ showErr("আগে দোকান / ব্যবসার নাম লিখুন।"); shopEl.focus(); return false; }
-  if(!v){ showErr("আগে "+TYPES[state.type].label+" লিখুন।"); valEl.focus(); return false; }
+  if(!state.shop.trim()){ showErr(t("errShop")); shopEl.focus(); return false; }
+  if(!v){ showErr(tf("errValueTpl", {label: t(TYPES[state.type].label)})); valEl.focus(); return false; }
   if((state.type==="bkash"||state.type==="whatsapp")){
     var d = v.replace(/[^0-9]/g,"");
-    if(d.length<11){ showErr("মোবাইল নম্বরটা ঠিকমতো লিখুন — 11 ডিজিটের নম্বর দরকার (যেমন 01XXXXXXXXX)।"); valEl.focus(); return false; }
+    if(d.length<11){ showErr(t("errPhone")); valEl.focus(); return false; }
   }
   if(state.type==="facebook" && !/^https?:\/\//i.test(v) && v.indexOf("facebook.com")===-1 && v.indexOf("fb.com")===-1){
-    showErr("Facebook পেজের পুরো লিংকটা বসান (https://facebook.com/… দিয়ে)।"); valEl.focus(); return false;
+    showErr(t("errFb")); valEl.focus(); return false;
   }
   showErr("");
   return true;
@@ -701,26 +715,26 @@ function renderSaved(){
   box.innerHTML = "";
   if(!list.length){
     var d = document.createElement("div"); d.className="empty";
-    d.innerHTML = '<span class="big">🗂</span>এখনো কোনো স্ট্যান্ড সেভ করা হয়নি।<br>উপরে তথ্য দিয়ে “স্ট্যান্ড সেভ করুন” চাপুন।';
+    d.innerHTML = '<span class="big">🗂</span>' + t("savedEmpty");
     box.appendChild(d); return;
   }
   list.forEach(function(item, idx){
     var row = document.createElement("div"); row.className="saved-item";
     var thumb = document.createElement("div"); thumb.className="thumb"; thumb.textContent = TYPES[item.type] ? TYPES[item.type].icon : "🔗";
     var meta = document.createElement("div"); meta.className="meta";
-    var n = document.createElement("div"); n.className="n"; n.textContent = item.shop || "(নাম নেই)";
-    var vv = document.createElement("div"); vv.className="v"; vv.textContent = (TYPES[item.type]?TYPES[item.type].label:"")+" · "+(item.value||"");
+    var n = document.createElement("div"); n.className="n"; n.textContent = item.shop || t("savedNoName");
+    var vv = document.createElement("div"); vv.className="v"; vv.textContent = (TYPES[item.type]?t(TYPES[item.type].label):"")+" · "+(item.value||"");
     meta.appendChild(n); meta.appendChild(vv);
-    var load = document.createElement("button"); load.className="icon-btn"; load.type="button"; load.title="খুলুন"; load.setAttribute("aria-label","সেভ করা স্ট্যান্ড খুলুন"); load.textContent="📂";
+    var load = document.createElement("button"); load.className="icon-btn"; load.type="button"; load.title=t("loadTitle"); load.setAttribute("aria-label", t("loadAria")); load.textContent="📂";
     load.addEventListener("click", function(){
       state = { type:item.type, shop:item.shop, value:item.value, tagline:item.tagline||"", theme:item.theme||"navy", showValue:item.showValue!==false };
       syncForm(); setType(state.type,false);
       window.scrollTo({top:0, behavior:"smooth"});
-      toast("সেভ করা স্ট্যান্ড খোলা হয়েছে ✓");
+      toast(t("toastOpened"));
     });
-    var del = document.createElement("button"); del.className="icon-btn danger"; del.type="button"; del.title="মুছুন"; del.setAttribute("aria-label","সেভ করা স্ট্যান্ড মুছুন"); del.textContent="🗑";
+    var del = document.createElement("button"); del.className="icon-btn danger"; del.type="button"; del.title=t("delTitle"); del.setAttribute("aria-label", t("delAria")); del.textContent="🗑";
     del.addEventListener("click", function(){
-      var l = loadSaved(); l.splice(idx,1); storeSaved(l); renderSaved(); toast("স্ট্যান্ড মোছা হয়েছে");
+      var l = loadSaved(); l.splice(idx,1); storeSaved(l); renderSaved(); toast(t("toastDeleted"));
     });
     row.appendChild(thumb); row.appendChild(meta); row.appendChild(load); row.appendChild(del);
     box.appendChild(row);
@@ -739,35 +753,35 @@ $("btnSave").addEventListener("click", function(){
   list.unshift({ type:state.type, shop:state.shop.trim(), value:state.value.trim(), tagline:state.tagline.trim(), theme:state.theme, showValue:state.showValue, at:Date.now() });
   if(list.length>20) list = list.slice(0,20);
   storeSaved(list); renderSaved();
-  showOk("✓ স্ট্যান্ড সেভ হয়েছে — নিচের তালিকায় পাবেন।");
-  toast("স্ট্যান্ড সেভ হয়েছে ✓");
+  showOk(t("okSaved"));
+  toast(t("toastSaved"));
 });
 $("btnClear").addEventListener("click", function(){
   state = { type:state.type, shop:"", value:"", tagline:"", theme:state.theme, showValue:true };
   syncForm(); render(); showOk(""); showErr("");
-  toast("সব তথ্য মোছা হয়েছে");
+  toast(t("toastCleared"));
 });
 
 /* ---------- actions ---------- */
 $("btnPng").addEventListener("click", function(){
   if(!validate(false)) return;
-  if(!drawStand()){ showErr("QR তৈরি হয়নি — তথ্য ঠিক করে আবার চেষ্টা করুন।"); return; }
+  if(!drawStand()){ showErr(t("errQrFail")); return; }
   var a = document.createElement("a");
   var name = (state.shop.trim()||"aeun-qr-stand").replace(/[\\/:*?"<>|]/g," ").trim().replace(/\s+/g,"-");
   a.download = name + "-QR-stand.png";
   a.href = canvas.toDataURL("image/png");
   document.body.appendChild(a); a.click(); a.remove();
-  toast("ছবি ডাউনলোড হচ্ছে — প্রিন্ট করে কাউন্টারে বসান 🖨");
+  toast(t("toastPng"));
 });
 $("btnCopy").addEventListener("click", function(){
   var c = buildQrContent(); if(!c) return;
-  function done(){ toast("কপি হয়েছে ✓"); }
+  function done(){ toast(t("toastCopied")); }
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(c).then(done, function(){ fallback(); });
   } else fallback();
   function fallback(){
     var ta=document.createElement("textarea"); ta.value=c; document.body.appendChild(ta);
-    ta.select(); try{ document.execCommand("copy"); done(); }catch(e){ toast("কপি হয়নি — নিচের বাক্স থেকে লিংকটা নিন"); }
+    ta.select(); try{ document.execCommand("copy"); done(); }catch(e){ toast(t("toastCopyFail")); }
     ta.remove();
   }
 });
@@ -781,11 +795,34 @@ $("btnDownloadPage").addEventListener("click", function(){
     a.href = url; a.download = "qr-maker-by-aeun.html";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-    toast("ডাউনলোড হচ্ছে — ফাইলটা ফোনে রেখে যেকোনো সময় খুলুন 📥");
+    toast(t("toastDlPage"));
   }catch(e){
-    toast("ডাউনলোড হয়নি — ব্রাউজারের মেনু থেকে পেজটা সেভ করুন");
+    toast(t("toastDlFail"));
   }
 });
+
+
+/* ---------- language (বাংলা / English) ---------- */
+function applyLang(l, skipStore){
+  lang = (l === "en") ? "en" : "bn";
+  if(!skipStore){ try{ localStorage.setItem(LANG_KEY, lang); }catch(e){} }
+  document.documentElement.lang = lang;
+  document.title = t("docTitle");
+  var nodes = document.querySelectorAll("[data-i18n]");
+  for(var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
+  var phs = document.querySelectorAll("[data-i18n-ph]");
+  for(var j = 0; j < phs.length; j++) phs[j].placeholder = t(phs[j].getAttribute("data-i18n-ph"));
+  var ars = document.querySelectorAll("[data-i18n-aria]");
+  for(var k = 0; k < ars.length; k++) ars[k].setAttribute("aria-label", t(ars[k].getAttribute("data-i18n-aria")));
+  $("langBn").classList.toggle("active", lang === "bn");
+  $("langEn").classList.toggle("active", lang === "en");
+  $("langBn").setAttribute("aria-pressed", lang === "bn" ? "true" : "false");
+  $("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+  setType(state.type, false);
+  renderSaved();
+}
+$("langBn").addEventListener("click", function(){ if(lang !== "bn") applyLang("bn"); });
+$("langEn").addEventListener("click", function(){ if(lang !== "en") applyLang("en"); });
 
 /* ---------- init: restore last form (starts empty on first use) ---------- */
 try{
@@ -796,13 +833,12 @@ try{
   }
 }catch(e){}
 syncForm();
-setType(state.type, false);
-renderSaved();
+applyLang(lang, true);
 /* redraw once webfont arrives so Bengali text on the stand is crisp */
 if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ drawStand(); }); }
 })();
 </script>
-<footer class="aeun-foot">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।<br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
+<footer class="aeun-foot"><span data-i18n="footPrivacy">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।</span><br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 <script src="core.js"></script>
 <script>

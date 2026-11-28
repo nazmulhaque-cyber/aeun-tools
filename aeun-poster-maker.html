@@ -232,16 +232,24 @@ canvas#poster{ border-radius:12px; }
   .tb-pills span{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#E7F0FE; }
 }
 </style>
+<style id="aeun-i18n">
+/* ===== Language toggle (বাংলা | EN) ===== */
+.lang-row{display:flex;justify-content:flex-end;flex:1 1 100%;margin-top:12px}
+.lang-toggle{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:var(--input-bg);border:1px solid var(--line)}
+.lang-btn{border:none;background:transparent;color:var(--muted);font-family:inherit;font-weight:700;font-size:.88rem;padding:6px 15px;border-radius:99px;min-height:34px;line-height:1.2;cursor:pointer}
+.lang-btn.active{background:var(--blue);color:#fff;box-shadow:0 4px 10px rgba(29,111,242,.30)}
+</style>
 </head>
 <body>
-<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
+<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html" data-i18n="navAllTools">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
 <div class="wrap">
 
   <div class="topbar">
 <div class="app-ic" aria-hidden="true">🖼️</div>
-    <p class="intro"><strong>ফেসবুক পেজের জন্য প্রফেশনাল পোস্টার</strong> — পণ্যের ছবি দিন, লেখা আর দাম লিখুন, পছন্দের ডিজাইন বেছে নিয়ে এক চাপে PNG ডাউনলোড করুন। কোনো ডিজাইন জানা লাগবে না।</p>
-    <button class="btn-download-page" id="downloadPageBtn" type="button">📥 ডাউনলোড করুন</button>
-  <div class="tb-pills"><span>✓ সম্পূর্ণ ফ্রি</span><span>✓ অফলাইনেও চলে</span><span>✓ ডেটা আপনার ফোনেই থাকে</span></div>
+    <p class="intro"><strong data-i18n="introStrong">ফেসবুক পেজের জন্য প্রফেশনাল পোস্টার</strong><span data-i18n="introText"> — পণ্যের ছবি দিন, লেখা আর দাম লিখুন, পছন্দের ডিজাইন বেছে নিয়ে এক চাপে PNG ডাউনলোড করুন। কোনো ডিজাইন জানা লাগবে না।</span></p>
+    <button class="btn-download-page" id="downloadPageBtn" type="button" data-i18n="dlPageBtn">📥 ডাউনলোড করুন</button>
+  <div class="tb-pills"><span data-i18n="pillFree">✓ সম্পূর্ণ ফ্রি</span><span data-i18n="pillOffline">✓ অফলাইনেও চলে</span><span data-i18n="pillPrivate">✓ ডেটা আপনার ফোনেই থাকে</span></div>
+    <div class="lang-row"><div class="lang-toggle"><button type="button" id="langBn" class="lang-btn active" aria-pressed="true">বাংলা</button><button type="button" id="langEn" class="lang-btn" aria-pressed="false">EN</button></div></div>
 </div>
 
   <div class="layout">
@@ -250,29 +258,29 @@ canvas#poster{ border-radius:12px; }
     <div class="panel">
 
       <div class="section">
-        <h2><span class="step">১</span> ডিজাইন বেছে নিন</h2>
-        <p class="sub">তিনটি তৈরি ডিজাইন — যেটা পছন্দ, সেটায় চাপ দিন।</p>
-        <div class="templates" role="radiogroup" aria-label="পোস্টারের ডিজাইন">
+        <h2><span class="step" data-i18n="step1">১</span> <span data-i18n="sec1Title">ডিজাইন বেছে নিন</span></h2>
+        <p class="sub" data-i18n="sec1Sub">তিনটি তৈরি ডিজাইন — যেটা পছন্দ, সেটায় চাপ দিন।</p>
+        <div class="templates" role="radiogroup" aria-label="পোস্টারের ডিজাইন" data-i18n-aria="tplAria">
           <div class="tpl active" data-template="navy" role="radio" aria-checked="true" tabindex="0">
-            <div class="swatch sw-navy"></div><span>নেভি সেল</span>
+            <div class="swatch sw-navy"></div><span data-i18n="tplNavy">নেভি সেল</span>
           </div>
           <div class="tpl" data-template="light" role="radio" aria-checked="false" tabindex="0">
-            <div class="swatch sw-light"></div><span>হালকা ক্লিন</span>
+            <div class="swatch sw-light"></div><span data-i18n="tplLight">হালকা ক্লিন</span>
           </div>
           <div class="tpl" data-template="amber" role="radio" aria-checked="false" tabindex="0">
-            <div class="swatch sw-amber"></div><span>হলুদ অফার</span>
+            <div class="swatch sw-amber"></div><span data-i18n="tplAmber">হলুদ অফার</span>
           </div>
         </div>
       </div>
 
       <div class="section">
-        <h2><span class="step">২</span> পণ্যের ছবি</h2>
-        <p class="sub">ফোন থেকে পণ্যের একটা পরিষ্কার ছবি দিন। ছবি নিজে নিজেই পোস্টারের মাপে বসে যাবে।</p>
+        <h2><span class="step" data-i18n="step2">২</span> <span data-i18n="sec2Title">পণ্যের ছবি</span></h2>
+        <p class="sub" data-i18n="sec2Sub">ফোন থেকে পণ্যের একটা পরিষ্কার ছবি দিন। ছবি নিজে নিজেই পোস্টারের মাপে বসে যাবে।</p>
         <div class="photo-drop">
-          <p id="photoStatus">এখনো কোনো ছবি দেওয়া হয়নি</p>
+          <p id="photoStatus" data-i18n-static="photoNone">এখনো কোনো ছবি দেওয়া হয়নি</p>
           <div class="photo-actions">
-            <label class="btn btn-blue" for="photoInput">ছবি বেছে নিন</label>
-            <button class="btn btn-ghost" id="removePhotoBtn" type="button" style="display:none">ছবি সরান</button>
+            <label class="btn btn-blue" for="photoInput" data-i18n="photoChoose">ছবি বেছে নিন</label>
+            <button class="btn btn-ghost" id="removePhotoBtn" type="button" style="display:none" data-i18n="photoRemove">ছবি সরান</button>
           </div>
           <input type="file" id="photoInput" accept="image/*">
           <div class="photo-name" id="photoName"></div>
@@ -280,51 +288,51 @@ canvas#poster{ border-radius:12px; }
       </div>
 
       <div class="section">
-        <h2><span class="step">৩</span> লেখা ও দাম</h2>
-        <p class="sub">লিখলেই পাশের পোস্টারে সাথে সাথে দেখা যাবে।</p>
+        <h2><span class="step" data-i18n="step3">৩</span> <span data-i18n="sec3Title">লেখা ও দাম</span></h2>
+        <p class="sub" data-i18n="sec3Sub">লিখলেই পাশের পোস্টারে সাথে সাথে দেখা যাবে।</p>
 
         <div class="field">
-          <label for="headline">বড় হেডলাইন</label>
-          <textarea id="headline" placeholder="যেমন: ঈদ স্পেশাল অফার!" rows="2"></textarea>
+          <label for="headline" data-i18n="headlineLbl">বড় হেডলাইন</label>
+          <textarea id="headline" placeholder="যেমন: ঈদ স্পেশাল অফার!" rows="2" data-i18n-ph="headlinePh"></textarea>
         </div>
         <div class="field">
-          <label for="headlineSize">হেডলাইনের সাইজ</label>
+          <label for="headlineSize" data-i18n="headlineSizeLbl">হেডলাইনের সাইজ</label>
           <div class="range-row">
             <input type="range" id="headlineSize" min="52" max="110" value="84" step="2">
             <span class="range-val" id="headlineSizeVal">৮৪</span>
           </div>
         </div>
         <div class="field">
-          <label for="productName">পণ্যের নাম</label>
-          <input type="text" id="productName" placeholder="যেমন: প্রিমিয়াম কটন পাঞ্জাবি">
+          <label for="productName" data-i18n="productLbl">পণ্যের নাম</label>
+          <input type="text" id="productName" placeholder="যেমন: প্রিমিয়াম কটন পাঞ্জাবি" data-i18n-ph="productPh">
         </div>
         <div class="row2">
           <div class="field">
-            <label for="price">দাম (টাকা)</label>
-            <input type="text" id="price" inputmode="numeric" placeholder="যেমন: ৯৯০">
+            <label for="price" data-i18n="priceLbl">দাম (টাকা)</label>
+            <input type="text" id="price" inputmode="numeric" placeholder="যেমন: ৯৯০" data-i18n-ph="pricePh">
           </div>
           <div class="field">
-            <label for="oldPrice">আগের দাম (থাকলে)</label>
-            <input type="text" id="oldPrice" inputmode="numeric" placeholder="যেমন: ১,৪৫০">
+            <label for="oldPrice" data-i18n="oldPriceLbl">আগের দাম (থাকলে)</label>
+            <input type="text" id="oldPrice" inputmode="numeric" placeholder="যেমন: ১,৪৫০" data-i18n-ph="oldPricePh">
           </div>
         </div>
         <div class="field">
-          <label for="offer">অফারের ব্যাজ লেখা</label>
-          <input type="text" id="offer" placeholder="যেমন: ৩০% ছাড়  •  ফ্রি ডেলিভারি">
-          <p class="hint">এই লেখাটা পোস্টারের উপরে রঙিন ব্যাজে বড় করে দেখাবে।</p>
+          <label for="offer" data-i18n="offerLbl">অফারের ব্যাজ লেখা</label>
+          <input type="text" id="offer" placeholder="যেমন: ৩০% ছাড়  •  ফ্রি ডেলিভারি" data-i18n-ph="offerPh">
+          <p class="hint" data-i18n="offerHint">এই লেখাটা পোস্টারের উপরে রঙিন ব্যাজে বড় করে দেখাবে।</p>
         </div>
       </div>
 
       <div class="section">
-        <h2><span class="step">৪</span> দোকানের তথ্য</h2>
-        <p class="sub">একবার লিখলেই মনে থাকবে — পরের পোস্টারেও নিজে নিজে আসবে। পোস্টারের নিচে দেখাবে, যাতে ক্রেতা সহজে যোগাযোগ করতে পারে।</p>
+        <h2><span class="step" data-i18n="step4">৪</span> <span data-i18n="sec4Title">দোকানের তথ্য</span></h2>
+        <p class="sub" data-i18n="sec4Sub">একবার লিখলেই মনে থাকবে — পরের পোস্টারেও নিজে নিজে আসবে। পোস্টারের নিচে দেখাবে, যাতে ক্রেতা সহজে যোগাযোগ করতে পারে।</p>
         <div class="field">
-          <label for="shopName">দোকান / পেজের নাম</label>
-          <input type="text" id="shopName" placeholder="যেমন: রুমানা ফ্যাশন হাউস">
+          <label for="shopName" data-i18n="shopLbl">দোকান / পেজের নাম</label>
+          <input type="text" id="shopName" placeholder="যেমন: রুমানা ফ্যাশন হাউস" data-i18n-ph="shopPh">
         </div>
         <div class="field" style="margin-bottom:0">
-          <label for="phone">ফোন / WhatsApp নম্বর</label>
-          <input type="tel" id="phone" placeholder="যেমন: 01XXXXXXXXX">
+          <label for="phone" data-i18n="phoneLbl">ফোন / WhatsApp নম্বর</label>
+          <input type="tel" id="phone" placeholder="যেমন: 01XXXXXXXXX" data-i18n-ph="phonePh">
         </div>
       </div>
 
@@ -332,14 +340,14 @@ canvas#poster{ border-radius:12px; }
 
     <!-- ============ PREVIEW ============ -->
     <div class="panel preview-panel">
-      <h2>লাইভ প্রিভিউ</h2>
-      <p class="sub">ঠিক যেমন দেখছেন, ডাউনলোডেও হুবহু এমনই PNG ছবি পাবেন।</p>
+      <h2 data-i18n="previewTitle">লাইভ প্রিভিউ</h2>
+      <p class="sub" data-i18n="previewSub">ঠিক যেমন দেখছেন, ডাউনলোডেও হুবহু এমনই PNG ছবি পাবেন।</p>
       <div class="canvas-box">
-        <canvas id="poster" width="1080" height="1080" aria-label="পোস্টারের প্রিভিউ"></canvas>
+        <canvas id="poster" width="1080" height="1080" aria-label="পোস্টারের প্রিভিউ" data-i18n-aria="canvasAria"></canvas>
       </div>
-      <button class="btn btn-poster" id="downloadPngBtn" type="button">পোস্টার ডাউনলোড করুন (PNG)</button>
-      <p class="preview-meta">সাইজ: 1080 × 1080 পিক্সেল — ফেসবুক পোস্টের জন্য একদম ঠিক মাপ</p>
-      <button class="btn btn-ghost btn-clear" id="clearBtn" type="button">সব লেখা মুছে নতুন করে শুরু করুন</button>
+      <button class="btn btn-poster" id="downloadPngBtn" type="button" data-i18n="downloadPngBtn">পোস্টার ডাউনলোড করুন (PNG)</button>
+      <p class="preview-meta" data-i18n="previewMeta">সাইজ: 1080 × 1080 পিক্সেল — ফেসবুক পোস্টের জন্য একদম ঠিক মাপ</p>
+      <button class="btn btn-ghost btn-clear" id="clearBtn" type="button" data-i18n="clearBtn">সব লেখা মুছে নতুন করে শুরু করুন</button>
     </div>
 
   </div>
@@ -370,7 +378,13 @@ canvas#poster{ border-radius:12px; }
   };
 
   var BN = "০১২৩৪৫৬৭৮৯";
+  var LANG_KEY = "aeun_poster_lang_v1";
+  var lang = "bn";
+  try{ if(localStorage.getItem(LANG_KEY) === "en") lang = "en"; }catch(e){}
+  var T = {"bn": {"docTitle": "Poster Maker by AEUN", "navAllTools": "← সব টুল", "introStrong": "ফেসবুক পেজের জন্য প্রফেশনাল পোস্টার", "introText": " — পণ্যের ছবি দিন, লেখা আর দাম লিখুন, পছন্দের ডিজাইন বেছে নিয়ে এক চাপে PNG ডাউনলোড করুন। কোনো ডিজাইন জানা লাগবে না।", "dlPageBtn": "📥 ডাউনলোড করুন", "pillFree": "✓ সম্পূর্ণ ফ্রি", "pillOffline": "✓ অফলাইনেও চলে", "pillPrivate": "✓ ডেটা আপনার ফোনেই থাকে", "step1": "১", "step2": "২", "step3": "৩", "step4": "৪", "sec1Title": "ডিজাইন বেছে নিন", "sec1Sub": "তিনটি তৈরি ডিজাইন — যেটা পছন্দ, সেটায় চাপ দিন।", "tplAria": "পোস্টারের ডিজাইন", "tplNavy": "নেভি সেল", "tplLight": "হালকা ক্লিন", "tplAmber": "হলুদ অফার", "sec2Title": "পণ্যের ছবি", "sec2Sub": "ফোন থেকে পণ্যের একটা পরিষ্কার ছবি দিন। ছবি নিজে নিজেই পোস্টারের মাপে বসে যাবে।", "photoNone": "এখনো কোনো ছবি দেওয়া হয়নি", "photoAdded": "ছবি যোগ হয়েছে ✓ এবার লেখা লিখুন", "photoChoose": "ছবি বেছে নিন", "photoRemove": "ছবি সরান", "sec3Title": "লেখা ও দাম", "sec3Sub": "লিখলেই পাশের পোস্টারে সাথে সাথে দেখা যাবে।", "headlineLbl": "বড় হেডলাইন", "headlinePh": "যেমন: ঈদ স্পেশাল অফার!", "headlineSizeLbl": "হেডলাইনের সাইজ", "productLbl": "পণ্যের নাম", "productPh": "যেমন: প্রিমিয়াম কটন পাঞ্জাবি", "priceLbl": "দাম (টাকা)", "pricePh": "যেমন: ৯৯০", "oldPriceLbl": "আগের দাম (থাকলে)", "oldPricePh": "যেমন: ১,৪৫০", "offerLbl": "অফারের ব্যাজ লেখা", "offerPh": "যেমন: ৩০% ছাড়  •  ফ্রি ডেলিভারি", "offerHint": "এই লেখাটা পোস্টারের উপরে রঙিন ব্যাজে বড় করে দেখাবে।", "sec4Title": "দোকানের তথ্য", "sec4Sub": "একবার লিখলেই মনে থাকবে — পরের পোস্টারেও নিজে নিজে আসবে। পোস্টারের নিচে দেখাবে, যাতে ক্রেতা সহজে যোগাযোগ করতে পারে।", "shopLbl": "দোকান / পেজের নাম", "shopPh": "যেমন: রুমানা ফ্যাশন হাউস", "phoneLbl": "ফোন / WhatsApp নম্বর", "phonePh": "যেমন: 01XXXXXXXXX", "previewTitle": "লাইভ প্রিভিউ", "previewSub": "ঠিক যেমন দেখছেন, ডাউনলোডেও হুবহু এমনই PNG ছবি পাবেন।", "canvasAria": "পোস্টারের প্রিভিউ", "downloadPngBtn": "পোস্টার ডাউনলোড করুন (PNG)", "previewMeta": "সাইজ: 1080 × 1080 পিক্সেল — ফেসবুক পোস্টের জন্য একদম ঠিক মাপ", "clearBtn": "সব লেখা মুছে নতুন করে শুরু করুন", "footPrivacy": "আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।", "canvasHeadlinePh": "এখানে আপনার হেডলাইন", "canvasImgLine1": "পণ্যের ছবি এখানে আসবে", "canvasImgLine2": "বামে / উপরে “ছবি বেছে নিন” চাপুন", "canvasCallPrefix": "অর্ডার করতে কল করুন: ", "canvasFootFallback": "দোকানের নাম ও ফোন নম্বর এখানে আসবে", "toastCleared": "সব মুছে ফেলা হয়েছে — নতুন পোস্টার শুরু করুন", "toastExportFail": "দুঃখিত, ছবি তৈরি হয়নি — আবার চেষ্টা করুন", "toastDownloading": "পোস্টার ডাউনলোড হচ্ছে ✓", "toastPageDownloading": "অ্যাপের ফাইল ডাউনলোড হচ্ছে ✓"}, "en": {"docTitle": "Poster Maker by AEUN — Create Product Posters", "navAllTools": "← All Tools", "introStrong": "Professional posters for your Facebook Page", "introText": " — Add a product photo, write your text and price, pick a design you like, and download the PNG in one tap. No design skills needed.", "dlPageBtn": "📥 Download", "pillFree": "✓ Completely free", "pillOffline": "✓ Works offline", "pillPrivate": "✓ Your data stays on your phone", "step1": "1", "step2": "2", "step3": "3", "step4": "4", "sec1Title": "Choose a Design", "sec1Sub": "Three ready-made designs — just tap the one you like.", "tplAria": "Poster design", "tplNavy": "Navy Sale", "tplLight": "Light & Clean", "tplAmber": "Yellow Offer", "sec2Title": "Product Photo", "sec2Sub": "Add a clear photo of your product from your phone. It will automatically fit the poster size.", "photoNone": "No photo added yet", "photoAdded": "Photo added ✓ Now add your text", "photoChoose": "Choose Photo", "photoRemove": "Remove Photo", "sec3Title": "Text & Price", "sec3Sub": "Everything you type appears on the poster right away.", "headlineLbl": "Main headline", "headlinePh": "e.g. Eid Special Offer!", "headlineSizeLbl": "Headline size", "productLbl": "Product name", "productPh": "e.g. Premium Cotton Panjabi", "priceLbl": "Price (৳)", "pricePh": "e.g. 990", "oldPriceLbl": "Old price (if any)", "oldPricePh": "e.g. 1,450", "offerLbl": "Offer badge text", "offerPh": "e.g. 30% OFF  •  Free Delivery", "offerHint": "This text appears big, in a colourful badge at the top of the poster.", "sec4Title": "Shop Details", "sec4Sub": "Write it once and it's remembered — it will appear automatically on your next posters too. It shows at the bottom of the poster so customers can contact you easily.", "shopLbl": "Shop / Page name", "shopPh": "e.g. Rumana Fashion House", "phoneLbl": "Phone / WhatsApp number", "phonePh": "e.g. 01XXXXXXXXX", "previewTitle": "Live Preview", "previewSub": "What you see is exactly what you'll get in the downloaded PNG.", "canvasAria": "Poster preview", "downloadPngBtn": "Download Poster (PNG)", "previewMeta": "Size: 1080 × 1080 pixels — the perfect size for a Facebook post", "clearBtn": "Clear everything and start a new poster", "footPrivacy": "All your data stays on this phone — it is never sent anywhere.", "canvasHeadlinePh": "Your headline goes here", "canvasImgLine1": "Your product photo will appear here", "canvasImgLine2": "Tap “Choose Photo” on the left / above", "canvasCallPrefix": "Call to order: ", "canvasFootFallback": "Your shop name & phone number will appear here", "toastCleared": "Everything cleared — start your new poster", "toastExportFail": "Sorry, the image couldn't be created — please try again", "toastDownloading": "Your poster is downloading ✓", "toastPageDownloading": "The app file is downloading ✓"}};
+  function t(key){ var d = T[lang] || T.bn; return (key in d) ? d[key] : (T.bn[key] || key); }
   function toBn(str){
+    if(lang === "en") return String(str);
     return String(str).replace(/[0-9]/g, function(d){ return BN[+d]; });
   }
 
@@ -419,7 +433,7 @@ canvas#poster{ border-radius:12px; }
       img.onload = function(){
         state.img = img; state.imgName = file.name;
         els.photoName.textContent = file.name;
-        els.photoStatus.textContent = "ছবি যোগ হয়েছে ✓ এবার লেখা লিখুন";
+        els.photoStatus.textContent = t("photoAdded");
         els.removePhotoBtn.style.display = "";
         draw();
       };
@@ -430,7 +444,7 @@ canvas#poster{ border-radius:12px; }
   els.removePhotoBtn.addEventListener("click", function(){
     state.img = null; state.imgName = "";
     els.photoInput.value = ""; els.photoName.textContent = "";
-    els.photoStatus.textContent = "এখনো কোনো ছবি দেওয়া হয়নি";
+    els.photoStatus.textContent = t("photoNone");
     els.removePhotoBtn.style.display = "none";
     draw();
   });
@@ -518,7 +532,7 @@ canvas#poster{ border-radius:12px; }
     }
 
     /* headline (auto-shrink to fit max 2 lines) */
-    var headText = headline || "এখানে আপনার হেডলাইন";
+    var headText = headline || t("canvasHeadlinePh");
     var size = hSize, lines = [];
     while (size >= 40){
       ctx.font = "700 " + size + "px 'Hind Siliguri'";
@@ -543,8 +557,8 @@ canvas#poster{ border-radius:12px; }
       ctx.fillStyle = T.imgBg; roundRect(ix, y, iw, ih, 26); ctx.fill();
       ctx.strokeStyle = T.imgLine; ctx.lineWidth = 3;
       ctx.setLineDash([14, 10]); roundRect(ix, y, iw, ih, 26); ctx.stroke(); ctx.setLineDash([]);
-      centered("পণ্যের ছবি এখানে আসবে", y + ih / 2 - 6, "600 38px 'Hind Siliguri'", T.imgTx);
-      centered("বামে / উপরে “ছবি বেছে নিন” চাপুন", y + ih / 2 + 42, "400 27px 'Hind Siliguri'", T.imgTx);
+      centered(t("canvasImgLine1"), y + ih / 2 - 6, "600 38px 'Hind Siliguri'", T.imgTx);
+      centered(t("canvasImgLine2"), y + ih / 2 + 42, "400 27px 'Hind Siliguri'", T.imgTx);
     }
     y += ih + 66;
 
@@ -593,15 +607,15 @@ canvas#poster{ border-radius:12px; }
     ctx.strokeStyle = T.deco; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(90, footY - 38); ctx.lineTo(W - 90, footY - 38); ctx.stroke();
     if (shop) centered(shop, footY + 14, "700 42px 'Hind Siliguri'", T.foot);
-    if (phone) centered("অর্ডার করতে কল করুন: " + phone, footY + 62, "500 32px 'Hind Siliguri'", T.footSub);
-    if (!shop && !phone) centered("দোকানের নাম ও ফোন নম্বর এখানে আসবে", footY + 30, "400 30px 'Hind Siliguri'", T.footSub);
+    if (phone) centered(t("canvasCallPrefix") + phone, footY + 62, "500 32px 'Hind Siliguri'", T.footSub);
+    if (!shop && !phone) centered(t("canvasFootFallback"), footY + 30, "400 30px 'Hind Siliguri'", T.footSub);
 
     /* credit */
     ctx.font = "500 22px 'Hind Siliguri'";
     ctx.fillStyle = T.credit; ctx.textAlign = "right";
     ctx.fillText("Poster Maker · by AEUN", W - 34, H - 22);
     ctx.textAlign = "left";
-    ctx.fillText("1080 × 1080", 34, H - 22);
+    ctx.fillText(toBn("1080 × 1080"), 34, H - 22);
   }
 
   /* ---------- Live updates ---------- */
@@ -618,9 +632,9 @@ canvas#poster{ border-radius:12px; }
     els.headline.value = ""; els.productName.value = ""; els.price.value = "";
     els.oldPrice.value = ""; els.offer.value = ""; els.headlineSize.value = 84;
     state.img = null; els.photoInput.value = ""; els.photoName.textContent = "";
-    els.photoStatus.textContent = "এখনো কোনো ছবি দেওয়া হয়নি";
+    els.photoStatus.textContent = t("photoNone");
     els.removePhotoBtn.style.display = "none";
-    draw(); toast("সব মুছে ফেলা হয়েছে — নতুন পোস্টার শুরু করুন");
+    draw(); toast(t("toastCleared"));
   });
 
   /* ---------- Toast ---------- */
@@ -639,14 +653,14 @@ canvas#poster{ border-radius:12px; }
   });
   function exportPng(){
     canvas.toBlob(function(blob){
-      if (!blob){ toast("দুঃখিত, ছবি তৈরি হয়নি — আবার চেষ্টা করুন"); return; }
+      if (!blob){ toast(t("toastExportFail")); return; }
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       var name = (els.productName.value.trim() || "poster").replace(/\s+/g, "-");
       a.download = "poster-" + name + ".png";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-      toast("পোস্টার ডাউনলোড হচ্ছে ✓");
+      toast(t("toastDownloading"));
     }, "image/png");
   }
 
@@ -659,11 +673,34 @@ canvas#poster{ border-radius:12px; }
     a.download = "poster-maker-by-aeun.html";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-    toast("অ্যাপের ফাইল ডাউনলোড হচ্ছে ✓");
+    toast(t("toastPageDownloading"));
   });
 
+
+  /* ---------- language (বাংলা / English) ---------- */
+  function applyLang(l, skipStore){
+    lang = (l === "en") ? "en" : "bn";
+    if(!skipStore){ try{ localStorage.setItem(LANG_KEY, lang); }catch(e){} }
+    document.documentElement.lang = lang;
+    document.title = t("docTitle");
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for(var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
+    var phs = document.querySelectorAll("[data-i18n-ph]");
+    for(var j = 0; j < phs.length; j++) phs[j].placeholder = t(phs[j].getAttribute("data-i18n-ph"));
+    var ars = document.querySelectorAll("[data-i18n-aria]");
+    for(var k = 0; k < ars.length; k++) ars[k].setAttribute("aria-label", t(ars[k].getAttribute("data-i18n-aria")));
+    $("langBn").classList.toggle("active", lang === "bn");
+    $("langEn").classList.toggle("active", lang === "en");
+    $("langBn").setAttribute("aria-pressed", lang === "bn" ? "true" : "false");
+    $("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    els.photoStatus.textContent = state.img ? t("photoAdded") : t("photoNone");
+    draw();
+  }
+  $("langBn").addEventListener("click", function(){ if(lang !== "bn") applyLang("bn"); });
+  $("langEn").addEventListener("click", function(){ if(lang !== "en") applyLang("en"); });
+
   /* ---------- First draw (after Bengali font loads) ---------- */
-  draw();
+  applyLang(lang, true);
   if (document.fonts && document.fonts.load){
     document.fonts.load("700 84px 'Hind Siliguri'").then(draw).catch(function(){});
     document.fonts.load("500 32px 'Hind Siliguri'").then(draw).catch(function(){});
@@ -671,7 +708,7 @@ canvas#poster{ border-radius:12px; }
   }
 })();
 </script>
-<footer class="aeun-foot">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।<br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
+<footer class="aeun-foot"><span data-i18n="footPrivacy">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।</span><br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 <script src="core.js"></script>
 <script>

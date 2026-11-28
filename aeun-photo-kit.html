@@ -181,6 +181,11 @@
   }
   .toast.show{ transform:translateX(-50%) translateY(0); }
 </style>
+<style id="aeun-i18n">
+.lang-toggle{ margin-left:auto; display:inline-flex; background:var(--surface-2); border:1px solid var(--line); border-radius:99px; padding:3px; gap:2px; flex:none; }
+.lang-toggle button{ border:0; background:transparent; color:var(--muted); font-weight:700; font-size:.85rem; padding:5px 13px; border-radius:99px; cursor:pointer; min-height:32px; font-family:inherit; }
+.lang-toggle button.on{ background:var(--blue); color:#fff; }
+</style>
 
 <meta name="description" content="ছবির মাপ বদল, কমপ্রেস আর সাজানোর ফ্রি টুল — ছবি ফোনের বাইরে যায় না।">
 <meta name="theme-color" content="#0B1F3A">
@@ -277,7 +282,7 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 </style>
 </head>
 <body>
-<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
+<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html" data-i18n="allTools">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
 <div class="wrap">
 
   <div class="topband">
@@ -286,162 +291,163 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
       <div class="brandrow">
         <span class="brandmark">AEUN</span>
         <span class="brandname">Photo Kit</span>
+        <span class="lang-toggle" role="group" aria-label="Language"><button type="button" class="lang-btn" data-lang="bn" aria-pressed="true">বাংলা</button><button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button></span>
       </div>
-      <h1>পণ্যের ছবি পোস্টের জন্য তৈরি করুন</h1>
-      <p>ছবিতে দোকানের নামের ওয়াটারমার্ক, দামের ব্যাজ আর সুন্দর বর্ডার বসান — ফেসবুক পেজে পোস্ট করার আগে মাত্র কয়েক সেকেন্ডে। সব কাজ হয় আপনার ফোনেই, ছবি কোথাও আপলোড হয় না।</p>
+      <h1 data-i18n="heroTitle">পণ্যের ছবি পোস্টের জন্য তৈরি করুন</h1>
+      <p data-i18n="heroSub">ছবিতে দোকানের নামের ওয়াটারমার্ক, দামের ব্যাজ আর সুন্দর বর্ডার বসান — ফেসবুক পেজে পোস্ট করার আগে মাত্র কয়েক সেকেন্ডে। সব কাজ হয় আপনার ফোনেই, ছবি কোথাও আপলোড হয় না।</p>
       <div class="top-actions">
-        <button class="btn btn-amber" id="btnDownloadSelf" type="button">📥 ডাউনলোড করুন</button>
-        <span style="align-self:center; font-size:.88rem; color:#9DB2CE;">এই টুলটা নিজের ফোনে রেখে অফলাইনেও ব্যবহার করুন</span>
+        <button class="btn btn-amber" id="btnDownloadSelf" type="button" data-i18n="downloadSelf">📥 ডাউনলোড করুন</button>
+        <span style="align-self:center; font-size:.88rem; color:#9DB2CE;" data-i18n="downloadSelfNote">এই টুলটা নিজের ফোনে রেখে অফলাইনেও ব্যবহার করুন</span>
       </div>
     </div>
-  <div class="tb-pills"><span>✓ সম্পূর্ণ ফ্রি</span><span>✓ অফলাইনেও চলে</span><span>✓ ডেটা আপনার ফোনেই থাকে</span></div>
+  <div class="tb-pills"><span data-i18n="pillFree">✓ সম্পূর্ণ ফ্রি</span><span data-i18n="pillOffline">✓ অফলাইনেও চলে</span><span data-i18n="pillPrivate">✓ ডেটা আপনার ফোনেই থাকে</span></div>
 </div>
 
   <div class="grid">
     <!-- ===== Preview column ===== -->
     <div class="preview-col">
-      <section class="card" aria-label="ছবির প্রিভিউ">
-        <h2><span class="stepnum">১</span> ছবি বেছে নিন</h2>
-        <p class="sub">গ্যালারি থেকে পণ্যের ছবি দিন। ছবি এই পেজের বাইরে কোথাও যায় না।</p>
+      <section class="card" aria-label="ছবির প্রিভিউ" data-i18n-aria="card1Aria">
+        <h2><span class="stepnum">১</span> <span data-i18n="stepPick">ছবি বেছে নিন</span></h2>
+        <p class="sub" data-i18n="card1Sub">গ্যালারি থেকে পণ্যের ছবি দিন। ছবি এই পেজের বাইরে কোথাও যায় না।</p>
 
         <label class="dropzone" id="dropzone" for="fileInput">
           <span class="big" aria-hidden="true">🖼️</span>
-          <p class="t1">এখানে চাপ দিয়ে ছবি বেছে নিন</p>
-          <p class="t2">অথবা ছবিটা টেনে এনে এখানে ছাড়ুন (JPG / PNG)</p>
+          <p class="t1" data-i18n="dzT1">এখানে চাপ দিয়ে ছবি বেছে নিন</p>
+          <p class="t2" data-i18n="dzT2">অথবা ছবিটা টেনে এনে এখানে ছাড়ুন (JPG / PNG)</p>
         </label>
         <input type="file" id="fileInput" accept="image/*" hidden />
         <p class="filemeta" id="fileMeta"></p>
 
         <div class="canvasbox" style="margin-top:16px;">
-          <div class="empty-note" id="emptyNote"><span class="big" aria-hidden="true">📷</span>এখনো কোনো ছবি দেওয়া হয়নি।<br />ছবি দিলে এখানে লাইভ প্রিভিউ দেখা যাবে।</div>
+          <div class="empty-note" id="emptyNote"><span class="big" aria-hidden="true">📷</span><span data-i18n="emptyLine1">এখনো কোনো ছবি দেওয়া হয়নি।</span><br /><span data-i18n="emptyLine2">ছবি দিলে এখানে লাইভ প্রিভিউ দেখা যাবে।</span></div>
           <canvas id="preview" width="800" height="600"></canvas>
         </div>
 
         <div class="preview-actions">
-          <button class="btn btn-soft" id="btnChange" type="button" disabled>🔄 অন্য ছবি</button>
-          <button class="btn btn-soft" id="btnRemove" type="button" disabled>✕ ছবি সরান</button>
+          <button class="btn btn-soft" id="btnChange" type="button" disabled data-i18n="btnChange">🔄 অন্য ছবি</button>
+          <button class="btn btn-soft" id="btnRemove" type="button" disabled data-i18n="btnRemove">✕ ছবি সরান</button>
         </div>
       </section>
     </div>
 
     <!-- ===== Controls column ===== -->
     <div>
-      <section class="card" aria-label="ওয়াটারমার্ক">
-        <h2><span class="stepnum">২</span> দোকানের নাম (ওয়াটারমার্ক)</h2>
-        <p class="sub">ছবির ওপর হালকা করে দোকানের নাম বসবে — অন্য কেউ ছবি নিলেও নাম থেকে যাবে।</p>
-        <label class="chk"><input type="checkbox" id="wmOn" checked /> ওয়াটারমার্ক চালু রাখুন</label>
+      <section class="card" aria-label="ওয়াটারমার্ক" data-i18n-aria="card2Aria">
+        <h2><span class="stepnum">২</span> <span data-i18n="wmTitle">দোকানের নাম (ওয়াটারমার্ক)</span></h2>
+        <p class="sub" data-i18n="wmSub">ছবির ওপর হালকা করে দোকানের নাম বসবে — অন্য কেউ ছবি নিলেও নাম থেকে যাবে।</p>
+        <label class="chk"><input type="checkbox" id="wmOn" checked /> <span data-i18n="wmOnLabel">ওয়াটারমার্ক চালু রাখুন</span></label>
         <div class="panel" id="wmPanel">
           <div class="field">
-            <label class="lbl" for="shopName">দোকানের নাম</label>
-            <input type="text" id="shopName" placeholder="যেমন: রুমানা ফ্যাশন হাউস" autocomplete="off" />
+            <label class="lbl" for="shopName" data-i18n="shopNameLabel">দোকানের নাম</label>
+            <input type="text" id="shopName" placeholder="যেমন: রুমানা ফ্যাশন হাউস" data-i18n-ph="shopNamePh" autocomplete="off" />
             <p class="saved-note" id="savedNote"></p>
           </div>
           <div class="field">
-            <label class="lbl">নামের জায়গা</label>
-            <div class="seg" id="wmPosSeg" role="group" aria-label="ওয়াটারমার্কের জায়গা">
-              <button type="button" data-pos="br" aria-pressed="true">নিচে-ডানে</button>
-              <button type="button" data-pos="bl" aria-pressed="false">নিচে-বামে</button>
-              <button type="button" data-pos="center" aria-pressed="false">মাঝখানে হালকা</button>
+            <label class="lbl" data-i18n="wmPosLabel">নামের জায়গা</label>
+            <div class="seg" id="wmPosSeg" role="group" aria-label="ওয়াটারমার্কের জায়গা" data-i18n-aria="wmPosAria">
+              <button type="button" data-pos="br" aria-pressed="true" data-i18n="posBR">নিচে-ডানে</button>
+              <button type="button" data-pos="bl" aria-pressed="false" data-i18n="posBL">নিচে-বামে</button>
+              <button type="button" data-pos="center" aria-pressed="false" data-i18n="wmPosCenter">মাঝখানে হালকা</button>
             </div>
           </div>
           <div class="field">
-            <label class="lbl" for="wmOpacity">কতটা হালকা/গাঢ় — <span class="rangeval" id="wmOpacityVal">৫০%</span></label>
+            <label class="lbl" for="wmOpacity"><span data-i18n="wmOpacityLabel">কতটা হালকা/গাঢ় — </span><span class="rangeval" id="wmOpacityVal">৫০%</span></label>
             <input type="range" id="wmOpacity" min="10" max="100" value="50" />
           </div>
           <div class="field">
-            <label class="lbl" for="wmSize">লেখার আকার — <span class="rangeval" id="wmSizeVal">মাঝারি</span></label>
+            <label class="lbl" for="wmSize"><span data-i18n="wmSizeLabel">লেখার আকার — </span><span class="rangeval" id="wmSizeVal">মাঝারি</span></label>
             <input type="range" id="wmSize" min="2" max="8" step="0.5" value="4" />
           </div>
         </div>
       </section>
 
-      <section class="card" aria-label="দামের ব্যাজ">
-        <h2><span class="stepnum">৩</span> দামের ব্যাজ</h2>
-        <p class="sub">ছবির কোণায় সুন্দর দামের ট্যাগ বসবে। আগের দাম দিলে কাটা দাগসহ দেখাবে — অফার বোঝাতে কাজে লাগে।</p>
-        <label class="chk"><input type="checkbox" id="priceOn" /> দামের ব্যাজ চালু করুন</label>
+      <section class="card" aria-label="দামের ব্যাজ" data-i18n-aria="card3Aria">
+        <h2><span class="stepnum">৩</span> <span data-i18n="priceTitle">দামের ব্যাজ</span></h2>
+        <p class="sub" data-i18n="priceSub">ছবির কোণায় সুন্দর দামের ট্যাগ বসবে। আগের দাম দিলে কাটা দাগসহ দেখাবে — অফার বোঝাতে কাজে লাগে।</p>
+        <label class="chk"><input type="checkbox" id="priceOn" /> <span data-i18n="priceOnLabel">দামের ব্যাজ চালু করুন</span></label>
         <div class="panel off" id="pricePanel">
           <div class="row2">
             <div class="field">
-              <label class="lbl" for="priceNow">বর্তমান দাম (টাকা)</label>
-              <input type="text" id="priceNow" inputmode="numeric" placeholder="যেমন: 850" autocomplete="off" />
+              <label class="lbl" for="priceNow" data-i18n="priceNowLabel">বর্তমান দাম (টাকা)</label>
+              <input type="text" id="priceNow" inputmode="numeric" placeholder="যেমন: 850" data-i18n-ph="priceNowPh" autocomplete="off" />
             </div>
             <div class="field">
-              <label class="lbl" for="priceOld">আগের দাম (ঐচ্ছিক)</label>
-              <input type="text" id="priceOld" inputmode="numeric" placeholder="যেমন: 1200" autocomplete="off" />
+              <label class="lbl" for="priceOld" data-i18n="priceOldLabel">আগের দাম (ঐচ্ছিক)</label>
+              <input type="text" id="priceOld" inputmode="numeric" placeholder="যেমন: 1200" data-i18n-ph="priceOldPh" autocomplete="off" />
             </div>
           </div>
           <div class="field">
-            <label class="lbl">ব্যাজের জায়গা</label>
-            <div class="seg" id="pricePosSeg" role="group" aria-label="দামের ব্যাজের জায়গা">
-              <button type="button" data-pos="tr" aria-pressed="true">উপরে-ডানে</button>
-              <button type="button" data-pos="tl" aria-pressed="false">উপরে-বামে</button>
-              <button type="button" data-pos="br" aria-pressed="false">নিচে-ডানে</button>
-              <button type="button" data-pos="bl" aria-pressed="false">নিচে-বামে</button>
+            <label class="lbl" data-i18n="pricePosLabel">ব্যাজের জায়গা</label>
+            <div class="seg" id="pricePosSeg" role="group" aria-label="দামের ব্যাজের জায়গা" data-i18n-aria="pricePosAria">
+              <button type="button" data-pos="tr" aria-pressed="true" data-i18n="posTR">উপরে-ডানে</button>
+              <button type="button" data-pos="tl" aria-pressed="false" data-i18n="posTL">উপরে-বামে</button>
+              <button type="button" data-pos="br" aria-pressed="false" data-i18n="posBR">নিচে-ডানে</button>
+              <button type="button" data-pos="bl" aria-pressed="false" data-i18n="posBL">নিচে-বামে</button>
             </div>
           </div>
           <div class="field">
-            <label class="lbl">ব্যাজের রঙ</label>
-            <div class="seg" id="priceColorSeg" role="group" aria-label="ব্যাজের রঙ">
-              <button type="button" data-color="amber" aria-pressed="true">হলুদ</button>
-              <button type="button" data-color="teal" aria-pressed="false">সবুজাভ</button>
-              <button type="button" data-color="navy" aria-pressed="false">নেভি</button>
-              <button type="button" data-color="red" aria-pressed="false">লাল</button>
+            <label class="lbl" data-i18n="priceColorLabel">ব্যাজের রঙ</label>
+            <div class="seg" id="priceColorSeg" role="group" aria-label="ব্যাজের রঙ" data-i18n-aria="priceColorAria">
+              <button type="button" data-color="amber" aria-pressed="true" data-i18n="colorAmber">হলুদ</button>
+              <button type="button" data-color="teal" aria-pressed="false" data-i18n="colorTeal">সবুজাভ</button>
+              <button type="button" data-color="navy" aria-pressed="false" data-i18n="colorNavy">নেভি</button>
+              <button type="button" data-color="red" aria-pressed="false" data-i18n="colorRed">লাল</button>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="card" aria-label="বর্ডার">
-        <h2><span class="stepnum">৪</span> বর্ডার / ফ্রেম</h2>
-        <p class="sub">ছবির চারপাশে পরিষ্কার বর্ডার দিলে ফিডে ছবিটা আলাদা করে চোখে পড়ে।</p>
-        <label class="chk"><input type="checkbox" id="borderOn" /> বর্ডার চালু করুন</label>
+      <section class="card" aria-label="বর্ডার" data-i18n-aria="card4Aria">
+        <h2><span class="stepnum">৪</span> <span data-i18n="borderTitle">বর্ডার / ফ্রেম</span></h2>
+        <p class="sub" data-i18n="borderSub">ছবির চারপাশে পরিষ্কার বর্ডার দিলে ফিডে ছবিটা আলাদা করে চোখে পড়ে।</p>
+        <label class="chk"><input type="checkbox" id="borderOn" /> <span data-i18n="borderOnLabel">বর্ডার চালু করুন</span></label>
         <div class="panel off" id="borderPanel">
           <div class="field">
-            <label class="lbl">বর্ডারের রঙ</label>
-            <div class="swatches" id="borderSwatches" role="radiogroup" aria-label="বর্ডারের রঙ">
-              <button type="button" class="swatch" role="radio" aria-checked="true"  data-color="#0B1F3A" style="background:#0B1F3A" aria-label="নেভি"></button>
-              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="#1D6FF2" style="background:#1D6FF2" aria-label="নীল"></button>
-              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="#00C2A8" style="background:#00C2A8" aria-label="সবুজাভ"></button>
-              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="#1D6FF2" style="background:#1D6FF2" aria-label="হলুদ"></button>
-              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="#FFFFFF" style="background:#FFFFFF" aria-label="সাদা"></button>
-              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="#111111" style="background:#111111" aria-label="কালো"></button>
+            <label class="lbl" data-i18n="borderColorLabel">বর্ডারের রঙ</label>
+            <div class="swatches" id="borderSwatches" role="radiogroup" aria-label="বর্ডারের রঙ" data-i18n-aria="borderColorAria">
+              <button type="button" class="swatch" role="radio" aria-checked="true"  data-color="#0B1F3A" style="background:#0B1F3A" aria-label="নেভি" data-i18n-aria="colorNavy"></button>
+              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="#1D6FF2" style="background:#1D6FF2" aria-label="নীল" data-i18n-aria="colorBlue"></button>
+              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="#00C2A8" style="background:#00C2A8" aria-label="সবুজাভ" data-i18n-aria="colorTeal"></button>
+              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="#1D6FF2" style="background:#1D6FF2" aria-label="হলুদ" data-i18n-aria="colorAmber"></button>
+              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="#FFFFFF" style="background:#FFFFFF" aria-label="সাদা" data-i18n-aria="colorWhite"></button>
+              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="#111111" style="background:#111111" aria-label="কালো" data-i18n-aria="colorBlack"></button>
             </div>
           </div>
           <div class="field">
-            <label class="lbl" for="borderWidth">বর্ডারের মোটা — <span class="rangeval" id="borderWidthVal">মাঝারি</span></label>
+            <label class="lbl" for="borderWidth"><span data-i18n="borderWidthLabel">বর্ডারের মোটা — </span><span class="rangeval" id="borderWidthVal">মাঝারি</span></label>
             <input type="range" id="borderWidth" min="0.4" max="3" step="0.2" value="1.2" />
           </div>
         </div>
       </section>
 
-      <section class="card" aria-label="ছবি ডাউনলোড">
-        <h2><span class="stepnum">৫</span> তৈরি ছবি ডাউনলোড</h2>
-        <p class="sub">ছবি আসল সাইজেই তৈরি হবে (সর্বোচ্চ ২০৪৮ পিক্সেল) — ফেসবুকে পোস্টের জন্য যথেষ্ট পরিষ্কার।</p>
+      <section class="card" aria-label="ছবি ডাউনলোড" data-i18n-aria="card5Aria">
+        <h2><span class="stepnum">৫</span> <span data-i18n="exportTitle">তৈরি ছবি ডাউনলোড</span></h2>
+        <p class="sub" data-i18n="exportSub">ছবি আসল সাইজেই তৈরি হবে (সর্বোচ্চ ২০৪৮ পিক্সেল) — ফেসবুকে পোস্টের জন্য যথেষ্ট পরিষ্কার।</p>
         <div class="export-row">
           <div class="field" style="margin:0;">
-            <label class="lbl" for="fmtSel">ফাইলের ধরন</label>
+            <label class="lbl" for="fmtSel" data-i18n="fmtLabel">ফাইলের ধরন</label>
             <select id="fmtSel">
-              <option value="png">PNG (সবচেয়ে পরিষ্কার)</option>
-              <option value="jpeg" selected>JPG (হালকা ফাইল)</option>
+              <option value="png" data-i18n="fmtPng">PNG (সবচেয়ে পরিষ্কার)</option>
+              <option value="jpeg" selected data-i18n="fmtJpg">JPG (হালকা ফাইল)</option>
             </select>
           </div>
           <div class="field" style="margin:0;">
-            <label class="lbl" for="qualitySel">JPG মান</label>
+            <label class="lbl" for="qualitySel" data-i18n="qualityLabel">JPG মান</label>
             <select id="qualitySel">
-              <option value="0.92" selected>সেরা মান</option>
-              <option value="0.8">ভালো মান</option>
-              <option value="0.65">ছোট ফাইল</option>
+              <option value="0.92" selected data-i18n="qBest">সেরা মান</option>
+              <option value="0.8" data-i18n="qGood">ভালো মান</option>
+              <option value="0.65" data-i18n="qSmall">ছোট ফাইল</option>
             </select>
           </div>
         </div>
-        <button class="btn btn-blue" id="btnExport" type="button" disabled>⬇️ ছবি ডাউনলোড</button>
-        <p class="hint">ডাউনলোড করা ছবিটা গ্যালারিতে পাবেন — সেখান থেকে ফেসবুক পেজে পোস্ট করুন।</p>
+        <button class="btn btn-blue" id="btnExport" type="button" disabled data-i18n="btnExport">⬇️ ছবি ডাউনলোড</button>
+        <p class="hint" data-i18n="exportHint">ডাউনলোড করা ছবিটা গ্যালারিতে পাবেন — সেখান থেকে ফেসবুক পেজে পোস্ট করুন।</p>
       </section>
     </div>
   </div>
 
   <footer>
-    <p><b>Photo Kit by AEUN</b> — AEUN (AI Engineering &amp; Utility Network)-এর ছোট বিক্রেতাদের জন্য তৈরি টুল।<br />আপনার ছবি ও তথ্য শুধু এই ডিভাইসেই থাকে।</p>
+    <p><b>Photo Kit by AEUN</b><span data-i18n="footerDesc"> — AEUN (AI Engineering &amp; Utility Network)-এর ছোট বিক্রেতাদের জন্য তৈরি টুল।</span><br /><span data-i18n="footerPrivacy">আপনার ছবি ও তথ্য শুধু এই ডিভাইসেই থাকে।</span></p>
   </footer>
 </div>
 
@@ -453,6 +459,237 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 
   var $ = function(id){ return document.getElementById(id); };
 
+  /* ---------- i18n (বাংলা | English) ---------- */
+  var T = {
+    bn: {
+      docTitle: "Photo Kit by AEUN — পণ্যের ছবি সাজান",
+      allTools: "← সব টুল",
+      heroTitle: "পণ্যের ছবি পোস্টের জন্য তৈরি করুন",
+      heroSub: "ছবিতে দোকানের নামের ওয়াটারমার্ক, দামের ব্যাজ আর সুন্দর বর্ডার বসান — ফেসবুক পেজে পোস্ট করার আগে মাত্র কয়েক সেকেন্ডে। সব কাজ হয় আপনার ফোনেই, ছবি কোথাও আপলোড হয় না।",
+      downloadSelf: "📥 ডাউনলোড করুন",
+      downloadSelfNote: "এই টুলটা নিজের ফোনে রেখে অফলাইনেও ব্যবহার করুন",
+      pillFree: "✓ সম্পূর্ণ ফ্রি",
+      pillOffline: "✓ অফলাইনেও চলে",
+      pillPrivate: "✓ ডেটা আপনার ফোনেই থাকে",
+      card1Aria: "ছবির প্রিভিউ",
+      stepPick: "ছবি বেছে নিন",
+      card1Sub: "গ্যালারি থেকে পণ্যের ছবি দিন। ছবি এই পেজের বাইরে কোথাও যায় না।",
+      dzT1: "এখানে চাপ দিয়ে ছবি বেছে নিন",
+      dzT2: "অথবা ছবিটা টেনে এনে এখানে ছাড়ুন (JPG / PNG)",
+      emptyLine1: "এখনো কোনো ছবি দেওয়া হয়নি।",
+      emptyLine2: "ছবি দিলে এখানে লাইভ প্রিভিউ দেখা যাবে।",
+      btnChange: "🔄 অন্য ছবি",
+      btnRemove: "✕ ছবি সরান",
+      card2Aria: "ওয়াটারমার্ক",
+      wmTitle: "দোকানের নাম (ওয়াটারমার্ক)",
+      wmSub: "ছবির ওপর হালকা করে দোকানের নাম বসবে — অন্য কেউ ছবি নিলেও নাম থেকে যাবে।",
+      wmOnLabel: "ওয়াটারমার্ক চালু রাখুন",
+      shopNameLabel: "দোকানের নাম",
+      shopNamePh: "যেমন: রুমানা ফ্যাশন হাউস",
+      wmPosLabel: "নামের জায়গা",
+      wmPosAria: "ওয়াটারমার্কের জায়গা",
+      wmPosCenter: "মাঝখানে হালকা",
+      wmOpacityLabel: "কতটা হালকা/গাঢ় — ",
+      wmSizeLabel: "লেখার আকার — ",
+      savedNote: "✓ নামটা মনে রাখা হয়েছে",
+      posBR: "নিচে-ডানে",
+      posBL: "নিচে-বামে",
+      posTR: "উপরে-ডানে",
+      posTL: "উপরে-বামে",
+      card3Aria: "দামের ব্যাজ",
+      priceTitle: "দামের ব্যাজ",
+      priceSub: "ছবির কোণায় সুন্দর দামের ট্যাগ বসবে। আগের দাম দিলে কাটা দাগসহ দেখাবে — অফার বোঝাতে কাজে লাগে।",
+      priceOnLabel: "দামের ব্যাজ চালু করুন",
+      priceNowLabel: "বর্তমান দাম (টাকা)",
+      priceNowPh: "যেমন: 850",
+      priceOldLabel: "আগের দাম (ঐচ্ছিক)",
+      priceOldPh: "যেমন: 1200",
+      pricePosLabel: "ব্যাজের জায়গা",
+      pricePosAria: "দামের ব্যাজের জায়গা",
+      priceColorLabel: "ব্যাজের রঙ",
+      priceColorAria: "ব্যাজের রঙ",
+      colorAmber: "হলুদ",
+      colorTeal: "সবুজাভ",
+      colorNavy: "নেভি",
+      colorRed: "লাল",
+      card4Aria: "বর্ডার",
+      borderTitle: "বর্ডার / ফ্রেম",
+      borderSub: "ছবির চারপাশে পরিষ্কার বর্ডার দিলে ফিডে ছবিটা আলাদা করে চোখে পড়ে।",
+      borderOnLabel: "বর্ডার চালু করুন",
+      borderColorLabel: "বর্ডারের রঙ",
+      borderColorAria: "বর্ডারের রঙ",
+      colorBlue: "নীল",
+      colorWhite: "সাদা",
+      colorBlack: "কালো",
+      borderWidthLabel: "বর্ডারের মোটা — ",
+      sizeSmall: "ছোট",
+      sizeMed: "মাঝারি",
+      sizeLarge: "বড়",
+      sizeXL: "খুব বড়",
+      widthThin: "পাতলা",
+      widthThick: "মোটা",
+      widthXThick: "খুব মোটা",
+      card5Aria: "ছবি ডাউনলোড",
+      exportTitle: "তৈরি ছবি ডাউনলোড",
+      exportSub: "ছবি আসল সাইজেই তৈরি হবে (সর্বোচ্চ ২০৪৮ পিক্সেল) — ফেসবুকে পোস্টের জন্য যথেষ্ট পরিষ্কার।",
+      fmtLabel: "ফাইলের ধরন",
+      fmtPng: "PNG (সবচেয়ে পরিষ্কার)",
+      fmtJpg: "JPG (হালকা ফাইল)",
+      qualityLabel: "JPG মান",
+      qBest: "সেরা মান",
+      qGood: "ভালো মান",
+      qSmall: "ছোট ফাইল",
+      btnExport: "⬇️ ছবি ডাউনলোড",
+      exportHint: "ডাউনলোড করা ছবিটা গ্যালারিতে পাবেন — সেখান থেকে ফেসবুক পেজে পোস্ট করুন।",
+      footerDesc: " — AEUN (AI Engineering & Utility Network)-এর ছোট বিক্রেতাদের জন্য তৈরি টুল।",
+      footerPrivacy: "আপনার ছবি ও তথ্য শুধু এই ডিভাইসেই থাকে।",
+      aeunFoot: "আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।",
+      metaPhoto: "ছবি",
+      metaSize: "সাইজ",
+      metaPixels: "পিক্সেল",
+      metaPhotoFallback: "ছবি",
+      toastNotImage: "এটা ছবির ফাইল নয় — JPG বা PNG ছবি দিন।",
+      toastLoaded: "ছবি তৈরি ✓ এবার পাশের অপশনগুলো সাজান।",
+      toastOpenFail: "ছবিটা খোলা যায়নি — অন্য ছবি দিয়ে চেষ্টা করুন।",
+      toastExportFail: "ছবি তৈরি করা যায়নি — আবার চেষ্টা করুন।",
+      toastExportOk: "ছবি ডাউনলোড হচ্ছে ✓ গ্যালারিতে দেখুন।",
+      toastSelfOk: "টুলটা ডাউনলোড হচ্ছে ✓ ফাইলটা ফোনে রেখে যেকোনো সময় খুলুন।"
+    },
+    en: {
+      docTitle: "Photo Kit by AEUN — Get product photos post-ready",
+      allTools: "← All Tools",
+      heroTitle: "Get your product photos ready to post",
+      heroSub: "Add a shop-name watermark, a price badge and a clean border to your photos — in just a few seconds before posting them on your Facebook Page. Everything happens on your phone; your photos are never uploaded anywhere.",
+      downloadSelf: "📥 Download",
+      downloadSelfNote: "Keep this tool on your phone and use it offline too",
+      pillFree: "✓ Completely free",
+      pillOffline: "✓ Works offline",
+      pillPrivate: "✓ Your data stays on your phone",
+      card1Aria: "Photo preview",
+      stepPick: "Choose a photo",
+      card1Sub: "Pick a product photo from your gallery. The photo never leaves this page.",
+      dzT1: "Tap here to choose a photo",
+      dzT2: "Or drag and drop the photo here (JPG / PNG)",
+      emptyLine1: "No photo added yet.",
+      emptyLine2: "Add a photo and the live preview will appear here.",
+      btnChange: "🔄 Change photo",
+      btnRemove: "✕ Remove photo",
+      card2Aria: "Watermark",
+      wmTitle: "Shop name (watermark)",
+      wmSub: "Your shop name sits lightly over the photo — so the name stays on it even if someone copies your picture.",
+      wmOnLabel: "Keep the watermark on",
+      shopNameLabel: "Shop name",
+      shopNamePh: "e.g. Rumana Fashion House",
+      wmPosLabel: "Name position",
+      wmPosAria: "Watermark position",
+      wmPosCenter: "Centre, faint",
+      wmOpacityLabel: "Opacity — ",
+      wmSizeLabel: "Text size — ",
+      savedNote: "✓ Name saved",
+      posBR: "Bottom right",
+      posBL: "Bottom left",
+      posTR: "Top right",
+      posTL: "Top left",
+      card3Aria: "Price badge",
+      priceTitle: "Price badge",
+      priceSub: "A neat price tag sits in a corner of the photo. Add the old price and it shows struck through — handy for offers.",
+      priceOnLabel: "Turn on the price badge",
+      priceNowLabel: "Current price (taka)",
+      priceNowPh: "e.g. 850",
+      priceOldLabel: "Previous price (optional)",
+      priceOldPh: "e.g. 1200",
+      pricePosLabel: "Badge position",
+      pricePosAria: "Price badge position",
+      priceColorLabel: "Badge colour",
+      priceColorAria: "Badge colour",
+      colorAmber: "Yellow",
+      colorTeal: "Teal",
+      colorNavy: "Navy",
+      colorRed: "Red",
+      card4Aria: "Border",
+      borderTitle: "Border / frame",
+      borderSub: "A clean border around the photo makes it stand out in the feed.",
+      borderOnLabel: "Turn on the border",
+      borderColorLabel: "Border colour",
+      borderColorAria: "Border colour",
+      colorBlue: "Blue",
+      colorWhite: "White",
+      colorBlack: "Black",
+      borderWidthLabel: "Border thickness — ",
+      sizeSmall: "Small",
+      sizeMed: "Medium",
+      sizeLarge: "Large",
+      sizeXL: "Extra large",
+      widthThin: "Thin",
+      widthThick: "Thick",
+      widthXThick: "Extra thick",
+      card5Aria: "Download photo",
+      exportTitle: "Download the finished photo",
+      exportSub: "The photo is made at its original size (max 2048 pixels) — sharp enough for Facebook posts.",
+      fmtLabel: "File format",
+      fmtPng: "PNG (sharpest quality)",
+      fmtJpg: "JPG (smaller file)",
+      qualityLabel: "JPG quality",
+      qBest: "Best quality",
+      qGood: "Good quality",
+      qSmall: "Small file",
+      btnExport: "⬇️ Download photo",
+      exportHint: "You'll find the downloaded photo in your gallery — post it to your Facebook Page from there.",
+      footerDesc: " — a tool by AEUN (AI Engineering & Utility Network), made for small sellers.",
+      footerPrivacy: "Your photos and information stay on this device only.",
+      aeunFoot: "All your data stays on this phone — it is never sent anywhere.",
+      metaPhoto: "Photo",
+      metaSize: "Size",
+      metaPixels: "pixels",
+      metaPhotoFallback: "photo",
+      toastNotImage: "That isn't an image file — please choose a JPG or PNG photo.",
+      toastLoaded: "Photo ready ✓ Now set the options beside it.",
+      toastOpenFail: "Couldn't open that photo — please try another one.",
+      toastExportFail: "Couldn't create the photo — please try again.",
+      toastExportOk: "Downloading ✓ Find it in your gallery.",
+      toastSelfOk: "Downloading the tool ✓ Keep the file on your phone and open it any time."
+    }
+  };
+  var lang = "bn";
+  try { lang = localStorage.getItem("aeun_photo_lang_v1") || "bn"; } catch(e){}
+  if (lang !== "en") lang = "bn";
+  function t(k){ return (T[lang] && T[lang][k]) || T.bn[k] || k; }
+  var BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+  function digits(s){
+    s = String(s);
+    if (lang === "bn") return s.replace(/[0-9]/g, function(d){ return BN_DIGITS[+d]; });
+    return s.replace(/[০-৯]/g, function(d){ return String(BN_DIGITS.indexOf(d)); });
+  }
+  function setLang(l){
+    lang = (l === "en") ? "en" : "bn";
+    try { localStorage.setItem("aeun_photo_lang_v1", lang); } catch(e){}
+    applyLang();
+  }
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.title = t("docTitle");
+    document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+    document.querySelectorAll(".stepnum").forEach(function(el, i){ el.textContent = digits(i + 1); });
+    document.querySelectorAll(".lang-btn").forEach(function(b){
+      var on = b.getAttribute("data-lang") === lang;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.classList.toggle("on", on);
+    });
+    $("wmOpacityVal").textContent = digits($("wmOpacity").value) + "%";
+    $("wmSizeVal").textContent = sizeLabel($("wmSize").value);
+    $("borderWidthVal").textContent = widthLabel($("borderWidth").value);
+    if ($("savedNote").textContent) $("savedNote").textContent = t("savedNote");
+    var te = $("toast"); if (te) { te.classList.remove("show"); te.textContent = ""; }
+    renderFileMeta();
+    draw();
+  }
+  document.querySelectorAll(".lang-btn").forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+  });
+
+
   var fileInput = $("fileInput"), dropzone = $("dropzone"), fileMeta = $("fileMeta");
   var canvas = $("preview"), ctx = canvas.getContext("2d");
   var emptyNote = $("emptyNote");
@@ -462,6 +699,17 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 
   var img = null;          // HTMLImageElement
   var imgName = "photo";
+  var metaName = "", metaW = 0, metaH = 0;
+  function renderFileMeta(){
+    if (!img) return;
+    fileMeta.innerHTML = "";
+    var b1 = document.createElement("b"); b1.textContent = metaName || t("metaPhotoFallback");
+    var b2 = document.createElement("b"); b2.textContent = digits(metaW) + " × " + digits(metaH) + " " + t("metaPixels");
+    fileMeta.appendChild(document.createTextNode(t("metaPhoto") + ": "));
+    fileMeta.appendChild(b1);
+    fileMeta.appendChild(document.createTextNode(" · " + t("metaSize") + ": "));
+    fileMeta.appendChild(b2);
+  }
   var MAX_EXPORT = 2048;
 
   var state = {
@@ -489,7 +737,7 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function(){
       try { localStorage.setItem("aeun_photo_kit_shop", shopInput.value.trim()); } catch(e){}
-      $("savedNote").textContent = shopInput.value.trim() ? "✓ নামটা মনে রাখা হয়েছে" : "";
+      $("savedNote").textContent = shopInput.value.trim() ? t("savedNote") : "";
       setTimeout(function(){ $("savedNote").textContent = ""; }, 2000);
     }, 500);
     draw();
@@ -499,7 +747,7 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
   function loadFile(file){
     if (!file) return;
     if (file.type && file.type.indexOf("image/") !== 0){
-      toast("এটা ছবির ফাইল নয় — JPG বা PNG ছবি দিন।");
+      toast(t("toastNotImage"));
       return;
     }
     var url = URL.createObjectURL(file);
@@ -507,8 +755,9 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
     im.onload = function(){
       img = im;
       imgName = (file.name || "photo").replace(/\.[^.]+$/, "");
-      fileMeta.innerHTML = "ছবি: <b></b> · সাইজ: <b>" + im.naturalWidth + " × " + im.naturalHeight + " পিক্সেল</b>";
-      fileMeta.querySelector("b").textContent = file.name || "ছবি";
+      metaName = file.name || "";
+      metaW = im.naturalWidth; metaH = im.naturalHeight;
+      renderFileMeta();
       fileMeta.classList.add("show");
       emptyNote.style.display = "none";
       canvas.style.display = "block";
@@ -516,11 +765,11 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
       btnRemove.disabled = false;
       btnExport.disabled = false;
       draw();
-      toast("ছবি তৈরি ✓ এবার পাশের অপশনগুলো সাজান।");
+      toast(t("toastLoaded"));
     };
     im.onerror = function(){
       URL.revokeObjectURL(url);
-      toast("ছবিটা খোলা যায়নি — অন্য ছবি দিয়ে চেষ্টা করুন।");
+      toast(t("toastOpenFail"));
     };
     im.src = url;
   }
@@ -584,22 +833,22 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 
   function sizeLabel(v){
     v = parseFloat(v);
-    if (v <= 2.5) return "ছোট";
-    if (v <= 4.5) return "মাঝারি";
-    if (v <= 6.5) return "বড়";
-    return "খুব বড়";
+    if (v <= 2.5) return t("sizeSmall");
+    if (v <= 4.5) return t("sizeMed");
+    if (v <= 6.5) return t("sizeLarge");
+    return t("sizeXL");
   }
   function widthLabel(v){
     v = parseFloat(v);
-    if (v <= 0.8) return "পাতলা";
-    if (v <= 1.6) return "মাঝারি";
-    if (v <= 2.4) return "মোটা";
-    return "খুব মোটা";
+    if (v <= 0.8) return t("widthThin");
+    if (v <= 1.6) return t("sizeMed");
+    if (v <= 2.4) return t("widthThick");
+    return t("widthXThick");
   }
 
   ["wmOpacity","wmSize","borderWidth","priceNow","priceOld"].forEach(function(id){
     $(id).addEventListener("input", function(){
-      $("wmOpacityVal").textContent = $("wmOpacity").value + "%";
+      $("wmOpacityVal").textContent = digits($("wmOpacity").value) + "%";
       $("wmSizeVal").textContent = sizeLabel($("wmSize").value);
       $("borderWidthVal").textContent = widthLabel($("borderWidth").value);
       draw();
@@ -761,7 +1010,7 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
     var mime = fmt === "png" ? "image/png" : "image/jpeg";
     var q = parseFloat($("qualitySel").value);
     off.toBlob(function(blob){
-      if (!blob){ toast("ছবি তৈরি করা যায়নি — আবার চেষ্টা করুন।"); return; }
+      if (!blob){ toast(t("toastExportFail")); return; }
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = imgName + "-photo-kit." + (fmt === "png" ? "png" : "jpg");
@@ -769,7 +1018,7 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
       a.click();
       a.remove();
       setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-      toast("ছবি ডাউনলোড হচ্ছে ✓ গ্যালারিতে দেখুন।");
+      toast(t("toastExportOk"));
     }, mime, q);
   });
 
@@ -784,16 +1033,14 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
     a.click();
     a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-    toast("টুলটা ডাউনলোড হচ্ছে ✓ ফাইলটা ফোনে রেখে যেকোনো সময় খুলুন।");
+    toast(t("toastSelfOk"));
   });
 
-  // Initialise slider labels
-  $("wmOpacityVal").textContent = $("wmOpacity").value + "%";
-  $("wmSizeVal").textContent = sizeLabel($("wmSize").value);
-  $("borderWidthVal").textContent = widthLabel($("borderWidth").value);
+  // Initialise slider labels + language
+  applyLang();
 })();
 </script>
-<footer class="aeun-foot">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।<br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
+<footer class="aeun-foot"><span data-i18n="aeunFoot">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।</span><br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 <script src="core.js"></script>
 </body>

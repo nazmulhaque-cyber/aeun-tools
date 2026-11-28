@@ -311,9 +311,16 @@ header.hero{
   .tb-pills span{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#E7F0FE; }
 }
 </style>
+<style id="aeun-i18n">
+/* ===== Language toggle (বাংলা | EN) ===== */
+.lang-row{ display:flex; justify-content:flex-end; margin-top:14px; }
+.lang-toggle{ display:inline-flex; gap:2px; padding:3px; border-radius:99px; background:var(--surface2); border:1px solid var(--line); }
+.lang-btn{ border:none; background:transparent; color:var(--muted); font-family:inherit; font-weight:700; font-size:.88rem; padding:6px 15px; border-radius:99px; min-height:34px; line-height:1.2; cursor:pointer; }
+.lang-btn.active{ background:var(--blue); color:#fff; box-shadow:0 4px 10px rgba(29,111,242,.30); }
+</style>
 </head>
   <body>
-<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
+<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html" data-i18n="navAllTools">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
 
     <header class="hero">
       <div class="hero-in">
@@ -322,13 +329,14 @@ header.hero{
             <div class="brand-mark" aria-hidden="true">🔗</div>
             <div>
               <h1>Link Page by AEUN</h1>
-              <p class="sub">আপনার দোকানের সব লিংক এক পেজে — WhatsApp অর্ডার বোতাম, বিকাশ নম্বর, ফেসবুক পেজ আর পণ্যের লিংকসহ সুন্দর একটা "শপ কার্ড" পেজ বানান মিনিটেই।</p>
+              <p class="sub" data-i18n="heroSub">আপনার দোকানের সব লিংক এক পেজে — WhatsApp অর্ডার বোতাম, বিকাশ নম্বর, ফেসবুক পেজ আর পণ্যের লিংকসহ সুন্দর একটা "শপ কার্ড" পেজ বানান মিনিটেই।</p>
             </div>
           </div>
-          <button class="btn btn-amber" id="downloadSelfBtn" type="button">📥 ডাউনলোড করুন</button>
+          <button class="btn btn-amber" id="downloadSelfBtn" type="button" data-i18n="btnDownloadTool">📥 ডাউনলোড করুন</button>
         </div>
-        <p class="hero-note">উপরের বোতামে এই টুলটাই HTML ফাইল হিসেবে ডাউনলোড হবে — ফোনে রেখে যেকোনো সময় অফলাইনেও ব্যবহার করতে পারবেন। আপনার তথ্য এই ফোনের ব্রাউজারেই সেভ থাকে।</p>
-      <div class="tb-pills"><span>✓ সম্পূর্ণ ফ্রি</span><span>✓ অফলাইনেও চলে</span><span>✓ ডেটা আপনার ফোনেই থাকে</span></div>
+        <p class="hero-note" data-i18n="heroNote">উপরের বোতামে এই টুলটাই HTML ফাইল হিসেবে ডাউনলোড হবে — ফোনে রেখে যেকোনো সময় অফলাইনেও ব্যবহার করতে পারবেন। আপনার তথ্য এই ফোনের ব্রাউজারেই সেভ থাকে।</p>
+      <div class="tb-pills"><span data-i18n="pillFree">✓ সম্পূর্ণ ফ্রি</span><span data-i18n="pillOffline">✓ অফলাইনেও চলে</span><span data-i18n="pillPrivate">✓ ডেটা আপনার ফোনেই থাকে</span></div>
+      <div class="lang-row"><div class="lang-toggle"><button type="button" id="langBn" class="lang-btn active" aria-pressed="true">বাংলা</button><button type="button" id="langEn" class="lang-btn" aria-pressed="false">EN</button></div></div>
 </div>
     </header>
 
@@ -337,81 +345,81 @@ header.hero{
 
         <!-- ============ BUILDER ============ -->
         <section class="panel" aria-labelledby="builderTitle">
-          <h2 id="builderTitle">✏️ দোকানের তথ্য দিন</h2>
-          <p class="hint">যা লিখবেন, পাশের প্রিভিউতে সাথে সাথে দেখা যাবে। সব তথ্য এই ডিভাইসেই সেভ থাকে।</p>
+          <h2 id="builderTitle" data-i18n="builderTitle">✏️ দোকানের তথ্য দিন</h2>
+          <p class="hint" data-i18n="builderHint">যা লিখবেন, পাশের প্রিভিউতে সাথে সাথে দেখা যাবে। সব তথ্য এই ডিভাইসেই সেভ থাকে।</p>
 
           <div class="field">
-            <label for="shopName">দোকানের নাম *</label>
-            <input type="text" id="shopName" placeholder="যেমন: রুমির ফ্যাশন হাউস" autocomplete="off" />
+            <label for="shopName" data-i18n="shopNameLbl">দোকানের নাম *</label>
+            <input type="text" id="shopName" placeholder="যেমন: রুমির ফ্যাশন হাউস" data-i18n-ph="shopNamePh" autocomplete="off" />
           </div>
 
           <div class="field">
-            <label for="tagline">এক লাইনে পরিচিতি <span class="sub-hint">(ট্যাগলাইন)</span></label>
-            <input type="text" id="tagline" placeholder="যেমন: সারাদেশে ক্যাশ অন ডেলিভারি 🚚" autocomplete="off" />
+            <label for="tagline"><span data-i18n="taglineLbl">এক লাইনে পরিচিতি</span> <span class="sub-hint" data-i18n="taglineSub">(ট্যাগলাইন)</span></label>
+            <input type="text" id="tagline" placeholder="যেমন: সারাদেশে ক্যাশ অন ডেলিভারি 🚚" data-i18n-ph="taglinePh" autocomplete="off" />
           </div>
 
           <div class="field">
-            <label>দোকানের ছবি / লোগো</label>
+            <label data-i18n="photoLbl">দোকানের ছবি / লোগো</label>
             <div class="photo-row">
               <span class="photo-placeholder" id="photoPlaceholder" aria-hidden="true">🏪</span>
-              <img class="photo-thumb" id="photoThumb" alt="দোকানের ছবি" hidden />
+              <img class="photo-thumb" id="photoThumb" alt="দোকানের ছবি" data-i18n-alt="photoAlt" hidden />
               <div class="photo-actions">
-                <input type="file" id="photoInput" accept="image/*" aria-label="দোকানের ছবি বেছে নিন" />
-                <button class="btn btn-danger-ghost" id="photoRemove" type="button" hidden>মুছুন</button>
+                <input type="file" id="photoInput" accept="image/*" aria-label="দোকানের ছবি বেছে নিন" data-i18n-aria="photoInputAria" />
+                <button class="btn btn-danger-ghost" id="photoRemove" type="button" hidden data-i18n="btnRemove">মুছুন</button>
               </div>
             </div>
           </div>
 
           <div class="field">
-            <label for="whatsapp">WhatsApp নম্বর <span class="sub-hint">(অর্ডারের জন্য)</span></label>
-            <input type="tel" id="whatsapp" placeholder="যেমন: 01712345678" autocomplete="off" inputmode="tel" />
+            <label for="whatsapp"><span data-i18n="whatsappLbl">WhatsApp নম্বর</span> <span class="sub-hint" data-i18n="whatsappSub">(অর্ডারের জন্য)</span></label>
+            <input type="tel" id="whatsapp" placeholder="যেমন: 01712345678" data-i18n-ph="whatsappPh" autocomplete="off" inputmode="tel" />
           </div>
 
           <div class="field">
-            <label for="bkash">বিকাশ নম্বর <span class="sub-hint">(পেমেন্টের জন্য)</span></label>
-            <input type="tel" id="bkash" placeholder="যেমন: 01712345678" autocomplete="off" inputmode="tel" />
+            <label for="bkash"><span data-i18n="bkashLbl">বিকাশ নম্বর</span> <span class="sub-hint" data-i18n="bkashSub">(পেমেন্টের জন্য)</span></label>
+            <input type="tel" id="bkash" placeholder="যেমন: 01712345678" data-i18n-ph="bkashPh" autocomplete="off" inputmode="tel" />
           </div>
 
           <div class="field">
-            <label for="facebook">ফেসবুক পেজের লিংক</label>
+            <label for="facebook" data-i18n="facebookLbl">ফেসবুক পেজের লিংক</label>
             <input type="url" id="facebook" placeholder="https://facebook.com/yourpage" autocomplete="off" inputmode="url" />
           </div>
 
           <div class="field">
-            <label>পেজের রঙ</label>
-            <div class="swatches" role="group" aria-label="পেজের রঙ বেছে নিন">
-              <button type="button" class="swatch sw-navy" data-theme="navy" aria-pressed="true" aria-label="গাঢ় নেভি"></button>
-              <button type="button" class="swatch sw-blue" data-theme="blue" aria-pressed="false" aria-label="নীল"></button>
-              <button type="button" class="swatch sw-teal" data-theme="teal" aria-pressed="false" aria-label="টিল সবুজ"></button>
+            <label data-i18n="themeLbl">পেজের রঙ</label>
+            <div class="swatches" role="group" aria-label="পেজের রঙ বেছে নিন" data-i18n-aria="themeGroupAria">
+              <button type="button" class="swatch sw-navy" data-theme="navy" aria-pressed="true" aria-label="গাঢ় নেভি" data-i18n-aria="themeNavy"></button>
+              <button type="button" class="swatch sw-blue" data-theme="blue" aria-pressed="false" aria-label="নীল" data-i18n-aria="themeBlue"></button>
+              <button type="button" class="swatch sw-teal" data-theme="teal" aria-pressed="false" aria-label="টিল সবুজ" data-i18n-aria="themeTeal"></button>
             </div>
           </div>
 
           <hr class="divider" />
 
           <div class="links-head">
-            <h3>🔗 লিংক বোতামসমূহ</h3>
+            <h3 data-i18n="linksTitle">🔗 লিংক বোতামসমূহ</h3>
             <span class="count-badge" id="linkCount">0 / 8</span>
           </div>
-          <p class="hint" style="margin-top:6px;">পণ্যের পোস্ট, দারাজ/ওয়েবসাইটের লিংক, প্রাইস লিস্ট — যা চান বোতাম হিসেবে যোগ করুন।</p>
+          <p class="hint" style="margin-top:6px;" data-i18n="linksHint">পণ্যের পোস্ট, দারাজ/ওয়েবসাইটের লিংক, প্রাইস লিস্ট — যা চান বোতাম হিসেবে যোগ করুন।</p>
 
           <div id="linkRows"></div>
-          <div class="empty-note" id="linksEmpty">এখনো কোনো লিংক যোগ হয়নি। নিচের বোতামে চাপ দিয়ে প্রথম লিংকটা যোগ করুন।</div>
+          <div class="empty-note" id="linksEmpty" data-i18n="linksEmpty">এখনো কোনো লিংক যোগ হয়নি। নিচের বোতামে চাপ দিয়ে প্রথম লিংকটা যোগ করুন।</div>
 
           <div style="margin-top:14px;">
-            <button class="btn btn-ghost" id="addLinkBtn" type="button">➕ নতুন লিংক যোগ করুন</button>
+            <button class="btn btn-ghost" id="addLinkBtn" type="button" data-i18n="btnAddLink">➕ নতুন লিংক যোগ করুন</button>
           </div>
 
           <hr class="divider" />
 
-          <button class="btn btn-blue btn-big" id="downloadPageBtn" type="button">⬇️ আমার পেজের ফাইল ডাউনলোড</button>
-          <p class="save-note">এই ফাইলে শুধু আপনার তৈরি পেজটা থাকবে (বিল্ডার না)। ফাইলটা GitHub Pages বা Netlify-তে ফ্রিতে বসিয়ে সেই লিংকটাই ক্রেতাদের শেয়ার করুন।</p>
+          <button class="btn btn-blue btn-big" id="downloadPageBtn" type="button" data-i18n="btnDownloadPage">⬇️ আমার পেজের ফাইল ডাউনলোড</button>
+          <p class="save-note" data-i18n="saveNote">এই ফাইলে শুধু আপনার তৈরি পেজটা থাকবে (বিল্ডার না)। ফাইলটা GitHub Pages বা Netlify-তে ফ্রিতে বসিয়ে সেই লিংকটাই ক্রেতাদের শেয়ার করুন।</p>
         </section>
 
         <!-- ============ PREVIEW ============ -->
         <section class="preview-col" aria-labelledby="previewTitle">
           <div class="panel">
-            <h2 id="previewTitle">📱 লাইভ প্রিভিউ</h2>
-            <p class="hint">ক্রেতারা আপনার পেজটা ঠিক এভাবেই দেখবে।</p>
+            <h2 id="previewTitle" data-i18n="previewTitle">📱 লাইভ প্রিভিউ</h2>
+            <p class="hint" data-i18n="previewHint">ক্রেতারা আপনার পেজটা ঠিক এভাবেই দেখবে।</p>
             <div class="phone">
               <div class="phone-screen theme-navy" id="shopPreview"><!-- preview renders here --></div>
             </div>
@@ -422,24 +430,24 @@ header.hero{
       <!-- ============ STEPS ============ -->
       <div class="steps">
         <div class="step">
-          <div class="num">১</div>
-          <h3>তথ্য দিন</h3>
-          <p>দোকানের নাম, ছবি, WhatsApp ও বিকাশ নম্বর আর পণ্যের লিংকগুলো বসান।</p>
+          <div class="num" data-i18n="step1Num">১</div>
+          <h3 data-i18n="step1Title">তথ্য দিন</h3>
+          <p data-i18n="step1Text">দোকানের নাম, ছবি, WhatsApp ও বিকাশ নম্বর আর পণ্যের লিংকগুলো বসান।</p>
         </div>
         <div class="step">
-          <div class="num">২</div>
-          <h3>পেজের ফাইল ডাউনলোড করুন</h3>
-          <p>"আমার পেজের ফাইল ডাউনলোড" বোতামে চাপ দিলে আপনার তৈরি পেজটা একটা HTML ফাইল হিসেবে পেয়ে যাবেন।</p>
+          <div class="num" data-i18n="step2Num">২</div>
+          <h3 data-i18n="step2Title">পেজের ফাইল ডাউনলোড করুন</h3>
+          <p data-i18n="step2Text">"আমার পেজের ফাইল ডাউনলোড" বোতামে চাপ দিলে আপনার তৈরি পেজটা একটা HTML ফাইল হিসেবে পেয়ে যাবেন।</p>
         </div>
         <div class="step">
-          <div class="num">৩</div>
-          <h3>লিংক শেয়ার করুন</h3>
-          <p>ফাইলটা GitHub Pages বা Netlify-তে ফ্রিতে বসান, তারপর সেই লিংকটা ফেসবুক পেজের বায়োতে আর পোস্টে দিন।</p>
+          <div class="num" data-i18n="step3Num">৩</div>
+          <h3 data-i18n="step3Title">লিংক শেয়ার করুন</h3>
+          <p data-i18n="step3Text">ফাইলটা GitHub Pages বা Netlify-তে ফ্রিতে বসান, তারপর সেই লিংকটা ফেসবুক পেজের বায়োতে আর পোস্টে দিন।</p>
         </div>
       </div>
     </main>
 
-    <footer class="page-foot">Link Page by AEUN — AI Engineering &amp; Utility Network (AEUN) এর একটি ফ্রি টুল</footer>
+    <footer class="page-foot">Link Page by AEUN — AI Engineering &amp; Utility Network (AEUN) <span data-i18n="footTool">এর একটি ফ্রি টুল</span></footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -447,7 +455,14 @@ header.hero{
       (function(){
         "use strict";
         var LS_KEY = "aeun_link_page_v1";
+        var LANG_KEY = "aeun_linkpage_lang_v1";
         var MAX_LINKS = 8;
+        var lang = "bn";
+        try{ if(localStorage.getItem(LANG_KEY) === "en") lang = "en"; }catch(e){}
+        var BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+        var T = {"bn": {"docTitle": "Link Page by AEUN — দোকানের সব লিংক এক পেজে", "navAllTools": "← সব টুল", "heroSub": "আপনার দোকানের সব লিংক এক পেজে — WhatsApp অর্ডার বোতাম, বিকাশ নম্বর, ফেসবুক পেজ আর পণ্যের লিংকসহ সুন্দর একটা \"শপ কার্ড\" পেজ বানান মিনিটেই।", "btnDownloadTool": "📥 ডাউনলোড করুন", "heroNote": "উপরের বোতামে এই টুলটাই HTML ফাইল হিসেবে ডাউনলোড হবে — ফোনে রেখে যেকোনো সময় অফলাইনেও ব্যবহার করতে পারবেন। আপনার তথ্য এই ফোনের ব্রাউজারেই সেভ থাকে।", "pillFree": "✓ সম্পূর্ণ ফ্রি", "pillOffline": "✓ অফলাইনেও চলে", "pillPrivate": "✓ ডেটা আপনার ফোনেই থাকে", "builderTitle": "✏️ দোকানের তথ্য দিন", "builderHint": "যা লিখবেন, পাশের প্রিভিউতে সাথে সাথে দেখা যাবে। সব তথ্য এই ডিভাইসেই সেভ থাকে।", "shopNameLbl": "দোকানের নাম *", "shopNamePh": "যেমন: রুমির ফ্যাশন হাউস", "taglineLbl": "এক লাইনে পরিচিতি", "taglineSub": "(ট্যাগলাইন)", "taglinePh": "যেমন: সারাদেশে ক্যাশ অন ডেলিভারি 🚚", "photoLbl": "দোকানের ছবি / লোগো", "photoAlt": "দোকানের ছবি", "photoInputAria": "দোকানের ছবি বেছে নিন", "btnRemove": "মুছুন", "whatsappLbl": "WhatsApp নম্বর", "whatsappSub": "(অর্ডারের জন্য)", "whatsappPh": "যেমন: 01712345678", "bkashLbl": "বিকাশ নম্বর", "bkashSub": "(পেমেন্টের জন্য)", "bkashPh": "যেমন: 01712345678", "facebookLbl": "ফেসবুক পেজের লিংক", "themeLbl": "পেজের রঙ", "themeGroupAria": "পেজের রঙ বেছে নিন", "themeNavy": "গাঢ় নেভি", "themeBlue": "নীল", "themeTeal": "টিল সবুজ", "linksTitle": "🔗 লিংক বোতামসমূহ", "linksHint": "পণ্যের পোস্ট, দারাজ/ওয়েবসাইটের লিংক, প্রাইস লিস্ট — যা চান বোতাম হিসেবে যোগ করুন।", "linksEmpty": "এখনো কোনো লিংক যোগ হয়নি। নিচের বোতামে চাপ দিয়ে প্রথম লিংকটা যোগ করুন।", "btnAddLink": "➕ নতুন লিংক যোগ করুন", "btnDownloadPage": "⬇️ আমার পেজের ফাইল ডাউনলোড", "saveNote": "এই ফাইলে শুধু আপনার তৈরি পেজটা থাকবে (বিল্ডার না)। ফাইলটা GitHub Pages বা Netlify-তে ফ্রিতে বসিয়ে সেই লিংকটাই ক্রেতাদের শেয়ার করুন।", "previewTitle": "📱 লাইভ প্রিভিউ", "previewHint": "ক্রেতারা আপনার পেজটা ঠিক এভাবেই দেখবে।", "step1Num": "১", "step1Title": "তথ্য দিন", "step1Text": "দোকানের নাম, ছবি, WhatsApp ও বিকাশ নম্বর আর পণ্যের লিংকগুলো বসান।", "step2Num": "২", "step2Title": "পেজের ফাইল ডাউনলোড করুন", "step2Text": "\"আমার পেজের ফাইল ডাউনলোড\" বোতামে চাপ দিলে আপনার তৈরি পেজটা একটা HTML ফাইল হিসেবে পেয়ে যাবেন।", "step3Num": "৩", "step3Title": "লিংক শেয়ার করুন", "step3Text": "ফাইলটা GitHub Pages বা Netlify-তে ফ্রিতে বসান, তারপর সেই লিংকটা ফেসবুক পেজের বায়োতে আর পোস্টে দিন।", "footTool": "এর একটি ফ্রি টুল", "footPrivacy": "আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।", "waOrderMsg": "আসসালামু আলাইকুম! আমি একটি পণ্য অর্ডার করতে চাই।", "toastCopyFail": "কপি হয়নি — নম্বরটা হাতে লিখে নিন", "pvNameFallback": "আপনার দোকানের নাম", "pvTagFallback": "আপনার দোকানের এক লাইনের পরিচিতি এখানে আসবে", "pvPhotoSuffix": " এর ছবি", "pvWaBtn": "💬 WhatsApp-এ অর্ডার করুন", "pvWaEmpty": "WhatsApp নম্বর দিলে এখানে বড় অর্ডার বোতাম আসবে", "pvFbBtn": "📘 আমাদের ফেসবুক পেজ", "pvBkashLbl": "বিকাশে পেমেন্ট করুন (Personal)", "pvCopyBtn": "📋 কপি", "toastBkashCopied": "✅ বিকাশ নম্বর কপি হয়েছে!", "rowLabelLbl": "বোতামের লেখা", "rowLabelPh": "যেমন: 👕 নতুন টি-শার্ট কালেকশন", "rowUrlLbl": "লিংক (URL)", "rowDeleteAria": "লিংক মুছুন", "toastLinkDeleted": "লিংক মোছা হয়েছে", "toastPhotoAdded": "✅ ছবি যোগ হয়েছে", "toastMaxLinks": "সর্বোচ্চ ৮টা লিংক যোগ করা যাবে", "toastToolDownloading": "✅ টুলের ফাইল ডাউনলোড হচ্ছে", "saNameFallback": "আমার দোকান", "saCopied": "✅ কপি হয়েছে", "saCopyBtn": "📋 কপি", "toastNeedInfo": "আগে দোকানের তথ্য দিন — অন্তত নাম বা WhatsApp নম্বর", "toastPageDownloading": "✅ আপনার পেজের ফাইল ডাউনলোড হচ্ছে"}, "en": {"docTitle": "Link Page by AEUN — All Your Shop Links on One Page", "navAllTools": "← All Tools", "heroSub": "All your shop's links on one page — build a beautiful shop-card page in minutes, with a WhatsApp order button, your bKash number, Facebook Page and product links.", "btnDownloadTool": "📥 Download", "heroNote": "The button above downloads this very tool as an HTML file — keep it on your phone and use it any time, even offline. Your data is saved in this phone's browser.", "pillFree": "✓ Completely free", "pillOffline": "✓ Works offline", "pillPrivate": "✓ Your data stays on your phone", "builderTitle": "✏️ Add Your Shop Details", "builderHint": "Whatever you type appears instantly in the preview beside it. Everything is saved on this device.", "shopNameLbl": "Shop name *", "shopNamePh": "e.g. Rumi's Fashion House", "taglineLbl": "One-line introduction", "taglineSub": "(tagline)", "taglinePh": "e.g. Cash on delivery nationwide 🚚", "photoLbl": "Shop photo / logo", "photoAlt": "Shop photo", "photoInputAria": "Choose a shop photo", "btnRemove": "Remove", "whatsappLbl": "WhatsApp number", "whatsappSub": "(for orders)", "whatsappPh": "e.g. 01712345678", "bkashLbl": "bKash number", "bkashSub": "(for payments)", "bkashPh": "e.g. 01712345678", "facebookLbl": "Facebook Page link", "themeLbl": "Page colour", "themeGroupAria": "Choose a page colour", "themeNavy": "Dark navy", "themeBlue": "Blue", "themeTeal": "Teal green", "linksTitle": "🔗 Link Buttons", "linksHint": "Add product posts, Daraz or website links, a price list — anything you like, as a button.", "linksEmpty": "No links added yet. Tap the button below to add your first link.", "btnAddLink": "➕ Add a New Link", "btnDownloadPage": "⬇️ Download My Page File", "saveNote": "This file contains only the page you built (not the builder). Host it free on GitHub Pages or Netlify, then share that link with your customers.", "previewTitle": "📱 Live Preview", "previewHint": "This is exactly how customers will see your page.", "step1Num": "1", "step1Title": "Add your details", "step1Text": "Enter your shop name, photo, WhatsApp and bKash numbers, and your product links.", "step2Num": "2", "step2Title": "Download the page file", "step2Text": "Tap the \"Download My Page File\" button and your finished page downloads as a single HTML file.", "step3Num": "3", "step3Title": "Share the link", "step3Text": "Host the file free on GitHub Pages or Netlify, then put that link in your Facebook Page bio and posts.", "footTool": "— a free tool", "footPrivacy": "All your data stays on this phone — it is never sent anywhere.", "waOrderMsg": "Assalamu Alaikum! I would like to order a product.", "toastCopyFail": "Copy failed — please write the number down manually", "pvNameFallback": "Your Shop Name", "pvTagFallback": "Your shop's one-line introduction will appear here", "pvPhotoSuffix": "'s photo", "pvWaBtn": "💬 Order on WhatsApp", "pvWaEmpty": "Add a WhatsApp number and a big order button will appear here", "pvFbBtn": "📘 Our Facebook Page", "pvBkashLbl": "Pay with bKash (Personal)", "pvCopyBtn": "📋 Copy", "toastBkashCopied": "✅ bKash number copied!", "rowLabelLbl": "Button text", "rowLabelPh": "e.g. 👕 New T-shirt collection", "rowUrlLbl": "Link (URL)", "rowDeleteAria": "Delete link", "toastLinkDeleted": "Link deleted", "toastPhotoAdded": "✅ Photo added", "toastMaxLinks": "You can add up to 8 links", "toastToolDownloading": "✅ Downloading the tool file", "saNameFallback": "My Shop", "saCopied": "✅ Copied", "saCopyBtn": "📋 Copy", "toastNeedInfo": "Add your shop details first — at least a name or a WhatsApp number", "toastPageDownloading": "✅ Downloading your page file"}};
+        function t(key){ var d = T[lang] || T.bn; return (key in d) ? d[key] : (T.bn[key] || key); }
+        function toBn(s){ if(lang === "en") return String(s); return String(s).replace(/[0-9]/g, function(d){ return BN_DIGITS[+d]; }); }
 
         var state = {
           shopName: "", tagline: "", photo: "",
@@ -500,7 +515,7 @@ header.hero{
         function waLink(){
           var d = intlPhone(state.whatsapp);
           if(!d) return "";
-          var msg = "আসসালামু আলাইকুম! আমি একটি পণ্য অর্ডার করতে চাই।";
+          var msg = t("waOrderMsg");
           return "https://wa.me/" + d + "?text=" + encodeURIComponent(msg);
         }
         var toastTimer = null;
@@ -518,7 +533,7 @@ header.hero{
             ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
             document.body.appendChild(ta); ta.select();
             try { document.execCommand("copy"); done(); }
-            catch(e){ toast("কপি হয়নি — নম্বরটা হাতে লিখে নিন"); }
+            catch(e){ toast(t("toastCopyFail")); }
             document.body.removeChild(ta);
           }
           if(navigator.clipboard && navigator.clipboard.writeText){
@@ -536,14 +551,14 @@ header.hero{
 
         /* ---------- preview ---------- */
         function shopPageHTML(forExport){
-          var name = state.shopName.trim() || "আপনার দোকানের নাম";
-          var tag = state.tagline.trim() || "আপনার দোকানের এক লাইনের পরিচিতি এখানে আসবে";
+          var name = state.shopName.trim() || t("pvNameFallback");
+          var tag = state.tagline.trim() || t("pvTagFallback");
           var wa = waLink();
           var fb = ensureUrl(state.facebook);
           var html = "";
           html += '<div class="shop-head">';
           if(state.photo){
-            html += '<img class="shop-avatar" src="' + state.photo + '" alt="' + esc(name) + ' এর ছবি" />';
+            html += '<img class="shop-avatar" src="' + state.photo + '" alt="' + esc(name) + t("pvPhotoSuffix") + '" />';
           } else {
             html += '<div class="shop-avatar-ph" aria-hidden="true">🏪</div>';
           }
@@ -552,9 +567,9 @@ header.hero{
           html += '</div>';
           html += '<div class="shop-body">';
           if(wa){
-            html += '<a class="shop-wa" href="' + esc(wa) + '" target="_blank" rel="noopener">💬 WhatsApp-এ অর্ডার করুন</a>';
+            html += '<a class="shop-wa" href="' + esc(wa) + '" target="_blank" rel="noopener">' + t("pvWaBtn") + '</a>';
           } else if(!forExport){
-            html += '<p class="preview-empty">WhatsApp নম্বর দিলে এখানে বড় অর্ডার বোতাম আসবে</p>';
+            html += '<p class="preview-empty">' + t("pvWaEmpty") + '</p>';
           }
           state.links.forEach(function(l){
             var label = (l.label || "").trim();
@@ -564,12 +579,12 @@ header.hero{
             }
           });
           if(fb){
-            html += '<a class="shop-link shop-fb" href="' + esc(fb) + '" target="_blank" rel="noopener">📘 আমাদের ফেসবুক পেজ</a>';
+            html += '<a class="shop-link shop-fb" href="' + esc(fb) + '" target="_blank" rel="noopener">' + t("pvFbBtn") + '</a>';
           }
           if(state.bkash.trim()){
-            html += '<div class="bkash-box"><p class="b-label">বিকাশে পেমেন্ট করুন (Personal)</p>'
+            html += '<div class="bkash-box"><p class="b-label">' + t("pvBkashLbl") + '</p>'
               + '<div class="bkash-row"><span class="bkash-num">' + esc(state.bkash.trim()) + '</span>'
-              + '<button type="button" class="copy-btn" data-copy="' + esc(state.bkash.trim()) + '">📋 কপি</button></div></div>';
+              + '<button type="button" class="copy-btn" data-copy="' + esc(state.bkash.trim()) + '">' + t("pvCopyBtn") + '</button></div></div>';
           }
           html += '</div>';
           html += '<div class="shop-foot">Made with <b>Link Page by AEUN</b></div>';
@@ -582,7 +597,7 @@ header.hero{
           var btn = pv.querySelector("[data-copy]");
           if(btn){
             btn.addEventListener("click", function(){
-              copyText(btn.getAttribute("data-copy"), "✅ বিকাশ নম্বর কপি হয়েছে!");
+              copyText(btn.getAttribute("data-copy"), t("toastBkashCopied"));
             });
           }
         }
@@ -595,11 +610,11 @@ header.hero{
             var row = document.createElement("div");
             row.className = "link-row";
             row.innerHTML =
-              '<div class="mini"><label>বোতামের লেখা</label>'
-              + '<input type="text" data-f="label" data-i="' + i + '" placeholder="যেমন: 👕 নতুন টি-শার্ট কালেকশন" value="' + esc(l.label || "") + '" /></div>'
-              + '<div class="mini"><label>লিংক (URL)</label>'
+              '<div class="mini"><label>' + t("rowLabelLbl") + '</label>'
+              + '<input type="text" data-f="label" data-i="' + i + '" placeholder="' + t("rowLabelPh") + '" value="' + esc(l.label || "") + '" /></div>'
+              + '<div class="mini"><label>' + t("rowUrlLbl") + '</label>'
               + '<input type="url" data-f="url" data-i="' + i + '" placeholder="https://..." value="' + esc(l.url || "") + '" inputmode="url" /></div>'
-              + '<button type="button" class="icon-btn" data-del="' + i + '" aria-label="লিংক মুছুন">🗑️</button>';
+              + '<button type="button" class="icon-btn" data-del="' + i + '" aria-label="' + t("rowDeleteAria") + '">🗑️</button>';
             box.appendChild(row);
           });
           box.querySelectorAll("input").forEach(function(inp){
@@ -614,11 +629,11 @@ header.hero{
               var i = parseInt(b.getAttribute("data-del"), 10);
               state.links.splice(i, 1);
               save(); renderLinkRows(); renderPreview();
-              toast("লিংক মোছা হয়েছে");
+              toast(t("toastLinkDeleted"));
             });
           });
           $("linksEmpty").style.display = state.links.length ? "none" : "block";
-          $("linkCount").textContent = state.links.length + " / " + MAX_LINKS;
+          $("linkCount").textContent = toBn(state.links.length + " / " + MAX_LINKS);
           $("addLinkBtn").disabled = state.links.length >= MAX_LINKS;
           $("addLinkBtn").style.opacity = state.links.length >= MAX_LINKS ? ".5" : "1";
         }
@@ -649,7 +664,7 @@ header.hero{
               var type = file.type === "image/png" ? "image/png" : "image/jpeg";
               state.photo = c.toDataURL(type, 0.85);
               save(); renderPhoto(); renderPreview();
-              toast("✅ ছবি যোগ হয়েছে");
+              toast(t("toastPhotoAdded"));
             };
             img.src = reader.result;
           };
@@ -681,7 +696,7 @@ header.hero{
 
         /* ---------- add link ---------- */
         $("addLinkBtn").addEventListener("click", function(){
-          if(state.links.length >= MAX_LINKS){ toast("সর্বোচ্চ ৮টা লিংক যোগ করা যাবে"); return; }
+          if(state.links.length >= MAX_LINKS){ toast(t("toastMaxLinks")); return; }
           state.links.push({ label: "", url: "" });
           save(); renderLinkRows();
           var inputs = $("linkRows").querySelectorAll('input[data-f="label"]');
@@ -692,12 +707,12 @@ header.hero{
         $("downloadSelfBtn").addEventListener("click", function(){
           var html = "<!doctype html>\n" + document.documentElement.outerHTML;
           downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), "link-page-by-aeun.html");
-          toast("✅ টুলের ফাইল ডাউনলোড হচ্ছে");
+          toast(t("toastToolDownloading"));
         });
 
         /* ---------- download: standalone shop page ---------- */
         function buildStandalone(){
-          var name = state.shopName.trim() || "আমার দোকান";
+          var name = state.shopName.trim() || t("saNameFallback");
           var themeColor = state.theme === "blue" ? "#1D6FF2" : (state.theme === "teal" ? "#00A88F" : "#0B1F3A");
           var inner = shopPageHTML(true);
           var css = ""
@@ -718,25 +733,50 @@ header.hero{
             + ".bkash-num{font-size:1.2rem;font-weight:700;color:#C40E5C;letter-spacing:.5px}"
             + ".copy-btn{background:#E2136E;color:#fff;border:0;border-radius:9px;cursor:pointer;padding:9px 15px;font-weight:600;font-size:.9rem;font-family:inherit;min-height:38px}"
             + ".shop-foot{text-align:center;padding:16px 10px 24px;font-size:.8rem;color:#94A3B8}.shop-foot b{color:#64748B}";
-          var js = "document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');function ok(){b.textContent='✅ কপি হয়েছে';setTimeout(function(){b.textContent='📋 কপি'},2000)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,ok)}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);ok()}})});";
-          return "<!doctype html>\n<html lang=\"bn\">\n<head>\n<meta charset=\"utf-8\" />\n"
+          var js = "document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy');function ok(){b.textContent='" + t("saCopied") + "';setTimeout(function(){b.textContent='" + t("saCopyBtn") + "'},2000)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,ok)}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);ok()}})});";
+          return "<!doctype html>\n<html lang=\"" + lang + "\">\n<head>\n<meta charset=\"utf-8\" />\n"
             + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n"
             + "<title>" + esc(name) + "</title>\n"
             + "\n"
             + "\n"
             + "<style>" + css + "</style>\n</head>\n<body>\n<div class=\"page\">\n" + inner + "\n</div>\n"
-            + "<script>" + js + "<\/script>\n<footer class=\"aeun-foot\">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।<br><a href=\"https://aeun.vercel.app/tools.html\">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>\n<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}<\/script>\n<script src=\"core.js\"><\/script>\n<script>\n(function(){\n  if (!window.AEUNCore) return;\n  function $(id){ return document.getElementById(id); }\n  function fire(el){ el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }\n  var map = { shopName:'name', bkash:'bkash', whatsapp:'whatsapp' };\n  var prof = AEUNCore.getProfile();\n  Object.keys(map).forEach(function(id){\n    var el = $(id); if (!el) return;\n    if (!el.value && prof[map[id]]){ el.value = prof[map[id]]; fire(el); }\n    el.addEventListener('change', function(){\n      var patch = {}; Object.keys(map).forEach(function(i2){ var e2 = $(i2); if (e2) patch[map[i2]] = e2.value.trim(); });\n      AEUNCore.setProfile(patch);\n    });\n  });\n})();\n<\/script>\n\n</body>\n</html>";
+            + "<script>" + js + "<\/script>\n<footer class=\"aeun-foot\">" + t("footPrivacy") + "<br><a href=\"https://aeun.vercel.app/tools.html\">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>\n<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}<\/script>\n<script src=\"core.js\"><\/script>\n<script>\n(function(){\n  if (!window.AEUNCore) return;\n  function $(id){ return document.getElementById(id); }\n  function fire(el){ el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }\n  var map = { shopName:'name', bkash:'bkash', whatsapp:'whatsapp' };\n  var prof = AEUNCore.getProfile();\n  Object.keys(map).forEach(function(id){\n    var el = $(id); if (!el) return;\n    if (!el.value && prof[map[id]]){ el.value = prof[map[id]]; fire(el); }\n    el.addEventListener('change', function(){\n      var patch = {}; Object.keys(map).forEach(function(i2){ var e2 = $(i2); if (e2) patch[map[i2]] = e2.value.trim(); });\n      AEUNCore.setProfile(patch);\n    });\n  });\n})();\n<\/script>\n\n</body>\n</html>";
         }
         $("downloadPageBtn").addEventListener("click", function(){
           if(!state.shopName.trim() && !state.whatsapp.trim() && !state.links.length){
-            toast("আগে দোকানের তথ্য দিন — অন্তত নাম বা WhatsApp নম্বর");
+            toast(t("toastNeedInfo"));
             return;
           }
           var file = buildStandalone();
           var slug = state.shopName.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
           downloadBlob(new Blob([file], { type: "text/html;charset=utf-8" }), (slug ? slug : "my-shop") + "-link-page.html");
-          toast("✅ আপনার পেজের ফাইল ডাউনলোড হচ্ছে");
+          toast(t("toastPageDownloading"));
         });
+
+        /* ---------- language (বাংলা / English) ---------- */
+        function applyLang(l, skipStore){
+          lang = (l === "en") ? "en" : "bn";
+          if(!skipStore){ try{ localStorage.setItem(LANG_KEY, lang); }catch(e){} }
+          document.documentElement.lang = lang;
+          document.title = t("docTitle");
+          var nodes = document.querySelectorAll("[data-i18n]");
+          for(var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
+          var phs = document.querySelectorAll("[data-i18n-ph]");
+          for(var j = 0; j < phs.length; j++) phs[j].placeholder = t(phs[j].getAttribute("data-i18n-ph"));
+          var ars = document.querySelectorAll("[data-i18n-aria]");
+          for(var k = 0; k < ars.length; k++) ars[k].setAttribute("aria-label", t(ars[k].getAttribute("data-i18n-aria")));
+          var als = document.querySelectorAll("[data-i18n-alt]");
+          for(var m = 0; m < als.length; m++) als[m].setAttribute("alt", t(als[m].getAttribute("data-i18n-alt")));
+          $("langBn").classList.toggle("active", lang === "bn");
+          $("langEn").classList.toggle("active", lang === "en");
+          $("langBn").setAttribute("aria-pressed", lang === "bn" ? "true" : "false");
+          $("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+          var tt = $("toast"); tt.textContent = ""; tt.classList.remove("show");
+          renderLinkRows();
+          renderPreview();
+        }
+        $("langBn").addEventListener("click", function(){ if(lang !== "bn") applyLang("bn"); });
+        $("langEn").addEventListener("click", function(){ if(lang !== "en") applyLang("en"); });
 
         /* ---------- init ---------- */
         load();
@@ -751,9 +791,10 @@ header.hero{
         renderPhoto();
         renderLinkRows();
         renderPreview();
+        applyLang(lang, true);
       })();
     </script>
-  <footer class="aeun-foot">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।<br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
+  <footer class="aeun-foot"><span data-i18n="footPrivacy">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।</span><br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 <script src="core.js"></script>
 <script>

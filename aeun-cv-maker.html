@@ -225,27 +225,35 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="date"], 
   .tb-pills span{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#E7F0FE; }
 }
 </style>
+<style id="aeun-i18n">
+/* ===== Language toggle (বাংলা | EN) ===== */
+.lang-row{display:flex;justify-content:flex-end;margin-top:14px}
+.lang-toggle{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:var(--input);border:1px solid var(--line)}
+.lang-btn{border:none;background:transparent;color:var(--muted);font-family:inherit;font-weight:700;font-size:.88rem;padding:6px 15px;border-radius:99px;min-height:34px;line-height:1.2;cursor:pointer}
+.lang-btn.active{background:var(--blue);color:#fff;box-shadow:0 4px 10px rgba(29,111,242,.30)}
+</style>
 </head>
 <body data-view="form">
-<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
+<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html" data-i18n="navAllTools">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
 
 <header class="topbar">
   <div class="wrap">
 <div class="app-ic" aria-hidden="true">📄</div>
-    <div class="brand"><span class="logo-badge">AEUN</span><h1>CV Maker — সিভি বানান সহজে</h1></div>
-    <p>নিচের ফর্মে আপনার তথ্য লিখুন — পাশে সাথে সাথে তৈরি হয়ে যাবে প্রফেশনাল ইংরেজি সিভি। লেখা নিজে নিজে সেভ হয়ে থাকে, পরে এসেও বাকিটা পূরণ করতে পারবেন।</p>
+    <div class="brand"><span class="logo-badge">AEUN</span><h1 data-i18n="appTitle">CV Maker — সিভি বানান সহজে</h1></div>
+    <p data-i18n="appSub">নিচের ফর্মে আপনার তথ্য লিখুন — পাশে সাথে সাথে তৈরি হয়ে যাবে প্রফেশনাল ইংরেজি সিভি। লেখা নিজে নিজে সেভ হয়ে থাকে, পরে এসেও বাকিটা পূরণ করতে পারবেন।</p>
     <div class="top-actions">
-      <button class="btn btn-amber" id="btnDownload" type="button">📥 ডাউনলোড করুন</button>
-      <button class="btn btn-teal" id="btnPrintTop" type="button">🖨️ প্রিন্ট / PDF ডাউনলোড</button>
+      <button class="btn btn-amber" id="btnDownload" type="button" data-i18n="btnDownload">📥 ডাউনলোড করুন</button>
+      <button class="btn btn-teal" id="btnPrintTop" type="button" data-i18n="btnPrint">🖨️ প্রিন্ট / PDF ডাউনলোড</button>
     </div>
-  <div class="tb-pills"><span>✓ সম্পূর্ণ ফ্রি</span><span>✓ অফলাইনেও চলে</span><span>✓ ডেটা আপনার ফোনেই থাকে</span></div>
+  <div class="tb-pills"><span data-i18n="pillFree">✓ সম্পূর্ণ ফ্রি</span><span data-i18n="pillOffline">✓ অফলাইনেও চলে</span><span data-i18n="pillPrivate">✓ ডেটা আপনার ফোনেই থাকে</span></div>
+<div class="lang-row"><div class="lang-toggle"><button type="button" id="langBn" class="lang-btn active" aria-pressed="true">বাংলা</button><button type="button" id="langEn" class="lang-btn" aria-pressed="false">EN</button></div></div>
 </div>
 </header>
 
 <div class="wrap">
   <div class="view-tabs" role="tablist">
-    <button type="button" id="tabForm" class="active">✏️ তথ্য লিখুন</button>
-    <button type="button" id="tabPreview">👁️ সিভি দেখুন</button>
+    <button type="button" id="tabForm" class="active" data-i18n="tabForm">✏️ তথ্য লিখুন</button>
+    <button type="button" id="tabPreview" data-i18n="tabPreview">👁️ সিভি দেখুন</button>
   </div>
 
   <div class="layout">
@@ -253,93 +261,93 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="date"], 
     <div class="form-col">
       <form id="cvForm" autocomplete="off">
         <section class="card">
-          <h2><span class="num">১</span> নিজের তথ্য</h2>
-          <p class="hint">নামটা ইংরেজিতে লিখুন — যেভাবে সার্টিফিকেটে আছে।</p>
-          <label for="f_name">আপনার পুরো নাম (ইংরেজিতে) *</label>
-          <input type="text" id="f_name" placeholder="যেমন: Md. Rahim Uddin">
-          <label>আপনার ছবি (না দিলেও চলবে)</label>
+          <h2><span class="num" data-i18n="num1">১</span> <span data-i18n="sec1Title">নিজের তথ্য</span></h2>
+          <p class="hint" data-i18n="hint1">নামটা ইংরেজিতে লিখুন — যেভাবে সার্টিফিকেটে আছে।</p>
+          <label for="f_name" data-i18n="lblName">আপনার পুরো নাম (ইংরেজিতে) *</label>
+          <input type="text" id="f_name" placeholder="যেমন: Md. Rahim Uddin" data-i18n-ph="phName">
+          <label data-i18n="lblPhoto">আপনার ছবি (না দিলেও চলবে)</label>
           <div class="photo-row">
-            <img class="photo-thumb" id="photoThumb" alt="আপনার ছবি">
+            <img class="photo-thumb" id="photoThumb" alt="আপনার ছবি" data-i18n-alt="photoAlt">
             <div>
-              <label class="file-btn" for="f_photo">🖼️ ছবি বেছে নিন</label>
+              <label class="file-btn" for="f_photo" data-i18n="fileBtn">🖼️ ছবি বেছে নিন</label>
               <input type="file" id="f_photo" accept="image/*">
-              <div><button type="button" class="btn btn-outline btn-sm" id="btnRemovePhoto" style="margin-top:8px;display:none">ছবি সরান</button></div>
+              <div><button type="button" class="btn btn-outline btn-sm" id="btnRemovePhoto" style="margin-top:8px;display:none" data-i18n="removePhoto">ছবি সরান</button></div>
             </div>
           </div>
           <div class="grid2">
-            <div><label for="f_phone">মোবাইল নম্বর *</label><input type="tel" id="f_phone" placeholder="01XXXXXXXXX"></div>
-            <div><label for="f_email">ইমেইল</label><input type="email" id="f_email" placeholder="name@gmail.com"></div>
+            <div><label for="f_phone" data-i18n="lblPhone">মোবাইল নম্বর *</label><input type="tel" id="f_phone" placeholder="01XXXXXXXXX" data-i18n-ph="phPhone"></div>
+            <div><label for="f_email" data-i18n="lblEmail">ইমেইল</label><input type="email" id="f_email" placeholder="name@gmail.com" data-i18n-ph="phEmail"></div>
           </div>
-          <label for="f_jobtitle">যে পদের জন্য আবেদন করছেন / আপনার পেশা</label>
-          <input type="text" id="f_jobtitle" placeholder="যেমন: Sales Executive, Computer Operator">
-          <label for="f_address">বর্তমান ঠিকানা</label>
-          <textarea id="f_address" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea>
+          <label for="f_jobtitle" data-i18n="lblJobtitle">যে পদের জন্য আবেদন করছেন / আপনার পেশা</label>
+          <input type="text" id="f_jobtitle" placeholder="যেমন: Sales Executive, Computer Operator" data-i18n-ph="phJobtitle">
+          <label for="f_address" data-i18n="lblAddress">বর্তমান ঠিকানা</label>
+          <textarea id="f_address" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা" data-i18n-ph="phAddress"></textarea>
         </section>
 
         <section class="card">
-          <h2><span class="num">২</span> ক্যারিয়ার লক্ষ্য</h2>
-          <p class="hint">২–৩ লাইনে লিখুন — আপনি কোন কাজ চান এবং কেন আপনাকেই নেওয়া উচিত। ইংরেজিতে লিখলে সিভিতে সুন্দর দেখাবে।</p>
-          <label for="f_objective">Career Objective (ইংরেজিতে)</label>
-          <textarea id="f_objective" style="min-height:96px" placeholder="To build a career in a reputed organization where I can apply my skills, work sincerely and grow with the company."></textarea>
+          <h2><span class="num" data-i18n="num2">২</span> <span data-i18n="sec2Title">ক্যারিয়ার লক্ষ্য</span></h2>
+          <p class="hint" data-i18n="hint2">২–৩ লাইনে লিখুন — আপনি কোন কাজ চান এবং কেন আপনাকেই নেওয়া উচিত। ইংরেজিতে লিখলে সিভিতে সুন্দর দেখাবে।</p>
+          <label for="f_objective" data-i18n="lblObjective">Career Objective (ইংরেজিতে)</label>
+          <textarea id="f_objective" style="min-height:96px" placeholder="To build a career in a reputed organization where I can apply my skills, work sincerely and grow with the company." data-i18n-ph="phObjective"></textarea>
         </section>
 
         <section class="card">
-          <h2><span class="num">৩</span> শিক্ষাগত যোগ্যতা</h2>
-          <p class="hint">সবচেয়ে বড় পরীক্ষাটা আগে লিখুন (যেমন: HSC, তারপর SSC)।</p>
+          <h2><span class="num" data-i18n="num3">৩</span> <span data-i18n="sec3Title">শিক্ষাগত যোগ্যতা</span></h2>
+          <p class="hint" data-i18n="hint3">সবচেয়ে বড় পরীক্ষাটা আগে লিখুন (যেমন: HSC, তারপর SSC)।</p>
           <div id="eduList"></div>
-          <button type="button" class="add-btn" id="addEdu">＋ আরও শিক্ষা যোগ করুন</button>
+          <button type="button" class="add-btn" id="addEdu" data-i18n="addEdu">＋ আরও শিক্ষা যোগ করুন</button>
         </section>
 
         <section class="card">
-          <h2><span class="num">৪</span> কাজের অভিজ্ঞতা</h2>
-          <p class="hint">আগে কোনো চাকরি করে থাকলে লিখুন। নতুন হলে এই অংশ খালি রাখলেও চলবে।</p>
+          <h2><span class="num" data-i18n="num4">৪</span> <span data-i18n="sec4Title">কাজের অভিজ্ঞতা</span></h2>
+          <p class="hint" data-i18n="hint4">আগে কোনো চাকরি করে থাকলে লিখুন। নতুন হলে এই অংশ খালি রাখলেও চলবে।</p>
           <div id="expList"></div>
-          <button type="button" class="add-btn" id="addExp">＋ আরও অভিজ্ঞতা যোগ করুন</button>
+          <button type="button" class="add-btn" id="addExp" data-i18n="addExp">＋ আরও অভিজ্ঞতা যোগ করুন</button>
         </section>
 
         <section class="card">
-          <h2><span class="num">৫</span> দক্ষতা ও ভাষা</h2>
-          <label for="f_skills">আপনার দক্ষতা (কমা দিয়ে আলাদা করুন)</label>
-          <textarea id="f_skills" placeholder="MS Word, MS Excel, Internet Browsing, Customer Service"></textarea>
-          <label for="f_languages">ভাষা (কমা দিয়ে আলাদা করুন)</label>
-          <input type="text" id="f_languages" placeholder="Bangla, English, Hindi">
+          <h2><span class="num" data-i18n="num5">৫</span> <span data-i18n="sec5Title">দক্ষতা ও ভাষা</span></h2>
+          <label for="f_skills" data-i18n="lblSkills">আপনার দক্ষতা (কমা দিয়ে আলাদা করুন)</label>
+          <textarea id="f_skills" placeholder="MS Word, MS Excel, Internet Browsing, Customer Service" data-i18n-ph="phSkills"></textarea>
+          <label for="f_languages" data-i18n="lblLanguages">ভাষা (কমা দিয়ে আলাদা করুন)</label>
+          <input type="text" id="f_languages" placeholder="Bangla, English, Hindi" data-i18n-ph="phLanguages">
         </section>
 
         <section class="card">
-          <h2><span class="num">৬</span> ব্যক্তিগত তথ্য</h2>
+          <h2><span class="num" data-i18n="num6">৬</span> <span data-i18n="sec6Title">ব্যক্তিগত তথ্য</span></h2>
           <div class="grid2">
-            <div><label for="f_father">বাবার নাম</label><input type="text" id="f_father"></div>
-            <div><label for="f_mother">মায়ের নাম</label><input type="text" id="f_mother"></div>
+            <div><label for="f_father" data-i18n="lblFather">বাবার নাম</label><input type="text" id="f_father"></div>
+            <div><label for="f_mother" data-i18n="lblMother">মায়ের নাম</label><input type="text" id="f_mother"></div>
           </div>
           <div class="grid2">
-            <div><label for="f_dob">জন্ম তারিখ</label><input type="date" id="f_dob"></div>
-            <div><label for="f_gender">লিঙ্গ</label>
-              <select id="f_gender"><option value="">— বেছে নিন —</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+            <div><label for="f_dob" data-i18n="lblDob">জন্ম তারিখ</label><input type="date" id="f_dob"></div>
+            <div><label for="f_gender" data-i18n="lblGender">লিঙ্গ</label>
+              <select id="f_gender"><option value="" data-i18n="optSelect">— বেছে নিন —</option><option value="Male" data-i18n="optMale">পুরুষ</option><option value="Female" data-i18n="optFemale">মহিলা</option><option value="Other" data-i18n="optOther">অন্যান্য</option></select></div>
           </div>
           <div class="grid2">
-            <div><label for="f_nationality">জাতীয়তা</label><input type="text" id="f_nationality" placeholder="Bangladeshi"></div>
-            <div><label for="f_religion">ধর্ম</label><input type="text" id="f_religion" placeholder="Islam"></div>
+            <div><label for="f_nationality" data-i18n="lblNationality">জাতীয়তা</label><input type="text" id="f_nationality" placeholder="Bangladeshi" data-i18n-ph="phNationality"></div>
+            <div><label for="f_religion" data-i18n="lblReligion">ধর্ম</label><input type="text" id="f_religion" placeholder="Islam" data-i18n-ph="phReligion"></div>
           </div>
-          <label for="f_permaddress">স্থায়ী ঠিকানা</label>
-          <textarea id="f_permaddress" placeholder="গ্রাম, ডাকঘর, উপজেলা, জেলা"></textarea>
+          <label for="f_permaddress" data-i18n="lblPermAddress">স্থায়ী ঠিকানা</label>
+          <textarea id="f_permaddress" placeholder="গ্রাম, ডাকঘর, উপজেলা, জেলা" data-i18n-ph="phPermAddress"></textarea>
         </section>
 
         <section class="card">
-          <h2><span class="num">৭</span> রেফারেন্স</h2>
-          <p class="hint">এমন একজনের নাম দিন যিনি আপনাকে চেনেন (শিক্ষক, আগের অফিসের কর্মকর্তা ইত্যাদি)।</p>
+          <h2><span class="num" data-i18n="num7">৭</span> <span data-i18n="sec7Title">রেফারেন্স</span></h2>
+          <p class="hint" data-i18n="hint7">এমন একজনের নাম দিন যিনি আপনাকে চেনেন (শিক্ষক, আগের অফিসের কর্মকর্তা ইত্যাদি)।</p>
           <div class="grid2">
-            <div><label for="f_refname">রেফারেন্সের নাম</label><input type="text" id="f_refname"></div>
-            <div><label for="f_refphone">তাঁর মোবাইল নম্বর</label><input type="tel" id="f_refphone"></div>
+            <div><label for="f_refname" data-i18n="lblRefName">রেফারেন্সের নাম</label><input type="text" id="f_refname"></div>
+            <div><label for="f_refphone" data-i18n="lblRefPhone">তাঁর মোবাইল নম্বর</label><input type="tel" id="f_refphone"></div>
           </div>
-          <label for="f_refdetail">তাঁর পদবি ও প্রতিষ্ঠান</label>
-          <input type="text" id="f_refdetail" placeholder="যেমন: Head Teacher, ABC High School">
+          <label for="f_refdetail" data-i18n="lblRefDetail">তাঁর পদবি ও প্রতিষ্ঠান</label>
+          <input type="text" id="f_refdetail" placeholder="যেমন: Head Teacher, ABC High School" data-i18n-ph="phRefDetail">
         </section>
 
         <section class="card">
-          <p class="saved-note" id="savedNote">✓ লিখলেই নিজে নিজে সেভ হয়ে যাবে</p>
+          <p class="saved-note" id="savedNote" data-i18n="savedInit">✓ লিখলেই নিজে নিজে সেভ হয়ে যাবে</p>
           <div class="form-actions">
-            <button type="button" class="btn btn-blue" id="btnPrintForm">🖨️ প্রিন্ট / PDF</button>
-            <button type="button" class="btn btn-danger" id="btnClear">🗑️ সব মুছে নতুন করে শুরু</button>
+            <button type="button" class="btn btn-blue" id="btnPrintForm" data-i18n="btnPrintForm">🖨️ প্রিন্ট / PDF</button>
+            <button type="button" class="btn btn-danger" id="btnClear" data-i18n="btnClear">🗑️ সব মুছে নতুন করে শুরু</button>
           </div>
         </section>
       </form>
@@ -348,13 +356,13 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="date"], 
     <!-- ================= PREVIEW ================= -->
     <div class="preview-col">
       <div class="preview-head">
-        <h2>আপনার সিভি (লাইভ প্রিভিউ)</h2>
-        <button type="button" class="btn btn-blue btn-sm no-print" id="btnPrintPrev">🖨️ প্রিন্ট / PDF ডাউনলোড</button>
+        <h2 data-i18n="previewTitle">আপনার সিভি (লাইভ প্রিভিউ)</h2>
+        <button type="button" class="btn btn-blue btn-sm no-print" id="btnPrintPrev" data-i18n="btnPrint">🖨️ প্রিন্ট / PDF ডাউনলোড</button>
       </div>
       <div class="cv-scroll" id="cvScroll">
         <article class="cv" id="cvPreview" aria-label="CV preview"></article>
       </div>
-      <p class="foot-note">PDF পেতে: প্রিন্ট বোতাম চাপুন → প্রিন্টারে "Save as PDF" বেছে নিন → A4 সাইজ রাখুন।</p>
+      <p class="foot-note" data-i18n="pdfNote">PDF পেতে: প্রিন্ট বোতাম চাপুন → প্রিন্টারে "Save as PDF" বেছে নিন → A4 সাইজ রাখুন।</p>
     </div>
   </div>
 
@@ -368,6 +376,42 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="date"], 
 "use strict";
 var KEY = "aeun_cv_maker_v1";
 var $ = function(id){ return document.getElementById(id); };
+var LANG_KEY = "aeun_cv_lang_v1";
+var lang = "bn";
+try{ if(localStorage.getItem(LANG_KEY) === "en") lang = "en"; }catch(e){}
+var T = {"bn": {"docTitle": "CV Maker by AEUN — সহজে প্রফেশনাল সিভি বানান", "navAllTools": "← সব টুল", "appTitle": "CV Maker — সিভি বানান সহজে", "appSub": "নিচের ফর্মে আপনার তথ্য লিখুন — পাশে সাথে সাথে তৈরি হয়ে যাবে প্রফেশনাল ইংরেজি সিভি। লেখা নিজে নিজে সেভ হয়ে থাকে, পরে এসেও বাকিটা পূরণ করতে পারবেন।", "btnDownload": "📥 ডাউনলোড করুন", "btnPrint": "🖨️ প্রিন্ট / PDF ডাউনলোড", "btnPrintForm": "🖨️ প্রিন্ট / PDF", "pillFree": "✓ সম্পূর্ণ ফ্রি", "pillOffline": "✓ অফলাইনেও চলে", "pillPrivate": "✓ ডেটা আপনার ফোনেই থাকে", "tabForm": "✏️ তথ্য লিখুন", "tabPreview": "👁️ সিভি দেখুন", "num1": "১", "num2": "২", "num3": "৩", "num4": "৪", "num5": "৫", "num6": "৬", "num7": "৭", "sec1Title": "নিজের তথ্য", "sec2Title": "ক্যারিয়ার লক্ষ্য", "sec3Title": "শিক্ষাগত যোগ্যতা", "sec4Title": "কাজের অভিজ্ঞতা", "sec5Title": "দক্ষতা ও ভাষা", "sec6Title": "ব্যক্তিগত তথ্য", "sec7Title": "রেফারেন্স", "hint1": "নামটা ইংরেজিতে লিখুন — যেভাবে সার্টিফিকেটে আছে।", "hint2": "২–৩ লাইনে লিখুন — আপনি কোন কাজ চান এবং কেন আপনাকেই নেওয়া উচিত। ইংরেজিতে লিখলে সিভিতে সুন্দর দেখাবে।", "hint3": "সবচেয়ে বড় পরীক্ষাটা আগে লিখুন (যেমন: HSC, তারপর SSC)।", "hint4": "আগে কোনো চাকরি করে থাকলে লিখুন। নতুন হলে এই অংশ খালি রাখলেও চলবে।", "hint7": "এমন একজনের নাম দিন যিনি আপনাকে চেনেন (শিক্ষক, আগের অফিসের কর্মকর্তা ইত্যাদি)।", "lblName": "আপনার পুরো নাম (ইংরেজিতে) *", "lblPhoto": "আপনার ছবি (না দিলেও চলবে)", "photoAlt": "আপনার ছবি", "fileBtn": "🖼️ ছবি বেছে নিন", "removePhoto": "ছবি সরান", "lblPhone": "মোবাইল নম্বর *", "lblEmail": "ইমেইল", "lblJobtitle": "যে পদের জন্য আবেদন করছেন / আপনার পেশা", "lblAddress": "বর্তমান ঠিকানা", "lblObjective": "Career Objective (ইংরেজিতে)", "lblSkills": "আপনার দক্ষতা (কমা দিয়ে আলাদা করুন)", "lblLanguages": "ভাষা (কমা দিয়ে আলাদা করুন)", "lblFather": "বাবার নাম", "lblMother": "মায়ের নাম", "lblDob": "জন্ম তারিখ", "lblGender": "লিঙ্গ", "optSelect": "— বেছে নিন —", "optMale": "পুরুষ", "optFemale": "মহিলা", "optOther": "অন্যান্য", "lblNationality": "জাতীয়তা", "lblReligion": "ধর্ম", "lblPermAddress": "স্থায়ী ঠিকানা", "lblRefName": "রেফারেন্সের নাম", "lblRefPhone": "তাঁর মোবাইল নম্বর", "lblRefDetail": "তাঁর পদবি ও প্রতিষ্ঠান", "phName": "যেমন: Md. Rahim Uddin", "phPhone": "01XXXXXXXXX", "phEmail": "name@gmail.com", "phJobtitle": "যেমন: Sales Executive, Computer Operator", "phAddress": "বাসা/হোল্ডিং, রোড, এলাকা, জেলা", "phObjective": "To build a career in a reputed organization where I can apply my skills, work sincerely and grow with the company.", "phSkills": "MS Word, MS Excel, Internet Browsing, Customer Service", "phLanguages": "Bangla, English, Hindi", "phNationality": "Bangladeshi", "phReligion": "Islam", "phPermAddress": "গ্রাম, ডাকঘর, উপজেলা, জেলা", "phRefDetail": "যেমন: Head Teacher, ABC High School", "addEdu": "＋ আরও শিক্ষা যোগ করুন", "addExp": "＋ আরও অভিজ্ঞতা যোগ করুন", "savedInit": "✓ লিখলেই নিজে নিজে সেভ হয়ে যাবে", "savedAt": "✓ সেভ হয়েছে — ", "btnClear": "🗑️ সব মুছে নতুন করে শুরু", "clearConfirm": "⚠️ নিশ্চিত? আবার চাপলে সব তথ্য মুছে যাবে", "toastCleared": "সব তথ্য মোছা হয়েছে — নতুন করে শুরু করুন", "previewTitle": "আপনার সিভি (লাইভ প্রিভিউ)", "pdfNote": "PDF পেতে: প্রিন্ট বোতাম চাপুন → প্রিন্টারে \"Save as PDF\" বেছে নিন → A4 সাইজ রাখুন।", "footPrivacy": "আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।", "eduHead": "শিক্ষা", "removeBtn": "✕ সরান", "eduExam": "পরীক্ষার নাম", "eduExamPh": "যেমন: HSC / SSC / BBA", "eduInstitute": "প্রতিষ্ঠানের নাম", "eduInstitutePh": "স্কুল / কলেজ / বিশ্ববিদ্যালয়", "eduBoard": "বোর্ড / বিভাগ", "eduBoardPh": "যেমন: Rajshahi Board", "eduYear": "পাসের সাল", "eduYearPh": "যেমন: 2022", "eduResult": "ফলাফল", "eduResultPh": "যেমন: GPA 5.00 / First Division", "expEmpty": "এখনো কোনো অভিজ্ঞতা যোগ হয়নি। নিচের বোতামে চাপ দিয়ে যোগ করুন।", "expHead": "চাকরি", "expTitle": "পদের নাম", "expTitlePh": "যেমন: Sales Executive", "expCompany": "কোম্পানি / প্রতিষ্ঠানের নাম", "expCompanyPh": "যেমন: ABC Traders, Dhaka", "expPeriod": "সময়কাল", "expPeriodPh": "যেমন: Jan 2022 – Present", "expDuties": "কী কী কাজ করতেন (প্রতি লাইনে একটা করে)", "expDutiesPh": "Handled customer orders and billing\nMaintained daily sales records", "toastPhoto": "ছবি যোগ হয়েছে ✓", "toastDownloadOk": "ডাউনলোড শুরু হয়েছে ✓ ফাইলটা যেকোনো ব্রাউজারে খুললেই চলবে", "toastDownloadFail": "দুঃখিত, ডাউনলোড হয়নি — আবার চেষ্টা করুন", "cvPhone": "ফোন", "cvEmail": "ইমেইল", "cvAddress": "ঠিকানা", "cvEmptyName": "আপনার নাম", "cvEmptyContact": "ফোন, ইমেইল ও ঠিকানা এখানে দেখা যাবে", "cvObjective": "ক্যারিয়ার লক্ষ্য", "cvEducation": "শিক্ষাগত যোগ্যতা", "cvExam": "পরীক্ষা", "cvInstitute": "প্রতিষ্ঠান", "cvBoard": "বোর্ড / বিভাগ", "cvYear": "পাসের সাল", "cvResult": "ফলাফল", "cvExperience": "কাজের অভিজ্ঞতা", "cvSkills": "দক্ষতা", "cvLanguages": "ভাষা", "cvPersonal": "ব্যক্তিগত তথ্য", "cvFather": "বাবার নাম", "cvMother": "মায়ের নাম", "cvDob": "জন্ম তারিখ", "cvGender": "লিঙ্গ", "cvNationality": "জাতীয়তা", "cvReligion": "ধর্ম", "cvPermAddress": "স্থায়ী ঠিকানা", "cvReference": "রেফারেন্স", "cvDeclLabel": "ঘোষণা:", "cvDeclText": "আমি এতদ্বারা ঘোষণা করছি যে, উপরে দেওয়া সব তথ্য আমার জ্ঞান ও বিশ্বাস অনুযায়ী সত্য ও সঠিক।", "cvSignature": "স্বাক্ষর", "cvFoot": "CV Maker দিয়ে তৈরি · by AEUN"}, "en": {"docTitle": "CV Maker by AEUN — Build a Professional CV Easily", "navAllTools": "← All Tools", "appTitle": "CV Maker — Build Your CV Easily", "appSub": "Fill in the form below and a professional CV is created beside it as you type. Everything saves automatically, so you can come back and finish it later.", "btnDownload": "📥 Download", "btnPrint": "🖨️ Print / Download PDF", "btnPrintForm": "🖨️ Print / PDF", "pillFree": "✓ Completely free", "pillOffline": "✓ Works offline", "pillPrivate": "✓ Your data stays on your phone", "tabForm": "✏️ Enter Your Details", "tabPreview": "👁️ View CV", "num1": "1", "num2": "2", "num3": "3", "num4": "4", "num5": "5", "num6": "6", "num7": "7", "sec1Title": "Your Details", "sec2Title": "Career Objective", "sec3Title": "Education", "sec4Title": "Work Experience", "sec5Title": "Skills & Languages", "sec6Title": "Personal Details", "sec7Title": "Reference", "hint1": "Write your name in English — exactly as it appears on your certificates.", "hint2": "Write 2–3 lines — the job you want and why you are the right person for it. Writing it in English looks best on the CV.", "hint3": "List your highest examination first (e.g. HSC, then SSC).", "hint4": "Add any previous jobs here. If you are a fresher, you can leave this section empty.", "hint7": "Name someone who knows you well (a teacher, a manager from a previous job, etc.).", "lblName": "Your full name (in English) *", "lblPhoto": "Your photo (optional)", "photoAlt": "Your photo", "fileBtn": "🖼️ Choose Photo", "removePhoto": "Remove Photo", "lblPhone": "Mobile number *", "lblEmail": "Email", "lblJobtitle": "Position you are applying for / your profession", "lblAddress": "Present address", "lblObjective": "Career Objective", "lblSkills": "Your skills (separate with commas)", "lblLanguages": "Languages (separate with commas)", "lblFather": "Father's name", "lblMother": "Mother's name", "lblDob": "Date of birth", "lblGender": "Gender", "optSelect": "— Select —", "optMale": "Male", "optFemale": "Female", "optOther": "Other", "lblNationality": "Nationality", "lblReligion": "Religion", "lblPermAddress": "Permanent address", "lblRefName": "Reference's name", "lblRefPhone": "Their mobile number", "lblRefDetail": "Their position & organisation", "phName": "e.g. Md. Rahim Uddin", "phPhone": "01XXXXXXXXX", "phEmail": "name@gmail.com", "phJobtitle": "e.g. Sales Executive, Computer Operator", "phAddress": "House/Holding, Road, Area, District", "phObjective": "To build a career in a reputed organization where I can apply my skills, work sincerely and grow with the company.", "phSkills": "MS Word, MS Excel, Internet Browsing, Customer Service", "phLanguages": "Bangla, English, Hindi", "phNationality": "Bangladeshi", "phReligion": "Islam", "phPermAddress": "Village, Post Office, Upazila, District", "phRefDetail": "e.g. Head Teacher, ABC High School", "addEdu": "＋ Add Another Education", "addExp": "＋ Add Another Job", "savedInit": "✓ Saves automatically as you type", "savedAt": "✓ Saved — ", "btnClear": "🗑️ Clear All & Start Over", "clearConfirm": "⚠️ Are you sure? Tap again and all your information will be erased", "toastCleared": "All information cleared — you can start fresh", "previewTitle": "Your CV (Live Preview)", "pdfNote": "To get a PDF: tap the Print button → choose \"Save as PDF\" as the printer → keep the size A4.", "footPrivacy": "All your data stays on this phone — it is never sent anywhere.", "eduHead": "Education", "removeBtn": "✕ Remove", "eduExam": "Examination name", "eduExamPh": "e.g. HSC / SSC / BBA", "eduInstitute": "Institution name", "eduInstitutePh": "School / College / University", "eduBoard": "Board / Group", "eduBoardPh": "e.g. Rajshahi Board", "eduYear": "Passing year", "eduYearPh": "e.g. 2022", "eduResult": "Result", "eduResultPh": "e.g. GPA 5.00 / First Division", "expEmpty": "No work experience added yet. Tap the button below to add one.", "expHead": "Job", "expTitle": "Job title", "expTitlePh": "e.g. Sales Executive", "expCompany": "Company / organisation name", "expCompanyPh": "e.g. ABC Traders, Dhaka", "expPeriod": "Period", "expPeriodPh": "e.g. Jan 2022 – Present", "expDuties": "Your duties (one per line)", "expDutiesPh": "Handled customer orders and billing\nMaintained daily sales records", "toastPhoto": "Photo added ✓", "toastDownloadOk": "Download started ✓ The file opens in any browser", "toastDownloadFail": "Sorry, the download failed — please try again", "cvPhone": "Phone", "cvEmail": "Email", "cvAddress": "Address", "cvEmptyName": "Your Name", "cvEmptyContact": "Phone, email and address will appear here", "cvObjective": "Career Objective", "cvEducation": "Educational Qualification", "cvExam": "Examination", "cvInstitute": "Institute", "cvBoard": "Board / Group", "cvYear": "Year", "cvResult": "Result", "cvExperience": "Work Experience", "cvSkills": "Skills", "cvLanguages": "Languages", "cvPersonal": "Personal Details", "cvFather": "Father's Name", "cvMother": "Mother's Name", "cvDob": "Date of Birth", "cvGender": "Gender", "cvNationality": "Nationality", "cvReligion": "Religion", "cvPermAddress": "Permanent Address", "cvReference": "Reference", "cvDeclLabel": "Declaration:", "cvDeclText": "I hereby declare that the information provided above is true and correct to the best of my knowledge and belief.", "cvSignature": "Signature", "cvFoot": "Made with CV Maker · by AEUN"}};
+function t(key){ var d = T[lang] || T.bn; return (key in d) ? d[key] : (T.bn[key] || key); }
+var BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+function toBnNum(v){ if(lang === "en") return String(v); return String(v).replace(/[0-9]/g, function(d){ return BN_DIGITS[+d]; }); }
+var MONTHS_BN = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+var MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function genderText(){
+  if(state.gender === "Male") return t("optMale");
+  if(state.gender === "Female") return t("optFemale");
+  if(state.gender === "Other") return t("optOther");
+  return state.gender || "";
+}
+function applyLang(l, skipStore){
+  lang = (l === "en") ? "en" : "bn";
+  if(!skipStore){ try{ localStorage.setItem(LANG_KEY, lang); }catch(e){} }
+  document.documentElement.lang = lang;
+  document.title = t("docTitle");
+  var nodes = document.querySelectorAll("[data-i18n]");
+  for(var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
+  var phs = document.querySelectorAll("[data-i18n-ph]");
+  for(var j = 0; j < phs.length; j++) phs[j].placeholder = t(phs[j].getAttribute("data-i18n-ph"));
+  var als = document.querySelectorAll("[data-i18n-alt]");
+  for(var m = 0; m < als.length; m++) als[m].alt = t(als[m].getAttribute("data-i18n-alt"));
+  $("langBn").classList.toggle("active", lang === "bn");
+  $("langEn").classList.toggle("active", lang === "en");
+  $("langBn").setAttribute("aria-pressed", lang === "bn" ? "true" : "false");
+  $("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+  if(typeof clearArmed !== "undefined" && clearArmed) $("btnClear").textContent = t("clearConfirm");
+  renderEduInputs(); renderExpInputs(); renderCV();
+}
+$("langBn").addEventListener("click", function(){ if(lang !== "bn") applyLang("bn"); });
+$("langEn").addEventListener("click", function(){ if(lang !== "en") applyLang("en"); });
+
 
 var state = {
   name:"", photo:"", phone:"", email:"", jobtitle:"", address:"", objective:"",
@@ -396,7 +440,7 @@ function save(){
 }
 function flashSaved(){
   var n = $("savedNote"); if(!n) return;
-  n.textContent = "✓ সেভ হয়েছে — " + new Date().toLocaleTimeString("bn-BD");
+  n.textContent = t("savedAt") + new Date().toLocaleTimeString(lang === "en" ? "en-GB" : "bn-BD");
 }
 function toast(msg){
   var t = $("toast"); t.textContent = msg; t.classList.add("show");
@@ -443,7 +487,7 @@ $("f_photo").addEventListener("change", function(){
       c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
       state.photo = c.toDataURL("image/jpeg", 0.85);
-      updatePhotoUI(); save(); renderCV(); toast("ছবি যোগ হয়েছে ✓");
+      updatePhotoUI(); save(); renderCV(); toast(t("toastPhoto"));
     };
     img.src = reader.result;
   };
@@ -459,13 +503,13 @@ function renderEduInputs(){
   state.education.forEach(function(ed, i){
     var div = document.createElement("div"); div.className = "entry";
     div.innerHTML =
-      '<div class="entry-head"><strong>শিক্ষা ' + (i+1) + '</strong>' +
-      (state.education.length > 1 ? '<button type="button" class="remove-btn" data-del-edu="'+i+'">✕ সরান</button>' : '') + '</div>' +
-      '<label>পরীক্ষার নাম</label><input type="text" data-edu="'+i+'" data-f="exam" placeholder="যেমন: HSC / SSC / BBA" value="'+esc(ed.exam)+'">' +
-      '<label>প্রতিষ্ঠানের নাম</label><input type="text" data-edu="'+i+'" data-f="institute" placeholder="স্কুল / কলেজ / বিশ্ববিদ্যালয়" value="'+esc(ed.institute)+'">' +
-      '<div class="grid2"><div><label>বোর্ড / বিভাগ</label><input type="text" data-edu="'+i+'" data-f="board" placeholder="যেমন: Rajshahi Board" value="'+esc(ed.board)+'"></div>' +
-      '<div><label>পাসের সাল</label><input type="text" data-edu="'+i+'" data-f="year" placeholder="যেমন: 2022" value="'+esc(ed.year)+'"></div></div>' +
-      '<label>ফলাফল</label><input type="text" data-edu="'+i+'" data-f="result" placeholder="যেমন: GPA 5.00 / First Division" value="'+esc(ed.result)+'">';
+      '<div class="entry-head"><strong>' + t("eduHead") + ' ' + toBnNum(i+1) + '</strong>' +
+      (state.education.length > 1 ? '<button type="button" class="remove-btn" data-del-edu="'+i+'">' + t("removeBtn") + '</button>' : '') + '</div>' +
+      '<label>' + t("eduExam") + '</label><input type="text" data-edu="'+i+'" data-f="exam" placeholder="' + t("eduExamPh") + '" value="'+esc(ed.exam)+'">' +
+      '<label>' + t("eduInstitute") + '</label><input type="text" data-edu="'+i+'" data-f="institute" placeholder="' + t("eduInstitutePh") + '" value="'+esc(ed.institute)+'">' +
+      '<div class="grid2"><div><label>' + t("eduBoard") + '</label><input type="text" data-edu="'+i+'" data-f="board" placeholder="' + t("eduBoardPh") + '" value="'+esc(ed.board)+'"></div>' +
+      '<div><label>' + t("eduYear") + '</label><input type="text" data-edu="'+i+'" data-f="year" placeholder="' + t("eduYearPh") + '" value="'+esc(ed.year)+'"></div></div>' +
+      '<label>' + t("eduResult") + '</label><input type="text" data-edu="'+i+'" data-f="result" placeholder="' + t("eduResultPh") + '" value="'+esc(ed.result)+'">';
     box.appendChild(div);
   });
   box.querySelectorAll("input").forEach(function(inp){
@@ -485,16 +529,16 @@ $("addEdu").addEventListener("click", function(){ state.education.push(blankEdu(
 function renderExpInputs(){
   var box = $("expList"); box.innerHTML = "";
   if(!state.experience.length){
-    box.innerHTML = '<p class="hint" style="margin-top:10px">এখনো কোনো অভিজ্ঞতা যোগ হয়নি। নিচের বোতামে চাপ দিয়ে যোগ করুন।</p>';
+    box.innerHTML = '<p class="hint" style="margin-top:10px">' + t("expEmpty") + '</p>';
   }
   state.experience.forEach(function(ex, i){
     var div = document.createElement("div"); div.className = "entry";
     div.innerHTML =
-      '<div class="entry-head"><strong>চাকরি ' + (i+1) + '</strong><button type="button" class="remove-btn" data-del-exp="'+i+'">✕ সরান</button></div>' +
-      '<label>পদের নাম</label><input type="text" data-exp="'+i+'" data-f="title" placeholder="যেমন: Sales Executive" value="'+esc(ex.title)+'">' +
-      '<label>কোম্পানি / প্রতিষ্ঠানের নাম</label><input type="text" data-exp="'+i+'" data-f="company" placeholder="যেমন: ABC Traders, Dhaka" value="'+esc(ex.company)+'">' +
-      '<label>সময়কাল</label><input type="text" data-exp="'+i+'" data-f="period" placeholder="যেমন: Jan 2022 – Present" value="'+esc(ex.period)+'">' +
-      '<label>কী কী কাজ করতেন (প্রতি লাইনে একটা করে)</label><textarea data-exp="'+i+'" data-f="duties" placeholder="Handled customer orders and billing&#10;Maintained daily sales records">'+esc(ex.duties)+'</textarea>';
+      '<div class="entry-head"><strong>' + t("expHead") + ' ' + toBnNum(i+1) + '</strong><button type="button" class="remove-btn" data-del-exp="'+i+'">' + t("removeBtn") + '</button></div>' +
+      '<label>' + t("expTitle") + '</label><input type="text" data-exp="'+i+'" data-f="title" placeholder="' + t("expTitlePh") + '" value="'+esc(ex.title)+'">' +
+      '<label>' + t("expCompany") + '</label><input type="text" data-exp="'+i+'" data-f="company" placeholder="' + t("expCompanyPh") + '" value="'+esc(ex.company)+'">' +
+      '<label>' + t("expPeriod") + '</label><input type="text" data-exp="'+i+'" data-f="period" placeholder="' + t("expPeriodPh") + '" value="'+esc(ex.period)+'">' +
+      '<label>' + t("expDuties") + '</label><textarea data-exp="'+i+'" data-f="duties" placeholder="' + t("expDutiesPh") + '">'+esc(ex.duties)+'</textarea>';
     box.appendChild(div);
   });
   box.querySelectorAll("input,textarea").forEach(function(inp){
@@ -515,33 +559,33 @@ function splitList(s){ return String(s||"").split(",").map(function(x){return x.
 function fmtDate(iso){
   if(!iso) return "";
   var p = iso.split("-"); if(p.length !== 3) return iso;
-  var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  return (+p[2]) + " " + (months[(+p[1])-1]||"") + " " + p[0];
+  var months = (lang === "en") ? MONTHS_EN : MONTHS_BN;
+  return toBnNum(+p[2]) + " " + (months[(+p[1])-1]||"") + " " + toBnNum(p[0]);
 }
 function renderCV(){
   var h = "";
   /* header */
   h += '<div class="cv-top"><div style="flex:1">';
-  h += '<div class="cv-name">' + (state.name ? esc(state.name) : '<span class="empty-note">Your Name</span>') + '</div>';
+  h += '<div class="cv-name">' + (state.name ? esc(state.name) : '<span class="empty-note">' + t("cvEmptyName") + '</span>') + '</div>';
   if(state.jobtitle) h += '<div class="cv-title-line">' + esc(state.jobtitle) + '</div>';
   h += '<div class="cv-contact">';
   var bits = [];
-  if(state.phone) bits.push("<b>Phone:</b> " + esc(state.phone));
-  if(state.email) bits.push("<b>Email:</b> " + esc(state.email));
+  if(state.phone) bits.push("<b>" + t("cvPhone") + ":</b> " + esc(state.phone));
+  if(state.email) bits.push("<b>" + t("cvEmail") + ":</b> " + esc(state.email));
   h += bits.join(" &nbsp;|&nbsp; ");
-  if(state.address) h += (bits.length ? "<br>" : "") + "<b>Address:</b> " + lines(state.address);
-  if(!bits.length && !state.address) h += '<span class="empty-note">Phone, email and address will appear here</span>';
+  if(state.address) h += (bits.length ? "<br>" : "") + "<b>" + t("cvAddress") + ":</b> " + lines(state.address);
+  if(!bits.length && !state.address) h += '<span class="empty-note">' + t("cvEmptyContact") + '</span>';
   h += '</div></div>';
   if(state.photo) h += '<img class="cv-photo" src="' + state.photo + '" alt="Photo">';
   h += '</div>';
 
   if(state.objective){
-    h += '<div class="cv-sec"><h3>Career Objective</h3><p>' + lines(state.objective) + '</p></div>';
+    h += '<div class="cv-sec"><h3>' + t("cvObjective") + '</h3><p>' + lines(state.objective) + '</p></div>';
   }
 
   var eduRows = state.education.filter(function(e){ return e.exam || e.institute || e.year || e.result; });
   if(eduRows.length){
-    h += '<div class="cv-sec"><h3>Educational Qualification</h3><table><tr><th>Examination</th><th>Institute</th><th>Board / Group</th><th>Year</th><th>Result</th></tr>';
+    h += '<div class="cv-sec"><h3>' + t("cvEducation") + '</h3><table><tr><th>' + t("cvExam") + '</th><th>' + t("cvInstitute") + '</th><th>' + t("cvBoard") + '</th><th>' + t("cvYear") + '</th><th>' + t("cvResult") + '</th></tr>';
     eduRows.forEach(function(e){
       h += '<tr><td>' + esc(e.exam) + '</td><td>' + esc(e.institute) + '</td><td>' + esc(e.board) + '</td><td>' + esc(e.year) + '</td><td>' + esc(e.result) + '</td></tr>';
     });
@@ -550,7 +594,7 @@ function renderCV(){
 
   var expRows = state.experience.filter(function(e){ return e.title || e.company || e.duties; });
   if(expRows.length){
-    h += '<div class="cv-sec"><h3>Work Experience</h3>';
+    h += '<div class="cv-sec"><h3>' + t("cvExperience") + '</h3>';
     expRows.forEach(function(e){
       h += '<div class="job"><div class="job-head"><div><span class="job-title">' + esc(e.title) + '</span>';
       if(e.company) h += ' — <span class="job-company">' + esc(e.company) + '</span>';
@@ -566,38 +610,38 @@ function renderCV(){
 
   var skills = splitList(state.skills);
   if(skills.length){
-    h += '<div class="cv-sec"><h3>Skills</h3><div class="chips">' + skills.map(function(s){ return '<span class="chip">' + esc(s) + '</span>'; }).join("") + '</div></div>';
+    h += '<div class="cv-sec"><h3>' + t("cvSkills") + '</h3><div class="chips">' + skills.map(function(s){ return '<span class="chip">' + esc(s) + '</span>'; }).join("") + '</div></div>';
   }
   var langs = splitList(state.languages);
   if(langs.length){
-    h += '<div class="cv-sec"><h3>Languages</h3><p>' + langs.map(esc).join(", ") + '</p></div>';
+    h += '<div class="cv-sec"><h3>' + t("cvLanguages") + '</h3><p>' + langs.map(esc).join(", ") + '</p></div>';
   }
 
   var personal = [];
-  if(state.father) personal.push(["Father's Name", state.father]);
-  if(state.mother) personal.push(["Mother's Name", state.mother]);
-  if(state.dob) personal.push(["Date of Birth", fmtDate(state.dob)]);
-  if(state.gender) personal.push(["Gender", state.gender]);
-  if(state.nationality) personal.push(["Nationality", state.nationality]);
-  if(state.religion) personal.push(["Religion", state.religion]);
-  if(state.permaddress) personal.push(["Permanent Address", state.permaddress]);
+  if(state.father) personal.push([t("cvFather"), state.father]);
+  if(state.mother) personal.push([t("cvMother"), state.mother]);
+  if(state.dob) personal.push([t("cvDob"), fmtDate(state.dob)]);
+  if(state.gender) personal.push([t("cvGender"), genderText()]);
+  if(state.nationality) personal.push([t("cvNationality"), state.nationality]);
+  if(state.religion) personal.push([t("cvReligion"), state.religion]);
+  if(state.permaddress) personal.push([t("cvPermAddress"), state.permaddress]);
   if(personal.length){
-    h += '<div class="cv-sec"><h3>Personal Details</h3><table class="personal">';
+    h += '<div class="cv-sec"><h3>' + t("cvPersonal") + '</h3><table class="personal">';
     personal.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td>' + lines(r[1]) + '</td></tr>'; });
     h += '</table></div>';
   }
 
   if(state.refname || state.refdetail || state.refphone){
-    h += '<div class="cv-sec"><h3>Reference</h3><p>';
+    h += '<div class="cv-sec"><h3>' + t("cvReference") + '</h3><p>';
     if(state.refname) h += '<b style="color:#0B1F3A">' + esc(state.refname) + '</b>';
     if(state.refdetail) h += '<br>' + esc(state.refdetail);
-    if(state.refphone) h += '<br>Phone: ' + esc(state.refphone);
+    if(state.refphone) h += '<br>' + t("cvPhone") + ': ' + esc(state.refphone);
     h += '</p></div>';
   }
 
-  h += '<p class="decl"><b style="color:#0B1F3A">Declaration:</b> I hereby declare that the information provided above is true and correct to the best of my knowledge and belief.</p>';
-  h += '<div class="sign"><div></div><div class="line">' + (state.name ? esc(state.name) : "Signature") + '</div></div>';
-  h += '<div class="cv-foot">Made with CV Maker · by AEUN</div>';
+  h += '<p class="decl"><b style="color:#0B1F3A">' + t("cvDeclLabel") + '</b> ' + t("cvDeclText") + '</p>';
+  h += '<div class="sign"><div></div><div class="line">' + (state.name ? esc(state.name) : t("cvSignature")) + '</div></div>';
+  h += '<div class="cv-foot">' + t("cvFoot") + '</div>';
 
   $("cvPreview").innerHTML = h;
 }
@@ -629,8 +673,8 @@ $("btnDownload").addEventListener("click", function(){
     a.href = url; a.download = "cv-maker-by-aeun.html";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
-    toast("ডাউনলোড শুরু হয়েছে ✓ ফাইলটা যেকোনো ব্রাউজারে খুললেই চলবে");
-  }catch(e){ toast("দুঃখিত, ডাউনলোড হয়নি — আবার চেষ্টা করুন"); }
+    toast(t("toastDownloadOk"));
+  }catch(e){ toast(t("toastDownloadFail")); }
 });
 
 /* ---------- clear all ---------- */
@@ -638,17 +682,17 @@ var clearArmed = false, clearTimer = null;
 $("btnClear").addEventListener("click", function(){
   var btn = this;
   if(!clearArmed){
-    clearArmed = true; btn.textContent = "⚠️ নিশ্চিত? আবার চাপলে সব তথ্য মুছে যাবে";
-    clearTimer = setTimeout(function(){ clearArmed = false; btn.textContent = "🗑️ সব মুছে নতুন করে শুরু"; }, 4000);
+    clearArmed = true; btn.textContent = t("clearConfirm");
+    clearTimer = setTimeout(function(){ clearArmed = false; btn.textContent = t("btnClear"); }, 4000);
     return;
   }
-  clearTimeout(clearTimer); clearArmed = false; btn.textContent = "🗑️ সব মুছে নতুন করে শুরু";
+  clearTimeout(clearTimer); clearArmed = false; btn.textContent = t("btnClear");
   state = { name:"", photo:"", phone:"", email:"", jobtitle:"", address:"", objective:"",
     education:[blankEdu()], experience:[], skills:"", languages:"",
     father:"", mother:"", dob:"", gender:"", nationality:"", religion:"", permaddress:"",
     refname:"", refphone:"", refdetail:"" };
   try{ localStorage.removeItem(KEY); }catch(e){}
-  fillForm(); renderCV(); toast("সব তথ্য মোছা হয়েছে — নতুন করে শুরু করুন");
+  fillForm(); renderCV(); toast(t("toastCleared"));
 });
 
 $("cvForm").addEventListener("submit", function(e){ e.preventDefault(); });
@@ -657,10 +701,10 @@ $("cvForm").addEventListener("submit", function(e){ e.preventDefault(); });
 load();
 bindSimple();
 fillForm();
-renderCV();
+applyLang(lang, true);
 })();
 </script>
-<footer class="aeun-foot">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।<br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
+<footer class="aeun-foot"><span data-i18n="footPrivacy">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।</span><br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 <script src="core.js"></script>
 </body>
