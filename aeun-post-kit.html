@@ -396,10 +396,14 @@ section.card{ border-radius:20px; padding:20px; }
   #toast{ bottom:calc(94px + env(safe-area-inset-bottom)); }
 }
 @media print{ #btnGenerate{ position:static; } }
+.lang-row{display:flex;justify-content:flex-end;margin-top:14px}
+.lang-toggle{display:inline-flex;background:rgba(127,179,255,.14);border:1px solid var(--card-border);border-radius:99px;padding:3px;gap:2px}
+.lang-btn{border:none;background:transparent;color:var(--muted);font-family:inherit;font-weight:700;font-size:.85rem;padding:6px 16px;border-radius:99px;cursor:pointer;min-height:34px}
+.lang-btn.active{background:#1D6FF2;color:#fff;box-shadow:0 3px 8px rgba(29,111,242,.35)}
 </style>
 </head>
 <body>
-<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
+<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html" data-i18n="navAllTools">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
 <div class="wrap">
 
   <!-- ======= Intro + Download ======= -->
@@ -407,76 +411,77 @@ section.card{ border-radius:20px; padding:20px; }
 <div class="app-ic" aria-hidden="true">✍️</div>
     <h1>Post Kit</h1>
     <p style="margin:2px 0 0;font-weight:700;letter-spacing:.18em;font-size:.8rem;color:#1D6FF2">BY AEUN</p>
-    <p>ফেসবুক বিক্রেতাদের জন্য — পণ্যের তথ্য দিলেই তৈরি বাংলা পোস্টের ক্যাপশন, হ্যাশট্যাগ আর কাস্টমারের প্রশ্নের তৈরি উত্তর।</p>
-    <button type="button" class="btn-download" id="btnDownload">📥 ডাউনলোড করুন</button>
-    <p class="note">এক ক্লিকে এই পেজটাই HTML ফাইল হিসেবে ফোনে সেভ হবে — পরে ইন্টারনেট ছাড়াও খুলে ব্যবহার করা যাবে। আপনার দোকানের তথ্য এই ফোনের ব্রাউজারেই সেভ থাকে।</p>
-  <div class="tb-pills"><span>✓ সম্পূর্ণ ফ্রি</span><span>✓ অফলাইনেও চলে</span><span>✓ ডেটা আপনার ফোনেই থাকে</span></div>
+    <p data-i18n="introSub">ফেসবুক বিক্রেতাদের জন্য — পণ্যের তথ্য দিলেই তৈরি বাংলা পোস্টের ক্যাপশন, হ্যাশট্যাগ আর কাস্টমারের প্রশ্নের তৈরি উত্তর।</p>
+    <button type="button" class="btn-download" id="btnDownload" data-i18n="btnDownload">📥 ডাউনলোড করুন</button>
+    <p class="note" data-i18n="introNote">এক ক্লিকে এই পেজটাই HTML ফাইল হিসেবে ফোনে সেভ হবে — পরে ইন্টারনেট ছাড়াও খুলে ব্যবহার করা যাবে। আপনার দোকানের তথ্য এই ফোনের ব্রাউজারেই সেভ থাকে।</p>
+  <div class="tb-pills"><span data-i18n="pill1">✓ সম্পূর্ণ ফ্রি</span><span data-i18n="pill2">✓ অফলাইনেও চলে</span><span data-i18n="pill3">✓ ডেটা আপনার ফোনেই থাকে</span></div>
+<div class="lang-row"><div class="lang-toggle" role="group" aria-label="Language"><button type="button" id="langBn" class="lang-btn active">বাংলা</button><button type="button" id="langEn" class="lang-btn">EN</button></div></div>
 </div>
 
   <!-- ======= 1. Product info ======= -->
   <section class="card" aria-labelledby="h-form">
-    <div class="sec-head"><span class="sec-num">১</span><h2 id="h-form">পণ্যের তথ্য দিন</h2></div>
-    <p class="sec-sub">একবার লিখলেই ক্যাপশন আর সব উত্তর নিজে নিজে তৈরি হয়ে যাবে।</p>
+    <div class="sec-head"><span class="sec-num">১</span><h2 id="h-form" data-i18n="hForm">পণ্যের তথ্য দিন</h2></div>
+    <p class="sec-sub" data-i18n="secSubForm">একবার লিখলেই ক্যাপশন আর সব উত্তর নিজে নিজে তৈরি হয়ে যাবে।</p>
 
-    <span class="f-label" id="catLabel">পণ্যের ধরন (ক্যাটাগরি)</span>
+    <span class="f-label" id="catLabel" data-i18n="catLabel">পণ্যের ধরন (ক্যাটাগরি)</span>
     <div class="chips" id="chips" role="group" aria-labelledby="catLabel">
-      <button type="button" class="chip selected" data-cat="saree">শাড়ি / পোশাক</button>
-      <button type="button" class="chip" data-cat="cosmetics">কসমেটিকস</button>
-      <button type="button" class="chip" data-cat="food">খাবার</button>
-      <button type="button" class="chip" data-cat="electronics">ইলেকট্রনিকস</button>
-      <button type="button" class="chip" data-cat="shoes">জুতা / ব্যাগ</button>
-      <button type="button" class="chip" data-cat="other">অন্যান্য</button>
+      <button type="button" class="chip selected" data-cat="saree" data-i18n="chipSaree">শাড়ি / পোশাক</button>
+      <button type="button" class="chip" data-cat="cosmetics" data-i18n="chipCosmetics">কসমেটিকস</button>
+      <button type="button" class="chip" data-cat="food" data-i18n="chipFood">খাবার</button>
+      <button type="button" class="chip" data-cat="electronics" data-i18n="chipElectronics">ইলেকট্রনিকস</button>
+      <button type="button" class="chip" data-cat="shoes" data-i18n="chipShoes">জুতা / ব্যাগ</button>
+      <button type="button" class="chip" data-cat="other" data-i18n="chipOther">অন্যান্য</button>
     </div>
     <input type="hidden" id="fCategory" value="saree" />
 
-    <label class="f-label" for="fProduct">পণ্যের নাম</label>
-    <input type="text" id="fProduct" placeholder="যেমন: হাতে বোনা জামদানি শাড়ি" autocomplete="off" />
+    <label class="f-label" for="fProduct" data-i18n="lblProduct">পণ্যের নাম</label>
+    <input type="text" id="fProduct" placeholder="যেমন: হাতে বোনা জামদানি শাড়ি" data-i18n-ph="phProduct" autocomplete="off" />
 
     <div class="row2">
       <div>
-        <label class="f-label" for="fPrice">দাম (টাকা)</label>
-        <input type="text" id="fPrice" inputmode="numeric" placeholder="যেমন: 1250" autocomplete="off" />
+        <label class="f-label" for="fPrice" data-i18n="lblPrice">দাম (টাকা)</label>
+        <input type="text" id="fPrice" inputmode="numeric" placeholder="যেমন: 1250" data-i18n-ph="phPrice" autocomplete="off" />
       </div>
       <div>
-        <label class="f-label" for="fOffer">অফার / ছাড় <span class="opt">(ঐচ্ছিক)</span></label>
-        <input type="text" id="fOffer" placeholder="যেমন: ২০% ছাড়, সাথে ফ্রি ডেলিভারি" autocomplete="off" />
+        <label class="f-label" for="fOffer"><span data-i18n="lblOffer">অফার / ছাড়</span> <span class="opt" data-i18n="optOptional">(ঐচ্ছিক)</span></label>
+        <input type="text" id="fOffer" placeholder="যেমন: ২০% ছাড়, সাথে ফ্রি ডেলিভারি" data-i18n-ph="phOffer" autocomplete="off" />
       </div>
     </div>
 
-    <label class="f-label" for="fDelivery">ডেলিভারি তথ্য</label>
-    <input type="text" id="fDelivery" placeholder="যেমন: ঢাকায় ৬০ টাকা, ঢাকার বাইরে ১২০ টাকা" autocomplete="off" />
+    <label class="f-label" for="fDelivery" data-i18n="lblDelivery">ডেলিভারি তথ্য</label>
+    <input type="text" id="fDelivery" placeholder="যেমন: ঢাকায় ৬০ টাকা, ঢাকার বাইরে ১২০ টাকা" data-i18n-ph="phDelivery" autocomplete="off" />
 
-    <label class="f-label" for="fDetails">পণ্যের বিবরণ <span class="opt">(ঐচ্ছিক — রং, সাইজ, উপাদান ইত্যাদি)</span></label>
-    <textarea id="fDetails" placeholder="যেমন: রং — লাল, নীল, সবুজ; কাপড়: সুতি; সাইজ: ফ্রি"></textarea>
+    <label class="f-label" for="fDetails"><span data-i18n="lblDetails">পণ্যের বিবরণ</span> <span class="opt" data-i18n="optDetails">(ঐচ্ছিক — রং, সাইজ, উপাদান ইত্যাদি)</span></label>
+    <textarea id="fDetails" placeholder="যেমন: রং — লাল, নীল, সবুজ; কাপড়: সুতি; সাইজ: ফ্রি" data-i18n-ph="phDetails"></textarea>
 
     <div class="row2">
       <div>
-        <label class="f-label" for="fShop">দোকানের নাম</label>
-        <input type="text" id="fShop" placeholder="যেমন: রুমানা ফ্যাশন হাউস" autocomplete="off" />
+        <label class="f-label" for="fShop" data-i18n="lblShop">দোকানের নাম</label>
+        <input type="text" id="fShop" placeholder="যেমন: রুমানা ফ্যাশন হাউস" data-i18n-ph="phShop" autocomplete="off" />
       </div>
       <div>
-        <label class="f-label" for="fPhone">মোবাইল নম্বর <span class="opt">(ঐচ্ছিক)</span></label>
-        <input type="tel" id="fPhone" placeholder="যেমন: 01XXXXXXXXX" autocomplete="off" />
+        <label class="f-label" for="fPhone"><span data-i18n="lblPhone">মোবাইল নম্বর</span> <span class="opt" data-i18n="optOptional">(ঐচ্ছিক)</span></label>
+        <input type="tel" id="fPhone" placeholder="যেমন: 01XXXXXXXXX" data-i18n-ph="phPhone" autocomplete="off" />
       </div>
     </div>
 
-    <button type="button" class="btn-primary" id="btnGenerate">✨ ক্যাপশন তৈরি করুন</button>
+    <button type="button" class="btn-primary" id="btnGenerate" data-i18n="btnGenerate">✨ ক্যাপশন তৈরি করুন</button>
     <div class="form-foot">
       <span class="save-hint" id="saveHint">তথ্য লিখলেই এই ফোনে অটো-সেভ হয়ে যাবে।</span>
-      <button type="button" class="btn-ghost" id="btnClear">সব তথ্য মুছুন</button>
+      <button type="button" class="btn-ghost" id="btnClear" data-i18n="btnClear">সব তথ্য মুছুন</button>
     </div>
   </section>
 
   <!-- ======= 2. Captions ======= -->
   <section class="card" aria-labelledby="h-captions">
-    <div class="sec-head"><span class="sec-num teal">২</span><h2 id="h-captions">তৈরি ক্যাপশন</h2></div>
-    <p class="sec-sub">তিনটি আলাদা ধাঁচে — পছন্দেরটা কপি করে ফেসবুক পোস্টে বসিয়ে দিন।</p>
+    <div class="sec-head"><span class="sec-num teal">২</span><h2 id="h-captions" data-i18n="hCaptions">তৈরি ক্যাপশন</h2></div>
+    <p class="sec-sub" data-i18n="secSubCaptions">তিনটি আলাদা ধাঁচে — পছন্দেরটা কপি করে ফেসবুক পোস্টে বসিয়ে দিন।</p>
 
     <div id="captionArea">
       <div class="empty-state">উপরে পণ্যের তথ্য দিয়ে<br />“ক্যাপশন তৈরি করুন” বোতামে চাপুন —<br />৩ ধরনের ক্যাপশন এখানে আসবে।</div>
     </div>
     <div class="regen-row" id="regenRow">
-      <button type="button" class="btn-ghost" id="btnRegen">🔄 অন্য ধাঁচে আবার সাজান</button>
+      <button type="button" class="btn-ghost" id="btnRegen" data-i18n="btnRegen">🔄 অন্য ধাঁচে আবার সাজান</button>
     </div>
 
     <div id="tagArea"></div>
@@ -484,12 +489,12 @@ section.card{ border-radius:20px; padding:20px; }
 
   <!-- ======= 3. Reply library ======= -->
   <section class="card" aria-labelledby="h-replies">
-    <div class="sec-head"><span class="sec-num amber">৩</span><h2 id="h-replies">তৈরি উত্তর — কাস্টমারের প্রশ্নে</h2></div>
-    <p class="sec-sub">প্রতিদিনের সাধারণ প্রশ্নের উত্তর আপনার দাম, ডেলিভারি আর দোকানের নাম দিয়ে সাজানো। কপি করে ইনবক্সে পাঠিয়ে দিন।</p>
+    <div class="sec-head"><span class="sec-num amber">৩</span><h2 id="h-replies" data-i18n="hReplies">তৈরি উত্তর — কাস্টমারের প্রশ্নে</h2></div>
+    <p class="sec-sub" data-i18n="secSubReplies">প্রতিদিনের সাধারণ প্রশ্নের উত্তর আপনার দাম, ডেলিভারি আর দোকানের নাম দিয়ে সাজানো। কপি করে ইনবক্সে পাঠিয়ে দিন।</p>
     <div id="replyArea"></div>
   </section>
 
-  <footer>তৈরি করেছে <strong>AEUN</strong> — AI Engineering &amp; Utility Network</footer>
+  <footer><span data-i18n="footerMade">তৈরি করেছে</span> <strong>AEUN</strong> — AI Engineering &amp; Utility Network</footer>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -512,9 +517,161 @@ section.card{ border-radius:20px; padding:20px; }
     saveHint: $("saveHint"), toast: $("toast")
   };
 
+
+  /* ================= i18n (BN | EN) — added in bilingual staging ================= */
+  var LANG_KEY = "aeun_postkit_lang_v1";
+  var lang = "bn";
+  try { if(localStorage.getItem(LANG_KEY) === "en") lang = "en"; } catch(e){}
+  var pkInit = false;
+
+  var T = {
+    bn: {
+      navAllTools: "← সব টুল", docTitle: "Post Kit by AEUN",
+      introSub: "ফেসবুক বিক্রেতাদের জন্য — পণ্যের তথ্য দিলেই তৈরি বাংলা পোস্টের ক্যাপশন, হ্যাশট্যাগ আর কাস্টমারের প্রশ্নের তৈরি উত্তর।",
+      btnDownload: "📥 ডাউনলোড করুন",
+      introNote: "এক ক্লিকে এই পেজটাই HTML ফাইল হিসেবে ফোনে সেভ হবে — পরে ইন্টারনেট ছাড়াও খুলে ব্যবহার করা যাবে। আপনার দোকানের তথ্য এই ফোনের ব্রাউজারেই সেভ থাকে।",
+      pill1: "✓ সম্পূর্ণ ফ্রি", pill2: "✓ অফলাইনেও চলে", pill3: "✓ ডেটা আপনার ফোনেই থাকে",
+      hForm: "পণ্যের তথ্য দিন", secSubForm: "একবার লিখলেই ক্যাপশন আর সব উত্তর নিজে নিজে তৈরি হয়ে যাবে।",
+      catLabel: "পণ্যের ধরন (ক্যাটাগরি)",
+      chipSaree: "শাড়ি / পোশাক", chipCosmetics: "কসমেটিকস", chipFood: "খাবার", chipElectronics: "ইলেকট্রনিকস", chipShoes: "জুতা / ব্যাগ", chipOther: "অন্যান্য",
+      lblProduct: "পণ্যের নাম", phProduct: "যেমন: হাতে বোনা জামদানি শাড়ি",
+      lblPrice: "দাম (টাকা)", phPrice: "যেমন: 1250",
+      lblOffer: "অফার / ছাড়", optOptional: "(ঐচ্ছিক)", phOffer: "যেমন: ২০% ছাড়, সাথে ফ্রি ডেলিভারি",
+      lblDelivery: "ডেলিভারি তথ্য", phDelivery: "যেমন: ঢাকায় ৬০ টাকা, ঢাকার বাইরে ১২০ টাকা",
+      lblDetails: "পণ্যের বিবরণ", optDetails: "(ঐচ্ছিক — রং, সাইজ, উপাদান ইত্যাদি)", phDetails: "যেমন: রং — লাল, নীল, সবুজ; কাপড়: সুতি; সাইজ: ফ্রি",
+      lblShop: "দোকানের নাম", phShop: "যেমন: রুমানা ফ্যাশন হাউস",
+      lblPhone: "মোবাইল নম্বর", phPhone: "যেমন: 01XXXXXXXXX",
+      btnGenerate: "✨ ক্যাপশন তৈরি করুন", btnClear: "সব তথ্য মুছুন",
+      saveHintDefault: "তথ্য লিখলেই এই ফোনে অটো-সেভ হয়ে যাবে।", saveHintSaved: "✓ এই ফোনে সেভ হয়েছে",
+      hCaptions: "তৈরি ক্যাপশন", secSubCaptions: "তিনটি আলাদা ধাঁচে — পছন্দেরটা কপি করে ফেসবুক পোস্টে বসিয়ে দিন।",
+      emptyStateHtml: "উপরে পণ্যের তথ্য দিয়ে<br />“ক্যাপশন তৈরি করুন” বোতামে চাপুন —<br />৩ ধরনের ক্যাপশন এখানে আসবে।",
+      btnRegen: "🔄 অন্য ধাঁচে আবার সাজান",
+      hReplies: "তৈরি উত্তর — কাস্টমারের প্রশ্নে",
+      secSubReplies: "প্রতিদিনের সাধারণ প্রশ্নের উত্তর আপনার দাম, ডেলিভারি আর দোকানের নাম দিয়ে সাজানো। কপি করে ইনবক্সে পাঠিয়ে দিন।",
+      footerMade: "তৈরি করেছে", pfLine1: "আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।",
+      copyBtn: "📋 কপি করুন", copiedBtn: "✓ কপি হয়েছে",
+      toastCopied: "কপি হয়েছে ✓ এখন পেস্ট করে ব্যবহার করুন",
+      toastCopyFail: "কপি হয়নি — লেখাটা চেপে ধরে কপি করুন",
+      toastDlStarted: "ডাউনলোড শুরু হয়েছে ✓",
+      toastMissing: "পণ্যের নাম, দাম আর দোকানের নাম দিলে ক্যাপশন আরও সুন্দর হবে",
+      toastReady: "ক্যাপশন তৈরি ✓ পছন্দেরটা কপি করুন",
+      toastRegen: "নতুন ধাঁচে সাজানো হয়েছে ✓", toastCleared: "সব তথ্য মোছা হয়েছে",
+      charSuffix: " অক্ষর",
+      badgeOffer: "সরাসরি অফার", badgeStory: "গল্পের ধাঁচ", badgeUrgent: "জরুরি / সীমিত স্টক",
+      badgeTags: "🏷️ হ্যাশট্যাগ", tagsHint: "ক্যাপশনের শেষে বসান",
+      productPh: "[পণ্যের নাম]", pricePh: "[দাম]", offerPre: "🎁 অফার: ",
+      offerBit: "এখন চলছে বিশেষ অফার — {offer}। ",
+      deliveryDefault: "সারা দেশে হোম ডেলিভারি দেওয়া হয়",
+      shopPh: "[দোকানের নাম]", phoneLinePre: " অথবা কল করুন: "
+    },
+    en: {
+      navAllTools: "← All Tools", docTitle: "Post Kit by AEUN — Caption & Reply Maker",
+      introSub: "For Facebook sellers — enter your product details and get ready-made post captions, hashtags and answers to common customer questions.",
+      btnDownload: "📥 Download",
+      introNote: "One tap saves this page as an HTML file on your phone — you can open and use it later without internet. Your shop details stay saved in this phone's browser.",
+      pill1: "✓ Completely free", pill2: "✓ Works offline", pill3: "✓ Your data stays on your phone",
+      hForm: "Enter product details", secSubForm: "Write once — captions and every reply are generated automatically.",
+      catLabel: "Product type (category)",
+      chipSaree: "Saree / Clothing", chipCosmetics: "Cosmetics", chipFood: "Food", chipElectronics: "Electronics", chipShoes: "Shoes / Bags", chipOther: "Other",
+      lblProduct: "Product name", phProduct: "e.g. Handwoven Jamdani saree",
+      lblPrice: "Price (taka)", phPrice: "e.g. 1250",
+      lblOffer: "Offer / discount", optOptional: "(optional)", phOffer: "e.g. 20% off, with free delivery",
+      lblDelivery: "Delivery info", phDelivery: "e.g. 60 taka inside Dhaka, 120 taka outside",
+      lblDetails: "Product details", optDetails: "(optional — colour, size, material etc.)", phDetails: "e.g. Colours — red, blue, green; fabric: cotton; size: free",
+      lblShop: "Shop name", phShop: "e.g. Rumana Fashion House",
+      lblPhone: "Mobile number", phPhone: "e.g. 01XXXXXXXXX",
+      btnGenerate: "✨ Make Captions", btnClear: "Clear all info",
+      saveHintDefault: "As you type, everything auto-saves on this phone.", saveHintSaved: "✓ Saved on this phone",
+      hCaptions: "Ready captions", secSubCaptions: "In three different styles — copy the one you like and paste it into your Facebook post.",
+      emptyStateHtml: "Fill in the product info above and<br />tap “Make Captions” —<br />3 caption styles will appear here.",
+      btnRegen: "🔄 Restyle in another tone",
+      hReplies: "Ready replies — for customer questions",
+      secSubReplies: "Answers to everyday questions, filled with your price, delivery info and shop name. Copy and send them in the inbox.",
+      footerMade: "Made by", pfLine1: "All your information stays on this phone — it is never sent anywhere.",
+      copyBtn: "📋 Copy", copiedBtn: "✓ Copied",
+      toastCopied: "Copied ✓ Now paste it anywhere",
+      toastCopyFail: "Copy failed — press and hold the text to copy it",
+      toastDlStarted: "Download started ✓",
+      toastMissing: "Add the product name, price and shop name for better captions",
+      toastReady: "Captions ready ✓ Copy the one you like",
+      toastRegen: "Restyled in a new tone ✓", toastCleared: "All information cleared",
+      charSuffix: " characters",
+      badgeOffer: "Direct offer", badgeStory: "Story style", badgeUrgent: "Urgent / limited stock",
+      badgeTags: "🏷️ Hashtags", tagsHint: "Add at the end of the caption",
+      productPh: "[Product name]", pricePh: "[price]", offerPre: "🎁 Offer: ",
+      offerBit: "A special offer is on — {offer}. ",
+      deliveryDefault: "Home delivery available across the country",
+      shopPh: "[Shop name]", phoneLinePre: " or call: "
+    }
+  };
+  function t(k){ return (T[lang] && T[lang][k]) || T.bn[k] || k; }
+  function tf(k, vars){ var s = t(k); for(var key in vars){ s = s.split("{" + key + "}").join(vars[key]); } return s; }
+
+  /* English category data — same structure and tag counts as CATS */
+  var CATS_EN = {
+    saree: {
+      benefit: "Good-quality clothing is not just about looks — it lifts your confidence too. That is why we never compromise on fabric or finish.",
+      tags: ["#Saree","#SareeLover","#BangladeshiSaree","#Fashion","#OnlineShopping","#NewCollection","#BangladeshFashion","#DhakaFashion","#EthnicWear","#ShopOnline"]
+    },
+    cosmetics: {
+      benefit: "The wrong skincare product can harm your skin — so we only sell genuine, trusted products that you can use with confidence.",
+      tags: ["#Cosmetics","#SkinCare","#BeautyTips","#OnlineShopping","#OriginalProducts","#SkinCareBD","#BeautyBD","#OriginalCosmetics","#MakeupBD","#OnlineShoppingBD"]
+    },
+    food: {
+      benefit: "Homestyle taste and clean, careful preparation come first for us. Every order is made with care and love.",
+      tags: ["#Food","#HomemadeFood","#BanglaFood","#FoodLover","#OnlineShopping","#Homemade","#OnlineFoodBD","#FoodieBD","#DhakaFood"]
+    },
+    electronics: {
+      benefit: "Nothing makes daily life easier than a good gadget — and we check every product ourselves before sending it out.",
+      tags: ["#Gadget","#Electronics","#Tech","#OnlineShopping","#NewGadget","#GadgetBD","#ElectronicsBD","#TechBD","#OnlineShoppingBD"]
+    },
+    shoes: {
+      benefit: "Style and comfort together — that is what really matters. So alongside the design, we make sure the quality lasts.",
+      tags: ["#Shoes","#Bags","#Fashion","#Style","#OnlineShopping","#ShoesBD","#BagCollection","#FashionBD","#OnlineShoppingBD","#NewCollection"]
+    },
+    other: {
+      benefit: "Good products at the right price — that simple promise is what we keep with every single order.",
+      tags: ["#OnlineShopping","#Bangladesh","#Dhaka","#NewCollection","#OnlineShoppingBD","#CashOnDelivery","#NewArrival","#ShopOnline"]
+    }
+  };
+  function cats(){ return lang === "en" ? CATS_EN : CATS; }
+  function priceText(raw){
+    if(lang === "en"){
+      var num = parseFloat(String(raw).replace(/[^0-9.]/g, ""));
+      if(isFinite(num)) return "৳" + num.toLocaleString("en-US");
+      return "৳" + String(raw).replace(/[০-৯]/g, function(d){ return "০১২৩৪৫৬৭৮৯".indexOf(d); });
+    }
+    return toBn(raw) + " টাকা";
+  }
+
+  function applyLang(l, skipStore){
+    lang = (l === "en") ? "en" : "bn";
+    if(!skipStore){ try { localStorage.setItem(LANG_KEY, lang); } catch(e){} }
+    document.documentElement.lang = lang;
+    document.title = t("docTitle");
+    document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
+    document.querySelectorAll(".sec-num").forEach(function(el, i){ el.textContent = toBn(i + 1); });
+    var bb = $("langBn"), ee = $("langEn");
+    if(bb) bb.classList.toggle("active", lang === "bn");
+    if(ee) ee.classList.toggle("active", lang === "en");
+    var es = els.captionArea.querySelector(".empty-state");
+    if(es) es.innerHTML = t("emptyStateHtml");
+    var sh = els.saveHint;
+    if(sh){
+      if(sh.textContent === T.bn.saveHintSaved || sh.textContent === T.en.saveHintSaved) sh.textContent = t("saveHintSaved");
+      else sh.textContent = t("saveHintDefault");
+    }
+    if(pkInit){
+      renderReplies();
+      if(els.regenRow.classList.contains("show")) renderCaptions();
+    }
+  }
+
   /* ---------- Bengali digits ---------- */
   var BN = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
   function toBn(s){
+    if(lang === "en") return String(s == null ? "" : s);
     return String(s == null ? "" : s).replace(/[0-9]/g, function(d){ return BN[+d]; });
   }
   function trim(s){ return (s || "").replace(/\s+/g, " ").trim(); }
@@ -561,21 +718,21 @@ section.card{ border-radius:20px; padding:20px; }
     var phone = trim(els.phone.value);
     return {
       cat: cat,
-      benefit: CATS[cat].benefit,
-      product: product || "[পণ্যের নাম]",
+      benefit: cats()[cat].benefit,
+      product: product || t("productPh"),
       hasProduct: !!product,
-      price: price ? toBn(price) + " টাকা" : "[দাম]",
+      price: price ? priceText(price) : t("pricePh"),
       hasPrice: !!price,
       offer: offer,
-      offerLine: offer ? "🎁 অফার: " + offer : "",
-      offerBit: offer ? ("এখন চলছে বিশেষ অফার — " + offer + "। ") : "",
-      delivery: delivery || "সারা দেশে হোম ডেলিভারি দেওয়া হয়",
+      offerLine: offer ? t("offerPre") + offer : "",
+      offerBit: offer ? tf("offerBit", {offer: offer}) : "",
+      delivery: delivery || t("deliveryDefault"),
       hasDelivery: !!delivery,
       details: details,
-      shop: shop || "[দোকানের নাম]",
+      shop: shop || t("shopPh"),
       hasShop: !!shop,
       phone: phone,
-      phoneLine: phone ? (" অথবা কল করুন: " + toBn(phone)) : ""
+      phoneLine: phone ? (t("phoneLinePre") + toBn(phone)) : ""
     };
   }
 
@@ -584,7 +741,7 @@ section.card{ border-radius:20px; padding:20px; }
   }
 
   /* ---------- Caption templates ---------- */
-  function captionOffer(c){
+  function captionOfferBn(c){
     if(variant % 2 === 0){
       return lines([
         "🔥 দারুণ অফার! 🔥",
@@ -620,7 +777,7 @@ section.card{ border-radius:20px; padding:20px; }
     ]);
   }
 
-  function captionStory(c){
+  function captionStoryBn(c){
     if(variant % 2 === 0){
       return lines([
         "প্রতিদিন ইনবক্সে একটা প্রশ্ন বারবার আসে — “ভালো মানের জিনিসটা কোথায় পাবো, ঠকবো না তো?”",
@@ -653,7 +810,7 @@ section.card{ border-radius:20px; padding:20px; }
     ]);
   }
 
-  function captionUrgent(c){
+  function captionUrgentBn(c){
     if(variant % 2 === 0){
       return lines([
         "⚠️ স্টক প্রায় শেষ! ⚠️",
@@ -688,7 +845,7 @@ section.card{ border-radius:20px; padding:20px; }
   }
 
   function hashtagText(c){
-    var tags = CATS[c.cat].tags.slice();
+    var tags = cats()[c.cat].tags.slice();
     COMMON_TAGS.forEach(function(t){ if(tags.indexOf(t) === -1) tags.push(t); });
     if(c.hasShop){
       var shopTag = "#" + c.shop.replace(/\s+/g, "");
@@ -698,7 +855,7 @@ section.card{ border-radius:20px; padding:20px; }
   }
 
   /* ---------- Reply templates ---------- */
-  function buildReplies(c){
+  function buildRepliesBn(c){
     var priceAns = c.hasPrice ? ("দাম মাত্র " + c.price) : "দামটা পোস্টে দেওয়া আছে, তবু জানিয়ে দিচ্ছি — ইনবক্সে জিজ্ঞেস করলেই সঠিক দামটা বলে দিচ্ছি";
     return [
       {
@@ -774,23 +931,211 @@ section.card{ border-radius:20px; padding:20px; }
     ];
   }
 
+
+  /* ---------- English caption templates (same structure as the Bengali ones) ---------- */
+  function captionOfferEn(c){
+    if(variant % 2 === 0){
+      return lines([
+        "🔥 Great Offer! 🔥",
+        "",
+        c.product,
+        "💰 Price only " + c.price,
+        c.offerLine,
+        c.details ? "📌 Details: " + c.details : "",
+        "",
+        "🚚 Delivery: " + c.delivery,
+        "✅ Cash on delivery available — pay when you receive the product",
+        "",
+        "Inbox us now to order" + c.phoneLine + ".",
+        "Order today before it runs out!",
+        "",
+        "— " + c.shop
+      ]);
+    }
+    return lines([
+      "✨ New Collection Is Here! ✨",
+      "",
+      c.product,
+      "💰 Price: " + c.price,
+      c.offerLine,
+      c.details ? "📌 " + c.details : "",
+      "",
+      "🚚 " + c.delivery,
+      "✅ Cash on delivery available — see the product first, then pay",
+      "",
+      "Comment “Order” or inbox us to order" + c.phoneLine + ".",
+      "",
+      "— " + c.shop + " | Your address for trust and quality"
+    ]);
+  }
+
+  function captionStoryEn(c){
+    if(variant % 2 === 0){
+      return lines([
+        "Every day one question keeps coming to our inbox — “Where can I find good quality without getting cheated?”",
+        "",
+        "That is exactly why " + c.shop + " brings you — " + c.product + ".",
+        c.benefit,
+        "",
+        "We have kept the price at only " + c.price + " — so everyone can buy with confidence. " + c.offerBit,
+        c.details ? "📌 Details: " + c.details : "",
+        "🚚 " + c.delivery + ". Cash on delivery is available too.",
+        "",
+        "If you like it, send your name, address and mobile number to our inbox — we will take care of the rest. ❤️",
+        "",
+        "Thank you for your love and trust — " + c.shop
+      ]);
+    }
+    return lines([
+      "A customer told us the other day — “I have been cheated buying from many places before; I hope this time it is good.”",
+      "",
+      "To keep that trust, every product of ours is chosen with care. In this collection — " + c.product + ".",
+      c.benefit,
+      "",
+      "💰 Price: " + c.price + (c.offer ? " | 🎁 " + c.offer : ""),
+      c.details ? "📌 " + c.details : "",
+      "🚚 " + c.delivery,
+      "",
+      "Inbox us to order" + c.phoneLine + " — pay when the product is in your hands.",
+      "",
+      "— " + c.shop + ", your trust is our strength."
+    ]);
+  }
+
+  function captionUrgentEn(c){
+    if(variant % 2 === 0){
+      return lines([
+        "⚠️ Stock Almost Gone! ⚠️",
+        "",
+        c.product + " — for everyone who has been asking, this is the last chance!",
+        "Only a few pieces are left, and earlier orders have already started shipping.",
+        "",
+        "💰 Price: " + c.price,
+        c.offerLine,
+        "🚚 " + c.delivery,
+        "",
+        "Once the stock runs out, it will not be available at this price again.",
+        "Inbox now and confirm your order" + c.phoneLine + "!",
+        "",
+        "— " + c.shop
+      ]);
+    }
+    return lines([
+      "⏰ Last-Minute Announcement! ⏰",
+      "",
+      "Stock of " + c.product + " is almost finished — only a handful left!",
+      "",
+      "💰 Only " + c.price + (c.offer ? " — plus " + c.offer : ""),
+      c.details ? "📌 " + c.details : "",
+      "🚚 " + c.delivery,
+      "",
+      "First come, first served — no point regretting later!",
+      "Inbox us now" + c.phoneLine + ".",
+      "",
+      "— " + c.shop
+    ]);
+  }
+
+  /* ---------- English reply templates (same 8 questions, same structure) ---------- */
+  function buildRepliesEn(c){
+    var priceAns = c.hasPrice ? ("The price is only " + c.price) : "The price is given in the post — still, just ask in the inbox and we will tell you the exact price";
+    return [
+      {
+        q: "What is the price?",
+        a: lines([
+          "Hello! 😊",
+          c.product + " — " + priceAns + "." + (c.offer ? " An offer is on now: " + c.offer + "." : ""),
+          "To order, send your name, address and mobile number to our inbox.",
+          "Thank you! — " + c.shop
+        ])
+      },
+      {
+        q: "How much is the delivery charge?",
+        a: lines([
+          "Hello! 🚚",
+          c.hasDelivery ? ("Delivery info: " + c.delivery + ".") : "The delivery charge depends on your area — send us your address and we will tell you the exact charge right away.",
+          "Inbox us to confirm your order, and we will explain the rest.",
+          "— " + c.shop
+        ])
+      },
+      {
+        q: "Is cash on delivery available?",
+        a: lines([
+          "Yes, of course! ✅",
+          "Pay the delivery person when you receive the product — there is no need to pay the full amount in advance.",
+          "Only the delivery charge is paid in advance to confirm the order, so your order stays confirmed.",
+          "— " + c.shop
+        ])
+      },
+      {
+        q: "How do I order?",
+        a: lines([
+          "Ordering is very easy! 🛒",
+          "1) Write your name in the inbox",
+          "2) Give your full address (house/holding, road, area, district)",
+          "3) Give your mobile number",
+          "We will call to confirm your order, In Sha Allah.",
+          "Thank you! — " + c.shop
+        ])
+      },
+      {
+        q: "Can I return it?",
+        a: lines([
+          "If the product has any defect, it will of course be exchanged / returned. ✅",
+          "One condition — please check the product in front of the delivery person; if there is a problem, tell us right then and we will act immediately.",
+          "Used products cannot be returned, though. Rest assured — " + c.shop + " is always by your side."
+        ])
+      },
+      {
+        q: "How long will delivery take?",
+        a: lines([
+          "After order confirmation, delivery usually takes 24–48 hours inside Dhaka and 2–4 days outside Dhaka. 🚚",
+          "If there is any delay for any reason, we will update you ourselves.",
+          "— " + c.shop
+        ])
+      },
+      {
+        q: "Do I need to pay in advance?",
+        a: lines([
+          "Only the delivery charge is needed in advance — " + (c.hasPrice ? c.price : "the product price") + " is paid when you receive the product. 😊",
+          "This is to prevent fake orders, so that your order reaches you for sure.",
+          "— " + c.shop
+        ])
+      },
+      {
+        q: "Are other colours / sizes available?",
+        a: lines([
+          "Yes, more colours / sizes are available! 🎨",
+          "Tell us which one you want and we will send photos. Inbox us before your favourite goes out of stock.",
+          "— " + c.shop
+        ])
+      }
+    ];
+  }
+
+  /* ---------- Language dispatchers ---------- */
+  function captionOffer(c){ return lang === "en" ? captionOfferEn(c) : captionOfferBn(c); }
+  function captionStory(c){ return lang === "en" ? captionStoryEn(c) : captionStoryBn(c); }
+  function captionUrgent(c){ return lang === "en" ? captionUrgentEn(c) : captionUrgentBn(c); }
+  function buildReplies(c){ return lang === "en" ? buildRepliesEn(c) : buildRepliesBn(c); }
+
   /* ---------- Rendering ---------- */
   function copyBtnHTML(){
-    return '<button type="button" class="btn-copy">📋 কপি করুন</button>';
+    return '<button type="button" class="btn-copy">' + t("copyBtn") + '</button>';
   }
 
   function renderCaptions(){
     var c = ctx();
     var items = [
-      { badge: "সরাসরি অফার", cls: "offer", text: captionOffer(c) },
-      { badge: "গল্পের ধাঁচ", cls: "story", text: captionStory(c) },
-      { badge: "জরুরি / সীমিত স্টক", cls: "urgent", text: captionUrgent(c) }
+      { badge: t("badgeOffer"), cls: "offer", text: captionOffer(c) },
+      { badge: t("badgeStory"), cls: "story", text: captionStory(c) },
+      { badge: t("badgeUrgent"), cls: "urgent", text: captionUrgent(c) }
     ];
     var html = "";
     items.forEach(function(it){
       html += '<div class="post-card">'
         + '<div class="post-top"><span class="badge ' + it.cls + '">' + it.badge + '</span>'
-        + '<span class="char-count">' + toBn(it.text.length) + ' অক্ষর</span></div>'
+        + '<span class="char-count">' + toBn(it.text.length) + t("charSuffix") + '</span></div>'
         + '<div class="post-text"></div>'
         + copyBtnHTML()
         + '</div>';
@@ -805,8 +1150,8 @@ section.card{ border-radius:20px; padding:20px; }
 
     var tags = hashtagText(c);
     els.tagArea.innerHTML = '<div class="post-card">'
-      + '<div class="post-top"><span class="badge tags">🏷️ হ্যাশট্যাগ</span>'
-      + '<span class="char-count">ক্যাপশনের শেষে বসান</span></div>'
+      + '<div class="post-top"><span class="badge tags">' + t("badgeTags") + '</span>'
+      + '<span class="char-count">' + t("tagsHint") + '</span></div>'
       + '<div class="post-text"></div>'
       + copyBtnHTML()
       + '</div>';
@@ -842,10 +1187,10 @@ section.card{ border-radius:20px; padding:20px; }
   }
   function copyText(text, btn){
     function done(){
-      showToast("কপি হয়েছে ✓ এখন পেস্ট করে ব্যবহার করুন");
+      showToast(t("toastCopied"));
       if(btn){
         var old = btn.textContent;
-        btn.textContent = "✓ কপি হয়েছে";
+        btn.textContent = t("copiedBtn");
         btn.classList.add("copied");
         setTimeout(function(){ btn.textContent = old; btn.classList.remove("copied"); }, 1600);
       }
@@ -860,7 +1205,7 @@ section.card{ border-radius:20px; padding:20px; }
       document.body.appendChild(ta);
       ta.select();
       try { document.execCommand("copy"); done(); }
-      catch(e){ showToast("কপি হয়নি — লেখাটা চেপে ধরে কপি করুন"); }
+      catch(e){ showToast(t("toastCopyFail")); }
       document.body.removeChild(ta);
     }
   }
@@ -887,7 +1232,7 @@ section.card{ border-radius:20px; padding:20px; }
       phone: els.phone.value
     };
     try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch(e){}
-    els.saveHint.textContent = "✓ এই ফোনে সেভ হয়েছে";
+    els.saveHint.textContent = t("saveHintSaved");
   }
   function load(){
     var data = null;
@@ -946,16 +1291,16 @@ section.card{ border-radius:20px; padding:20px; }
     variant = 0;
     renderCaptions();
     if(!c.hasProduct || !c.hasShop || !c.hasPrice){
-      showToast("পণ্যের নাম, দাম আর দোকানের নাম দিলে ক্যাপশন আরও সুন্দর হবে");
+      showToast(t("toastMissing"));
     } else {
-      showToast("ক্যাপশন তৈরি ✓ পছন্দেরটা কপি করুন");
+      showToast(t("toastReady"));
     }
     els.captionArea.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   $("btnRegen").addEventListener("click", function(){
     variant++;
     renderCaptions();
-    showToast("নতুন ধাঁচে সাজানো হয়েছে ✓");
+    showToast(t("toastRegen"));
   });
 
   /* ---------- Clear ---------- */
@@ -964,12 +1309,12 @@ section.card{ border-radius:20px; padding:20px; }
     [els.product, els.price, els.offer, els.delivery, els.details, els.shop, els.phone].forEach(function(i){ i.value = ""; });
     els.category.value = "saree";
     selectChip("saree");
-    els.captionArea.innerHTML = '<div class="empty-state">উপরে পণ্যের তথ্য দিয়ে<br />“ক্যাপশন তৈরি করুন” বোতামে চাপুন —<br />৩ ধরনের ক্যাপশন এখানে আসবে।</div>';
+    els.captionArea.innerHTML = '<div class="empty-state">' + t("emptyStateHtml") + '</div>';
     els.tagArea.innerHTML = "";
     els.regenRow.classList.remove("show");
-    els.saveHint.textContent = "তথ্য লিখলেই এই ফোনে অটো-সেভ হয়ে যাবে।";
+    els.saveHint.textContent = t("saveHintDefault");
     renderReplies();
-    showToast("সব তথ্য মোছা হয়েছে");
+    showToast(t("toastCleared"));
   });
 
   /* ---------- Download this page itself ---------- */
@@ -1000,18 +1345,22 @@ section.card{ border-radius:20px; padding:20px; }
     a.click();
     document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
-    showToast("ডাউনলোড শুরু হয়েছে ✓");
+    showToast(t("toastDlStarted"));
   });
 
   /* ---------- Init ---------- */
+  applyLang(lang, true);
+  $("langBn").addEventListener("click", function(){ applyLang("bn"); });
+  $("langEn").addEventListener("click", function(){ applyLang("en"); });
   load();
   renderReplies();
   if(trim(els.product.value) || trim(els.shop.value)){
     renderCaptions();
   }
+  pkInit = true;
 })();
 </script>
-<footer class="aeun-foot">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।<br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
+<footer class="aeun-foot"><span data-i18n="pfLine1">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।</span><br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 <script src="core.js"></script>
 </body>

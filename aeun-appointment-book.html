@@ -218,109 +218,116 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
 }
 @media print{ #apptForm .btn-primary{ position:static; } }
 </style>
+<style id="aeun-i18n">
+.lang-row{ display:flex; justify-content:flex-end; margin-top:14px; }
+.lang-toggle{ display:inline-flex; gap:2px; padding:3px; border-radius:99px; background:#fff; border:1px solid var(--line); }
+.lang-btn{ border:none; background:transparent; color:var(--muted); font-family:inherit; font-weight:700; font-size:.88rem; padding:6px 15px; border-radius:99px; min-height:34px; line-height:1.2; cursor:pointer; }
+.lang-btn.active{ background:var(--blue); color:#fff; box-shadow:0 4px 10px rgba(29,111,242,.30); }
+</style>
 </head>
 <body>
-<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
+<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html" data-i18n="navAllTools">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
 
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand-row">
 <div class="app-ic" aria-hidden="true">🕐</div>
       <div class="brand">
-        <h1>📅 অ্যাপয়েন্টমেন্ট খাতা <span class="en">Appointment Book by AEUN</span></h1>
-        <p>সেলুন, ক্লিনিক, কোচিং বা সার্ভিস দোকানের প্রতিদিনের বুকিং — এক জায়গায়, সহজে।</p>
+        <h1><span data-i18n="h1Text">📅 অ্যাপয়েন্টমেন্ট খাতা</span> <span class="en">Appointment Book by AEUN</span></h1>
+        <p data-i18n="tagline">সেলুন, ক্লিনিক, কোচিং বা সার্ভিস দোকানের প্রতিদিনের বুকিং — এক জায়গায়, সহজে।</p>
       </div>
-      <button class="btn-download" id="btnDownload" type="button">📥 ডাউনলোড করুন</button>
+      <button class="btn-download" id="btnDownload" type="button" data-i18n="btnDownload">📥 ডাউনলোড করুন</button>
     </div>
     <div class="today-line">
-      <span class="chip">আজ: <strong id="todayDateLabel">—</strong></span>
-      <span class="chip amber">আজকের অ্যাপয়েন্টমেন্ট: <strong id="statTotal">০</strong>টি</span>
-      <span class="chip teal">সম্পন্ন: <strong id="statDone">০</strong>টি</span>
-      <span class="chip">বাকি: <strong id="statPending">০</strong>টি</span>
+      <span class="chip"><span data-i18n="chipToday">আজ:</span> <strong id="todayDateLabel">—</strong></span>
+      <span class="chip amber"><span data-i18n="chipTotal">আজকের অ্যাপয়েন্টমেন্ট:</span> <strong id="statTotal">০</strong><span data-i18n="chipTotalSuf">টি</span></span>
+      <span class="chip teal"><span data-i18n="chipDone">সম্পন্ন:</span> <strong id="statDone">০</strong><span data-i18n="chipDoneSuf">টি</span></span>
+      <span class="chip"><span data-i18n="chipPending">বাকি:</span> <strong id="statPending">০</strong><span data-i18n="chipPendingSuf">টি</span></span>
     </div>
-  <div class="tb-pills"><span>✓ সম্পূর্ণ ফ্রি</span><span>✓ অফলাইনেও চলে</span><span>✓ ডেটা আপনার ফোনেই থাকে</span></div>
+  <div class="tb-pills"><span data-i18n="pillFree">✓ সম্পূর্ণ ফ্রি</span><span data-i18n="pillOffline">✓ অফলাইনেও চলে</span><span data-i18n="pillPrivate">✓ ডেটা আপনার ফোনেই থাকে</span></div>
+  <div class="lang-row"><div class="lang-toggle"><button type="button" id="langBn" class="lang-btn active" aria-pressed="true">বাংলা</button><button type="button" id="langEn" class="lang-btn" aria-pressed="false">EN</button></div></div>
 </div>
 </header>
 
 <main class="wrap">
 
   <!-- Settings -->
-  <section class="card stepped" aria-label="সেটিংস">
-    <h2><span class="step-chip" aria-hidden="true">১</span>⚙️ দোকান / প্রতিষ্ঠানের নাম</h2>
-    <p class="sub">এই নামটা WhatsApp মেসেজে যাবে। একবার সেভ করলেই হবে।</p>
+  <section class="card stepped" aria-label="সেটিংস" data-i18n-aria="ariaSettings">
+    <h2><span class="step-chip" aria-hidden="true">১</span><span data-i18n="hSettings">⚙️ দোকান / প্রতিষ্ঠানের নাম</span></h2>
+    <p class="sub" data-i18n="subSettings">এই নামটা WhatsApp মেসেজে যাবে। একবার সেভ করলেই হবে।</p>
     <div class="settings-row">
-      <input type="text" id="bizName" placeholder="যেমন: স্টাইল হেয়ার সেলুন" autocomplete="off">
-      <button class="btn btn-teal" id="btnSaveBiz" type="button">সেভ করুন</button>
+      <input type="text" id="bizName" placeholder="যেমন: স্টাইল হেয়ার সেলুন" data-i18n-ph="bizNamePh" autocomplete="off">
+      <button class="btn btn-teal" id="btnSaveBiz" type="button" data-i18n="btnSaveBiz">সেভ করুন</button>
     </div>
-    <div class="saved-note" id="bizSaved">✓ সেভ হয়েছে</div>
+    <div class="saved-note" id="bizSaved" data-i18n="bizSaved">✓ সেভ হয়েছে</div>
   </section>
 
   <!-- Add form -->
-  <section class="card stepped" aria-label="নতুন অ্যাপয়েন্টমেন্ট">
-    <h2><span class="step-chip" aria-hidden="true">২</span>➕ নতুন অ্যাপয়েন্টমেন্ট</h2>
-    <p class="sub">কাস্টমারের তথ্য লিখে সেভ করুন — তালিকায় সময় অনুযায়ী সাজিয়ে দেখাবে।</p>
+  <section class="card stepped" aria-label="নতুন অ্যাপয়েন্টমেন্ট" data-i18n-aria="ariaNewAppt">
+    <h2><span class="step-chip" aria-hidden="true">২</span><span data-i18n="hNewAppt">➕ নতুন অ্যাপয়েন্টমেন্ট</span></h2>
+    <p class="sub" data-i18n="subNewAppt">কাস্টমারের তথ্য লিখে সেভ করুন — তালিকায় সময় অনুযায়ী সাজিয়ে দেখাবে।</p>
     <form id="apptForm" novalidate>
       <div class="grid2">
         <div class="field">
-          <label for="fName">কাস্টমারের নাম *</label>
-          <input type="text" id="fName" placeholder="যেমন: মোঃ রফিকুল ইসলাম" autocomplete="off">
+          <label for="fName" data-i18n="lblName">কাস্টমারের নাম *</label>
+          <input type="text" id="fName" placeholder="যেমন: মোঃ রফিকুল ইসলাম" data-i18n-ph="namePh" autocomplete="off">
         </div>
         <div class="field">
-          <label for="fPhone">মোবাইল নম্বর *</label>
+          <label for="fPhone" data-i18n="lblPhone">মোবাইল নম্বর *</label>
           <input type="tel" id="fPhone" placeholder="01XXXXXXXXX" inputmode="tel" autocomplete="off">
         </div>
       </div>
       <div class="field">
-        <label for="fService">সার্ভিসের নাম *</label>
-        <input type="text" id="fService" list="serviceList" placeholder="যেমন: হেয়ার কাট, ডাক্তার দেখানো, ভর্তি পরামর্শ" autocomplete="off">
+        <label for="fService" data-i18n="lblService">সার্ভিসের নাম *</label>
+        <input type="text" id="fService" list="serviceList" placeholder="যেমন: হেয়ার কাট, ডাক্তার দেখানো, ভর্তি পরামর্শ" data-i18n-ph="servicePh" autocomplete="off">
         <datalist id="serviceList">
-          <option value="হেয়ার কাট"></option>
-          <option value="শেভ / দাড়ি ট্রিম"></option>
-          <option value="ফেসিয়াল"></option>
-          <option value="হেয়ার কালার"></option>
-          <option value="ডাক্তার দেখানো"></option>
-          <option value="ফলো-আপ চেকআপ"></option>
-          <option value="দাঁতের চিকিৎসা"></option>
-          <option value="ভর্তি পরামর্শ"></option>
-          <option value="ডেমো ক্লাস"></option>
-          <option value="মোবাইল সার্ভিসিং"></option>
-          <option value="ফটোশুট বুকিং"></option>
-          <option value="হোম সার্ভিস"></option>
+          <option value="হেয়ার কাট" data-i18n-opt="svc1"></option>
+          <option value="শেভ / দাড়ি ট্রিম" data-i18n-opt="svc2"></option>
+          <option value="ফেসিয়াল" data-i18n-opt="svc3"></option>
+          <option value="হেয়ার কালার" data-i18n-opt="svc4"></option>
+          <option value="ডাক্তার দেখানো" data-i18n-opt="svc5"></option>
+          <option value="ফলো-আপ চেকআপ" data-i18n-opt="svc6"></option>
+          <option value="দাঁতের চিকিৎসা" data-i18n-opt="svc7"></option>
+          <option value="ভর্তি পরামর্শ" data-i18n-opt="svc8"></option>
+          <option value="ডেমো ক্লাস" data-i18n-opt="svc9"></option>
+          <option value="মোবাইল সার্ভিসিং" data-i18n-opt="svc10"></option>
+          <option value="ফটোশুট বুকিং" data-i18n-opt="svc11"></option>
+          <option value="হোম সার্ভিস" data-i18n-opt="svc12"></option>
         </datalist>
       </div>
       <div class="grid2">
         <div class="field">
-          <label for="fDate">তারিখ *</label>
+          <label for="fDate" data-i18n="lblDate">তারিখ *</label>
           <input type="date" id="fDate">
         </div>
         <div class="field">
-          <label for="fTime">সময় *</label>
+          <label for="fTime" data-i18n="lblTime">সময় *</label>
           <input type="time" id="fTime">
         </div>
       </div>
       <div class="field">
-        <label for="fNote">নোট (ঐচ্ছিক)</label>
-        <textarea id="fNote" placeholder="বিশেষ কোনো কথা থাকলে লিখুন…"></textarea>
+        <label for="fNote" data-i18n="lblNote">নোট (ঐচ্ছিক)</label>
+        <textarea id="fNote" placeholder="বিশেষ কোনো কথা থাকলে লিখুন…" data-i18n-ph="notePh"></textarea>
       </div>
       <div class="err" id="formErr"></div>
-      <button class="btn btn-primary" type="submit">💾 অ্যাপয়েন্টমেন্ট সেভ করুন</button>
+      <button class="btn btn-primary" type="submit" data-i18n="btnSaveAppt">💾 অ্যাপয়েন্টমেন্ট সেভ করুন</button>
     </form>
   </section>
 
   <!-- List -->
-  <section class="card" aria-label="অ্যাপয়েন্টমেন্ট তালিকা">
+  <section class="card" aria-label="অ্যাপয়েন্টমেন্ট তালিকা" data-i18n-aria="ariaList">
     <div class="seg" role="tablist">
-      <button type="button" id="tabToday" class="active">📋 আজকের তালিকা</button>
-      <button type="button" id="tabDate">🗓️ তারিখ অনুযায়ী</button>
+      <button type="button" id="tabToday" class="active" data-i18n="tabToday">📋 আজকের তালিকা</button>
+      <button type="button" id="tabDate" data-i18n="tabDate">🗓️ তারিখ অনুযায়ী</button>
     </div>
     <div class="date-row" id="dateRow">
       <div class="field">
-        <label for="viewDate">তারিখ বেছে নিন</label>
+        <label for="viewDate" data-i18n="lblViewDate">তারিখ বেছে নিন</label>
         <input type="date" id="viewDate">
       </div>
       <div class="day-nav">
-        <button class="btn btn-ghost" type="button" id="prevDay" aria-label="আগের দিন">‹</button>
-        <button class="btn btn-ghost" type="button" id="nextDay" aria-label="পরের দিন">›</button>
+        <button class="btn btn-ghost" type="button" id="prevDay" aria-label="আগের দিন" data-i18n-aria="ariaPrevDay">‹</button>
+        <button class="btn btn-ghost" type="button" id="nextDay" aria-label="পরের দিন" data-i18n-aria="ariaNextDay">›</button>
       </div>
     </div>
     <div style="height:14px"></div>
@@ -331,7 +338,7 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
     <div id="listBox"></div>
   </section>
 
-  <p class="foot">তৈরি করেছে <strong>AEUN</strong> — AI Engineering &amp; Utility Network<br>সব তথ্য আপনার ফোনের ব্রাউজারেই সেভ থাকে।</p>
+  <p class="foot"><span data-i18n="footMadeBy">তৈরি করেছে</span> <strong>AEUN</strong> — AI Engineering &amp; Utility Network<br><span data-i18n="footSaved">সব তথ্য আপনার ফোনের ব্রাউজারেই সেভ থাকে।</span></p>
 </main>
 
 <div class="toast" id="toast"></div>
@@ -340,6 +347,13 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
 (function(){
   "use strict";
   var LS_KEY = "aeun_appointment_book_v1";
+  var LANG_KEY = "aeun_appointment_lang_v1";
+  var lang = "bn";
+  try{ if(localStorage.getItem(LANG_KEY) === "en") lang = "en"; }catch(e){}
+  var T = {"bn": {"docTitle": "Appointment Book by AEUN — অ্যাপয়েন্টমেন্ট খাতা", "navAllTools": "← সব টুল", "h1Text": "📅 অ্যাপয়েন্টমেন্ট খাতা", "tagline": "সেলুন, ক্লিনিক, কোচিং বা সার্ভিস দোকানের প্রতিদিনের বুকিং — এক জায়গায়, সহজে।", "btnDownload": "📥 ডাউনলোড করুন", "chipToday": "আজ:", "chipTotal": "আজকের অ্যাপয়েন্টমেন্ট:", "chipTotalSuf": "টি", "chipDone": "সম্পন্ন:", "chipDoneSuf": "টি", "chipPending": "বাকি:", "chipPendingSuf": "টি", "pillFree": "✓ সম্পূর্ণ ফ্রি", "pillOffline": "✓ অফলাইনেও চলে", "pillPrivate": "✓ ডেটা আপনার ফোনেই থাকে", "ariaSettings": "সেটিংস", "hSettings": "⚙️ দোকান / প্রতিষ্ঠানের নাম", "subSettings": "এই নামটা WhatsApp মেসেজে যাবে। একবার সেভ করলেই হবে।", "bizNamePh": "যেমন: স্টাইল হেয়ার সেলুন", "btnSaveBiz": "সেভ করুন", "bizSaved": "✓ সেভ হয়েছে", "ariaNewAppt": "নতুন অ্যাপয়েন্টমেন্ট", "hNewAppt": "➕ নতুন অ্যাপয়েন্টমেন্ট", "subNewAppt": "কাস্টমারের তথ্য লিখে সেভ করুন — তালিকায় সময় অনুযায়ী সাজিয়ে দেখাবে।", "lblName": "কাস্টমারের নাম *", "namePh": "যেমন: মোঃ রফিকুল ইসলাম", "lblPhone": "মোবাইল নম্বর *", "lblService": "সার্ভিসের নাম *", "servicePh": "যেমন: হেয়ার কাট, ডাক্তার দেখানো, ভর্তি পরামর্শ", "svc1": "হেয়ার কাট", "svc2": "শেভ / দাড়ি ট্রিম", "svc3": "ফেসিয়াল", "svc4": "হেয়ার কালার", "svc5": "ডাক্তার দেখানো", "svc6": "ফলো-আপ চেকআপ", "svc7": "দাঁতের চিকিৎসা", "svc8": "ভর্তি পরামর্শ", "svc9": "ডেমো ক্লাস", "svc10": "মোবাইল সার্ভিসিং", "svc11": "ফটোশুট বুকিং", "svc12": "হোম সার্ভিস", "lblDate": "তারিখ *", "lblTime": "সময় *", "lblNote": "নোট (ঐচ্ছিক)", "notePh": "বিশেষ কোনো কথা থাকলে লিখুন…", "btnSaveAppt": "💾 অ্যাপয়েন্টমেন্ট সেভ করুন", "ariaList": "অ্যাপয়েন্টমেন্ট তালিকা", "tabToday": "📋 আজকের তালিকা", "tabDate": "🗓️ তারিখ অনুযায়ী", "lblViewDate": "তারিখ বেছে নিন", "ariaPrevDay": "আগের দিন", "ariaNextDay": "পরের দিন", "listTitleToday": "আজকের তালিকা", "footMadeBy": "তৈরি করেছে", "footSaved": "সব তথ্য আপনার ফোনের ব্রাউজারেই সেভ থাকে।", "footPrivacy": "আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।", "statusDone": "✓ সম্পন্ন", "statusCancelled": "✕ বাতিল", "statusPending": "⏳ অপেক্ষমাণ", "bizFallback": "আমাদের প্রতিষ্ঠান", "waConfirm": "আসসালামু আলাইকুম {name},\n{biz} থেকে বলছি। আপনার অ্যাপয়েন্টমেন্ট নিশ্চিত করা হয়েছে ✅\n\nসার্ভিস: {service}\nতারিখ: {date}\nসময়: {time}\n\nঅনুগ্রহ করে সময়মতো আসবেন। ধন্যবাদ!", "waRemind": "আসসালামু আলাইকুম {name},\n{biz} থেকে মনে করিয়ে দিচ্ছি 🔔\n\nআপনার অ্যাপয়েন্টমেন্ট:\nসার্ভিস: {service}\nতারিখ: {date}\nসময়: {time}\n\nঅনুগ্রহ করে সময়মতো আসার চেষ্টা করবেন। কোনো সমস্যা থাকলে জানাবেন। ধন্যবাদ!", "countTotal": "মোট {n}টি", "emptyTitle": "কোনো অ্যাপয়েন্টমেন্ট নেই", "emptyToday": "আজকের জন্য এখনো কোনো বুকিং যোগ হয়নি। উপরের ফর্ম থেকে নতুন অ্যাপয়েন্টমেন্ট যোগ করুন।", "emptyDate": "এই তারিখে কোনো বুকিং নেই। অন্য তারিখ বেছে দেখুন, অথবা নতুন অ্যাপয়েন্টমেন্ট যোগ করুন।", "btnConfirmSend": "💬 কনফার্ম পাঠান", "btnRemind": "🔔 রিমাইন্ডার", "btnDone": "✓ সম্পন্ন", "btnCancel": "✕ বাতিল", "btnUndo": "↩ আবার চালু করুন", "btnDelete": "🗑️ মুছুন", "toastDeleted": "অ্যাপয়েন্টমেন্ট মোছা হয়েছে", "toastDone": "✓ সম্পন্ন হিসেবে চিহ্নিত হয়েছে", "toastCancelled": "অ্যাপয়েন্টমেন্ট বাতিল করা হয়েছে", "toastReopened": "আবার অপেক্ষমাণ করা হয়েছে", "toastBizSaved": "প্রতিষ্ঠানের নাম সেভ হয়েছে", "errRequired": "⚠️ নাম, মোবাইল নম্বর, সার্ভিস, তারিখ আর সময় — সবগুলো ঘর পূরণ করুন।", "errPhone": "⚠️ সঠিক মোবাইল নম্বর দিন (যেমন: 01XXXXXXXXX)।", "toastAdded": "✅ অ্যাপয়েন্টমেন্ট যোগ হয়েছে", "toastDownloadPre": "📥 ফাইল ডাউনলোড হচ্ছে — ", "utilBtn": "📋 আজকের তালিকা — WhatsApp-এ পাঠান", "utilTitle": "আজকের অ্যাপয়েন্টমেন্ট", "utilWa": "💬 WhatsApp-এ পাঠান", "utilCopy": "📋 কপি করুন", "utilCopied": "✓ কপি হয়েছে", "utilClose": "বন্ধ করুন", "utilEmpty": "আজ কোনো অ্যাপয়েন্টমেন্ট নেই।", "utilHeadPre": "📋 আজকের অ্যাপয়েন্টমেন্ট (", "utilHeadSuf": "টা)"}, "en": {"docTitle": "Appointment Book by AEUN — Appointment Register", "navAllTools": "← All Tools", "h1Text": "📅 Appointment Book", "tagline": "Daily bookings for salons, clinics, coaching centres and service shops — all in one place, made simple.", "btnDownload": "📥 Download", "chipToday": "Today:", "chipTotal": "Today's appointments:", "chipTotalSuf": "", "chipDone": "Done:", "chipDoneSuf": "", "chipPending": "Remaining:", "chipPendingSuf": "", "pillFree": "✓ Completely free", "pillOffline": "✓ Works offline", "pillPrivate": "✓ Your data stays on your phone", "ariaSettings": "Settings", "hSettings": "⚙️ Shop / Business Name", "subSettings": "This name goes into the WhatsApp messages. Save it once and you're set.", "bizNamePh": "e.g. Style Hair Salon", "btnSaveBiz": "Save", "bizSaved": "✓ Saved", "ariaNewAppt": "New appointment", "hNewAppt": "➕ New Appointment", "subNewAppt": "Enter the customer's details and save — the list shows them sorted by time.", "lblName": "Customer name *", "namePh": "e.g. Md Rafiqul Islam", "lblPhone": "Mobile number *", "lblService": "Service name *", "servicePh": "e.g. Haircut, doctor visit, admission advice", "svc1": "Haircut", "svc2": "Shave / Beard Trim", "svc3": "Facial", "svc4": "Hair Colour", "svc5": "Doctor Visit", "svc6": "Follow-up Checkup", "svc7": "Dental Treatment", "svc8": "Admission Counselling", "svc9": "Demo Class", "svc10": "Mobile Servicing", "svc11": "Photoshoot Booking", "svc12": "Home Service", "lblDate": "Date *", "lblTime": "Time *", "lblNote": "Note (optional)", "notePh": "Anything special to note…", "btnSaveAppt": "💾 Save Appointment", "ariaList": "Appointment list", "tabToday": "📋 Today's List", "tabDate": "🗓️ By Date", "lblViewDate": "Pick a date", "ariaPrevDay": "Previous day", "ariaNextDay": "Next day", "listTitleToday": "Today's List", "footMadeBy": "Created by", "footSaved": "All information is saved in your phone's browser.", "footPrivacy": "All your data stays on this phone — it is never sent anywhere.", "statusDone": "✓ Done", "statusCancelled": "✕ Cancelled", "statusPending": "⏳ Pending", "bizFallback": "our business", "waConfirm": "Assalamu Alaikum {name},\nThis is {biz}. Your appointment has been confirmed ✅\n\nService: {service}\nDate: {date}\nTime: {time}\n\nPlease arrive on time. Thank you!", "waRemind": "Assalamu Alaikum {name},\nA friendly reminder from {biz} 🔔\n\nYour appointment:\nService: {service}\nDate: {date}\nTime: {time}\n\nPlease try to arrive on time. Let us know if anything comes up. Thank you!", "countTotal": "Total: {n}", "emptyTitle": "No appointments", "emptyToday": "No bookings added for today yet. Add a new appointment using the form above.", "emptyDate": "No bookings on this date. Pick another date, or add a new appointment.", "btnConfirmSend": "💬 Send Confirmation", "btnRemind": "🔔 Reminder", "btnDone": "✓ Done", "btnCancel": "✕ Cancel", "btnUndo": "↩ Reopen", "btnDelete": "🗑️ Delete", "toastDeleted": "Appointment deleted", "toastDone": "✓ Marked as done", "toastCancelled": "Appointment cancelled", "toastReopened": "Moved back to pending", "toastBizSaved": "Business name saved", "errRequired": "⚠️ Please fill in every field — name, mobile number, service, date and time.", "errPhone": "⚠️ Please enter a valid mobile number (e.g. 01XXXXXXXXX).", "toastAdded": "✅ Appointment added", "toastDownloadPre": "📥 Downloading file — ", "utilBtn": "📋 Today's List — Send on WhatsApp", "utilTitle": "Today's Appointments", "utilWa": "💬 Send on WhatsApp", "utilCopy": "📋 Copy", "utilCopied": "✓ Copied", "utilClose": "Close", "utilEmpty": "No appointments today.", "utilHeadPre": "📋 Today's Appointments (", "utilHeadSuf": ")"}};
+  function t(key){ var d = T[lang] || T.bn; return (key in d) ? d[key] : (T.bn[key] || key); }
+  function tf(key, vals){ var s = t(key); for(var k in vals) s = s.split("{" + k + "}").join(String(vals[k])); return s; }
+
 
   function load(){
     try{
@@ -359,7 +373,7 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
 
   /* ---------- helpers ---------- */
   var BN = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
-  function toBn(s){ return String(s).replace(/[0-9]/g, function(c){ return BN[+c]; }); }
+  function toBn(s){ if(lang === "en") return String(s); return String(s).replace(/[0-9]/g, function(c){ return BN[+c]; }); }
   function pad(n){ return (n<10?"0":"")+n; }
   function todayStr(){
     var d = new Date();
@@ -369,8 +383,8 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
     if(!iso) return "";
     var p = iso.split("-"); if(p.length!==3) return iso;
     var d = new Date(+p[0], +p[1]-1, +p[2]);
-    var days = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
-    var months = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+    var days = (lang === "en") ? ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"] : ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+    var months = (lang === "en") ? ["January","February","March","April","May","June","July","August","September","October","November","December"] : ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
     return days[d.getDay()]+", "+toBn(+p[2])+" "+months[+p[1]-1]+" "+toBn(p[0]);
   }
   function fmtTimeBn(t){
@@ -378,6 +392,7 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
     var p = t.split(":"); var h = +p[0], m = +p[1]||0;
     var period = h<4 ? "রাত" : h<12 ? "সকাল" : h<16 ? "দুপুর" : h<19 ? "বিকাল" : "রাত";
     var h12 = h%12; if(h12===0) h12=12;
+    if(lang === "en") return toBn(h12)+":"+toBn(pad(m))+" "+(h<12 ? "AM" : "PM");
     return period+" "+toBn(h12)+":"+toBn(pad(m));
   }
   function esc(s){
@@ -422,21 +437,21 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
 
   /* ---------- list ---------- */
   function statusPill(st){
-    if(st==="done") return '<span class="status-pill done">✓ সম্পন্ন</span>';
-    if(st==="cancelled") return '<span class="status-pill cancelled">✕ বাতিল</span>';
-    return '<span class="status-pill pending">⏳ অপেক্ষমাণ</span>';
+    if(st==="done") return '<span class="status-pill done">' + t("statusDone") + '</span>';
+    if(st==="cancelled") return '<span class="status-pill cancelled">' + t("statusCancelled") + '</span>';
+    return '<span class="status-pill pending">' + t("statusPending") + '</span>';
   }
   function waLink(phone, msg){
     return "https://wa.me/"+normPhone(phone)+"?text="+encodeURIComponent(msg);
   }
   function bizName(){
-    return (state.businessName||"").trim() || "আমাদের প্রতিষ্ঠান";
+    return (state.businessName||"").trim() || t("bizFallback");
   }
   function confirmMsg(a){
-    return "আসসালামু আলাইকুম "+a.name+",\n"+bizName()+" থেকে বলছি। আপনার অ্যাপয়েন্টমেন্ট নিশ্চিত করা হয়েছে ✅\n\nসার্ভিস: "+a.service+"\nতারিখ: "+fmtDateBn(a.date)+"\nসময়: "+fmtTimeBn(a.time)+"\n\nঅনুগ্রহ করে সময়মতো আসবেন। ধন্যবাদ!";
+    return tf("waConfirm", { name: a.name, biz: bizName(), service: a.service, date: fmtDateBn(a.date), time: fmtTimeBn(a.time) });
   }
   function remindMsg(a){
-    return "আসসালামু আলাইকুম "+a.name+",\n"+bizName()+" থেকে মনে করিয়ে দিচ্ছি 🔔\n\nআপনার অ্যাপয়েন্টমেন্ট:\nসার্ভিস: "+a.service+"\nতারিখ: "+fmtDateBn(a.date)+"\nসময়: "+fmtTimeBn(a.time)+"\n\nঅনুগ্রহ করে সময়মতো আসার চেষ্টা করবেন। কোনো সমস্যা থাকলে জানাবেন। ধন্যবাদ!";
+    return tf("waRemind", { name: a.name, biz: bizName(), service: a.service, date: fmtDateBn(a.date), time: fmtTimeBn(a.time) });
   }
 
   function render(){
@@ -446,14 +461,13 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
     items.sort(function(x,y){ return x.time < y.time ? -1 : x.time > y.time ? 1 : 0; });
 
     document.getElementById("listTitle").textContent =
-      viewMode==="today" ? "আজকের তালিকা" : fmtDateBn(target);
+      viewMode==="today" ? t("listTitleToday") : fmtDateBn(target);
     document.getElementById("listCount").textContent =
-      items.length ? "মোট "+toBn(items.length)+"টি" : "";
+      items.length ? tf("countTotal", { n: toBn(items.length) }) : "";
 
     if(!items.length){
-      listBox.innerHTML = '<div class="empty"><div class="big">🗓️</div><p><strong>কোনো অ্যাপয়েন্টমেন্ট নেই</strong>'+
-        (viewMode==="today" ? "আজকের জন্য এখনো কোনো বুকিং যোগ হয়নি। উপরের ফর্ম থেকে নতুন অ্যাপয়েন্টমেন্ট যোগ করুন।"
-                            : "এই তারিখে কোনো বুকিং নেই। অন্য তারিখ বেছে দেখুন, অথবা নতুন অ্যাপয়েন্টমেন্ট যোগ করুন।")+
+      listBox.innerHTML = '<div class="empty"><div class="big">🗓️</div><p><strong>' + t("emptyTitle") + '</strong>' +
+        (viewMode==="today" ? t("emptyToday") : t("emptyDate")) +
         '</p></div>';
       return;
     }
@@ -472,13 +486,13 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
         + '</div>'
         + (a.note ? '<div class="appt-note">📝 '+esc(a.note)+'</div>' : '')
         + '<div class="appt-actions">'
-        +   '<a class="btn btn-sm btn-wa" target="_blank" rel="noopener" href="'+waLink(a.phone, confirmMsg(a))+'">💬 কনফার্ম পাঠান</a>'
-        +   '<a class="btn btn-sm btn-wa2" target="_blank" rel="noopener" href="'+waLink(a.phone, remindMsg(a))+'">🔔 রিমাইন্ডার</a>'
+        +   '<a class="btn btn-sm btn-wa" target="_blank" rel="noopener" href="'+waLink(a.phone, confirmMsg(a))+'">' + t("btnConfirmSend") + '</a>'
+        +   '<a class="btn btn-sm btn-wa2" target="_blank" rel="noopener" href="'+waLink(a.phone, remindMsg(a))+'">' + t("btnRemind") + '</a>'
         +   (a.status!=="done" && a.status!=="cancelled"
-              ? '<button type="button" class="btn btn-sm btn-done" data-act="done">✓ সম্পন্ন</button>'
-              + '<button type="button" class="btn btn-sm btn-cancel" data-act="cancel">✕ বাতিল</button>'
-              : '<button type="button" class="btn btn-sm btn-undo" data-act="pending">↩ আবার চালু করুন</button>')
-        +   '<button type="button" class="btn btn-sm btn-del" data-act="del">🗑️ মুছুন</button>'
+              ? '<button type="button" class="btn btn-sm btn-done" data-act="done">' + t("btnDone") + '</button>'
+              + '<button type="button" class="btn btn-sm btn-cancel" data-act="cancel">' + t("btnCancel") + '</button>'
+              : '<button type="button" class="btn btn-sm btn-undo" data-act="pending">' + t("btnUndo") + '</button>')
+        +   '<button type="button" class="btn btn-sm btn-del" data-act="del">' + t("btnDelete") + '</button>'
         + '</div></article>';
     });
     listBox.innerHTML = html;
@@ -494,13 +508,13 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
     state.appointments.forEach(function(a){ if(a.id===id) appt=a; });
     if(act==="del"){
       state.appointments = state.appointments.filter(function(a){ return a.id!==id; });
-      save(); render(); toast("অ্যাপয়েন্টমেন্ট মোছা হয়েছে");
+      save(); render(); toast(t("toastDeleted"));
       return;
     }
     if(!appt) return;
-    if(act==="done"){ appt.status="done"; toast("✓ সম্পন্ন হিসেবে চিহ্নিত হয়েছে"); }
-    if(act==="cancel"){ appt.status="cancelled"; toast("অ্যাপয়েন্টমেন্ট বাতিল করা হয়েছে"); }
-    if(act==="pending"){ appt.status="pending"; toast("আবার অপেক্ষমাণ করা হয়েছে"); }
+    if(act==="done"){ appt.status="done"; toast(t("toastDone")); }
+    if(act==="cancel"){ appt.status="cancelled"; toast(t("toastCancelled")); }
+    if(act==="pending"){ appt.status="pending"; toast(t("toastReopened")); }
     save(); render();
   });
 
@@ -536,7 +550,7 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
     var n = document.getElementById("bizSaved");
     n.classList.add("show");
     setTimeout(function(){ n.classList.remove("show"); }, 2000);
-    toast("প্রতিষ্ঠানের নাম সেভ হয়েছে");
+    toast(t("toastBizSaved"));
     render();
   });
 
@@ -551,11 +565,11 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
     var note = document.getElementById("fNote").value.trim();
     var err = document.getElementById("formErr");
     if(!name || !phone || !service || !date || !time){
-      err.textContent = "⚠️ নাম, মোবাইল নম্বর, সার্ভিস, তারিখ আর সময় — সবগুলো ঘর পূরণ করুন।";
+      err.textContent = t("errRequired");
       err.classList.add("show"); return;
     }
     if(normPhone(phone).length < 11){
-      err.textContent = "⚠️ সঠিক মোবাইল নম্বর দিন (যেমন: 01XXXXXXXXX)।";
+      err.textContent = t("errPhone");
       err.classList.add("show"); return;
     }
     err.classList.remove("show");
@@ -572,7 +586,7 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
     document.getElementById("fPhone").value = "";
     document.getElementById("fService").value = "";
     document.getElementById("fNote").value = "";
-    toast("✅ অ্যাপয়েন্টমেন্ট যোগ হয়েছে");
+    toast(t("toastAdded"));
     render();
   });
 
@@ -585,13 +599,43 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
     a.href = url; a.download = "appointment-book-by-aeun.html";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
-    toast("📥 ফাইল ডাউনলোড হচ্ছে — appointment-book-by-aeun.html");
+    toast(t("toastDownloadPre") + "appointment-book-by-aeun.html");
   });
 
-  render();
+
+  /* ---------- Language (বাংলা / English) ---------- */
+  function applyLang(l, skipStore){
+    lang = (l === "en") ? "en" : "bn";
+    if(!skipStore){ try{ localStorage.setItem(LANG_KEY, lang); }catch(e){} }
+    document.documentElement.lang = lang;
+    document.title = t("docTitle");
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for(var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
+    var phs = document.querySelectorAll("[data-i18n-ph]");
+    for(var j = 0; j < phs.length; j++) phs[j].placeholder = t(phs[j].getAttribute("data-i18n-ph"));
+    var ars = document.querySelectorAll("[data-i18n-aria]");
+    for(var k = 0; k < ars.length; k++) ars[k].setAttribute("aria-label", t(ars[k].getAttribute("data-i18n-aria")));
+    var opts = document.querySelectorAll("[data-i18n-opt]");
+    for(var m = 0; m < opts.length; m++){ var ov = t(opts[m].getAttribute("data-i18n-opt")); opts[m].value = ov; opts[m].textContent = ov; }
+    var chips = document.querySelectorAll(".step-chip");
+    for(var n = 0; n < chips.length; n++) chips[n].textContent = toBn(n + 1);
+    document.getElementById("langBn").classList.toggle("active", lang === "bn");
+    document.getElementById("langEn").classList.toggle("active", lang === "en");
+    document.getElementById("langBn").setAttribute("aria-pressed", lang === "bn" ? "true" : "false");
+    document.getElementById("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    var ub = document.getElementById("aeunTodayBtn"); if(ub) ub.textContent = t("utilBtn");
+    var uh = document.querySelector(".aeun-sheet h3"); if(uh) uh.textContent = t("utilTitle");
+    var uw = document.getElementById("aeunTodayWa"); if(uw) uw.textContent = t("utilWa");
+    var ux = document.getElementById("aeunTodayX"); if(ux) ux.textContent = t("utilClose");
+    render();
+  }
+  document.getElementById("langBn").addEventListener("click", function(){ if(lang !== "bn") applyLang("bn"); });
+  document.getElementById("langEn").addEventListener("click", function(){ if(lang !== "en") applyLang("en"); });
+
+  applyLang(lang, true);
 })();
 </script>
-<footer class="aeun-foot">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।<br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
+<footer class="aeun-foot"><span data-i18n="footPrivacy">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।</span><br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 <script src="core.js"></script>
 <script>
@@ -624,13 +668,16 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
 <script>
 (function(){
   var BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-  function toBn(s){ return String(s).replace(/[0-9]/g, function(c){ return BN[+c]; }); }
+  function ulang(){ try { return localStorage.getItem('aeun_appointment_lang_v1') === 'en' ? 'en' : 'bn'; } catch(e){ return 'bn'; } }
+  var UL = { bn: { btn: '📋 আজকের তালিকা — WhatsApp-এ পাঠান', title: 'আজকের অ্যাপয়েন্টমেন্ট', wa: '💬 WhatsApp-এ পাঠান', cp: '📋 কপি করুন', copied: '✓ কপি হয়েছে', x: 'বন্ধ করুন', empty: 'আজ কোনো অ্যাপয়েন্টমেন্ট নেই।', headPre: '📋 আজকের অ্যাপয়েন্টমেন্ট (', headSuf: 'টা)' }, en: { btn: "📋 Today's List — Send on WhatsApp", title: "Today's Appointments", wa: '💬 Send on WhatsApp', cp: '📋 Copy', copied: '✓ Copied', x: 'Close', empty: 'No appointments today.', headPre: "📋 Today's Appointments (", headSuf: ')' } };
+  function ut(k){ return UL[ulang()][k]; }
+  function toBn(s){ if(ulang() === 'en') return String(s); return String(s).replace(/[0-9]/g, function(c){ return BN[+c]; }); }
   var bar = document.querySelector('.aeun-bar'); if (!bar) return;
   var wrap = document.createElement('div'); wrap.className = 'aeun-util';
-  wrap.innerHTML = '<button type="button" id="aeunTodayBtn">📋 আজকের তালিকা — WhatsApp-এ পাঠান</button>';
+  wrap.innerHTML = '<button type="button" id="aeunTodayBtn">' + ut('btn') + '</button>';
   bar.after(wrap);
   var ov = document.createElement('div'); ov.className = 'aeun-ov';
-  ov.innerHTML = '<div class="aeun-sheet"><h3>আজকের অ্যাপয়েন্টমেন্ট</h3><pre id="aeunTodayText"></pre><div class="row"><a class="aeun-wa2" id="aeunTodayWa" target="_blank" rel="noopener">💬 WhatsApp-এ পাঠান</a><button class="aeun-cp" id="aeunTodayCp" type="button">📋 কপি করুন</button></div><button class="aeun-x" id="aeunTodayX" type="button">বন্ধ করুন</button></div>';
+  ov.innerHTML = '<div class="aeun-sheet"><h3>' + ut('title') + '</h3><pre id="aeunTodayText"></pre><div class="row"><a class="aeun-wa2" id="aeunTodayWa" target="_blank" rel="noopener">' + ut('wa') + '</a><button class="aeun-cp" id="aeunTodayCp" type="button">' + ut('cp') + '</button></div><button class="aeun-x" id="aeunTodayX" type="button">' + ut('x') + '</button></div>';
   document.body.appendChild(ov);
   function todayStr(){ var d = new Date(); function p(n){ return (n<10?'0':'')+n; } return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()); }
   document.getElementById('aeunTodayBtn').addEventListener('click', function(){
@@ -638,9 +685,9 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
     var list = (st.appointments || []).filter(function(a){ return a.date === todayStr() && a.status !== 'cancelled'; });
     list.sort(function(a,b){ return (a.time||'').localeCompare(b.time||''); });
     var txt;
-    if (!list.length) txt = 'আজ কোনো অ্যাপয়েন্টমেন্ট নেই।';
+    if (!list.length) txt = ut('empty');
     else {
-      txt = '📋 আজকের অ্যাপয়েন্টমেন্ট (' + toBn(list.length) + 'টা)\n' + (st.bizName ? '🏪 ' + st.bizName + '\n' : '') + '\n' + list.map(function(a, i){
+      txt = ut('headPre') + toBn(list.length) + ut('headSuf') + '\n' + (st.bizName ? '🏪 ' + st.bizName + '\n' : '') + '\n' + list.map(function(a, i){
         return toBn(i+1) + '. ' + toBn(a.time || '') + ' — ' + (a.name || '') + (a.service ? ' (' + a.service + ')' : '') + (a.phone ? ' · ' + toBn(a.phone) : '');
       }).join('\n');
     }
@@ -653,7 +700,7 @@ header.topbar .brand h1 .en{ color:var(--blue) !important; }
   document.getElementById('aeunTodayCp').addEventListener('click', function(){
     var t = document.getElementById('aeunTodayText').textContent;
     if (navigator.clipboard) navigator.clipboard.writeText(t);
-    this.textContent = '✓ কপি হয়েছে';
+    this.textContent = ut('copied');
   });
 })();
 </script>

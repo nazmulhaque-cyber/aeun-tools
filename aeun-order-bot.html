@@ -372,27 +372,34 @@ header.topbar{
 }
 @media print{ #new-order .btn-row{ position:static; } }
 </style>
+<style id="aeun-i18n">
+.lang-row{ display:flex; justify-content:flex-end; margin-top:14px; }
+.lang-toggle{ display:inline-flex; gap:2px; padding:3px; border-radius:99px; background:var(--input-bg); border:1px solid var(--border); }
+.lang-btn{ border:none; background:transparent; color:var(--muted); font-family:inherit; font-weight:700; font-size:.88rem; padding:6px 15px; border-radius:99px; min-height:34px; line-height:1.2; cursor:pointer; }
+.lang-btn.active{ background:var(--blue); color:#fff; box-shadow:0 4px 10px rgba(29,111,242,.30); }
+</style>
 </head>
   <body>
-<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
+<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html" data-i18n="navAllTools">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
     <header class="topbar">
       <div class="topbar-inner">
 <div class="app-ic" aria-hidden="true">🤖</div>
         <h1>Order <span class="accent">Bot</span></h1>
         <div class="brand-line">BY AEUN</div>
-        <p>ফেসবুক ও WhatsApp বিক্রেতাদের জন্য অর্ডার রাখার সহজ বাংলা অ্যাপ — অর্ডার নিন, স্ট্যাটাস গুছিয়ে রাখুন, আর এক ট্যাপে ক্রেতাকে WhatsApp মেসেজ পাঠান।</p>
-        <div class="honest"><b>সোজা কথা:</b> এই অ্যাপ নিজে নিজে WhatsApp-এ মেসেজ পাঠায় না বা অটো-রিপ্লাই দেয় না। এটি মেসেজ তৈরি করে WhatsApp-এ খুলে দেয় — আপনি দেখে এক ট্যাপে পাঠিয়ে দিলেই হবে।</div>
-      <div class="tb-pills"><span>✓ সম্পূর্ণ ফ্রি</span><span>✓ অফলাইনেও চলে</span><span>✓ ডেটা আপনার ফোনেই থাকে</span></div>
+        <p data-i18n="heroText">ফেসবুক ও WhatsApp বিক্রেতাদের জন্য অর্ডার রাখার সহজ বাংলা অ্যাপ — অর্ডার নিন, স্ট্যাটাস গুছিয়ে রাখুন, আর এক ট্যাপে ক্রেতাকে WhatsApp মেসেজ পাঠান।</p>
+        <div class="honest"><b data-i18n="honestPre">সোজা কথা:</b> <span data-i18n="honestText">এই অ্যাপ নিজে নিজে WhatsApp-এ মেসেজ পাঠায় না বা অটো-রিপ্লাই দেয় না। এটি মেসেজ তৈরি করে WhatsApp-এ খুলে দেয় — আপনি দেখে এক ট্যাপে পাঠিয়ে দিলেই হবে।</span></div>
+      <div class="tb-pills"><span data-i18n="pillFree">✓ সম্পূর্ণ ফ্রি</span><span data-i18n="pillOffline">✓ অফলাইনেও চলে</span><span data-i18n="pillPrivate">✓ ডেটা আপনার ফোনেই থাকে</span></div>
+<div class="lang-row"><div class="lang-toggle"><button type="button" id="langBn" class="lang-btn active" aria-pressed="true">বাংলা</button><button type="button" id="langEn" class="lang-btn" aria-pressed="false">EN</button></div></div>
 </div>
     </header>
-    <nav class="navchips" aria-label="বিভাগসমূহ">
+    <nav class="navchips" aria-label="বিভাগসমূহ" data-i18n-aria="navAria">
       <div class="navchips-inner">
-        <a href="#dashboard">ড্যাশবোর্ড</a>
-        <a href="#new-order">নতুন অর্ডার</a>
-        <a href="#orders">অর্ডারসমূহ</a>
-        <a href="#shop">দোকানের তথ্য</a>
-        <a href="#templates">মেসেজ টেমপ্লেট</a>
-        <a href="#data">ব্যাকআপ</a>
+        <a href="#dashboard" data-i18n="navDash">ড্যাশবোর্ড</a>
+        <a href="#new-order" data-i18n="navNew">নতুন অর্ডার</a>
+        <a href="#orders" data-i18n="navOrders">অর্ডারসমূহ</a>
+        <a href="#shop" data-i18n="navShop">দোকানের তথ্য</a>
+        <a href="#templates" data-i18n="navTpl">মেসেজ টেমপ্লেট</a>
+        <a href="#data" data-i18n="navData">ব্যাকআপ</a>
       </div>
     </nav>
 
@@ -400,223 +407,223 @@ header.topbar{
 
       <!-- Download -->
       <section class="card dl-card" aria-labelledby="dl-h">
-        <h2 id="dl-h">অ্যাপটি ডাউনলোড করুন</h2>
-        <p class="hint" style="margin-bottom:10px;">নিচের বোতামে চাপ দিলে পুরো অ্যাপটা একটা মাত্র HTML ফাইল হিসেবে ডাউনলোড হবে। ফাইলটা ফোনে/কম্পিউটারে রেখে সরাসরি খুললেই চলবে — ইন্টারনেট ছাড়াও অর্ডার রাখা যাবে।</p>
-        <button class="btn btn-amber" id="btnDownloadApp" type="button">অ্যাপটি ডাউনলোড করুন (HTML ফাইল)</button>
+        <h2 id="dl-h" data-i18n="dlH">অ্যাপটি ডাউনলোড করুন</h2>
+        <p class="hint" style="margin-bottom:10px;" data-i18n="dlHint">নিচের বোতামে চাপ দিলে পুরো অ্যাপটা একটা মাত্র HTML ফাইল হিসেবে ডাউনলোড হবে। ফাইলটা ফোনে/কম্পিউটারে রেখে সরাসরি খুললেই চলবে — ইন্টারনেট ছাড়াও অর্ডার রাখা যাবে।</p>
+        <button class="btn btn-amber" id="btnDownloadApp" type="button" data-i18n="btnDownloadApp">অ্যাপটি ডাউনলোড করুন (HTML ফাইল)</button>
         <ol class="dl-steps">
-          <li>ফোনে হোম স্ক্রিনে রাখতে চাইলে ফাইলটা GitHub Pages বা Netlify-তে আপলোড করে PWABuilder দিয়ে Android অ্যাপও বানানো যাবে।</li>
-          <li>সব অর্ডার আর তথ্য প্রত্যেক ব্যবহারকারীর নিজের ব্রাউজারেই সেভ থাকে — একজনের তথ্য আরেকজন দেখতে পায় না।</li>
+          <li data-i18n="dlStep1">ফোনে হোম স্ক্রিনে রাখতে চাইলে ফাইলটা GitHub Pages বা Netlify-তে আপলোড করে PWABuilder দিয়ে Android অ্যাপও বানানো যাবে।</li>
+          <li data-i18n="dlStep2">সব অর্ডার আর তথ্য প্রত্যেক ব্যবহারকারীর নিজের ব্রাউজারেই সেভ থাকে — একজনের তথ্য আরেকজন দেখতে পায় না।</li>
         </ol>
       </section>
 
       <!-- Dashboard -->
       <section class="card" id="dashboard" aria-labelledby="dash-h">
-        <h2 id="dash-h">আজকের হিসাব</h2>
+        <h2 id="dash-h" data-i18n="dashH">আজকের হিসাব</h2>
         <p class="hint" id="dashDate">—</p>
         <div class="stats">
           <div class="stat blue">
             <div class="num" id="statToday">০</div>
-            <div class="lbl">আজকের অর্ডার</div>
+            <div class="lbl" data-i18n="statTodayLbl">আজকের অর্ডার</div>
           </div>
           <div class="stat">
             <div class="num" id="statSales">৳০</div>
-            <div class="lbl">মোট বিক্রি (বাতিল বাদে)</div>
+            <div class="lbl" data-i18n="statSalesLbl">মোট বিক্রি (বাতিল বাদে)</div>
           </div>
           <div class="stat amber">
             <div class="num" id="statPending">০</div>
-            <div class="lbl">অপেক্ষমাণ (নতুন + কনফার্ম)</div>
+            <div class="lbl" data-i18n="statPendingLbl">অপেক্ষমাণ (নতুন + কনফার্ম)</div>
           </div>
           <div class="stat green">
             <div class="num" id="statDone">০</div>
-            <div class="lbl">সম্পন্ন ডেলিভারি</div>
+            <div class="lbl" data-i18n="statDoneLbl">সম্পন্ন ডেলিভারি</div>
           </div>
         </div>
       </section>
 
       <!-- Shop profile -->
       <section class="card stepped" id="shop" aria-labelledby="shop-h">
-        <h2 id="shop-h"><span class="step-chip" aria-hidden="true">১</span>দোকানের তথ্য</h2>
-        <p class="hint">একবার লিখে সেভ করুন — WhatsApp মেসেজে আর হিসাবে এই তথ্য নিজে নিজে বসে যাবে।</p>
+        <h2 id="shop-h"><span class="step-chip" aria-hidden="true">১</span><span data-i18n="shopH">দোকানের তথ্য</span></h2>
+        <p class="hint" data-i18n="shopHint">একবার লিখে সেভ করুন — WhatsApp মেসেজে আর হিসাবে এই তথ্য নিজে নিজে বসে যাবে।</p>
         <div class="grid2">
           <div class="field">
-            <label for="shopName">দোকানের নাম *</label>
-            <input type="text" id="shopName" placeholder="যেমন: রহিম ফ্যাশন হাউস" autocomplete="organization" />
+            <label for="shopName" data-i18n="lblShopName">দোকানের নাম *</label>
+            <input type="text" id="shopName" placeholder="যেমন: রহিম ফ্যাশন হাউস" data-i18n-ph="shopNamePh" autocomplete="organization" />
           </div>
           <div class="field">
-            <label for="shopWhatsApp">আপনার WhatsApp নম্বর</label>
-            <input type="tel" id="shopWhatsApp" placeholder="যেমন: 01XXXXXXXXX" autocomplete="tel" />
+            <label for="shopWhatsApp" data-i18n="lblShopWa">আপনার WhatsApp নম্বর</label>
+            <input type="tel" id="shopWhatsApp" placeholder="যেমন: 01XXXXXXXXX" data-i18n-ph="exPhonePh" autocomplete="tel" />
           </div>
         </div>
         <div class="grid3">
           <div class="field">
-            <label for="shopBkash">বিকাশ নম্বর (অগ্রিম নেওয়ার জন্য)</label>
-            <input type="tel" id="shopBkash" placeholder="যেমন: 01XXXXXXXXX" />
+            <label for="shopBkash" data-i18n="lblBkash">বিকাশ নম্বর (অগ্রিম নেওয়ার জন্য)</label>
+            <input type="tel" id="shopBkash" placeholder="যেমন: 01XXXXXXXXX" data-i18n-ph="exPhonePh" />
           </div>
           <div class="field">
-            <label for="chargeInside">ডেলিভারি চার্জ — ঢাকার ভিতরে (৳)</label>
-            <input type="number" id="chargeInside" inputmode="numeric" min="0" placeholder="যেমন: ৬০" />
+            <label for="chargeInside" data-i18n="lblChargeIn">ডেলিভারি চার্জ — ঢাকার ভিতরে (৳)</label>
+            <input type="number" id="chargeInside" inputmode="numeric" min="0" placeholder="যেমন: ৬০" data-i18n-ph="chargeInPh" />
           </div>
           <div class="field">
-            <label for="chargeOutside">ডেলিভারি চার্জ — ঢাকার বাইরে (৳)</label>
-            <input type="number" id="chargeOutside" inputmode="numeric" min="0" placeholder="যেমন: ১২০" />
+            <label for="chargeOutside" data-i18n="lblChargeOut">ডেলিভারি চার্জ — ঢাকার বাইরে (৳)</label>
+            <input type="number" id="chargeOutside" inputmode="numeric" min="0" placeholder="যেমন: ১২০" data-i18n-ph="chargeOutPh" />
           </div>
         </div>
-        <button class="btn btn-blue" id="btnSaveShop" type="button">দোকানের তথ্য সেভ করুন</button>
+        <button class="btn btn-blue" id="btnSaveShop" type="button" data-i18n="btnSaveShop">দোকানের তথ্য সেভ করুন</button>
         <div class="status-line" id="shopStatus" role="status"></div>
       </section>
 
       <!-- New order -->
       <section class="card stepped" id="new-order" aria-labelledby="order-h">
-        <h2 id="order-h"><span class="step-chip" aria-hidden="true">২</span>নতুন অর্ডার</h2>
-        <p class="hint">ক্রেতার তথ্য আর পণ্য লিখুন — মোট হিসাব নিচে নিজে নিজে তৈরি হয়ে যাবে।</p>
-        <div class="warn" id="shopWarn">দোকানের তথ্য এখনো সেভ করা হয়নি — WhatsApp মেসেজে দোকানের নাম আর বিকাশ নম্বর আসবে না। আগে উপরে “দোকানের তথ্য” সেভ করুন।</div>
-        <div class="editing-banner" id="editBanner">আপনি একটি আগের অর্ডার বদলাচ্ছেন (অর্ডার নং: <b id="editNo">—</b>)। বদল শেষে “অর্ডার আপডেট করুন” চাপুন, অথবা <button type="button" id="btnCancelEdit" style="background:none;border:none;color:var(--blue);font-weight:700;text-decoration:underline;min-height:36px;padding:4px 6px;">বাতিল করে নতুন অর্ডার শুরু করুন</button></div>
+        <h2 id="order-h"><span class="step-chip" aria-hidden="true">২</span><span data-i18n="orderH">নতুন অর্ডার</span></h2>
+        <p class="hint" data-i18n="orderHint">ক্রেতার তথ্য আর পণ্য লিখুন — মোট হিসাব নিচে নিজে নিজে তৈরি হয়ে যাবে।</p>
+        <div class="warn" id="shopWarn" data-i18n="shopWarn">দোকানের তথ্য এখনো সেভ করা হয়নি — WhatsApp মেসেজে দোকানের নাম আর বিকাশ নম্বর আসবে না। আগে উপরে “দোকানের তথ্য” সেভ করুন।</div>
+        <div class="editing-banner" id="editBanner"><span data-i18n="editPre">আপনি একটি আগের অর্ডার বদলাচ্ছেন (অর্ডার নং: </span><b id="editNo">—</b><span data-i18n="editPost">)। বদল শেষে “অর্ডার আপডেট করুন” চাপুন, অথবা </span><button type="button" id="btnCancelEdit" style="background:none;border:none;color:var(--blue);font-weight:700;text-decoration:underline;min-height:36px;padding:4px 6px;" data-i18n="btnCancelEdit">বাতিল করে নতুন অর্ডার শুরু করুন</button></div>
 
         <div class="grid2">
           <div class="field">
-            <label for="custName">ক্রেতার নাম *</label>
-            <input type="text" id="custName" placeholder="যেমন: করিম উদ্দিন" autocomplete="name" />
+            <label for="custName" data-i18n="lblCustName">ক্রেতার নাম *</label>
+            <input type="text" id="custName" placeholder="যেমন: করিম উদ্দিন" data-i18n-ph="custNamePh" autocomplete="name" />
           </div>
           <div class="field">
-            <label for="custPhone">ক্রেতার ফোন / WhatsApp নম্বর *</label>
-            <input type="tel" id="custPhone" placeholder="যেমন: 01XXXXXXXXX" autocomplete="tel" />
+            <label for="custPhone" data-i18n="lblCustPhone">ক্রেতার ফোন / WhatsApp নম্বর *</label>
+            <input type="tel" id="custPhone" placeholder="যেমন: 01XXXXXXXXX" data-i18n-ph="exPhonePh" autocomplete="tel" />
           </div>
         </div>
         <div class="field">
-          <label for="custAddress">ক্রেতার ঠিকানা</label>
-          <textarea id="custAddress" placeholder="যেমন: বাড়ি ১২, রোড ৩, ধানমন্ডি, ঢাকা"></textarea>
+          <label for="custAddress" data-i18n="lblCustAddress">ক্রেতার ঠিকানা</label>
+          <textarea id="custAddress" placeholder="যেমন: বাড়ি ১২, রোড ৩, ধানমন্ডি, ঢাকা" data-i18n-ph="custAddressPh"></textarea>
         </div>
 
-        <label style="margin-top:4px;">পণ্যের তালিকা</label>
+        <label style="margin-top:4px;" data-i18n="lblItems">পণ্যের তালিকা</label>
         <div id="itemsBox"></div>
-        <button class="btn btn-ghost btn-sm" id="btnAddItem" type="button">+ আরেকটা পণ্য যোগ করুন</button>
+        <button class="btn btn-ghost btn-sm" id="btnAddItem" type="button" data-i18n="btnAddItem">+ আরেকটা পণ্য যোগ করুন</button>
 
-        <label style="margin-top:16px;">ডেলিভারি চার্জ</label>
-        <div class="radio-row" role="radiogroup" aria-label="ডেলিভারি চার্জের ধরন">
-          <label class="radio-chip"><input type="radio" name="delType" value="inside" checked /> ঢাকার ভিতরে (<span id="lblInside">৳০</span>)</label>
-          <label class="radio-chip"><input type="radio" name="delType" value="outside" /> ঢাকার বাইরে (<span id="lblOutside">৳০</span>)</label>
-          <label class="radio-chip"><input type="radio" name="delType" value="custom" /> নিজে লিখব</label>
-          <label class="radio-chip"><input type="radio" name="delType" value="free" /> ফ্রি ডেলিভারি</label>
+        <label style="margin-top:16px;" data-i18n="lblDelCharge">ডেলিভারি চার্জ</label>
+        <div class="radio-row" role="radiogroup" aria-label="ডেলিভারি চার্জের ধরন" data-i18n-aria="delGroupAria">
+          <label class="radio-chip"><input type="radio" name="delType" value="inside" checked /> <span data-i18n="delInPre">ঢাকার ভিতরে (</span><span id="lblInside">৳০</span>)</label>
+          <label class="radio-chip"><input type="radio" name="delType" value="outside" /> <span data-i18n="delOutPre">ঢাকার বাইরে (</span><span id="lblOutside">৳০</span>)</label>
+          <label class="radio-chip"><input type="radio" name="delType" value="custom" /> <span data-i18n="delCustom">নিজে লিখব</span></label>
+          <label class="radio-chip"><input type="radio" name="delType" value="free" /> <span data-i18n="delFree">ফ্রি ডেলিভারি</span></label>
         </div>
         <div class="grid2">
           <div class="field">
-            <label for="deliveryCharge">ডেলিভারি চার্জ (৳)</label>
-            <input type="number" id="deliveryCharge" inputmode="numeric" min="0" placeholder="০" />
+            <label for="deliveryCharge" data-i18n="lblDeliveryCharge">ডেলিভারি চার্জ (৳)</label>
+            <input type="number" id="deliveryCharge" inputmode="numeric" min="0" placeholder="০" data-i18n-ph="zeroPh" />
           </div>
           <div class="field">
-            <label for="advancePaid">অগ্রিম পেয়েছেন (৳)</label>
-            <input type="number" id="advancePaid" inputmode="numeric" min="0" placeholder="০" />
+            <label for="advancePaid" data-i18n="lblAdvance">অগ্রিম পেয়েছেন (৳)</label>
+            <input type="number" id="advancePaid" inputmode="numeric" min="0" placeholder="০" data-i18n-ph="zeroPh" />
           </div>
         </div>
         <div class="field">
-          <label for="orderNotes">নোট (যদি থাকে)</label>
-          <textarea id="orderNotes" placeholder="যেমন: লাল রঙেরটা, সাইজ XL, সন্ধ্যায় ডেলিভারি দিতে হবে"></textarea>
+          <label for="orderNotes" data-i18n="lblNotes">নোট (যদি থাকে)</label>
+          <textarea id="orderNotes" placeholder="যেমন: লাল রঙেরটা, সাইজ XL, সন্ধ্যায় ডেলিভারি দিতে হবে" data-i18n-ph="notesPh"></textarea>
         </div>
 
         <div class="totals-box" aria-live="polite">
-          <div class="trow"><span>পণ্যের মোট</span><span id="tSubtotal">৳০</span></div>
-          <div class="trow"><span>ডেলিভারি চার্জ</span><span id="tDelivery">৳০</span></div>
-          <div class="trow grand"><span>সর্বমোট</span><span id="tGrand">৳০</span></div>
-          <div class="trow"><span>অগ্রিম পেয়েছেন</span><span id="tAdvance">৳০</span></div>
-          <div class="trow due"><span>বাকি (ডেলিভারির সময় দেবেন)</span><span id="tDue">৳০</span></div>
+          <div class="trow"><span data-i18n="tSubtotalLbl">পণ্যের মোট</span><span id="tSubtotal">৳০</span></div>
+          <div class="trow"><span data-i18n="lblDelCharge">ডেলিভারি চার্জ</span><span id="tDelivery">৳০</span></div>
+          <div class="trow grand"><span data-i18n="tGrandLbl">সর্বমোট</span><span id="tGrand">৳০</span></div>
+          <div class="trow"><span data-i18n="tAdvanceLbl">অগ্রিম পেয়েছেন</span><span id="tAdvance">৳০</span></div>
+          <div class="trow due"><span data-i18n="tDueLbl">বাকি (ডেলিভারির সময় দেবেন)</span><span id="tDue">৳০</span></div>
         </div>
 
         <div class="btn-row">
-          <button class="btn btn-blue" id="btnSaveOrder" type="button">অর্ডার সেভ করুন</button>
-          <button class="btn btn-ghost" id="btnResetForm" type="button">ফর্ম খালি করুন</button>
+          <button class="btn btn-blue" id="btnSaveOrder" type="button" data-i18n="btnSaveOrderT">অর্ডার সেভ করুন</button>
+          <button class="btn btn-ghost" id="btnResetForm" type="button" data-i18n="btnResetForm">ফর্ম খালি করুন</button>
         </div>
         <div class="status-line" id="orderStatus" role="status"></div>
       </section>
 
       <!-- Orders list -->
       <section class="card stepped" id="orders" aria-labelledby="orders-h">
-        <h2 id="orders-h"><span class="step-chip" aria-hidden="true">৩</span>অর্ডারসমূহ</h2>
-        <p class="hint">স্ট্যাটাস ধাপ: <b>নতুন → কনফার্ম → ডেলিভারিতে → সম্পন্ন</b> (অথবা বাতিল)। প্রতিটা অর্ডার থেকে এক ট্যাপে ক্রেতাকে WhatsApp মেসেজ পাঠানো যায় — মেসেজটা WhatsApp-এ খুলবে, আপনি দেখে পাঠিয়ে দিলেই হবে।</p>
+        <h2 id="orders-h"><span class="step-chip" aria-hidden="true">৩</span><span data-i18n="ordersH">অর্ডারসমূহ</span></h2>
+        <p class="hint"><span data-i18n="ordersHintPre">স্ট্যাটাস ধাপ: </span><b data-i18n="ordersHintFlow">নতুন → কনফার্ম → ডেলিভারিতে → সম্পন্ন</b><span data-i18n="ordersHintPost"> (অথবা বাতিল)। প্রতিটা অর্ডার থেকে এক ট্যাপে ক্রেতাকে WhatsApp মেসেজ পাঠানো যায় — মেসেজটা WhatsApp-এ খুলবে, আপনি দেখে পাঠিয়ে দিলেই হবে।</span></p>
         <div class="toolbar">
           <div>
-            <label for="searchBox" style="margin-bottom:4px;">নাম বা ফোন নম্বর দিয়ে খুঁজুন</label>
-            <input type="search" id="searchBox" placeholder="যেমন: করিম অথবা 017…" />
+            <label for="searchBox" style="margin-bottom:4px;" data-i18n="lblSearch">নাম বা ফোন নম্বর দিয়ে খুঁজুন</label>
+            <input type="search" id="searchBox" placeholder="যেমন: করিম অথবা 017…" data-i18n-ph="searchPh" />
           </div>
           <div>
-            <label for="sortBox" style="margin-bottom:4px;">সাজানো</label>
+            <label for="sortBox" style="margin-bottom:4px;" data-i18n="lblSort">সাজানো</label>
             <select id="sortBox">
-              <option value="newest">নতুন আগে</option>
-              <option value="oldest">পুরোনো আগে</option>
-              <option value="amount">টাকার পরিমাণ (বেশি আগে)</option>
+              <option value="newest" data-i18n="sortNewest">নতুন আগে</option>
+              <option value="oldest" data-i18n="sortOldest">পুরোনো আগে</option>
+              <option value="amount" data-i18n="sortAmount">টাকার পরিমাণ (বেশি আগে)</option>
             </select>
           </div>
         </div>
-        <div class="filter-chips" id="filterChips" role="group" aria-label="স্ট্যাটাস অনুযায়ী ছাঁকুন"></div>
+        <div class="filter-chips" id="filterChips" role="group" aria-label="স্ট্যাটাস অনুযায়ী ছাঁকুন" data-i18n-aria="filterAria"></div>
         <div id="ordersBox"></div>
       </section>
 
       <!-- Templates -->
       <section class="card" id="templates" aria-labelledby="tpl-h">
-        <h2 id="tpl-h">মেসেজ টেমপ্লেট</h2>
-        <p class="hint">WhatsApp মেসেজের লেখা নিজের মতো বদলে সেভ করুন। মেসেজ পাঠানোর সময় নিচের চিহ্নগুলো আসল তথ্য দিয়ে নিজে নিজে বদলে যাবে:</p>
+        <h2 id="tpl-h" data-i18n="tplH">মেসেজ টেমপ্লেট</h2>
+        <p class="hint" data-i18n="tplHint">WhatsApp মেসেজের লেখা নিজের মতো বদলে সেভ করুন। মেসেজ পাঠানোর সময় নিচের চিহ্নগুলো আসল তথ্য দিয়ে নিজে নিজে বদলে যাবে:</p>
         <ul class="ph-list">
-          <li><code>{name}</code> — ক্রেতার নাম</li>
-          <li><code>{shop}</code> — আপনার দোকানের নাম</li>
-          <li><code>{order_no}</code> — অর্ডার নম্বর</li>
-          <li><code>{items}</code> — পণ্যের তালিকা</li>
-          <li><code>{subtotal}</code> — পণ্যের মোট টাকা</li>
-          <li><code>{delivery}</code> — ডেলিভারি চার্জ</li>
-          <li><code>{total}</code> — সর্বমোট টাকা</li>
-          <li><code>{advance}</code> — অগ্রিম পাওয়া টাকা</li>
-          <li><code>{due}</code> — বাকি টাকা</li>
-          <li><code>{bkash}</code> — আপনার বিকাশ নম্বর</li>
-          <li><code>{address}</code> — ক্রেতার ঠিকানা</li>
+          <li><code>{name}</code><span data-i18n="phName"> — ক্রেতার নাম</span></li>
+          <li><code>{shop}</code><span data-i18n="phShop"> — আপনার দোকানের নাম</span></li>
+          <li><code>{order_no}</code><span data-i18n="phOrderNo"> — অর্ডার নম্বর</span></li>
+          <li><code>{items}</code><span data-i18n="phItems"> — পণ্যের তালিকা</span></li>
+          <li><code>{subtotal}</code><span data-i18n="phSubtotal"> — পণ্যের মোট টাকা</span></li>
+          <li><code>{delivery}</code><span data-i18n="phDelivery"> — ডেলিভারি চার্জ</span></li>
+          <li><code>{total}</code><span data-i18n="phTotal"> — সর্বমোট টাকা</span></li>
+          <li><code>{advance}</code><span data-i18n="phAdvance"> — অগ্রিম পাওয়া টাকা</span></li>
+          <li><code>{due}</code><span data-i18n="phDue"> — বাকি টাকা</span></li>
+          <li><code>{bkash}</code><span data-i18n="phBkash"> — আপনার বিকাশ নম্বর</span></li>
+          <li><code>{address}</code><span data-i18n="phAddress"> — ক্রেতার ঠিকানা</span></li>
         </ul>
 
         <div class="tpl-block">
-          <h3>১) অর্ডার কনফার্মেশন মেসেজ</h3>
-          <p>নতুন অর্ডার এলে পাঠান — এতে ডেলিভারি চার্জ অগ্রিম চাওয়া থাকে, যাতে ভুয়া ক্যাশ-অন-ডেলিভারি অর্ডার কমে।</p>
-          <textarea class="tpl" id="tplConfirm" aria-label="কনফার্মেশন মেসেজ টেমপ্লেট"></textarea>
+          <h3 data-i18n="tpl1H">১) অর্ডার কনফার্মেশন মেসেজ</h3>
+          <p data-i18n="tpl1P">নতুন অর্ডার এলে পাঠান — এতে ডেলিভারি চার্জ অগ্রিম চাওয়া থাকে, যাতে ভুয়া ক্যাশ-অন-ডেলিভারি অর্ডার কমে।</p>
+          <textarea class="tpl" id="tplConfirm" aria-label="কনফার্মেশন মেসেজ টেমপ্লেট" data-i18n-aria="ariaTplConfirm"></textarea>
         </div>
         <div class="tpl-block">
-          <h3>২) ডেলিভারিতে পাঠানোর মেসেজ</h3>
-          <p>পণ্য কুরিয়ারে/ডেলিভারিতে দিলে পাঠান।</p>
-          <textarea class="tpl" id="tplDelivery" aria-label="ডেলিভারি মেসেজ টেমপ্লেট"></textarea>
+          <h3 data-i18n="tpl2H">২) ডেলিভারিতে পাঠানোর মেসেজ</h3>
+          <p data-i18n="tpl2P">পণ্য কুরিয়ারে/ডেলিভারিতে দিলে পাঠান।</p>
+          <textarea class="tpl" id="tplDelivery" aria-label="ডেলিভারি মেসেজ টেমপ্লেট" data-i18n-aria="ariaTplDelivery"></textarea>
         </div>
         <div class="tpl-block">
-          <h3>৩) ডেলিভারি সম্পন্ন — ধন্যবাদ মেসেজ</h3>
-          <p>ক্রেতা পণ্য হাতে পেলে পাঠান।</p>
-          <textarea class="tpl" id="tplDone" aria-label="ধন্যবাদ মেসেজ টেমপ্লেট"></textarea>
+          <h3 data-i18n="tpl3H">৩) ডেলিভারি সম্পন্ন — ধন্যবাদ মেসেজ</h3>
+          <p data-i18n="tpl3P">ক্রেতা পণ্য হাতে পেলে পাঠান।</p>
+          <textarea class="tpl" id="tplDone" aria-label="ধন্যবাদ মেসেজ টেমপ্লেট" data-i18n-aria="ariaTplDone"></textarea>
         </div>
 
         <div class="btn-row">
-          <button class="btn btn-blue" id="btnSaveTpl" type="button">টেমপ্লেট সেভ করুন</button>
-          <button class="btn btn-ghost" id="btnResetTpl" type="button">আগের মতো ফিরিয়ে আনুন</button>
+          <button class="btn btn-blue" id="btnSaveTpl" type="button" data-i18n="btnSaveTpl">টেমপ্লেট সেভ করুন</button>
+          <button class="btn btn-ghost" id="btnResetTpl" type="button" data-i18n="btnResetTpl">আগের মতো ফিরিয়ে আনুন</button>
         </div>
         <div class="status-line" id="tplStatus" role="status"></div>
       </section>
 
       <!-- Help -->
       <section class="card" aria-labelledby="help-h">
-        <h2 id="help-h">কীভাবে কাজ করে</h2>
+        <h2 id="help-h" data-i18n="helpH">কীভাবে কাজ করে</h2>
         <ul class="help-list">
-          <li><b>অর্ডার নেওয়া:</b> ফেসবুক পেজ বা WhatsApp-এ অর্ডার এলে এখানে “নতুন অর্ডার”-এ তথ্য তুলে সেভ করুন।</li>
-          <li><b>কনফার্ম করা:</b> অর্ডারের নিচে সবুজ WhatsApp বোতামে চাপ দিলে তৈরি মেসেজসহ WhatsApp খুলে যাবে — ক্রেতার নম্বরেই। আপনি মেসেজটা দেখে পাঠিয়ে দিন। এই অ্যাপ নিজে থেকে কোনো মেসেজ পাঠায় না।</li>
-          <li><b>ভুয়া অর্ডার কমানো:</b> কনফার্মেশন মেসেজে ডেলিভারি চার্জটা বিকাশে অগ্রিম পাঠাতে বলা থাকে। অগ্রিম পেলে স্ট্যাটাস “কনফার্ম” করে দিন।</li>
-          <li><b>ডেলিভারি:</b> পণ্য পাঠালে স্ট্যাটাস “ডেলিভারিতে” করুন আর ডেলিভারি মেসেজটা পাঠান। পৌঁছালে “সম্পন্ন” করে ধন্যবাদ মেসেজ পাঠান।</li>
-          <li><b>ডেটা:</b> সব তথ্য এই ফোন/ব্রাউজারেই থাকে। ব্রাউজার বদলালে বা ডেটা মুছলে অর্ডার হারিয়ে যাবে — তাই মাঝে মাঝে নিচে থেকে ব্যাকআপ (JSON) নামিয়ে রাখুন।</li>
+          <li><b data-i18n="help1B">অর্ডার নেওয়া:</b> <span data-i18n="help1T">ফেসবুক পেজ বা WhatsApp-এ অর্ডার এলে এখানে “নতুন অর্ডার”-এ তথ্য তুলে সেভ করুন।</span></li>
+          <li><b data-i18n="help2B">কনফার্ম করা:</b> <span data-i18n="help2T">অর্ডারের নিচে সবুজ WhatsApp বোতামে চাপ দিলে তৈরি মেসেজসহ WhatsApp খুলে যাবে — ক্রেতার নম্বরেই। আপনি মেসেজটা দেখে পাঠিয়ে দিন। এই অ্যাপ নিজে থেকে কোনো মেসেজ পাঠায় না।</span></li>
+          <li><b data-i18n="help3B">ভুয়া অর্ডার কমানো:</b> <span data-i18n="help3T">কনফার্মেশন মেসেজে ডেলিভারি চার্জটা বিকাশে অগ্রিম পাঠাতে বলা থাকে। অগ্রিম পেলে স্ট্যাটাস “কনফার্ম” করে দিন।</span></li>
+          <li><b data-i18n="help4B">ডেলিভারি:</b> <span data-i18n="help4T">পণ্য পাঠালে স্ট্যাটাস “ডেলিভারিতে” করুন আর ডেলিভারি মেসেজটা পাঠান। পৌঁছালে “সম্পন্ন” করে ধন্যবাদ মেসেজ পাঠান।</span></li>
+          <li><b data-i18n="help5B">ডেটা:</b> <span data-i18n="help5T">সব তথ্য এই ফোন/ব্রাউজারেই থাকে। ব্রাউজার বদলালে বা ডেটা মুছলে অর্ডার হারিয়ে যাবে — তাই মাঝে মাঝে নিচে থেকে ব্যাকআপ (JSON) নামিয়ে রাখুন।</span></li>
         </ul>
       </section>
 
       <!-- Data -->
       <section class="card" id="data" aria-labelledby="data-h">
-        <h2 id="data-h">ব্যাকআপ ও ডেটা</h2>
-        <p class="hint">ব্যাকআপ ফাইলে দোকানের তথ্য, সব অর্ডার আর টেমপ্লেট থাকে। নতুন ফোনে/ব্রাউজারে গিয়ে এই ফাইলটা ইমপোর্ট করলেই সব ফিরে আসবে।</p>
+        <h2 id="data-h" data-i18n="dataH">ব্যাকআপ ও ডেটা</h2>
+        <p class="hint" data-i18n="dataHint">ব্যাকআপ ফাইলে দোকানের তথ্য, সব অর্ডার আর টেমপ্লেট থাকে। নতুন ফোনে/ব্রাউজারে গিয়ে এই ফাইলটা ইমপোর্ট করলেই সব ফিরে আসবে।</p>
         <div class="btn-row">
-          <button class="btn btn-blue" id="btnExport" type="button">ব্যাকআপ ডাউনলোড করুন (JSON)</button>
-          <button class="btn btn-ghost" id="btnImport" type="button">ব্যাকআপ ইমপোর্ট করুন</button>
+          <button class="btn btn-blue" id="btnExport" type="button" data-i18n="btnExport">ব্যাকআপ ডাউনলোড করুন (JSON)</button>
+          <button class="btn btn-ghost" id="btnImport" type="button" data-i18n="btnImport">ব্যাকআপ ইমপোর্ট করুন</button>
           <input type="file" id="importFile" accept="application/json,.json" style="display:none;" />
         </div>
         <div class="status-line" id="dataStatus" role="status"></div>
         <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
-        <h3 style="margin:0 0 4px; color:var(--heading); font-size:1.02rem;">সব ডেটা মুছে ফেলুন</h3>
-        <p class="hint">দোকানের তথ্য, সব অর্ডার আর টেমপ্লেট — সব মুছে যাবে। এই কাজ ফেরানো যাবে না। মুছার আগে চাইলে আগে ব্যাকআপ নামিয়ে রাখুন।</p>
-        <button class="btn btn-danger-ghost" id="btnClearAll" type="button">সব ডেটা মুছে ফেলুন</button>
+        <h3 style="margin:0 0 4px; color:var(--heading); font-size:1.02rem;" data-i18n="clearTitle">সব ডেটা মুছে ফেলুন</h3>
+        <p class="hint" data-i18n="clearHint">দোকানের তথ্য, সব অর্ডার আর টেমপ্লেট — সব মুছে যাবে। এই কাজ ফেরানো যাবে না। মুছার আগে চাইলে আগে ব্যাকআপ নামিয়ে রাখুন।</p>
+        <button class="btn btn-danger-ghost" id="btnClearAll" type="button" data-i18n="clearTitle">সব ডেটা মুছে ফেলুন</button>
       </section>
 
       <p style="text-align:center; color:var(--muted); font-size:.85rem; margin:6px 0 0;">Order Bot by AEUN · AI Engineering &amp; Utility Network</p>
@@ -625,11 +632,11 @@ header.topbar{
     <!-- Confirm modal -->
     <div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal">
-        <h3 id="modalTitle">নিশ্চিত তো?</h3>
-        <p id="modalText">এই কাজটা করবেন?</p>
+        <h3 id="modalTitle" data-i18n="modalTitleDefault">নিশ্চিত তো?</h3>
+        <p id="modalText" data-i18n="modalTextDefault">এই কাজটা করবেন?</p>
         <div class="btn-row" style="margin-top:0;">
-          <button class="btn btn-ghost" id="btnModalCancel" type="button">না, থাক</button>
-          <button class="btn btn-danger" id="btnModalOk" type="button">হ্যাঁ, করুন</button>
+          <button class="btn btn-ghost" id="btnModalCancel" type="button" data-i18n="btnModalCancel">না, থাক</button>
+          <button class="btn btn-danger" id="btnModalOk" type="button" data-i18n="btnModalOk">হ্যাঁ, করুন</button>
         </div>
       </div>
     </div>
@@ -643,6 +650,13 @@ header.topbar{
         var LS_ORDERS = "aeun_orderbot_orders_v1";
         var LS_TPL = "aeun_orderbot_templates_v1";
         var LS_COUNTER = "aeun_orderbot_counter_v1";
+        var LANG_KEY = "aeun_orderbot_lang_v1";
+        var lang = "bn";
+        try{ if(localStorage.getItem(LANG_KEY) === "en") lang = "en"; }catch(e){}
+        var T = {"bn": {"docTitle": "Order Bot by AEUN — অর্ডার ম্যানেজমেন্ট অ্যাপ", "navAllTools": "← সব টুল", "heroText": "ফেসবুক ও WhatsApp বিক্রেতাদের জন্য অর্ডার রাখার সহজ বাংলা অ্যাপ — অর্ডার নিন, স্ট্যাটাস গুছিয়ে রাখুন, আর এক ট্যাপে ক্রেতাকে WhatsApp মেসেজ পাঠান।", "honestPre": "সোজা কথা:", "honestText": "এই অ্যাপ নিজে নিজে WhatsApp-এ মেসেজ পাঠায় না বা অটো-রিপ্লাই দেয় না। এটি মেসেজ তৈরি করে WhatsApp-এ খুলে দেয় — আপনি দেখে এক ট্যাপে পাঠিয়ে দিলেই হবে।", "pillFree": "✓ সম্পূর্ণ ফ্রি", "pillOffline": "✓ অফলাইনেও চলে", "pillPrivate": "✓ ডেটা আপনার ফোনেই থাকে", "navAria": "বিভাগসমূহ", "navDash": "ড্যাশবোর্ড", "navNew": "নতুন অর্ডার", "navOrders": "অর্ডারসমূহ", "navShop": "দোকানের তথ্য", "navTpl": "মেসেজ টেমপ্লেট", "navData": "ব্যাকআপ", "dlH": "অ্যাপটি ডাউনলোড করুন", "dlHint": "নিচের বোতামে চাপ দিলে পুরো অ্যাপটা একটা মাত্র HTML ফাইল হিসেবে ডাউনলোড হবে। ফাইলটা ফোনে/কম্পিউটারে রেখে সরাসরি খুললেই চলবে — ইন্টারনেট ছাড়াও অর্ডার রাখা যাবে।", "btnDownloadApp": "অ্যাপটি ডাউনলোড করুন (HTML ফাইল)", "dlStep1": "ফোনে হোম স্ক্রিনে রাখতে চাইলে ফাইলটা GitHub Pages বা Netlify-তে আপলোড করে PWABuilder দিয়ে Android অ্যাপও বানানো যাবে।", "dlStep2": "সব অর্ডার আর তথ্য প্রত্যেক ব্যবহারকারীর নিজের ব্রাউজারেই সেভ থাকে — একজনের তথ্য আরেকজন দেখতে পায় না।", "dashH": "আজকের হিসাব", "statTodayLbl": "আজকের অর্ডার", "statSalesLbl": "মোট বিক্রি (বাতিল বাদে)", "statPendingLbl": "অপেক্ষমাণ (নতুন + কনফার্ম)", "statDoneLbl": "সম্পন্ন ডেলিভারি", "shopH": "দোকানের তথ্য", "shopHint": "একবার লিখে সেভ করুন — WhatsApp মেসেজে আর হিসাবে এই তথ্য নিজে নিজে বসে যাবে।", "lblShopName": "দোকানের নাম *", "shopNamePh": "যেমন: রহিম ফ্যাশন হাউস", "lblShopWa": "আপনার WhatsApp নম্বর", "exPhonePh": "যেমন: 01XXXXXXXXX", "lblBkash": "বিকাশ নম্বর (অগ্রিম নেওয়ার জন্য)", "lblChargeIn": "ডেলিভারি চার্জ — ঢাকার ভিতরে (৳)", "chargeInPh": "যেমন: ৬০", "lblChargeOut": "ডেলিভারি চার্জ — ঢাকার বাইরে (৳)", "chargeOutPh": "যেমন: ১২০", "btnSaveShop": "দোকানের তথ্য সেভ করুন", "orderH": "নতুন অর্ডার", "orderHint": "ক্রেতার তথ্য আর পণ্য লিখুন — মোট হিসাব নিচে নিজে নিজে তৈরি হয়ে যাবে।", "shopWarn": "দোকানের তথ্য এখনো সেভ করা হয়নি — WhatsApp মেসেজে দোকানের নাম আর বিকাশ নম্বর আসবে না। আগে উপরে “দোকানের তথ্য” সেভ করুন।", "editPre": "আপনি একটি আগের অর্ডার বদলাচ্ছেন (অর্ডার নং: ", "editPost": ")। বদল শেষে “অর্ডার আপডেট করুন” চাপুন, অথবা ", "btnCancelEdit": "বাতিল করে নতুন অর্ডার শুরু করুন", "lblCustName": "ক্রেতার নাম *", "custNamePh": "যেমন: করিম উদ্দিন", "lblCustPhone": "ক্রেতার ফোন / WhatsApp নম্বর *", "lblCustAddress": "ক্রেতার ঠিকানা", "custAddressPh": "যেমন: বাড়ি ১২, রোড ৩, ধানমন্ডি, ঢাকা", "lblItems": "পণ্যের তালিকা", "btnAddItem": "+ আরেকটা পণ্য যোগ করুন", "lblDelCharge": "ডেলিভারি চার্জ", "delInPre": "ঢাকার ভিতরে (", "delOutPre": "ঢাকার বাইরে (", "delCustom": "নিজে লিখব", "delFree": "ফ্রি ডেলিভারি", "delGroupAria": "ডেলিভারি চার্জের ধরন", "lblDeliveryCharge": "ডেলিভারি চার্জ (৳)", "zeroPh": "০", "lblAdvance": "অগ্রিম পেয়েছেন (৳)", "lblNotes": "নোট (যদি থাকে)", "notesPh": "যেমন: লাল রঙেরটা, সাইজ XL, সন্ধ্যায় ডেলিভারি দিতে হবে", "tSubtotalLbl": "পণ্যের মোট", "tGrandLbl": "সর্বমোট", "tAdvanceLbl": "অগ্রিম পেয়েছেন", "tDueLbl": "বাকি (ডেলিভারির সময় দেবেন)", "btnSaveOrderT": "অর্ডার সেভ করুন", "btnUpdateOrderT": "অর্ডার আপডেট করুন", "btnResetForm": "ফর্ম খালি করুন", "ordersH": "অর্ডারসমূহ", "ordersHintPre": "স্ট্যাটাস ধাপ: ", "ordersHintFlow": "নতুন → কনফার্ম → ডেলিভারিতে → সম্পন্ন", "ordersHintPost": " (অথবা বাতিল)। প্রতিটা অর্ডার থেকে এক ট্যাপে ক্রেতাকে WhatsApp মেসেজ পাঠানো যায় — মেসেজটা WhatsApp-এ খুলবে, আপনি দেখে পাঠিয়ে দিলেই হবে।", "lblSearch": "নাম বা ফোন নম্বর দিয়ে খুঁজুন", "searchPh": "যেমন: করিম অথবা 017…", "lblSort": "সাজানো", "sortNewest": "নতুন আগে", "sortOldest": "পুরোনো আগে", "sortAmount": "টাকার পরিমাণ (বেশি আগে)", "filterAria": "স্ট্যাটাস অনুযায়ী ছাঁকুন", "tplH": "মেসেজ টেমপ্লেট", "tplHint": "WhatsApp মেসেজের লেখা নিজের মতো বদলে সেভ করুন। মেসেজ পাঠানোর সময় নিচের চিহ্নগুলো আসল তথ্য দিয়ে নিজে নিজে বদলে যাবে:", "phName": " — ক্রেতার নাম", "phShop": " — আপনার দোকানের নাম", "phOrderNo": " — অর্ডার নম্বর", "phItems": " — পণ্যের তালিকা", "phSubtotal": " — পণ্যের মোট টাকা", "phDelivery": " — ডেলিভারি চার্জ", "phTotal": " — সর্বমোট টাকা", "phAdvance": " — অগ্রিম পাওয়া টাকা", "phDue": " — বাকি টাকা", "phBkash": " — আপনার বিকাশ নম্বর", "phAddress": " — ক্রেতার ঠিকানা", "tpl1H": "১) অর্ডার কনফার্মেশন মেসেজ", "tpl1P": "নতুন অর্ডার এলে পাঠান — এতে ডেলিভারি চার্জ অগ্রিম চাওয়া থাকে, যাতে ভুয়া ক্যাশ-অন-ডেলিভারি অর্ডার কমে।", "ariaTplConfirm": "কনফার্মেশন মেসেজ টেমপ্লেট", "tpl2H": "২) ডেলিভারিতে পাঠানোর মেসেজ", "tpl2P": "পণ্য কুরিয়ারে/ডেলিভারিতে দিলে পাঠান।", "ariaTplDelivery": "ডেলিভারি মেসেজ টেমপ্লেট", "tpl3H": "৩) ডেলিভারি সম্পন্ন — ধন্যবাদ মেসেজ", "tpl3P": "ক্রেতা পণ্য হাতে পেলে পাঠান।", "ariaTplDone": "ধন্যবাদ মেসেজ টেমপ্লেট", "btnSaveTpl": "টেমপ্লেট সেভ করুন", "btnResetTpl": "আগের মতো ফিরিয়ে আনুন", "helpH": "কীভাবে কাজ করে", "help1B": "অর্ডার নেওয়া:", "help1T": "ফেসবুক পেজ বা WhatsApp-এ অর্ডার এলে এখানে “নতুন অর্ডার”-এ তথ্য তুলে সেভ করুন।", "help2B": "কনফার্ম করা:", "help2T": "অর্ডারের নিচে সবুজ WhatsApp বোতামে চাপ দিলে তৈরি মেসেজসহ WhatsApp খুলে যাবে — ক্রেতার নম্বরেই। আপনি মেসেজটা দেখে পাঠিয়ে দিন। এই অ্যাপ নিজে থেকে কোনো মেসেজ পাঠায় না।", "help3B": "ভুয়া অর্ডার কমানো:", "help3T": "কনফার্মেশন মেসেজে ডেলিভারি চার্জটা বিকাশে অগ্রিম পাঠাতে বলা থাকে। অগ্রিম পেলে স্ট্যাটাস “কনফার্ম” করে দিন।", "help4B": "ডেলিভারি:", "help4T": "পণ্য পাঠালে স্ট্যাটাস “ডেলিভারিতে” করুন আর ডেলিভারি মেসেজটা পাঠান। পৌঁছালে “সম্পন্ন” করে ধন্যবাদ মেসেজ পাঠান।", "help5B": "ডেটা:", "help5T": "সব তথ্য এই ফোন/ব্রাউজারেই থাকে। ব্রাউজার বদলালে বা ডেটা মুছলে অর্ডার হারিয়ে যাবে — তাই মাঝে মাঝে নিচে থেকে ব্যাকআপ (JSON) নামিয়ে রাখুন।", "dataH": "ব্যাকআপ ও ডেটা", "dataHint": "ব্যাকআপ ফাইলে দোকানের তথ্য, সব অর্ডার আর টেমপ্লেট থাকে। নতুন ফোনে/ব্রাউজারে গিয়ে এই ফাইলটা ইমপোর্ট করলেই সব ফিরে আসবে।", "btnExport": "ব্যাকআপ ডাউনলোড করুন (JSON)", "btnImport": "ব্যাকআপ ইমপোর্ট করুন", "clearTitle": "সব ডেটা মুছে ফেলুন", "clearHint": "দোকানের তথ্য, সব অর্ডার আর টেমপ্লেট — সব মুছে যাবে। এই কাজ ফেরানো যাবে না। মুছার আগে চাইলে আগে ব্যাকআপ নামিয়ে রাখুন।", "modalTitleDefault": "নিশ্চিত তো?", "modalTextDefault": "এই কাজটা করবেন?", "btnModalCancel": "না, থাক", "btnModalOk": "হ্যাঁ, করুন", "footPrivacy": "আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।", "stNew": "নতুন", "stConfirmed": "কনফার্ম", "stDelivering": "ডেলিভারিতে", "stDone": "সম্পন্ন", "stCancelled": "বাতিল", "filterAll": "সব", "shopStatusNameReq": "আগে দোকানের নাম লিখুন।", "shopStatusSaved": "দোকানের তথ্য সেভ হয়েছে।", "toastShopSaved": "দোকানের তথ্য সেভ হয়েছে", "statusSaveFail": "সেভ করা যায়নি — ব্রাউজারের জায়গা ভরে গেছে কিনা দেখুন।", "itemNameLbl": "পণ্যের নাম", "itemNamePh": "যেমন: পাঞ্জাবি", "itemQtyLbl": "পরিমাণ", "itemPriceLbl": "দাম (৳)", "itemPricePh": "০", "itemRemoveAria": "এই পণ্যটা সরান", "lineTotalPre": "লাইন মোট: ", "toastNameReq": "আগে ক্রেতার নাম লিখুন", "toastPhoneReq": "ক্রেতার ফোন / WhatsApp নম্বর লিখুন", "toastItemReq": "অন্তত একটা পণ্য যোগ করুন", "toastOrderUpdated": "অর্ডার আপডেট হয়েছে", "toastSaveFailShort": "সেভ করা যায়নি — ব্রাউজারের জায়গা ভরে গেছে কিনা দেখুন", "toastOrderSaved": "অর্ডার সেভ হয়েছে (নং: {no})", "orderStatusSaved": "অর্ডার সেভ হয়েছে — নিচে “অর্ডারসমূহ”-তে পাবেন। সেখান থেকে WhatsApp কনফার্মেশন মেসেজ পাঠান।", "dashLine": "আজ: {date} · মোট অর্ডার: {n}টি", "emptyOrders": "এখনো কোনো অর্ডার নেই। উপরে “নতুন অর্ডার”-এ প্রথম অর্ডারটা তুলে সেভ করুন — এখানে তালিকা আসবে।", "emptySearch": "এই খোঁজে/ছাঁকনিতে কোনো অর্ডার পাওয়া যায়নি।", "noName": "নাম নেই", "ordNoPre": "অর্ডার নং: ", "phonePre": "ফোন: ", "duePre": "বাকি: ", "paidFull": "পুরো টাকা পাওয়া গেছে", "addressPre": "ঠিকানা: ", "deliveryLinePre": "ডেলিভারি চার্জ: ", "advanceBit": " · অগ্রিম: ", "notePre": "নোট: ", "btnWaConfirm": "WhatsApp: কনফার্মেশন", "btnWaDelivery": "WhatsApp: ডেলিভারিতে", "btnWaDone": "WhatsApp: ধন্যবাদ", "btnMemo": "🧾 মেমো বানান", "btnEdit": "বদলান", "btnDelete": "মুছুন", "delOrderTitle": "অর্ডারটা মুছে ফেলবেন?", "delOrderText": "অর্ডার নং {no} ({name}) স্থায়ীভাবে মুছে যাবে।", "toastOrderDeleted": "অর্ডার মুছে ফেলা হয়েছে", "statusLbl": "স্ট্যাটাস:", "toastStatusChanged": "স্ট্যাটাস বদলেছে: {s}", "tplStatusSaved": "টেমপ্লেট সেভ হয়েছে।", "toastTplSaved": "টেমপ্লেট সেভ হয়েছে", "resetTplTitle": "টেমপ্লেট আগের মতো করবেন?", "resetTplText": "আপনার বদলানো লেখা মুছে গিয়ে অ্যাপের আসল টেমপ্লেট ফিরে আসবে।", "tplStatusRestored": "আসল টেমপ্লেট ফিরিয়ে আনা হয়েছে।", "toastTplRestored": "আসল টেমপ্লেট ফিরে এসেছে", "dataStatusExport": "ব্যাকআপ ফাইল ডাউনলোড হয়েছে — নিরাপদ জায়গায় রেখে দিন।", "toastExport": "ব্যাকআপ ডাউনলোড হয়েছে", "importTitle": "ব্যাকআপ ইমপোর্ট করবেন?", "importText": "এখনকার সব অর্ডার, দোকানের তথ্য আর টেমপ্লেট মুছে গিয়ে ব্যাকআপ ফাইলের তথ্য বসবে। ব্যাকআপে {n}টি অর্ডার আছে।", "dataStatusImported": "ব্যাকআপ ইমপোর্ট হয়েছে — সব তথ্য ফিরে এসেছে।", "toastImported": "ব্যাকআপ ইমপোর্ট হয়েছে", "dataStatusBadFile": "ফাইলটা পড়া যায়নি — সঠিক Order Bot ব্যাকআপ (JSON) ফাইল বেছে নিন।", "toastBadFile": "ব্যাকআপ ফাইলটা ঠিকমতো পড়া যায়নি", "clearConfirmTitle": "সব ডেটা মুছে ফেলবেন?", "clearText": "দোকানের তথ্য, সব অর্ডার ({n}টি) আর টেমপ্লেট — সব স্থায়ীভাবে মুছে যাবে। এই কাজ ফেরানো যাবে না।", "dataStatusCleared": "সব ডেটা মুছে ফেলা হয়েছে। অ্যাপ এখন একদম খালি।", "toastCleared": "সব ডেটা মুছে ফেলা হয়েছে", "toastDownloadStarted": "ডাউনলোড শুরু হয়েছে", "toastNoPhone": "এই অর্ডারে ক্রেতার সঠিক ফোন নম্বর নেই", "shopFallback": "আমাদের দোকান", "itemFallback": "পণ্য", "bkashMissing": "(বিকাশ নম্বর সেভ করা হয়নি)", "utilBtn": "📊 দিনশেষের হিসাব দেখুন", "utilTitle": "দিনশেষের হিসাব", "utilWa": "💬 WhatsApp-এ পাঠান", "utilCopy": "📋 কপি করুন", "utilCopied": "✓ কপি হয়েছে", "utilClose": "বন্ধ করুন", "utilDayText": "📊 আজকের হিসাব\nঅর্ডার: {n}টা · মোট বিক্রি: {sales}\nবাকি (ডিউ): {due}\nনতুন: {a} · কনফার্ম: {b} · ডেলিভারিতে: {c} · সম্পন্ন: {d}\nসব মিলিয়ে পেন্ডিং অর্ডার: {p}টা"}, "en": {"docTitle": "Order Bot by AEUN — Order Management App", "navAllTools": "← All Tools", "heroText": "A simple order app for Facebook & WhatsApp sellers — take orders, keep statuses organised, and send customers a WhatsApp message with one tap.", "honestPre": "Straight talk:", "honestText": "This app does not send WhatsApp messages or auto-replies by itself. It prepares the message and opens it in WhatsApp — you check it and send with one tap.", "pillFree": "✓ Completely free", "pillOffline": "✓ Works offline", "pillPrivate": "✓ Your data stays on your phone", "navAria": "Sections", "navDash": "Dashboard", "navNew": "New Order", "navOrders": "Orders", "navShop": "Shop Info", "navTpl": "Message Templates", "navData": "Backup", "dlH": "Download the App", "dlHint": "Tap the button below and the whole app downloads as a single HTML file. Keep the file on your phone or computer and open it directly — you can keep orders even without internet.", "btnDownloadApp": "Download the App (HTML file)", "dlStep1": "To keep it on your phone's home screen, upload the file to GitHub Pages or Netlify and wrap it with PWABuilder to make an Android app.", "dlStep2": "All orders and data are saved in each user's own browser — no one can see anyone else's data.", "dashH": "Today's Summary", "statTodayLbl": "Today's orders", "statSalesLbl": "Total sales (excl. cancelled)", "statPendingLbl": "Pending (new + confirmed)", "statDoneLbl": "Completed deliveries", "shopH": "Shop Information", "shopHint": "Enter once and save — this info fills itself into the WhatsApp messages and totals.", "lblShopName": "Shop name *", "shopNamePh": "e.g. Rahim Fashion House", "lblShopWa": "Your WhatsApp number", "exPhonePh": "e.g. 01XXXXXXXXX", "lblBkash": "bKash number (for taking advance)", "lblChargeIn": "Delivery charge — inside Dhaka (৳)", "chargeInPh": "e.g. 60", "lblChargeOut": "Delivery charge — outside Dhaka (৳)", "chargeOutPh": "e.g. 120", "btnSaveShop": "Save Shop Information", "orderH": "New Order", "orderHint": "Enter the customer and the products — the totals build themselves below.", "shopWarn": "Shop information isn't saved yet — the shop name and bKash number won't appear in WhatsApp messages. Save “Shop Information” above first.", "editPre": "You are editing an earlier order (order no: ", "editPost": "). When done, tap “Update Order”, or ", "btnCancelEdit": "cancel and start a new order", "lblCustName": "Customer name *", "custNamePh": "e.g. Karim Uddin", "lblCustPhone": "Customer phone / WhatsApp number *", "lblCustAddress": "Customer address", "custAddressPh": "e.g. House 12, Road 3, Dhanmondi, Dhaka", "lblItems": "Product list", "btnAddItem": "+ Add another product", "lblDelCharge": "Delivery charge", "delInPre": "Inside Dhaka (", "delOutPre": "Outside Dhaka (", "delCustom": "Custom amount", "delFree": "Free delivery", "delGroupAria": "Delivery charge type", "lblDeliveryCharge": "Delivery charge (৳)", "zeroPh": "0", "lblAdvance": "Advance received (৳)", "lblNotes": "Note (if any)", "notesPh": "e.g. the red one, size XL, deliver in the evening", "tSubtotalLbl": "Items total", "tGrandLbl": "Grand total", "tAdvanceLbl": "Advance received", "tDueLbl": "Due (pay on delivery)", "btnSaveOrderT": "Save Order", "btnUpdateOrderT": "Update Order", "btnResetForm": "Clear Form", "ordersH": "Orders", "ordersHintPre": "Status flow: ", "ordersHintFlow": "New → Confirmed → Out for delivery → Done", "ordersHintPost": " (or Cancelled). From each order you can send the customer a WhatsApp message with one tap — it opens in WhatsApp for you to check and send.", "lblSearch": "Search by name or phone number", "searchPh": "e.g. Karim or 017…", "lblSort": "Sort", "sortNewest": "Newest first", "sortOldest": "Oldest first", "sortAmount": "Amount (highest first)", "filterAria": "Filter by status", "tplH": "Message Templates", "tplHint": "Edit the WhatsApp message wording your way and save. When a message is sent, the placeholders below are replaced automatically with the real details:", "phName": " — customer's name", "phShop": " — your shop name", "phOrderNo": " — order number", "phItems": " — product list", "phSubtotal": " — items total", "phDelivery": " — delivery charge", "phTotal": " — grand total", "phAdvance": " — advance received", "phDue": " — amount due", "phBkash": " — your bKash number", "phAddress": " — customer's address", "tpl1H": "1) Order confirmation message", "tpl1P": "Send when a new order arrives — it asks for the delivery charge in advance, which reduces fake cash-on-delivery orders.", "ariaTplConfirm": "Confirmation message template", "tpl2H": "2) Out-for-delivery message", "tpl2P": "Send when the product is handed to the courier/delivery.", "ariaTplDelivery": "Delivery message template", "tpl3H": "3) Delivered — thank-you message", "tpl3P": "Send when the customer has received the product.", "ariaTplDone": "Thank-you message template", "btnSaveTpl": "Save Templates", "btnResetTpl": "Restore Defaults", "helpH": "How It Works", "help1B": "Taking orders:", "help1T": "When an order comes in on your Facebook Page or WhatsApp, enter it under “New Order” here and save.", "help2B": "Confirming:", "help2T": "Tap the green WhatsApp button under an order and WhatsApp opens with the message ready — to the customer's own number. Check it and send. This app never sends a message by itself.", "help3B": "Reducing fake orders:", "help3T": "The confirmation message asks for the delivery charge in advance by bKash. When you receive it, set the status to “Confirmed”.", "help4B": "Delivery:", "help4T": "When you ship the product, set the status to “Out for delivery” and send the delivery message. When it arrives, mark it “Done” and send the thank-you message.", "help5B": "Data:", "help5T": "Everything stays in this phone/browser. If you change browser or clear data, orders will be lost — so download a backup (JSON) from below from time to time.", "dataH": "Backup & Data", "dataHint": "The backup file contains the shop information, all orders and the templates. On a new phone or browser, import this file and everything comes back.", "btnExport": "Download Backup (JSON)", "btnImport": "Import Backup", "clearTitle": "Delete All Data", "clearHint": "Shop information, all orders and templates — everything will be deleted. This cannot be undone. Download a backup first if you want one.", "modalTitleDefault": "Are you sure?", "modalTextDefault": "Do you want to do this?", "btnModalCancel": "No, keep it", "btnModalOk": "Yes, do it", "footPrivacy": "All your data stays on this phone — it is never sent anywhere.", "stNew": "New", "stConfirmed": "Confirmed", "stDelivering": "Out for delivery", "stDone": "Done", "stCancelled": "Cancelled", "filterAll": "All", "shopStatusNameReq": "Please enter the shop name first.", "shopStatusSaved": "Shop information saved.", "toastShopSaved": "Shop information saved", "statusSaveFail": "Couldn't save — check whether the browser storage is full.", "itemNameLbl": "Product name", "itemNamePh": "e.g. Panjabi", "itemQtyLbl": "Quantity", "itemPriceLbl": "Price (৳)", "itemPricePh": "0", "itemRemoveAria": "Remove this product", "lineTotalPre": "Line total: ", "toastNameReq": "Please enter the customer's name first", "toastPhoneReq": "Please enter the customer's phone / WhatsApp number", "toastItemReq": "Please add at least one product", "toastOrderUpdated": "Order updated", "toastSaveFailShort": "Couldn't save — check whether the browser storage is full", "toastOrderSaved": "Order saved (no: {no})", "orderStatusSaved": "Order saved — find it under “Orders” below. From there, send the WhatsApp confirmation message.", "dashLine": "Today: {date} · Total orders: {n}", "emptyOrders": "No orders yet. Add your first order under “New Order” above and save — the list will appear here.", "emptySearch": "No orders found for this search/filter.", "noName": "No name", "ordNoPre": "Order no: ", "phonePre": "Phone: ", "duePre": "Due: ", "paidFull": "Paid in full", "addressPre": "Address: ", "deliveryLinePre": "Delivery charge: ", "advanceBit": " · Advance: ", "notePre": "Note: ", "btnWaConfirm": "WhatsApp: Confirmation", "btnWaDelivery": "WhatsApp: Out for delivery", "btnWaDone": "WhatsApp: Thank-you", "btnMemo": "🧾 Make Memo", "btnEdit": "Edit", "btnDelete": "Delete", "delOrderTitle": "Delete this order?", "delOrderText": "Order no {no} ({name}) will be permanently deleted.", "toastOrderDeleted": "Order deleted", "statusLbl": "Status:", "toastStatusChanged": "Status changed: {s}", "tplStatusSaved": "Templates saved.", "toastTplSaved": "Templates saved", "resetTplTitle": "Restore the default templates?", "resetTplText": "Your edited wording will be erased and the app's original templates will return.", "tplStatusRestored": "The original templates have been restored.", "toastTplRestored": "Original templates restored", "dataStatusExport": "Backup file downloaded — keep it somewhere safe.", "toastExport": "Backup downloaded", "importTitle": "Import this backup?", "importText": "All current orders, shop information and templates will be replaced by the backup file's data. The backup contains {n} orders.", "dataStatusImported": "Backup imported — all data has been restored.", "toastImported": "Backup imported", "dataStatusBadFile": "The file couldn't be read — please choose a valid Order Bot backup (JSON) file.", "toastBadFile": "The backup file couldn't be read properly", "clearConfirmTitle": "Delete all data?", "clearText": "Shop information, all orders ({n}) and templates — everything will be permanently deleted. This cannot be undone.", "dataStatusCleared": "All data has been deleted. The app is now completely empty.", "toastCleared": "All data deleted", "toastDownloadStarted": "Download started", "toastNoPhone": "This order has no valid customer phone number", "shopFallback": "Our shop", "itemFallback": "Item", "bkashMissing": "(bKash number not saved)", "utilBtn": "📊 See Day-End Summary", "utilTitle": "Day-End Summary", "utilWa": "💬 Send on WhatsApp", "utilCopy": "📋 Copy", "utilCopied": "✓ Copied", "utilClose": "Close", "utilDayText": "📊 Today's summary\nOrders: {n} · Total sales: {sales}\nDue: {due}\nNew: {a} · Confirmed: {b} · Out for delivery: {c} · Done: {d}\nTotal pending orders: {p}"}};
+        function t(key){ var d = T[lang] || T.bn; return (key in d) ? d[key] : (T.bn[key] || key); }
+        function tf(key, vals){ var s = t(key); for(var k in vals) s = s.split("{" + k + "}").join(String(vals[k])); return s; }
+
         var BN = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
 
         var STATUSES = [
@@ -653,8 +667,8 @@ header.topbar{
           { id:"cancelled",  label:"বাতিল" }
         ];
         function statusLabel(id){
-          for (var i=0;i<STATUSES.length;i++) if (STATUSES[i].id===id) return STATUSES[i].label;
-          return "নতুন";
+          var key = { new:"stNew", confirmed:"stConfirmed", delivering:"stDelivering", done:"stDone", cancelled:"stCancelled" }[id];
+          return key ? t(key) : t("stNew");
         }
 
         var DEFAULT_TPL = {
@@ -665,12 +679,27 @@ header.topbar{
           done:
 "আসসালামু আলাইকুম {name},\nআপনার অর্ডারটি (অর্ডার নং: {order_no}) সফলভাবে ডেলিভারি হয়েছে ✅\n\n{shop} থেকে কেনাকাটার জন্য আন্তরিক ধন্যবাদ! পণ্যটা ভালো লাগলে পেজে একটা রিভিউ দিলে খুশি হব। আবার কিছু দরকার হলে জানাবেন।"
         };
+        var DEFAULT_TPL_EN = {
+          confirm:
+"Assalamu Alaikum {name},\nWe have received your order from {shop} ✅\n\nOrder no: {order_no}\n{items}\n\nItems total: {subtotal}\nDelivery charge: {delivery}\nGrand total: {total}\nAmount due: {due}\n\nTo confirm your order, please send the delivery charge {delivery} in advance via bKash 🙏\nbKash number: {bkash}\nOnce you have sent it, let us know in this chat and your order will be confirmed.\n\nThank you! — {shop}",
+          delivery:
+"Assalamu Alaikum {name},\nYour order (order no: {order_no}) is out for delivery 🚚\n\n{items}\n\nGrand total: {total}\nAdvance received: {advance}\nDue (pay on delivery): {due}\n\nPlease let us know when you receive it.\nThank you! — {shop}",
+          done:
+"Assalamu Alaikum {name},\nYour order (order no: {order_no}) has been delivered successfully ✅\n\nThank you so much for shopping with {shop}! If you liked the product, we would love a review on our page. Let us know if you need anything else."
+        };
+        function tplIsDefault(tpl){
+          return !!tpl && tpl.confirm === DEFAULT_TPL.confirm && tpl.delivery === DEFAULT_TPL.delivery && tpl.done === DEFAULT_TPL.done;
+        }
+        function effTemplates(){
+          return tplIsDefault(templates) ? (lang === "en" ? DEFAULT_TPL_EN : DEFAULT_TPL) : templates;
+        }
+
 
         function $(id){ return document.getElementById(id); }
-        function toBn(str){ return String(str).replace(/[0-9]/g, function(d){ return BN[+d]; }); }
+        function toBn(str){ if(lang === "en") return String(str); return String(str).replace(/[0-9]/g, function(d){ return BN[+d]; }); }
         function money(n){
           n = Math.round(Number(n) || 0);
-          return "৳" + toBn(n.toLocaleString("en-IN"));
+          return "৳" + toBn(n.toLocaleString(lang === "en" ? "en-US" : "en-IN"));
         }
         function num(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; }
         function esc(s){
@@ -694,7 +723,7 @@ header.topbar{
         function dateBn(iso){
           try {
             var d = new Date((iso || todayISO()) + "T12:00:00");
-            return d.toLocaleDateString("bn-BD", { day:"numeric", month:"long", year:"numeric" });
+            return d.toLocaleDateString(lang === "en" ? "en-GB" : "bn-BD", { day:"numeric", month:"long", year:"numeric" });
           } catch(e){ return toBn(iso || ""); }
         }
 
@@ -735,16 +764,16 @@ header.topbar{
             chargeOutside: $("chargeOutside").value === "" ? "" : num($("chargeOutside").value)
           };
           if (!shop.name){
-            $("shopStatus").textContent = "আগে দোকানের নাম লিখুন।";
+            $("shopStatus").textContent = t("shopStatusNameReq");
             $("shopName").focus();
             return;
           }
           if (saveJSON(LS_SHOP, shop)){
-            $("shopStatus").textContent = "দোকানের তথ্য সেভ হয়েছে।";
-            toast("দোকানের তথ্য সেভ হয়েছে");
+            $("shopStatus").textContent = t("shopStatusSaved");
+            toast(t("toastShopSaved"));
             applyDeliveryChoice();
           } else {
-            $("shopStatus").textContent = "সেভ করা যায়নি — ব্রাউজারের জায়গা ভরে গেছে কিনা দেখুন।";
+            $("shopStatus").textContent = t("statusSaveFail");
           }
           fillShopForm();
         });
@@ -756,29 +785,29 @@ header.topbar{
           row.className = "item-row";
 
           var nameWrap = document.createElement("div");
-          var nLbl = document.createElement("span"); nLbl.className = "lbl"; nLbl.textContent = "পণ্যের নাম";
+          var nLbl = document.createElement("span"); nLbl.className = "lbl"; nLbl.textContent = t("itemNameLbl");
           var nIn = document.createElement("input");
-          nIn.type = "text"; nIn.className = "it-name"; nIn.placeholder = "যেমন: পাঞ্জাবি";
+          nIn.type = "text"; nIn.className = "it-name"; nIn.placeholder = t("itemNamePh");
           nIn.value = name || "";
           nameWrap.appendChild(nLbl); nameWrap.appendChild(nIn);
 
           var qtyWrap = document.createElement("div");
-          var qLbl = document.createElement("span"); qLbl.className = "lbl"; qLbl.textContent = "পরিমাণ";
+          var qLbl = document.createElement("span"); qLbl.className = "lbl"; qLbl.textContent = t("itemQtyLbl");
           var qIn = document.createElement("input");
           qIn.type = "number"; qIn.className = "it-qty"; qIn.min = "0"; qIn.inputMode = "numeric";
           qIn.value = (qty == null ? "1" : qty);
           qtyWrap.appendChild(qLbl); qtyWrap.appendChild(qIn);
 
           var priceWrap = document.createElement("div");
-          var pLbl = document.createElement("span"); pLbl.className = "lbl"; pLbl.textContent = "দাম (৳)";
+          var pLbl = document.createElement("span"); pLbl.className = "lbl"; pLbl.textContent = t("itemPriceLbl");
           var pIn = document.createElement("input");
           pIn.type = "number"; pIn.className = "it-price"; pIn.min = "0"; pIn.inputMode = "numeric";
-          pIn.placeholder = "০"; pIn.value = (price == null ? "" : price);
+          pIn.placeholder = t("itemPricePh"); pIn.value = (price == null ? "" : price);
           priceWrap.appendChild(pLbl); priceWrap.appendChild(pIn);
 
           var rm = document.createElement("button");
           rm.type = "button"; rm.className = "rm-btn"; rm.textContent = "✕";
-          rm.setAttribute("aria-label", "এই পণ্যটা সরান");
+          rm.setAttribute("aria-label", t("itemRemoveAria"));
           rm.addEventListener("click", function(){
             row.remove();
             if (!$("itemsBox").querySelector(".item-row")) addItemRow("", 1, "");
@@ -801,7 +830,7 @@ header.topbar{
             var qty = num(row.querySelector(".it-qty").value);
             var price = num(row.querySelector(".it-price").value);
             var lt = row.querySelector(".line-total");
-            lt.textContent = (name || qty || price) ? ("লাইন মোট: " + money(qty * price)) : "";
+            lt.textContent = (name || qty || price) ? (t("lineTotalPre") + money(qty * price)) : "";
             if (name || price > 0) items.push({ name:name, qty:qty, price:price });
           });
           return items;
@@ -858,7 +887,7 @@ header.topbar{
         function resetForm(){
           editingId = null;
           $("editBanner").style.display = "none";
-          $("btnSaveOrder").textContent = "অর্ডার সেভ করুন";
+          $("btnSaveOrder").textContent = t("btnSaveOrderT");
           $("custName").value = ""; $("custPhone").value = ""; $("custAddress").value = "";
           $("advancePaid").value = ""; $("orderNotes").value = "";
           $("itemsBox").textContent = "";
@@ -874,12 +903,12 @@ header.topbar{
 
         $("btnSaveOrder").addEventListener("click", function(){
           var items = readItems();
-          var t = computeTotals(items);
+          var tot = computeTotals(items);
           var name = $("custName").value.trim();
           var phone = $("custPhone").value.trim();
-          if (!name){ toast("আগে ক্রেতার নাম লিখুন"); $("custName").focus(); return; }
-          if (!phone){ toast("ক্রেতার ফোন / WhatsApp নম্বর লিখুন"); $("custPhone").focus(); return; }
-          if (!items.length){ toast("অন্তত একটা পণ্য যোগ করুন"); return; }
+          if (!name){ toast(t("toastNameReq")); $("custName").focus(); return; }
+          if (!phone){ toast(t("toastPhoneReq")); $("custPhone").focus(); return; }
+          if (!items.length){ toast(t("toastItemReq")); return; }
 
           if (editingId){
             for (var i=0;i<orders.length;i++){
@@ -887,17 +916,17 @@ header.topbar{
                 orders[i].customer = { name:name, phone:phone, address:$("custAddress").value.trim() };
                 orders[i].items = items;
                 orders[i].delType = selectedDelType();
-                orders[i].delivery = t.delivery;
-                orders[i].advance = t.advance;
-                orders[i].subtotal = t.subtotal;
-                orders[i].grand = t.grand;
-                orders[i].due = t.due;
+                orders[i].delivery = tot.delivery;
+                orders[i].advance = tot.advance;
+                orders[i].subtotal = tot.subtotal;
+                orders[i].grand = tot.grand;
+                orders[i].due = tot.due;
                 orders[i].notes = $("orderNotes").value.trim();
                 break;
               }
             }
             saveJSON(LS_ORDERS, orders);
-            toast("অর্ডার আপডেট হয়েছে");
+            toast(t("toastOrderUpdated"));
             resetForm();
           } else {
             counter += 1;
@@ -911,21 +940,21 @@ header.topbar{
               customer: { name:name, phone:phone, address:$("custAddress").value.trim() },
               items: items,
               delType: selectedDelType(),
-              delivery: t.delivery,
-              advance: t.advance,
-              subtotal: t.subtotal,
-              grand: t.grand,
-              due: t.due,
+              delivery: tot.delivery,
+              advance: tot.advance,
+              subtotal: tot.subtotal,
+              grand: tot.grand,
+              due: tot.due,
               notes: $("orderNotes").value.trim()
             };
             orders.unshift(order);
             if (!saveJSON(LS_ORDERS, orders)){
-              toast("সেভ করা যায়নি — ব্রাউজারের জায়গা ভরে গেছে কিনা দেখুন");
+              toast(t("toastSaveFailShort"));
               return;
             }
-            toast("অর্ডার সেভ হয়েছে (নং: " + toBn(order.no) + ")");
+            toast(tf("toastOrderSaved", { no: toBn(order.no) }));
             resetForm();
-            $("orderStatus").textContent = "অর্ডার সেভ হয়েছে — নিচে “অর্ডারসমূহ”-তে পাবেন। সেখান থেকে WhatsApp কনফার্মেশন মেসেজ পাঠান।";
+            $("orderStatus").textContent = t("orderStatusSaved");
           }
           renderAll();
           document.getElementById("orders").scrollIntoView({ behavior:"smooth", block:"start" });
@@ -935,7 +964,7 @@ header.topbar{
           editingId = o.id;
           $("editNo").textContent = toBn(o.no);
           $("editBanner").style.display = "block";
-          $("btnSaveOrder").textContent = "অর্ডার আপডেট করুন";
+          $("btnSaveOrder").textContent = t("btnUpdateOrderT");
           $("custName").value = o.customer.name || "";
           $("custPhone").value = o.customer.phone || "";
           $("custAddress").value = o.customer.address || "";
@@ -963,13 +992,13 @@ header.topbar{
         function itemsText(o){
           if (!o.items || !o.items.length) return "—";
           return o.items.map(function(it){
-            return "• " + (it.name || "পণ্য") + " × " + toBn(it.qty) + " — " + money(it.qty * it.price);
+            return "• " + (it.name || t("itemFallback")) + " × " + toBn(it.qty) + " — " + money(it.qty * it.price);
           }).join("\n");
         }
         function fillTemplate(tpl, o){
           var map = {
             "{name}": o.customer.name || "",
-            "{shop}": shop.name || "আমাদের দোকান",
+            "{shop}": shop.name || t("shopFallback"),
             "{order_no}": toBn(o.no),
             "{items}": itemsText(o),
             "{subtotal}": money(o.subtotal),
@@ -977,7 +1006,7 @@ header.topbar{
             "{total}": money(o.grand),
             "{advance}": money(o.advance),
             "{due}": money(o.due),
-            "{bkash}": shop.bkash ? toBn(shop.bkash) : "(বিকাশ নম্বর সেভ করা হয়নি)",
+            "{bkash}": shop.bkash ? toBn(shop.bkash) : t("bkashMissing"),
             "{address}": o.customer.address || ""
           };
           var out = String(tpl || "");
@@ -986,8 +1015,9 @@ header.topbar{
         }
         function sendWhatsApp(o, kind){
           var n = waNumber(o.customer.phone);
-          if (!n){ toast("এই অর্ডারে ক্রেতার সঠিক ফোন নম্বর নেই"); return; }
-          var tpl = kind === "delivery" ? templates.delivery : (kind === "done" ? templates.done : templates.confirm);
+          if (!n){ toast(t("toastNoPhone")); return; }
+          var et = effTemplates();
+          var tpl = kind === "delivery" ? et.delivery : (kind === "done" ? et.done : et.confirm);
           var url = "https://wa.me/" + n + "?text=" + encodeURIComponent(fillTemplate(tpl, o));
           window.open(url, "_blank");
         }
@@ -1008,14 +1038,14 @@ header.topbar{
           $("statSales").textContent = money(sales);
           $("statPending").textContent = toBn(pending);
           $("statDone").textContent = toBn(done);
-          $("dashDate").textContent = "আজ: " + dateBn(today) + " · মোট অর্ডার: " + toBn(orders.length) + "টি";
+          $("dashDate").textContent = tf("dashLine", { date: dateBn(today), n: toBn(orders.length) });
         }
 
         /* ---------- Orders list ---------- */
         function buildFilterChips(){
           var box = $("filterChips");
           box.textContent = "";
-          var defs = [{ id:"all", label:"সব" }].concat(STATUSES);
+          var defs = [{ id:"all", label:t("filterAll") }].concat(STATUSES.map(function(s){ return { id:s.id, label:statusLabel(s.id) }; }));
           defs.forEach(function(d){
             var count = d.id === "all" ? orders.length : orders.filter(function(o){ return o.status === d.id; }).length;
             var b = document.createElement("button");
@@ -1054,14 +1084,14 @@ header.topbar{
           if (!orders.length){
             var e = document.createElement("div");
             e.className = "empty-state";
-            e.textContent = "এখনো কোনো অর্ডার নেই। উপরে “নতুন অর্ডার”-এ প্রথম অর্ডারটা তুলে সেভ করুন — এখানে তালিকা আসবে।";
+            e.textContent = t("emptyOrders");
             box.appendChild(e);
             return;
           }
           if (!list.length){
             var e2 = document.createElement("div");
             e2.className = "empty-state";
-            e2.textContent = "এই খোঁজে/ছাঁকনিতে কোনো অর্ডার পাওয়া যায়নি।";
+            e2.textContent = t("emptySearch");
             box.appendChild(e2);
             return;
           }
@@ -1072,7 +1102,7 @@ header.topbar{
 
             var head = document.createElement("div"); head.className = "order-head";
             var who = document.createElement("span"); who.className = "who";
-            who.textContent = o.customer.name || "নাম নেই";
+            who.textContent = o.customer.name || t("noName");
             var badge = document.createElement("span");
             badge.className = "badge " + o.status;
             badge.textContent = statusLabel(o.status);
@@ -1083,23 +1113,23 @@ header.topbar{
             head.appendChild(who); head.appendChild(amt);
 
             var sub = document.createElement("div"); sub.className = "order-sub";
-            var parts = ["অর্ডার নং: " + toBn(o.no), dateBn(o.dateISO)];
-            if (o.customer.phone) parts.push("ফোন: " + toBn(o.customer.phone));
-            if (o.due > 0) parts.push("বাকি: " + money(o.due));
-            else parts.push("পুরো টাকা পাওয়া গেছে");
+            var parts = [t("ordNoPre") + toBn(o.no), dateBn(o.dateISO)];
+            if (o.customer.phone) parts.push(t("phonePre") + toBn(o.customer.phone));
+            if (o.due > 0) parts.push(t("duePre") + money(o.due));
+            else parts.push(t("paidFull"));
             sub.textContent = parts.join(" · ");
             if (o.customer.address){
               sub.appendChild(document.createElement("br"));
-              sub.appendChild(document.createTextNode("ঠিকানা: " + o.customer.address));
+              sub.appendChild(document.createTextNode(t("addressPre") + o.customer.address));
             }
 
             var items = document.createElement("div"); items.className = "order-items";
-            items.textContent = itemsText(o) + "\nডেলিভারি চার্জ: " + money(o.delivery) + (o.advance > 0 ? " · অগ্রিম: " + money(o.advance) : "");
+            items.textContent = itemsText(o) + "\n" + t("deliveryLinePre") + money(o.delivery) + (o.advance > 0 ? t("advanceBit") + money(o.advance) : "");
 
             card.appendChild(head); card.appendChild(sub); card.appendChild(items);
             if (o.notes){
               var note = document.createElement("div"); note.className = "order-note";
-              note.textContent = "নোট: " + o.notes;
+              note.textContent = t("notePre") + o.notes;
               card.appendChild(note);
             }
 
@@ -1119,31 +1149,31 @@ header.topbar{
           } catch(e){}
           window.open("https://nazmulhaque-cyber.github.io/aeun-tools/aeun-memo-maker-download.html", "_blank");
         }
-            acts.appendChild(mkBtn("WhatsApp: কনফার্মেশন", "btn-wa", function(){ sendWhatsApp(o, "confirm"); }));
-            acts.appendChild(mkBtn("WhatsApp: ডেলিভারিতে", "btn-wa", function(){ sendWhatsApp(o, "delivery"); }));
-            acts.appendChild(mkBtn("WhatsApp: ধন্যবাদ", "btn-wa", function(){ sendWhatsApp(o, "done"); }));
-            acts.appendChild(mkBtn("🧾 মেমো বানান", "btn-ghost", function(){ memoHandoff(o); }));
-            acts.appendChild(mkBtn("বদলান", "btn-ghost", function(){ loadOrderForEdit(o); }));
-            acts.appendChild(mkBtn("মুছুন", "btn-danger-ghost", function(){
-              askConfirm("অর্ডারটা মুছে ফেলবেন?", "অর্ডার নং " + toBn(o.no) + " (" + (o.customer.name || "") + ") স্থায়ীভাবে মুছে যাবে।", function(){
+            acts.appendChild(mkBtn(t("btnWaConfirm"), "btn-wa", function(){ sendWhatsApp(o, "confirm"); }));
+            acts.appendChild(mkBtn(t("btnWaDelivery"), "btn-wa", function(){ sendWhatsApp(o, "delivery"); }));
+            acts.appendChild(mkBtn(t("btnWaDone"), "btn-wa", function(){ sendWhatsApp(o, "done"); }));
+            acts.appendChild(mkBtn(t("btnMemo"), "btn-ghost", function(){ memoHandoff(o); }));
+            acts.appendChild(mkBtn(t("btnEdit"), "btn-ghost", function(){ loadOrderForEdit(o); }));
+            acts.appendChild(mkBtn(t("btnDelete"), "btn-danger-ghost", function(){
+              askConfirm(t("delOrderTitle"), tf("delOrderText", { no: toBn(o.no), name: o.customer.name || "" }), function(){
                 orders = orders.filter(function(x){ return x.id !== o.id; });
                 if (editingId === o.id) resetForm();
                 saveJSON(LS_ORDERS, orders);
                 renderAll();
-                toast("অর্ডার মুছে ফেলা হয়েছে");
+                toast(t("toastOrderDeleted"));
               });
             }));
             card.appendChild(acts);
 
             var srow = document.createElement("div"); srow.className = "order-status-row";
             var slbl = document.createElement("label");
-            slbl.textContent = "স্ট্যাটাস:";
+            slbl.textContent = t("statusLbl");
             slbl.setAttribute("for", "st-" + o.id);
             var sel = document.createElement("select");
             sel.id = "st-" + o.id;
             STATUSES.forEach(function(s){
               var op = document.createElement("option");
-              op.value = s.id; op.textContent = s.label;
+              op.value = s.id; op.textContent = statusLabel(s.id);
               if (o.status === s.id) op.selected = true;
               sel.appendChild(op);
             });
@@ -1151,7 +1181,7 @@ header.topbar{
               o.status = sel.value;
               saveJSON(LS_ORDERS, orders);
               renderAll();
-              toast("স্ট্যাটাস বদলেছে: " + statusLabel(o.status));
+              toast(tf("toastStatusChanged", { s: statusLabel(o.status) }));
             });
             srow.appendChild(slbl); srow.appendChild(sel);
             card.appendChild(srow);
@@ -1164,30 +1194,37 @@ header.topbar{
 
         /* ---------- Templates ---------- */
         function fillTemplates(){
-          $("tplConfirm").value = templates.confirm || "";
-          $("tplDelivery").value = templates.delivery || "";
-          $("tplDone").value = templates.done || "";
+          var et = effTemplates();
+          $("tplConfirm").value = et.confirm || "";
+          $("tplDelivery").value = et.delivery || "";
+          $("tplDone").value = et.done || "";
         }
         $("btnSaveTpl").addEventListener("click", function(){
-          templates = {
+          var next = {
             confirm: $("tplConfirm").value,
             delivery: $("tplDelivery").value,
             done: $("tplDone").value
           };
+          // Saving an untouched built-in default (either language) stores the
+          // canonical Bengali default, so the set stays language-following.
+          if (tplIsDefault(next) || (next.confirm === DEFAULT_TPL_EN.confirm && next.delivery === DEFAULT_TPL_EN.delivery && next.done === DEFAULT_TPL_EN.done)){
+            next = JSON.parse(JSON.stringify(DEFAULT_TPL));
+          }
+          templates = next;
           if (saveJSON(LS_TPL, templates)){
-            $("tplStatus").textContent = "টেমপ্লেট সেভ হয়েছে।";
-            toast("টেমপ্লেট সেভ হয়েছে");
+            $("tplStatus").textContent = t("tplStatusSaved");
+            toast(t("toastTplSaved"));
           } else {
-            $("tplStatus").textContent = "সেভ করা যায়নি — ব্রাউজারের জায়গা ভরে গেছে কিনা দেখুন।";
+            $("tplStatus").textContent = t("statusSaveFail");
           }
         });
         $("btnResetTpl").addEventListener("click", function(){
-          askConfirm("টেমপ্লেট আগের মতো করবেন?", "আপনার বদলানো লেখা মুছে গিয়ে অ্যাপের আসল টেমপ্লেট ফিরে আসবে।", function(){
+          askConfirm(t("resetTplTitle"), t("resetTplText"), function(){
             templates = JSON.parse(JSON.stringify(DEFAULT_TPL));
             saveJSON(LS_TPL, templates);
             fillTemplates();
-            $("tplStatus").textContent = "আসল টেমপ্লেট ফিরিয়ে আনা হয়েছে।";
-            toast("আসল টেমপ্লেট ফিরে এসেছে");
+            $("tplStatus").textContent = t("tplStatusRestored");
+            toast(t("toastTplRestored"));
           });
         });
 
@@ -1208,8 +1245,8 @@ header.topbar{
           a.download = "order-bot-backup-" + todayISO() + ".json";
           document.body.appendChild(a); a.click(); a.remove();
           setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-          $("dataStatus").textContent = "ব্যাকআপ ফাইল ডাউনলোড হয়েছে — নিরাপদ জায়গায় রেখে দিন।";
-          toast("ব্যাকআপ ডাউনলোড হয়েছে");
+          $("dataStatus").textContent = t("dataStatusExport");
+          toast(t("toastExport"));
         });
         $("btnImport").addEventListener("click", function(){ $("importFile").click(); });
         $("importFile").addEventListener("change", function(){
@@ -1221,7 +1258,7 @@ header.topbar{
             try {
               var data = JSON.parse(String(reader.result || ""));
               if (!data || !Array.isArray(data.orders)) throw new Error("bad");
-              askConfirm("ব্যাকআপ ইমপোর্ট করবেন?", "এখনকার সব অর্ডার, দোকানের তথ্য আর টেমপ্লেট মুছে গিয়ে ব্যাকআপ ফাইলের তথ্য বসবে। ব্যাকআপে " + toBn(data.orders.length) + "টি অর্ডার আছে।", function(){
+              askConfirm(t("importTitle"), tf("importText", { n: toBn(data.orders.length) }), function(){
                 shop = data.shop && typeof data.shop === "object" ? data.shop : shop;
                 orders = data.orders;
                 if (data.templates && typeof data.templates === "object") templates = data.templates;
@@ -1229,18 +1266,18 @@ header.topbar{
                 saveJSON(LS_SHOP, shop); saveJSON(LS_ORDERS, orders); saveJSON(LS_TPL, templates);
                 try { localStorage.setItem(LS_COUNTER, String(counter)); } catch(e){}
                 resetForm(); fillShopForm(); fillTemplates(); renderAll();
-                $("dataStatus").textContent = "ব্যাকআপ ইমপোর্ট হয়েছে — সব তথ্য ফিরে এসেছে।";
-                toast("ব্যাকআপ ইমপোর্ট হয়েছে");
+                $("dataStatus").textContent = t("dataStatusImported");
+                toast(t("toastImported"));
               });
             } catch(e){
-              $("dataStatus").textContent = "ফাইলটা পড়া যায়নি — সঠিক Order Bot ব্যাকআপ (JSON) ফাইল বেছে নিন।";
-              toast("ব্যাকআপ ফাইলটা ঠিকমতো পড়া যায়নি");
+              $("dataStatus").textContent = t("dataStatusBadFile");
+              toast(t("toastBadFile"));
             }
           };
           reader.readAsText(f);
         });
         $("btnClearAll").addEventListener("click", function(){
-          askConfirm("সব ডেটা মুছে ফেলবেন?", "দোকানের তথ্য, সব অর্ডার (" + toBn(orders.length) + "টি) আর টেমপ্লেট — সব স্থায়ীভাবে মুছে যাবে। এই কাজ ফেরানো যাবে না।", function(){
+          askConfirm(t("clearConfirmTitle"), tf("clearText", { n: toBn(orders.length) }), function(){
             try {
               localStorage.removeItem(LS_SHOP); localStorage.removeItem(LS_ORDERS);
               localStorage.removeItem(LS_TPL); localStorage.removeItem(LS_COUNTER);
@@ -1251,8 +1288,8 @@ header.topbar{
             counter = 0;
             activeFilter = "all";
             resetForm(); fillShopForm(); fillTemplates(); renderAll();
-            $("dataStatus").textContent = "সব ডেটা মুছে ফেলা হয়েছে। অ্যাপ এখন একদম খালি।";
-            toast("সব ডেটা মুছে ফেলা হয়েছে");
+            $("dataStatus").textContent = t("dataStatusCleared");
+            toast(t("toastCleared"));
           });
         });
 
@@ -1282,7 +1319,7 @@ header.topbar{
           a.download = "order-bot-by-aeun.html";
           document.body.appendChild(a); a.click(); a.remove();
           setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-          toast("ডাউনলোড শুরু হয়েছে");
+          toast(t("toastDownloadStarted"));
         });
 
         /* ---------- Init ---------- */
@@ -1291,9 +1328,54 @@ header.topbar{
         fillTemplates();
         resetForm();
         renderAll();
+        /* ---------- Language (বাংলা / English) ---------- */
+        function applyLang(l, skipStore){
+          lang = (l === "en") ? "en" : "bn";
+          if(!skipStore){ try{ localStorage.setItem(LANG_KEY, lang); }catch(e){} }
+          document.documentElement.lang = lang;
+          document.title = t("docTitle");
+          var nodes = document.querySelectorAll("[data-i18n]");
+          for(var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
+          var phs = document.querySelectorAll("[data-i18n-ph]");
+          for(var j = 0; j < phs.length; j++) phs[j].placeholder = t(phs[j].getAttribute("data-i18n-ph"));
+          var ars = document.querySelectorAll("[data-i18n-aria]");
+          for(var k = 0; k < ars.length; k++) ars[k].setAttribute("aria-label", t(ars[k].getAttribute("data-i18n-aria")));
+          var chips = document.querySelectorAll(".step-chip");
+          for(var n = 0; n < chips.length; n++) chips[n].textContent = toBn(n + 1);
+          document.getElementById("langBn").classList.toggle("active", lang === "bn");
+          document.getElementById("langEn").classList.toggle("active", lang === "en");
+          document.getElementById("langBn").setAttribute("aria-pressed", lang === "bn" ? "true" : "false");
+          document.getElementById("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+          var ub = document.getElementById("aeunDayBtn"); if(ub) ub.textContent = t("utilBtn");
+          var uh = document.querySelector(".aeun-sheet h3"); if(uh) uh.textContent = t("utilTitle");
+          var uw = document.getElementById("aeunDayWa"); if(uw) uw.textContent = t("utilWa");
+          var ux = document.getElementById("aeunDayX"); if(ux) ux.textContent = t("utilClose");
+          document.querySelectorAll("#itemsBox .item-row").forEach(function(row){
+            var wraps = row.children;
+            if(wraps[0]) wraps[0].querySelector(".lbl").textContent = t("itemNameLbl");
+            if(wraps[1]) wraps[1].querySelector(".lbl").textContent = t("itemQtyLbl");
+            if(wraps[2]) wraps[2].querySelector(".lbl").textContent = t("itemPriceLbl");
+            var ni = row.querySelector(".it-name"); if(ni) ni.placeholder = t("itemNamePh");
+            var pi = row.querySelector(".it-price"); if(pi) pi.placeholder = t("itemPricePh");
+            var rm = row.querySelector(".rm-btn"); if(rm) rm.setAttribute("aria-label", t("itemRemoveAria"));
+          });
+          $("btnSaveOrder").textContent = editingId ? t("btnUpdateOrderT") : t("btnSaveOrderT");
+          if(editingId){
+            for(var q = 0; q < orders.length; q++) if(orders[q].id === editingId) $("editNo").textContent = toBn(orders[q].no);
+          }
+          fillShopForm();
+          fillTemplates();
+          renderTotals();
+          renderAll();
+        }
+        document.getElementById("langBn").addEventListener("click", function(){ if(lang !== "bn") applyLang("bn"); });
+        document.getElementById("langEn").addEventListener("click", function(){ if(lang !== "en") applyLang("en"); });
+
+        applyLang(lang, true);
+
       })();
     </script>
-  <footer class="aeun-foot">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।<br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
+  <footer class="aeun-foot"><span data-i18n="footPrivacy">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।</span><br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 <script src="core.js"></script>
 <script>
@@ -1334,14 +1416,18 @@ header.topbar{
 <script>
 (function(){
   var BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-  function toBn(s){ return String(s).replace(/[0-9]/g, function(c){ return BN[+c]; }); }
+  function ulang(){ try { return localStorage.getItem('aeun_orderbot_lang_v1') === 'en' ? 'en' : 'bn'; } catch(e){ return 'bn'; } }
+  var UL = { bn: { btn: '📊 দিনশেষের হিসাব দেখুন', title: 'দিনশেষের হিসাব', wa: '💬 WhatsApp-এ পাঠান', cp: '📋 কপি করুন', copied: '✓ কপি হয়েছে', x: 'বন্ধ করুন', day: '📊 আজকের হিসাব\nঅর্ডার: {n}টা · মোট বিক্রি: {sales}\nবাকি (ডিউ): {due}\nনতুন: {a} · কনফার্ম: {b} · ডেলিভারিতে: {c} · সম্পন্ন: {d}\nসব মিলিয়ে পেন্ডিং অর্ডার: {p}টা' }, en: { btn: '📊 See Day-End Summary', title: 'Day-End Summary', wa: '💬 Send on WhatsApp', cp: '📋 Copy', copied: '✓ Copied', x: 'Close', day: "📊 Today's summary\nOrders: {n} · Total sales: {sales}\nDue: {due}\nNew: {a} · Confirmed: {b} · Out for delivery: {c} · Done: {d}\nTotal pending orders: {p}" } };
+  function ut(k){ return UL[ulang()][k]; }
+  function utf(k, vals){ var s = ut(k); for(var key in vals) s = s.split('{' + key + '}').join(String(vals[key])); return s; }
+  function toBn(s){ if(ulang() === 'en') return String(s); return String(s).replace(/[0-9]/g, function(c){ return BN[+c]; }); }
   function money(n){ return '৳' + toBn(Math.round(Number(n)||0)); }
   var bar = document.querySelector('.aeun-bar'); if (!bar) return;
   var wrap = document.createElement('div'); wrap.className = 'aeun-util';
-  wrap.innerHTML = '<button type="button" id="aeunDayBtn">📊 দিনশেষের হিসাব দেখুন</button>';
+  wrap.innerHTML = '<button type="button" id="aeunDayBtn">' + ut('btn') + '</button>';
   bar.after(wrap);
   var ov = document.createElement('div'); ov.className = 'aeun-ov';
-  ov.innerHTML = '<div class="aeun-sheet"><h3>দিনশেষের হিসাব</h3><pre id="aeunDayText"></pre><div class="row"><a class="aeun-wa2" id="aeunDayWa" target="_blank" rel="noopener">💬 WhatsApp-এ পাঠান</a><button class="aeun-cp" id="aeunDayCp" type="button">📋 কপি করুন</button></div><button class="aeun-x" id="aeunDayX" type="button">বন্ধ করুন</button></div>';
+  ov.innerHTML = '<div class="aeun-sheet"><h3>' + ut('title') + '</h3><pre id="aeunDayText"></pre><div class="row"><a class="aeun-wa2" id="aeunDayWa" target="_blank" rel="noopener">' + ut('wa') + '</a><button class="aeun-cp" id="aeunDayCp" type="button">' + ut('cp') + '</button></div><button class="aeun-x" id="aeunDayX" type="button">' + ut('x') + '</button></div>';
   document.body.appendChild(ov);
   function todayStr(){ var d = new Date(); function p(n){ return (n<10?'0':'')+n; } return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()); }
   document.getElementById('aeunDayBtn').addEventListener('click', function(){
@@ -1354,11 +1440,7 @@ header.topbar{
     var by = { new:0, confirmed:0, delivering:0, done:0 };
     live.forEach(function(o){ if (by[o.status] != null) by[o.status]++; });
     var pendingAll = orders.filter(function(o){ return o.status === 'new' || o.status === 'confirmed' || o.status === 'delivering'; }).length;
-    var txt = '📊 আজকের হিসাব\n' +
-      'অর্ডার: ' + toBn(live.length) + 'টা · মোট বিক্রি: ' + money(sales) + '\n' +
-      'বাকি (ডিউ): ' + money(due) + '\n' +
-      'নতুন: ' + toBn(by.new) + ' · কনফার্ম: ' + toBn(by.confirmed) + ' · ডেলিভারিতে: ' + toBn(by.delivering) + ' · সম্পন্ন: ' + toBn(by.done) + '\n' +
-      'সব মিলিয়ে পেন্ডিং অর্ডার: ' + toBn(pendingAll) + 'টা';
+    var txt = utf('day', { n: toBn(live.length), sales: money(sales), due: money(due), a: toBn(by.new), b: toBn(by.confirmed), c: toBn(by.delivering), d: toBn(by.done), p: toBn(pendingAll) });
     document.getElementById('aeunDayText').textContent = txt;
     document.getElementById('aeunDayWa').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
     ov.classList.add('open');
@@ -1368,7 +1450,7 @@ header.topbar{
   document.getElementById('aeunDayCp').addEventListener('click', function(){
     var t = document.getElementById('aeunDayText').textContent;
     if (navigator.clipboard) navigator.clipboard.writeText(t);
-    this.textContent = '✓ কপি হয়েছে';
+    this.textContent = ut('copied');
   });
 })();
 </script>
