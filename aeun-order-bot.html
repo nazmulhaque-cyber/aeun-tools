@@ -269,6 +269,109 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 .app-ic{ width:58px; height:58px; flex:0 0 58px; border-radius:17px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; font-size:29px; margin-bottom:12px; }
 .brand-row .app-ic, .brandrow .app-ic{ margin-bottom:0; }
 </style>
+<style id="aeun-ui5">
+/* ===== UI5 layout upgrade, round 2 pattern (composition/layout only — no behaviour changes) ===== */
+.card{ box-shadow:0 10px 30px rgba(11,31,58,.06); padding:20px; }
+@media (prefers-color-scheme: dark){ .card{ box-shadow:0 10px 30px rgba(0,0,0,.3); } }
+
+/* ---------- Header: light surface, navy as accent/text (was a navy block) ---------- */
+header.topbar{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F5F9FF 100%) !important;
+  color:var(--text);
+  border-bottom:1px solid var(--border) !important;
+  box-shadow:0 10px 28px rgba(11,31,58,.06) !important;
+}
+.topbar h1{ color:var(--heading); }
+.topbar h1 .accent{ color:var(--blue); }
+.brand-line{ color:var(--blue); }
+.topbar p{ color:var(--muted); }
+.topbar .honest{ background:var(--soft); border-color:var(--border); color:var(--text); }
+.topbar .honest b{ color:var(--heading); }
+.app-ic{ background:#0B1F3A !important; border-color:#0B1F3A !important; }
+.tb-pills span{ background:#EAF1FA; border:1px solid #BFD7F8; color:#0B1F3A; }
+@media (prefers-color-scheme: dark){
+  header.topbar{ background:linear-gradient(180deg,#14273F 0%,#0E2038 100%) !important; }
+  .topbar h1{ color:#FFFFFF; }
+  .brand-line{ color:#FFB020; }
+  .topbar p{ color:#B9CBE2; }
+  .topbar .honest{ background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#DCE8F7; }
+  .topbar .honest b{ color:#FFFFFF; }
+  .tb-pills span{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#E7F0FE; }
+}
+
+/* ---------- Section nav: light sticky strip ---------- */
+.navchips{ background:#F4F7FB; border-bottom:1px solid var(--border); }
+.navchips a{ background:#EAF1FA; border-color:#BFD7F8; color:#0B1F3A; }
+@media (prefers-color-scheme: dark){
+  .navchips{ background:#0B1F3A; border-bottom-color:#1E3A5C; }
+  .navchips a{ background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.16); color:#FFFFFF; }
+}
+
+/* ---------- Download card joins the single-blue family ---------- */
+.dl-card{ border:1.5px solid rgba(29,111,242,.45); }
+
+/* ---------- Dashboard stats: premium light summary cards ---------- */
+.stats .stat{
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; box-shadow:0 10px 30px rgba(11,31,58,.06); padding:14px 16px;
+}
+@media (prefers-color-scheme: dark){ .stats .stat{ box-shadow:0 10px 30px rgba(0,0,0,.3); } }
+.stat .num{ font-variant-numeric:tabular-nums; }
+
+/* ---------- Step flow: numbered headers + a clear header zone ---------- */
+.card.stepped h2{ display:flex; align-items:center; gap:11px; }
+.card.stepped .hint{ border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px; }
+
+.step-chip{
+  flex:0 0 34px; width:34px; height:34px; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg,#2B7FFF,#1D6FF2); color:#fff;
+  font-size:1.05rem; font-weight:700; line-height:1;
+  box-shadow:0 5px 12px rgba(29,111,242,.30);
+}
+
+/* ---------- Consistent radius scale (panels 16 / controls 14) ---------- */
+.btn{ border-radius:14px; }
+.tpl-block{ border-radius:16px; }
+.modal{ border-radius:20px; }
+
+/* ---------- Totals: premium summary card ---------- */
+.totals-box{ border-radius:16px; padding:15px 17px; }
+.totals-box .trow span:last-child{ font-variant-numeric:tabular-nums; }
+.totals-box .trow.grand{ border-top:2px solid rgba(11,31,58,.16); margin-top:8px; padding-top:11px; }
+.totals-box .trow.due{ background:#FEF2F2; border-radius:10px; padding:7px 10px; margin:5px -4px -2px; }
+@media (prefers-color-scheme: dark){
+  .totals-box .trow.grand{ border-top-color:rgba(255,255,255,.22); }
+  .totals-box .trow.due{ background:rgba(220,38,38,.16); }
+}
+
+/* ---------- Orders: one clean divided list instead of loose cards ---------- */
+#ordersBox:has(.order-card){
+  border:1px solid var(--border); border-radius:20px; overflow:hidden;
+  background:var(--card); box-shadow:0 10px 30px rgba(11,31,58,.06);
+}
+@media (prefers-color-scheme: dark){ #ordersBox:has(.order-card){ box-shadow:0 10px 30px rgba(0,0,0,.3); } }
+#ordersBox .order-card{ border:none; border-radius:0; box-shadow:none; margin:0; padding:18px 20px; background:transparent; }
+#ordersBox .order-card + .order-card{ border-top:1px solid var(--border); }
+#ordersBox .order-card:hover{ background:rgba(29,111,242,.035); }
+@media (prefers-color-scheme: dark){ #ordersBox .order-card:hover{ background:rgba(127,179,255,.06); } }
+.order-head .amt{ font-variant-numeric:tabular-nums; }
+
+/* ---------- Phone: sticky order action bar (the same buttons, CSS only) ---------- */
+@media (max-width:919px){
+  body{ padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
+  #new-order .btn-row{
+    position:fixed; left:0; right:0; bottom:0; z-index:45;
+    display:flex; flex-wrap:nowrap; gap:8px; margin:0;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:var(--card); border-top:1px solid var(--border);
+    box-shadow:0 -10px 28px rgba(11,31,58,.12);
+  }
+  #new-order .btn-row .btn{ flex:1 1 0; min-height:52px; }
+  .toast{ bottom:calc(94px + env(safe-area-inset-bottom)); }
+}
+@media print{ #new-order .btn-row{ position:static; } }
+</style>
 </head>
   <body>
 <nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
@@ -331,8 +434,8 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
       </section>
 
       <!-- Shop profile -->
-      <section class="card" id="shop" aria-labelledby="shop-h">
-        <h2 id="shop-h">দোকানের তথ্য</h2>
+      <section class="card stepped" id="shop" aria-labelledby="shop-h">
+        <h2 id="shop-h"><span class="step-chip" aria-hidden="true">১</span>দোকানের তথ্য</h2>
         <p class="hint">একবার লিখে সেভ করুন — WhatsApp মেসেজে আর হিসাবে এই তথ্য নিজে নিজে বসে যাবে।</p>
         <div class="grid2">
           <div class="field">
@@ -363,8 +466,8 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
       </section>
 
       <!-- New order -->
-      <section class="card" id="new-order" aria-labelledby="order-h">
-        <h2 id="order-h">নতুন অর্ডার</h2>
+      <section class="card stepped" id="new-order" aria-labelledby="order-h">
+        <h2 id="order-h"><span class="step-chip" aria-hidden="true">২</span>নতুন অর্ডার</h2>
         <p class="hint">ক্রেতার তথ্য আর পণ্য লিখুন — মোট হিসাব নিচে নিজে নিজে তৈরি হয়ে যাবে।</p>
         <div class="warn" id="shopWarn">দোকানের তথ্য এখনো সেভ করা হয়নি — WhatsApp মেসেজে দোকানের নাম আর বিকাশ নম্বর আসবে না। আগে উপরে “দোকানের তথ্য” সেভ করুন।</div>
         <div class="editing-banner" id="editBanner">আপনি একটি আগের অর্ডার বদলাচ্ছেন (অর্ডার নং: <b id="editNo">—</b>)। বদল শেষে “অর্ডার আপডেট করুন” চাপুন, অথবা <button type="button" id="btnCancelEdit" style="background:none;border:none;color:var(--blue);font-weight:700;text-decoration:underline;min-height:36px;padding:4px 6px;">বাতিল করে নতুন অর্ডার শুরু করুন</button></div>
@@ -426,8 +529,8 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
       </section>
 
       <!-- Orders list -->
-      <section class="card" id="orders" aria-labelledby="orders-h">
-        <h2 id="orders-h">অর্ডারসমূহ</h2>
+      <section class="card stepped" id="orders" aria-labelledby="orders-h">
+        <h2 id="orders-h"><span class="step-chip" aria-hidden="true">৩</span>অর্ডারসমূহ</h2>
         <p class="hint">স্ট্যাটাস ধাপ: <b>নতুন → কনফার্ম → ডেলিভারিতে → সম্পন্ন</b> (অথবা বাতিল)। প্রতিটা অর্ডার থেকে এক ট্যাপে ক্রেতাকে WhatsApp মেসেজ পাঠানো যায় — মেসেজটা WhatsApp-এ খুলবে, আপনি দেখে পাঠিয়ে দিলেই হবে।</p>
         <div class="toolbar">
           <div>

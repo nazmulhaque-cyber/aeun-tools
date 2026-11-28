@@ -145,6 +145,79 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 .app-ic{ width:58px; height:58px; flex:0 0 58px; border-radius:17px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; font-size:29px; margin-bottom:12px; }
 .brand-row .app-ic, .brandrow .app-ic{ margin-bottom:0; }
 </style>
+<style id="aeun-ui5">
+/* ===== UI5 layout upgrade, round 2 pattern (composition/layout only — no behaviour changes) ===== */
+.card{ box-shadow:0 10px 30px rgba(11,31,58,.07); padding:20px; }
+
+/* ---------- Header: light surface, navy as accent/text (was a navy block) ---------- */
+header.topbar{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F5F9FF 100%) !important;
+  color:var(--body);
+  border-bottom:1px solid var(--line) !important;
+  box-shadow:0 10px 28px rgba(11,31,58,.06) !important;
+}
+.brand h1{ color:var(--navy); }
+header.topbar .brand h1 .en{ color:var(--blue) !important; }
+.brand p{ color:var(--muted); }
+.app-ic{ background:#0B1F3A !important; border-color:#0B1F3A !important; }
+.today-line .chip{ background:#EAF1FA; border:1px solid #BFD7F8; color:#0B1F3A; }
+.today-line .chip strong{ color:#0B1F3A; font-variant-numeric:tabular-nums; }
+.today-line .chip.amber strong, .today-line .chip.teal strong{ color:var(--blue); }
+.tb-pills span{ background:#EAF1FA; border:1px solid #BFD7F8; color:#0B1F3A; }
+
+/* ---------- Step flow: numbered headers + a clear header zone ---------- */
+.card.stepped h2{ display:flex; align-items:center; gap:11px; }
+.card.stepped .sub{ border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:18px; }
+
+.step-chip{
+  flex:0 0 34px; width:34px; height:34px; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg,#2B7FFF,#1D6FF2); color:#fff;
+  font-size:1.05rem; font-weight:700; line-height:1;
+  box-shadow:0 5px 12px rgba(29,111,242,.30);
+}
+
+.list-head{ justify-content:flex-start; gap:11px; }
+.list-head .count{ margin-left:auto; font-variant-numeric:tabular-nums; }
+
+/* ---------- Consistent radius scale (panels 16 / controls 14) ---------- */
+.btn{ border-radius:14px; }
+.seg{ border-radius:14px; }
+.seg button{ border-radius:11px; }
+.appt-note{ border-radius:10px; }
+
+/* ---------- Grouped form chunks: calmer rhythm ---------- */
+.field{ margin-bottom:14px; }
+#apptForm .btn-primary{ margin-top:4px; }
+
+/* ---------- Appointment list: one clean divided list instead of loose cards ---------- */
+#listBox:has(.appt){
+  border:1px solid var(--line); border-radius:20px; overflow:hidden;
+  background:#fff; box-shadow:0 10px 30px rgba(11,31,58,.07);
+}
+#listBox .appt{ border:none; border-radius:0; box-shadow:none; margin:0; padding:16px 18px; }
+#listBox .appt + .appt{ border-top:1px solid var(--line); }
+#listBox .appt:hover{ background:rgba(29,111,242,.035); }
+#listBox .appt.done:hover, #listBox .appt.cancelled:hover{ background:rgba(29,111,242,.035); }
+.time-badge .t{ font-variant-numeric:tabular-nums; }
+
+/* ---------- Desktop: a touch more room ---------- */
+@media (min-width:1100px){
+  .wrap, .topbar-in{ max-width:820px; }
+}
+
+/* ---------- Phone: sticky save button (the same button, CSS only) ---------- */
+@media (max-width:919px){
+  body{ padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
+  #apptForm .btn-primary{
+    position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom));
+    width:auto; z-index:45; min-height:54px;
+    box-shadow:0 12px 28px rgba(29,111,242,.35);
+  }
+  .toast{ bottom:calc(94px + env(safe-area-inset-bottom)); }
+}
+@media print{ #apptForm .btn-primary{ position:static; } }
+</style>
 </head>
 <body>
 <nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
@@ -172,8 +245,8 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 <main class="wrap">
 
   <!-- Settings -->
-  <section class="card" aria-label="সেটিংস">
-    <h2>⚙️ দোকান / প্রতিষ্ঠানের নাম</h2>
+  <section class="card stepped" aria-label="সেটিংস">
+    <h2><span class="step-chip" aria-hidden="true">১</span>⚙️ দোকান / প্রতিষ্ঠানের নাম</h2>
     <p class="sub">এই নামটা WhatsApp মেসেজে যাবে। একবার সেভ করলেই হবে।</p>
     <div class="settings-row">
       <input type="text" id="bizName" placeholder="যেমন: স্টাইল হেয়ার সেলুন" autocomplete="off">
@@ -183,8 +256,8 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
   </section>
 
   <!-- Add form -->
-  <section class="card" aria-label="নতুন অ্যাপয়েন্টমেন্ট">
-    <h2>➕ নতুন অ্যাপয়েন্টমেন্ট</h2>
+  <section class="card stepped" aria-label="নতুন অ্যাপয়েন্টমেন্ট">
+    <h2><span class="step-chip" aria-hidden="true">২</span>➕ নতুন অ্যাপয়েন্টমেন্ট</h2>
     <p class="sub">কাস্টমারের তথ্য লিখে সেভ করুন — তালিকায় সময় অনুযায়ী সাজিয়ে দেখাবে।</p>
     <form id="apptForm" novalidate>
       <div class="grid2">
@@ -251,7 +324,7 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
       </div>
     </div>
     <div style="height:14px"></div>
-    <div class="list-head">
+    <div class="list-head"><span class="step-chip" aria-hidden="true">৩</span>
       <h2 id="listTitle">আজকের তালিকা</h2>
       <span class="count" id="listCount"></span>
     </div>

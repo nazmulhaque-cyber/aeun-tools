@@ -312,6 +312,91 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 .brand-row .app-ic, .brandrow .app-ic{ margin-bottom:0; }
 </style>
 <style id="aeun-ui3-fix">.intro{ background:linear-gradient(135deg,#0B1F3A 0%,#14386B 70%,#1D6FF2 130%) !important; border:none !important; } .intro p{ color:#C7D6EA !important; } .intro .app-ic{ background:rgba(255,255,255,.13) !important; border-color:rgba(255,255,255,.25) !important; }</style>
+<style id="aeun-ui5">
+/* ===== UI5 layout upgrade, round 2 pattern (composition/layout only — no behaviour changes) ===== */
+:root{ --shadow:0 10px 30px rgba(11,31,58,.07); }
+@media (prefers-color-scheme: dark){ :root{ --shadow:0 10px 30px rgba(0,0,0,.35); } }
+
+/* ---------- Intro: light surface, navy as accent/text (was a navy block) ---------- */
+.intro{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F5F9FF 100%) !important;
+  color:var(--body);
+  border:1px solid var(--card-border) !important;
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  padding:22px 20px 20px;
+}
+.intro h1{ color:var(--heading); }
+.intro p{ color:var(--muted) !important; }
+.intro .note{ color:var(--muted); }
+.app-ic{ background:#0B1F3A !important; border-color:#0B1F3A !important; }
+.intro .app-ic{ background:#0B1F3A !important; border-color:#0B1F3A !important; }
+.tb-pills span{ background:#EAF1FA; border:1px solid #BFD7F8; color:#0B1F3A; }
+@media (prefers-color-scheme: dark){
+  .intro{ background:linear-gradient(180deg,#14273F 0%,#0E2038 100%) !important; }
+  .intro h1{ color:#FFFFFF; }
+  .intro p{ color:#BCD0EA !important; }
+  .intro .note{ color:#8FB0D8; }
+  .tb-pills span{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#E7F0FE; }
+}
+
+/* ---------- Cards + step numbers in the round-2 chip style ---------- */
+section.card{ border-radius:20px; padding:20px; }
+.sec-num{
+  width:34px; height:34px; border-radius:50%;
+  background:linear-gradient(180deg,#2B7FFF,#1D6FF2); color:#fff;
+  font-size:1.05rem;
+  box-shadow:0 5px 12px rgba(29,111,242,.30);
+}
+.sec-num.teal, .sec-num.amber{ background:linear-gradient(180deg,#2B7FFF,#1D6FF2); color:#fff; }
+.sec-sub{ margin-left:44px; border-bottom:1px solid var(--card-border); padding-bottom:14px; margin-bottom:4px; }
+
+/* ---------- Caption + hashtag lists: one clean divided list each ---------- */
+#captionArea:has(.post-card), #tagArea:has(.post-card){
+  border:1px solid var(--card-border); border-radius:20px; overflow:hidden;
+  background:var(--card); box-shadow:var(--shadow);
+}
+#tagArea:has(.post-card){ margin-top:12px; }
+#captionArea .post-card, #tagArea .post-card{
+  border:none; border-radius:0; box-shadow:none; margin:0; padding:16px 18px; background:transparent;
+}
+#captionArea .post-card + .post-card, #tagArea .post-card + .post-card{ border-top:1px solid var(--card-border); }
+#captionArea .post-card:hover, #tagArea .post-card:hover{ background:rgba(29,111,242,.035); }
+@media (prefers-color-scheme: dark){
+  #captionArea .post-card:hover, #tagArea .post-card:hover{ background:rgba(127,179,255,.06); }
+}
+.post-text{ border-radius:16px; }
+.char-count{ font-variant-numeric:tabular-nums; }
+
+/* ---------- Reply list: one clean divided list ---------- */
+#replyArea:has(.qa-card){
+  border:1px solid var(--card-border); border-radius:20px; overflow:hidden;
+  background:var(--card); box-shadow:var(--shadow);
+}
+#replyArea .qa-card{ border:none; border-radius:0; box-shadow:none; margin:0; padding:16px 18px; }
+#replyArea .qa-card + .qa-card{ border-top:1px solid var(--card-border); }
+#replyArea .qa-card:hover{ background:rgba(29,111,242,.035); }
+@media (prefers-color-scheme: dark){ #replyArea .qa-card:hover{ background:rgba(127,179,255,.06); } }
+
+/* ---------- Consistent radius scale (controls 14) ---------- */
+.btn-ghost, .btn-copy{ border-radius:14px; }
+.chip{ border-radius:999px; }
+
+/* ---------- Desktop: a touch more room ---------- */
+@media (min-width:1100px){ .wrap{ max-width:760px; } }
+
+/* ---------- Phone: sticky generate button (the same button, CSS only) ---------- */
+@media (max-width:919px){
+  body{ padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
+  #btnGenerate{
+    position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom));
+    width:auto; z-index:45; margin-top:0;
+    box-shadow:0 12px 28px rgba(29,111,242,.35);
+  }
+  #toast{ bottom:calc(94px + env(safe-area-inset-bottom)); }
+}
+@media print{ #btnGenerate{ position:static; } }
+</style>
 </head>
 <body>
 <nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
