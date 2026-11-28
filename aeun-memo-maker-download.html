@@ -229,6 +229,236 @@ input[type="text"], input[type="tel"], input[type="number"], textarea{ border-ra
 .totals-box{ border-radius:16px; }
 .dl-card{ border:1.5px solid #BFD7F8; background:linear-gradient(180deg, rgba(29,111,242,.07), rgba(29,111,242,0) 70%), var(--card); }
 </style>
+<style id="aeun-ui4">
+/* ===== UI4 design polish (design/layout only — no behaviour changes) ===== */
+
+/* Header: soft glow accent + glassier icon/pills */
+.topbar{ position:relative; overflow:hidden; }
+.topbar::after{ content:''; position:absolute; right:-80px; top:-110px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle, rgba(127,179,255,.38), rgba(127,179,255,0) 70%); pointer-events:none; }
+.topbar-inner{ position:relative; z-index:1; }
+.app-ic{ box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 10px 22px rgba(2,10,24,.28); }
+.topbar p{ max-width:56ch; line-height:1.65; }
+.tb-pills span{ letter-spacing:.01em; }
+
+/* Light header (Nazmul's direction, 2026-11-28 night): no big dark block —
+   bright airy header, navy/blue only as accents. Dark-mode phones keep the dark header. */
+@media (prefers-color-scheme: light){
+  .topbar{
+    background:linear-gradient(180deg,#FFFFFF 0%,#EDF3FC 100%);
+    color:var(--heading);
+    box-shadow:0 10px 26px rgba(11,31,58,.07);
+    border-bottom:1px solid #E1EAF3;
+  }
+  .topbar::after{ background:radial-gradient(circle, rgba(29,111,242,.12), rgba(29,111,242,0) 70%); }
+  .app-ic{ background:#FFFFFF; border-color:#D8E6F7; box-shadow:0 8px 20px rgba(11,31,58,.08); }
+  .topbar h1 .accent{ color:var(--blue); }
+  .by-line{ color:var(--blue); }
+  .topbar p{ color:var(--muted); }
+  .tb-pills span{ background:rgba(255,255,255,.78); border-color:#D8E6F7; color:var(--heading); }
+}
+
+/* Cards & rhythm */
+.wrap{ padding-bottom:60px; }
+.card{ box-shadow:0 12px 32px rgba(11,31,58,.07); }
+.card h2{ letter-spacing:.1px; }
+.card .hint{ line-height:1.65; margin-bottom:16px; }
+@media (min-width:920px){ .cols{ gap:22px; } }
+.sticky .card{ box-shadow:0 18px 42px rgba(11,31,58,.11); }
+.dl-card{ border-radius:20px; }
+
+/* Form fields: calmer labels, softer focus, gentle hover */
+label{ font-size:.9rem; letter-spacing:.1px; margin-bottom:6px; }
+.field{ margin-bottom:14px; }
+input[type="text"], input[type="tel"], input[type="number"], textarea{ transition:border-color .15s ease, box-shadow .15s ease; }
+input::placeholder, textarea::placeholder{ color:#9AA9BE; }
+input:focus, textarea:focus{ box-shadow:0 0 0 4px rgba(29,111,242,.16); }
+@media (hover:hover){
+  input[type="text"]:hover, input[type="tel"]:hover, input[type="number"]:hover, textarea:hover{ border-color:rgba(29,111,242,.45); }
+}
+
+/* Item rows become soft sub-cards */
+.item-row{
+  background:rgba(29,111,242,.045); border:1px solid var(--border);
+  border-radius:14px; padding:12px 12px 10px; margin-bottom:12px;
+}
+.item-row input{ background:#FFFFFF; }
+@media (prefers-color-scheme: dark){ .item-row input{ background:var(--input-bg); } }
+.item-row .lbl{ margin-bottom:4px; }
+.line-total{
+  text-align:right; font-weight:700; color:var(--blue); font-size:.88rem;
+  border-top:1px dashed var(--border); padding-top:6px; margin-top:2px;
+}
+.rm-btn{ background:rgba(220,38,38,.06); border-color:transparent; transition:background .15s ease; }
+@media (hover:hover){ .rm-btn:hover{ background:rgba(220,38,38,.13); } }
+
+/* Totals: a proper summary panel */
+.totals-box{
+  background:linear-gradient(180deg,#F2F7FE,#EAF1FA);
+  border:1px solid #D8E6F7; padding:16px 17px; margin-top:14px;
+}
+@media (prefers-color-scheme: dark){ .totals-box{ background:var(--soft); border-color:var(--border); } }
+.totals-box .trow{ padding:4px 0; }
+.totals-box .trow.grand{ font-size:1.22rem; border-top:2px solid rgba(11,31,58,.14); margin-top:8px; padding-top:10px; }
+@media (prefers-color-scheme: dark){ .totals-box .trow.grand{ border-top-color:rgba(255,255,255,.20); } }
+.totals-box .trow.due{ background:rgba(220,38,38,.07); border-radius:9px; padding:7px 10px; margin:7px -10px 0; }
+
+/* Buttons: clear primary / secondary hierarchy */
+.btn{ transition:transform .15s ease, box-shadow .15s ease, filter .15s ease; letter-spacing:.1px; }
+.btn-wa{ box-shadow:0 6px 16px rgba(31,168,85,.22); }
+@media (hover:hover){
+  .btn-blue:hover, .btn-teal:hover, .btn-amber:hover{ filter:brightness(1.06); transform:translateY(-1px); box-shadow:0 10px 22px rgba(29,111,242,.32); }
+  .btn-wa:hover{ filter:brightness(1.05); transform:translateY(-1px); box-shadow:0 10px 22px rgba(31,168,85,.30); }
+  .btn-ghost:hover{ border-color:rgba(29,111,242,.45); }
+}
+
+/* Memo paper: more polished sheet */
+.paper{
+  border-radius:14px; padding:28px 24px 20px;
+  box-shadow:0 18px 44px rgba(11,31,58,.18), 0 3px 10px rgba(11,31,58,.08);
+}
+.paper .shop-name{ letter-spacing:.2px; }
+.paper .rule{ background:linear-gradient(90deg,#0B1F3A,#1D6FF2); height:3.5px; }
+.paper .cust{ border:1px solid #E8EEF5; }
+.paper table{ border-collapse:separate; border-spacing:0; }
+.paper th:first-child{ border-radius:8px 0 0 8px; }
+.paper th:last-child{ border-radius:0 8px 8px 0; }
+.paper tbody tr:nth-child(even) td{ background:#F8FAFC; }
+.paper .ptotals .grand{
+  background:#EAF1FA; border-top:none; border-radius:7px;
+  padding:7px 8px; margin:6px -8px 0;
+}
+
+/* History cards */
+.hist-item{
+  border-radius:16px; padding:16px;
+  box-shadow:0 6px 18px rgba(11,31,58,.05);
+  transition:box-shadow .15s ease, transform .15s ease;
+}
+@media (hover:hover){ .hist-item:hover{ box-shadow:0 12px 26px rgba(11,31,58,.10); transform:translateY(-1px); } }
+.hist-head .who{ font-size:1.05rem; }
+.hist-head .amt{ font-size:1.12rem; }
+.hist-sub{ margin-top:3px; line-height:1.6; }
+
+/* Friendlier empty states */
+.empty-state{ background:rgba(29,111,242,.04); padding:32px 14px; line-height:1.65; }
+.empty-state::before{ content:'🧾'; display:block; font-size:2.1rem; margin-bottom:8px; }
+
+/* Modal & toast depth */
+.modal{ border-radius:18px; box-shadow:0 24px 60px rgba(4,15,30,.35); }
+.toast{ box-shadow:0 14px 34px rgba(11,31,58,.35); }
+
+::selection{ background:rgba(29,111,242,.20); }
+
+@media (prefers-reduced-motion: reduce){
+  .btn, .hist-item, input[type="text"], input[type="tel"], input[type="number"], textarea{ transition:none; }
+}
+
+/* Print: only the memo paper */
+@media print{
+  body{ background:#fff; }
+  body *{ visibility:hidden; }
+  #memoPaper, #memoPaper *{ visibility:visible; }
+  #memoPaper{ position:absolute; left:0; top:0; width:100%; box-shadow:none; border:none; border-radius:0; }
+}
+</style>
+
+<style id="aeun-ui5">
+/* ===== UI5 layout upgrade, round 2 (composition/layout only — no behaviour changes) ===== */
+
+/* ---------- Step flow: numbered headers + a clear header zone ---------- */
+.card.stepped h2::before{ display:none; }
+.step-chip{
+  flex:0 0 34px; width:34px; height:34px; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg,#2B7FFF,#1D6FF2); color:#fff;
+  font-size:1.05rem; font-weight:700; line-height:1;
+  box-shadow:0 5px 12px rgba(29,111,242,.30);
+}
+.card.stepped .hint, .card.list-card .hint{
+  border-bottom:1px solid var(--border);
+  padding-bottom:14px; margin-bottom:18px;
+}
+
+/* ---------- Form groups: hairline-separated chunks inside the memo form ---------- */
+.fgroup + .fgroup{ border-top:1px solid var(--border); margin-top:20px; padding-top:20px; }
+.fgroup > label{ margin-top:0 !important; }
+.fgroup-sum > .grid2{ margin-top:0 !important; }
+.field{ margin-bottom:16px; }
+
+/* ---------- Totals: premium summary card (dividers, aligned amounts) ---------- */
+.totals-box{ padding:18px; }
+.totals-box .trow{ padding:7px 0; }
+.totals-box .trow + .trow{ border-top:1px solid rgba(11,31,58,.07); }
+.totals-box .trow.grand{
+  border-top:2px solid rgba(11,31,58,.16);
+  margin-top:2px; padding-top:11px; font-size:1.3rem;
+}
+.totals-box .trow.due{ border-top:none; }
+.totals-box .trow span:last-child{ font-variant-numeric:tabular-nums; }
+@media (prefers-color-scheme: dark){
+  .totals-box .trow + .trow{ border-top-color:rgba(255,255,255,.09); }
+  .totals-box .trow.grand{ border-top-color:rgba(255,255,255,.22); }
+}
+
+/* ---------- Page composition: history joins the flow, download card last ---------- */
+main.wrap{ display:flex; flex-direction:column; }
+main.wrap > .list-card{ order:4; }
+main.wrap > .dl-card{ order:5; }
+main.wrap > p{ order:6; }
+
+/* ---------- Desktop: wider canvas, form slightly wider than preview ---------- */
+@media (min-width:920px){
+  .wrap, .topbar-inner{ max-width:1180px; }
+  .cols{ grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:24px; }
+  .sticky{ top:20px; }
+}
+
+/* ---------- History: one clean divided list instead of loose cards ---------- */
+#historyBox{ border:1px solid var(--border); border-radius:16px; overflow:hidden; }
+#historyBox:has(.empty-state){ border:none; border-radius:0; overflow:visible; }
+#historyBox .hist-item{
+  border:none; border-radius:0; background:transparent;
+  box-shadow:none; margin-bottom:0; padding:16px 18px;
+}
+#historyBox .hist-item + .hist-item{ border-top:1px solid var(--border); }
+#historyBox .hist-item:hover{ transform:none; box-shadow:none; background:rgba(29,111,242,.035); }
+@media (prefers-color-scheme: dark){
+  #historyBox .hist-item:hover{ background:rgba(127,179,255,.06); }
+}
+@media (min-width:640px){
+  #historyBox .hist-item{
+    display:grid; grid-template-columns:minmax(0,1fr) auto;
+    column-gap:18px; align-items:center;
+  }
+  #historyBox .hist-head{ display:contents; }
+  #historyBox .hist-head .who{ grid-column:1; grid-row:1; }
+  #historyBox .hist-head .amt{ grid-column:2; grid-row:1; justify-self:end; font-variant-numeric:tabular-nums; }
+  #historyBox .hist-sub{ grid-column:1; grid-row:2; }
+  #historyBox .hist-actions{ grid-column:2; grid-row:2; justify-content:flex-end; margin-top:6px; }
+}
+@media (max-width:639px){
+  #historyBox .hist-actions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  #historyBox .hist-actions .btn{ width:100%; }
+}
+
+/* ---------- Phone: sticky bottom action bar (the same buttons, CSS only) ---------- */
+@media (max-width:919px){
+  body{ padding-bottom:calc(86px + env(safe-area-inset-bottom)); }
+  .action-bar{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    margin:0; flex-wrap:nowrap; gap:8px;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:var(--card); border-top:1px solid var(--border);
+    box-shadow:0 -10px 28px rgba(11,31,58,.12);
+  }
+  .action-bar .btn{
+    flex:1 1 0; min-height:52px; padding:8px 4px;
+    font-size:.93rem; line-height:1.25; border-radius:12px;
+  }
+  .toast{ bottom:100px; }
+}
+@media print{ .action-bar{ display:none; } }
+</style>
 </head>
   <body>
 <nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
@@ -250,8 +480,8 @@ input[type="text"], input[type="tel"], input[type="number"], textarea{ border-ra
 
 
       <!-- Shop profile -->
-      <section class="card" aria-labelledby="shop-h">
-        <h2 id="shop-h">🏪 দোকানের তথ্য</h2>
+      <section class="card stepped" aria-labelledby="shop-h">
+        <h2 id="shop-h"><span class="step-chip" aria-hidden="true">১</span>🏪 দোকানের তথ্য</h2>
         <p class="hint">একবার লিখে সেভ করুন — প্রতিটা মেমোতে এই তথ্য নিজে নিজে বসে যাবে।</p>
         <div class="grid2">
           <div class="field">
@@ -279,11 +509,12 @@ input[type="text"], input[type="tel"], input[type="number"], textarea{ border-ra
 
       <div class="cols cols-wrap">
         <!-- New memo form -->
-        <section class="card" aria-labelledby="memo-h">
-          <h2 id="memo-h">🧾 নতুন মেমো</h2>
+        <section class="card stepped" aria-labelledby="memo-h">
+          <h2 id="memo-h"><span class="step-chip" aria-hidden="true">২</span>🧾 নতুন মেমো</h2>
           <p class="hint">ক্রেতার তথ্য আর পণ্য লিখুন — মোট হিসাব আর মেমো পাশে নিজে নিজে তৈরি হয়ে যাবে।</p>
           <div class="warn" id="shopWarn">⚠️ দোকানের তথ্য এখনো সেভ করা হয়নি — মেমোর উপরে দোকানের নাম আসবে না। আগে উপরে দোকানের তথ্য সেভ করুন।</div>
 
+          <div class="fgroup">
           <div class="grid2">
             <div class="field">
               <label for="custName">ক্রেতার নাম *</label>
@@ -298,11 +529,15 @@ input[type="text"], input[type="tel"], input[type="number"], textarea{ border-ra
             <label for="custAddress">ক্রেতার ঠিকানা</label>
             <textarea id="custAddress" placeholder="যেমন: বাড়ি ১২, রোড ৩, ধানমন্ডি, ঢাকা"></textarea>
           </div>
+          </div>
 
+          <div class="fgroup">
           <label style="margin-top:4px;">পণ্যের তালিকা</label>
           <div id="itemsBox"></div>
           <button class="btn btn-ghost btn-sm" id="btnAddItem" type="button">➕ আরেকটা পণ্য যোগ করুন</button>
+          </div>
 
+          <div class="fgroup fgroup-sum">
           <div class="grid2" style="margin-top:16px;">
             <div class="field">
               <label for="deliveryCharge">ডেলিভারি চার্জ (৳)</label>
@@ -321,6 +556,7 @@ input[type="text"], input[type="tel"], input[type="number"], textarea{ border-ra
             <div class="trow"><span>অগ্রিম পেয়েছেন</span><span id="tAdvance">৳০</span></div>
             <div class="trow due"><span>বাকি (ডেলিভারির সময় দেবেন)</span><span id="tDue">৳০</span></div>
           </div>
+          </div>
 
           <div class="btn-row">
             <button class="btn btn-blue" id="btnNewMemo" type="button">✨ নতুন মেমো শুরু করুন</button>
@@ -329,8 +565,8 @@ input[type="text"], input[type="tel"], input[type="number"], textarea{ border-ra
 
         <!-- Live preview -->
         <div class="sticky">
-          <section class="card" aria-labelledby="prev-h" style="margin-bottom:0;">
-            <h2 id="prev-h">👀 মেমোর চেহারা</h2>
+          <section class="card stepped" aria-labelledby="prev-h" style="margin-bottom:0;">
+            <h2 id="prev-h"><span class="step-chip" aria-hidden="true">৩</span>👀 মেমোর চেহারা</h2>
             <p class="hint">মেমো নং: <b id="memoNoLabel">—</b> · তারিখ: <b id="memoDateLabel">—</b></p>
 
             <div class="paper" id="memoPaper">
@@ -367,7 +603,7 @@ input[type="text"], input[type="tel"], input[type="number"], textarea{ border-ra
               <div class="foot">Made with Memo Maker · by AEUN</div>
             </div>
 
-            <div class="btn-row">
+            <div class="btn-row action-bar">
               <button class="btn btn-teal" id="btnSaveMemo" type="button">💾 মেমো সেভ করুন</button>
               <button class="btn btn-blue" id="btnDownloadPng" type="button">🖼️ মেমোর ছবি ডাউনলোড</button>
               <button class="btn btn-wa" id="btnWhatsApp" type="button">💬 WhatsApp-এ পাঠান</button>
@@ -390,7 +626,7 @@ input[type="text"], input[type="tel"], input[type="number"], textarea{ border-ra
         </ol>
       </section>
 
-      <section class="card" aria-labelledby="hist-h">
+      <section class="card list-card" aria-labelledby="hist-h">
         <h2 id="hist-h">🗂️ আগের মেমোসমূহ</h2>
         <p class="hint">সেভ করা মেমো এই ব্রাউজারেই থাকে। যেকোনো মেমো আবার খুলে ছবি ডাউনলোড বা WhatsApp-এ পাঠাতে পারবেন।</p>
         <div id="historyBox"></div>
@@ -846,7 +1082,7 @@ input[type="text"], input[type="tel"], input[type="number"], textarea{ border-ra
 
           // Gradient rule
           var grad = ctx.createLinearGradient(pad, 0, right, 0);
-          grad.addColorStop(0, "#1D6FF2"); grad.addColorStop(1, "#00C2A8");
+          grad.addColorStop(0, "#0B1F3A"); grad.addColorStop(1, "#1D6FF2");
           ctx.fillStyle = grad;
           ctx.fillRect(pad, 128, W - pad*2, 5);
 
