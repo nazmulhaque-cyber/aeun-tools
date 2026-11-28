@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Coaching Manager by AEUN — কোচিং ম্যানেজার (ডেমো)</title>
+<meta name="description" content="কোচিং সেন্টার ও ছোট স্কুলের শিক্ষার্থী, হাজিরা, ফি আর পরীক্ষার ফল — সব এক অ্যাপে। AEUN-এর ডেমো।">
+<meta name="theme-color" content="#0B1F3A">
+<style>
+  @font-face{ font-family:'Bornomala'; src:url('https://nazmulhaque-cyber.github.io/aeun-tools/fonts/Bornomala-Regular.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:swap; unicode-range:U+0980-09FF,U+200C-200D; }
+  @font-face{ font-family:'Bornomala'; src:url('https://nazmulhaque-cyber.github.io/aeun-tools/fonts/Bornomala-Bold.ttf') format('truetype'); font-weight:700; font-style:normal; font-display:swap; unicode-range:U+0980-09FF,U+200C-200D; }
+:root{
+  --navy:#0B1F3A; --blue:#1D6FF2;
+  --light:#F4F7FB; --body:#334155; --muted:#64748B; --line:#E2E8F0;
+  --card:#FFFFFF; --danger:#DC2626; --green:#0B6B3A; --greenbg:#E7F9EE;
+  --amber:#92400E; --amberbg:#FEF3C7; --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Bornomala","Hind Siliguri",system-ui,sans-serif;background:var(--light);color:var(--body);line-height:1.55}
+button,input,select,textarea{font:inherit}
+button,[role="button"],select,input:not([type="checkbox"]){min-height:44px}
+a,button{-webkit-tap-highlight-color:transparent}
+
+.topbar{background:var(--navy);color:#fff;padding:18px 16px 20px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(11,31,58,.25)}
+.topbar-in{max-width:820px;margin:0 auto}
+.brand-row{display:flex;align-items:flex-start;gap:12px}
+.brand h1{margin:0;font-size:1.45rem;line-height:1.25;font-weight:700;letter-spacing:.2px}
+.brand h1 .en{font-size:.82rem;font-weight:600;color:#93C5FD;display:block;letter-spacing:.6px;text-transform:uppercase;margin-top:2px}
+.brand p{margin:6px 0 0;font-size:.92rem;color:#CBD5E1;max-width:52ch}
+.today-line{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:.88rem;color:#E2E8F0}
+.chip strong{color:#fff;font-size:1rem}
+
+.wrap{max-width:820px;margin:0 auto;padding:16px 14px 40px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.card h2{margin:0 0 4px;font-size:1.12rem;color:var(--navy);font-weight:700;display:flex;align-items:center;gap:8px}
+.card .sub{margin:0 0 14px;font-size:.88rem;color:var(--muted)}
+label{display:block;font-size:.9rem;font-weight:600;color:var(--navy);margin:0 0 6px}
+.field{margin-bottom:12px}
+input[type="text"],input[type="tel"],input[type="date"],input[type="month"],input[type="number"],textarea,select{
+  width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--body);font-size:1rem;outline:none;transition:border-color .15s;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:560px){.grid2,.grid3{grid-template-columns:1fr}}
+.btn{border:none;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:.95rem;min-height:48px;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--blue);color:#fff;width:100%}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--body)}
+.btn-danger{background:#fff;color:var(--danger);border:1.5px solid #FECACA}
+.btn-sm{min-height:40px;padding:8px 12px;font-size:.87rem;border-radius:9px}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.saved-note{font-size:.85rem;color:var(--blue);font-weight:600;margin-top:8px;display:none}
+.saved-note.show{display:block}
+
+.seg{display:flex;background:#E8EEF6;border-radius:11px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{flex:1 1 30%;border:none;background:transparent;border-radius:8px;padding:9px 4px;font-weight:600;font-size:.92rem;color:var(--muted);cursor:pointer;min-height:44px;white-space:nowrap}
+.seg button.active{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(15,23,42,.12)}
+.view{display:none;flex-direction:column;gap:16px}
+.view.active{display:flex}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:640px){.stats{grid-template-columns:repeat(3,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.stat .num{font-size:1.55rem;font-weight:700;color:var(--navy);line-height:1.2}
+.stat .lbl{font-size:.87rem;color:var(--muted);margin-top:2px}
+.stat.hl .num{color:var(--blue)}
+.stat.warn .num{color:var(--danger)}
+
+.row-item{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.row-item:last-child{margin-bottom:0}
+.row-top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.row-name{font-weight:700;color:var(--navy);font-size:1.03rem;line-height:1.3;word-break:break-word}
+.row-meta{font-size:.87rem;color:var(--muted);margin-top:2px;word-break:break-word}
+.pill{flex-shrink:0;font-size:.75rem;font-weight:700;border-radius:999px;padding:3px 10px}
+.pill.green{background:var(--greenbg);color:var(--green)}
+.pill.amber{background:var(--amberbg);color:var(--amber)}
+.pill.red{background:#FEE2E2;color:#991B1B}
+.pill.blue{background:#E0F2FE;color:#075985}
+.pill.grey{background:#F1F5F9;color:#475569}
+.row-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+.att-row{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.att-row .who{flex:1;min-width:0}
+.att-btn{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;font-weight:700;cursor:pointer;min-height:42px;font-size:.9rem;color:var(--muted)}
+.att-btn.p-on{background:var(--greenbg);border-color:#86D3A5;color:var(--green)}
+.att-btn.a-on{background:#FEE2E2;border-color:#FCA5A5;color:#991B1B}
+
+table.merit{width:100%;border-collapse:collapse;font-size:.95rem}
+table.merit th,table.merit td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left}
+table.merit th{color:var(--navy);font-size:.86rem}
+table.merit td.pos{font-weight:700;color:var(--blue);width:44px}
+
+.demo-note{display:flex;gap:10px;align-items:flex-start;background:#FFF7E6;border:1.5px solid #FDE68A;border-radius:12px;padding:12px 14px;font-size:.92rem;color:#7C5A10}
+.demo-note button{margin-left:auto;flex-shrink:0;border:none;background:transparent;font-size:1.05rem;cursor:pointer;color:#7C5A10;min-height:32px;min-width:32px}
+.empty{border:2px dashed var(--line);border-radius:12px;padding:28px 16px;text-align:center;color:var(--muted)}
+.empty .big{font-size:2rem;margin-bottom:6px}
+.empty p{margin:0;font-size:.95rem}
+.empty p strong{color:var(--navy);display:block;font-size:1.02rem;margin-bottom:4px}
+.foot{text-align:center;font-size:.82rem;color:var(--muted);padding:4px 10px 10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.93rem;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:all .3s;z-index:50;max-width:92vw;text-align:center;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.err{color:var(--danger);font-size:.86rem;font-weight:600;margin-top:6px;display:none}
+.err.show{display:block}
+.hidden{display:none !important}
+</style>
+<style id="aeun-platform">
+.aeun-bar{position:relative;z-index:60;background:#081627;color:#C7D6EA;font-family:'Bornomala',sans-serif;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;font-size:.86rem}
+.aeun-bar a{color:#fff;text-decoration:none;font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+.aeun-bar .aeun-brand{letter-spacing:.22em;font-weight:700;color:#9CC2FF;font-size:.78rem}
+.aeun-foot{font-family:'Bornomala',sans-serif;text-align:center;color:#64748B;font-size:.82rem;padding:22px 16px 30px;line-height:1.7}
+.aeun-foot a{color:#1D6FF2;text-decoration:none;font-weight:700}
+</style>
+<style id="aeun-ui3">
+header.top, header.topbar, header.hero, .topband{ background:linear-gradient(135deg,#0B1F3A 0%,#14386B 70%,#1D6FF2 130%) !important; border-bottom:none !important; border-radius:0 0 26px 26px; box-shadow:0 14px 34px rgba(11,31,58,.22); }
+.card, .panel{ border-radius:20px !important; box-shadow:0 10px 28px rgba(11,31,58,.06); }
+.card h2, .panel h2{ display:flex; align-items:center; gap:11px; }
+.card h2::before, .panel h2::before{ content:''; width:5px; height:23px; border-radius:3px; background:linear-gradient(180deg,#2B7FFF,#1D6FF2); flex:0 0 5px; }
+input[type="text"], input[type="tel"], input[type="number"], input[type="date"], input[type="month"], input[type="time"], input[type="email"], input[type="url"], input[type="search"], textarea, select{ border-radius:14px !important; }
+@media (prefers-color-scheme: light){ input[type="text"], input[type="tel"], input[type="number"], input[type="date"], input[type="month"], input[type="time"], input[type="email"], input[type="url"], input[type="search"], textarea, select{ background-color:#F8FAFD; } body{ background:linear-gradient(180deg,#E3EDFB 0,#F4F7FB 260px); } }
+.btn-primary, .btn-blue{ background:linear-gradient(180deg,#2B7FFF,#1D6FF2) !important; color:#fff !important; box-shadow:0 6px 16px rgba(29,111,242,.25); border-radius:14px; }
+.tb-pills{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; flex:1 1 100%; }
+.tb-pills span{ background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); color:#E7F0FE; border-radius:99px; padding:5px 12px; font-size:.82rem; font-weight:600; }
+.app-ic{ width:58px; height:58px; flex:0 0 58px; border-radius:17px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; font-size:29px; margin-bottom:12px; }
+.brand-row .app-ic{ margin-bottom:0; }
+.brand h1 .en{color:#9CC2FF !important}
+</style>
+</head>
+<body>
+<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand-row">
+      <div class="app-ic" aria-hidden="true">🎓</div>
+      <div class="brand">
+        <h1>কোচিং ম্যানেজার <span class="en">Coaching Manager by AEUN</span></h1>
+        <p>কোচিং সেন্টার ও ছোট স্কুলের শিক্ষার্থী, হাজিরা, মাসিক ফি আর পরীক্ষার ফল — সব হিসাব এক অ্যাপে।</p>
+      </div>
+    </div>
+    <div class="today-line">
+      <span class="chip">আজ: <strong id="todayDateLabel">—</strong></span>
+      <span class="chip">প্রতিষ্ঠান: <strong id="hdrCentre">—</strong></span>
+    </div>
+    <div class="tb-pills"><span>✓ সম্পূর্ণ ফ্রি</span><span>✓ অফলাইনেও চলে</span><span>✓ ডেটা আপনার ফোনেই থাকে</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="demo-note" id="demoNote">
+    <span>🧪 <strong>এটি একটি ডেমো</strong> — নমুনা তথ্য দিয়ে সাজানো। নিজের প্রতিষ্ঠানের তথ্য দিয়ে চেষ্টা করে দেখুন; সব ডেটা এই ব্রাউজারেই থাকে।</span>
+    <button type="button" id="demoNoteClose" aria-label="বন্ধ করুন">✕</button>
+  </div>
+
+  <nav class="seg" id="mainTabs" aria-label="মূল মেনু">
+    <button type="button" data-view="dash" class="active">📊 ড্যাশবোর্ড</button>
+    <button type="button" data-view="students">👩‍🎓 শিক্ষার্থী</button>
+    <button type="button" data-view="att">✅ হাজিরা</button>
+    <button type="button" data-view="fees">💰 ফি</button>
+    <button type="button" data-view="exams">📝 পরীক্ষা ও ফল</button>
+    <button type="button" data-view="settings">⚙️ সেটিংস</button>
+  </nav>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="view active" id="view-dash">
+    <div class="stats">
+      <div class="stat"><div class="num" id="stStudents">০</div><div class="lbl">মোট শিক্ষার্থী</div></div>
+      <div class="stat"><div class="num" id="stBatches">০</div><div class="lbl">মোট ব্যাচ</div></div>
+      <div class="stat hl"><div class="num" id="stAttToday">—</div><div class="lbl">আজকের উপস্থিতি</div></div>
+      <div class="stat hl"><div class="num" id="stFeeMonth">৳০</div><div class="lbl">এই মাসে ফি আদায়</div></div>
+      <div class="stat warn"><div class="num" id="stDueTotal">৳০</div><div class="lbl">এই মাসের মোট বকেয়া</div></div>
+      <div class="stat"><div class="num" id="stDueCount">০</div><div class="lbl">বকেয়া আছে এমন শিক্ষার্থী</div></div>
+    </div>
+    <div class="card">
+      <h2>📋 এই মাসে যাদের বকেয়া আছে</h2>
+      <p class="sub">মাসিক ফি থেকে এই মাসে দেওয়া টাকা বাদ দিয়ে হিসাব করা হয়েছে।</p>
+      <div id="dashDueList"></div>
+    </div>
+    <div class="card">
+      <h2>🏫 ব্যাচসমূহ</h2>
+      <p class="sub">প্রতি ব্যাচের শিক্ষার্থী সংখ্যা ও মাসিক ফি।</p>
+      <div id="dashBatchList"></div>
+    </div>
+  </section>
+
+  <!-- ============ STUDENTS ============ -->
+  <section class="view" id="view-students">
+    <div class="card">
+      <h2 id="stuFormTitle">➕ নতুন শিক্ষার্থী ভর্তি</h2>
+      <p class="sub">ব্যাচ বাছলে মাসিক ফি নিজে থেকেই বসে যাবে।</p>
+      <form id="stuForm" novalidate>
+        <input type="hidden" id="fStuId">
+        <div class="grid2">
+          <div class="field"><label for="fStuName">শিক্ষার্থীর নাম *</label><input type="text" id="fStuName" placeholder="যেমন: তানিয়া আক্তার" autocomplete="off"></div>
+          <div class="field"><label for="fStuPhone">অভিভাবকের মোবাইল *</label><input type="tel" id="fStuPhone" placeholder="01XXXXXXXXX" inputmode="tel" autocomplete="off"></div>
+        </div>
+        <div class="grid3">
+          <div class="field"><label for="fStuClass">শ্রেণি</label><input type="text" id="fStuClass" placeholder="যেমন: ১০ম" autocomplete="off"></div>
+          <div class="field"><label for="fStuBatch">ব্যাচ *</label><select id="fStuBatch"></select></div>
+          <div class="field"><label for="fStuAdm">ভর্তির তারিখ</label><input type="date" id="fStuAdm"></div>
+        </div>
+        <div class="err" id="stuErr"></div>
+        <button class="btn btn-primary" type="submit" id="stuSubmitBtn">ভর্তি করুন</button>
+        <button class="btn btn-ghost hidden" type="button" id="stuCancelEdit" style="width:100%;margin-top:8px">সম্পাদনা বাতিল</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>👩‍🎓 শিক্ষার্থী তালিকা</h2>
+      <div class="field"><label for="stuBatchFilter">ব্যাচ অনুযায়ী দেখুন</label><select id="stuBatchFilter"></select></div>
+      <div id="stuList"></div>
+    </div>
+  </section>
+
+  <!-- ============ ATTENDANCE ============ -->
+  <section class="view" id="view-att">
+    <div class="card">
+      <h2>✅ হাজিরা নিন</h2>
+      <p class="sub">ব্যাচ ও তারিখ বেছে প্রতিটি শিক্ষার্থীর পাশে এক ট্যাপে উপস্থিত/অনুপস্থিত চিহ্নিত করুন।</p>
+      <div class="grid2">
+        <div class="field"><label for="attBatch">ব্যাচ</label><select id="attBatch"></select></div>
+        <div class="field"><label for="attDate">তারিখ</label><input type="date" id="attDate"></div>
+      </div>
+      <div id="attList"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" type="button" id="attSave" style="flex:1">হাজিরা সেভ করুন</button>
+        <button class="btn btn-ghost" type="button" id="attAllP">সবাই উপস্থিত</button>
+      </div>
+      <div class="saved-note" id="attSaved">✓ হাজিরা সেভ হয়েছে</div>
+    </div>
+  </section>
+
+  <!-- ============ FEES ============ -->
+  <section class="view" id="view-fees">
+    <div class="card">
+      <h2>💰 ফি জমা নিন</h2>
+      <p class="sub">শিক্ষার্থী বাছলে তার মাসিক ফি নিজে থেকে বসবে — চাইলে পরিমাণ বদলাতে পারবেন।</p>
+      <form id="feeForm" novalidate>
+        <div class="grid2">
+          <div class="field"><label for="fFeeStudent">শিক্ষার্থী *</label><select id="fFeeStudent"></select></div>
+          <div class="field"><label for="fFeeMonth">কোন মাসের ফি *</label><input type="month" id="fFeeMonth"></div>
+        </div>
+        <div class="grid3">
+          <div class="field"><label for="fFeeAmount">পরিমাণ (৳) *</label><input type="number" id="fFeeAmount" min="1" inputmode="numeric" placeholder="1500"></div>
+          <div class="field"><label for="fFeeMethod">মাধ্যম</label><select id="fFeeMethod"><option value="ক্যাশ">ক্যাশ</option><option value="বিকাশ">বিকাশ</option><option value="নগদ">নগদ</option></select></div>
+          <div class="field"><label for="fFeeNote">TrxID / নোট (ঐচ্ছিক)</label><input type="text" id="fFeeNote" placeholder="যেমন: TrxID 9HX..." autocomplete="off"></div>
+        </div>
+        <div class="err" id="feeErr"></div>
+        <button class="btn btn-primary" type="submit">ফি জমা করুন</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>📋 মাস অনুযায়ী হিসাব</h2>
+      <div class="field"><label for="feeViewMonth">মাস বাছুন</label><input type="month" id="feeViewMonth"></div>
+      <div class="stats" style="margin-bottom:14px">
+        <div class="stat hl"><div class="num" id="feeCollected">৳০</div><div class="lbl">এই মাসে আদায়</div></div>
+        <div class="stat warn"><div class="num" id="feeDue">৳০</div><div class="lbl">এই মাসে বকেয়া</div></div>
+      </div>
+      <h2 style="font-size:1rem">যাদের বকেয়া আছে</h2>
+      <div id="feeDueList" style="margin-bottom:14px"></div>
+      <h2 style="font-size:1rem">জমার ইতিহাস</h2>
+      <div id="feeHistory"></div>
+    </div>
+  </section>
+
+  <!-- ============ EXAMS ============ -->
+  <section class="view" id="view-exams">
+    <div class="card">
+      <h2>➕ নতুন পরীক্ষা</h2>
+      <form id="examForm" novalidate>
+        <div class="grid2">
+          <div class="field"><label for="fExamName">পরীক্ষার নাম *</label><input type="text" id="fExamName" placeholder="যেমন: মাসিক পরীক্ষা" autocomplete="off"></div>
+          <div class="field"><label for="fExamBatch">ব্যাচ *</label><select id="fExamBatch"></select></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="fExamSubject">বিষয় *</label><input type="text" id="fExamSubject" placeholder="যেমন: গণিত" autocomplete="off"></div>
+          <div class="field"><label for="fExamFull">পূর্ণমান *</label><input type="number" id="fExamFull" min="1" inputmode="numeric" placeholder="100"></div>
+        </div>
+        <div class="err" id="examErr"></div>
+        <button class="btn btn-primary" type="submit">পরীক্ষা তৈরি করুন</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>📝 নম্বর বসান ও মেধা তালিকা</h2>
+      <div class="field"><label for="examPick">পরীক্ষা বাছুন</label><select id="examPick"></select></div>
+      <div id="examArea"></div>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="view" id="view-settings">
+    <div class="card">
+      <h2>🏫 প্রতিষ্ঠানের তথ্য</h2>
+      <div class="grid2">
+        <div class="field"><label for="setCentreName">প্রতিষ্ঠানের নাম</label><input type="text" id="setCentreName" autocomplete="off"></div>
+        <div class="field"><label for="setCentrePhone">যোগাযোগের নম্বর</label><input type="tel" id="setCentrePhone" inputmode="tel" autocomplete="off"></div>
+      </div>
+      <button class="btn btn-primary" type="button" id="btnSaveProfile">সেভ করুন</button>
+      <div class="saved-note" id="profileSaved">✓ সেভ হয়েছে</div>
+    </div>
+    <div class="card">
+      <h2>🏫 ব্যাচ ব্যবস্থাপনা</h2>
+      <p class="sub">নতুন ব্যাচ যোগ করুন — নাম, শ্রেণি ও মাসিক ফি।</p>
+      <form id="batchForm" novalidate>
+        <div class="grid3">
+          <div class="field"><label for="fBatchName">ব্যাচের নাম *</label><input type="text" id="fBatchName" placeholder="যেমন: SSC বিজ্ঞান ব্যাচ" autocomplete="off"></div>
+          <div class="field"><label for="fBatchClass">শ্রেণি</label><input type="text" id="fBatchClass" placeholder="যেমন: ১০ম" autocomplete="off"></div>
+          <div class="field"><label for="fBatchFee">মাসিক ফি (৳) *</label><input type="number" id="fBatchFee" min="0" inputmode="numeric" placeholder="1500"></div>
+        </div>
+        <div class="err" id="batchErr"></div>
+        <button class="btn btn-primary" type="submit">ব্যাচ যোগ করুন</button>
+      </form>
+      <div id="batchMgrList" style="margin-top:14px"></div>
+    </div>
+    <div class="card">
+      <h2>💾 ব্যাকআপ ও ডেটা</h2>
+      <p class="sub">সব তথ্য JSON ফাইলে ডাউনলোড করে রাখুন, প্রয়োজনে আবার ফিরিয়ে আনুন।</p>
+      <div class="btn-row">
+        <button class="btn btn-ghost" type="button" id="btnExport">📥 ব্যাকআপ ডাউনলোড</button>
+        <label class="btn btn-ghost" for="importFile" style="cursor:pointer">📤 ব্যাকআপ ফিরিয়ে আনুন</label>
+        <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" type="button" id="btnLoadSample">🧪 নমুনা তথ্য লোড করুন</button>
+        <button class="btn btn-danger" type="button" id="btnErase">🗑️ সব তথ্য মুছে ফেলুন</button>
+      </div>
+      <div class="saved-note" id="dataNote"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="aeun-foot">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।<br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · ডেমো v1.0 · AEUN — AI Engineering &amp; Utility Network</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var LS_KEY = "aeun_coaching_demo_v1";
+var BN = "০১২৩৪৫৬৭৮৯";
+function toBn(s){ return String(s).replace(/[0-9]/g, function(c){ return BN[+c]; }); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function money(n){ return "৳" + toBn(Number(n||0).toLocaleString("en-IN")); }
+function uid(p){ return p + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function pad(n){ return (n<10?"0":"")+n; }
+function isoDay(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function monthOf(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1); }
+function todayISO(){ return isoDay(new Date()); }
+function curMonth(){ return monthOf(new Date()); }
+var MONTHS_BN = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+var DAYS_BN = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+function fmtDateBn(iso){
+  if(!iso) return "—";
+  var p = iso.split("-"); var d = new Date(+p[0], +p[1]-1, +p[2]);
+  return DAYS_BN[d.getDay()]+", "+toBn(+p[2])+" "+MONTHS_BN[+p[1]-1]+" "+toBn(p[0]);
+}
+function fmtMonthBn(ym){
+  if(!ym) return "—";
+  var p = ym.split("-");
+  return MONTHS_BN[+p[1]-1]+" "+toBn(p[0]);
+}
+function $(id){ return document.getElementById(id); }
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+
+/* ---------------- State ---------------- */
+var state = null;
+function emptyState(){
+  return { profile:{name:"", phone:""}, batches:[], students:[], attendance:{}, payments:[], exams:[], demoNotice:false };
+}
+function load(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(raw){ state = JSON.parse(raw); if(state && typeof state === "object" && Array.isArray(state.students)) return; }
+  }catch(e){}
+  state = buildSample();
+  save();
+}
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+
+/* ---------------- Sample data ---------------- */
+function buildSample(){
+  var s = emptyState();
+  s.profile = { name:"আলো কোচিং সেন্টার", phone:"01700000000" };
+  s.batches = [
+    { id:"b_ssc", name:"SSC বিজ্ঞান ব্যাচ", cls:"১০ম", fee:1500 },
+    { id:"b_hsc", name:"HSC মানবিক ব্যাচ", cls:"১২শ", fee:2000 },
+    { id:"b_c8",  name:"Class 8 ব্যাচ",    cls:"৮ম",  fee:1200 }
+  ];
+  var names = {
+    b_ssc:["তানিয়া আক্তার","রাকিবুল হাসান","মেহেদী হাসান","সাবরিনা ইয়াসমিন","আরিফুল ইসলাম","নুসরাত জাহান","শাকিল আহমেদ","ফারিয়া রহমান"],
+    b_hsc:["জান্নাতুল ফেরদৌস","তৌহিদুল ইসলাম","শারমিন আক্তার","ইমরান হোসেন","রুমানা পারভীন","সাকিব আল হাসান","মারিয়া খাতুন"],
+    b_c8:["রিয়াদ হোসেন","আয়েশা সিদ্দিকা","তানভীর আহমেদ","সুমাইয়া আক্তার","নাহিদ হাসান","প্রিয়া রানী দাস","মাহমুদুল হক","লামিয়া ইসলাম"]
+  };
+  var seq = 1, now = new Date();
+  Object.keys(names).forEach(function(bid){
+    var b = s.batches.filter(function(x){ return x.id===bid; })[0];
+    names[bid].forEach(function(nm, i){
+      var adm = new Date(now.getFullYear(), now.getMonth()-2, 3+i);
+      s.students.push({
+        id:"stu_"+bid+"_"+(i+1), name:nm, cls:b.cls, batchId:bid,
+        phone:"017000000"+pad(seq++), adm: isoDay(adm)
+      });
+    });
+  });
+  /* Attendance: today + 4 earlier days this month (skip Fridays) */
+  var attDays = [];
+  var d = new Date(now);
+  while(attDays.length < 5){
+    if(d.getDay() !== 5) attDays.push(isoDay(d));
+    d.setDate(d.getDate()-1);
+  }
+  attDays.forEach(function(day, di){
+    var rec = {};
+    s.students.forEach(function(st, si){
+      var absent = ((si*7 + di*3) % 11 === 0) || ((si + di) % 13 === 0);
+      rec[st.id] = absent ? "A" : "P";
+    });
+    s.attendance[day] = rec;
+  });
+  /* Payments for current month: pattern by index */
+  var cm = curMonth(), methods = ["বিকাশ","ক্যাশ","নগদ"];
+  s.students.forEach(function(st, si){
+    var b = s.batches.filter(function(x){ return x.id===st.batchId; })[0];
+    var mode = si % 5;
+    if(mode === 3) return;                    /* no payment yet -> due */
+    var amt = (mode === 4) ? Math.round(b.fee/2) : b.fee;  /* one partial pattern */
+    var pd = new Date(now.getFullYear(), now.getMonth(), 2 + (si % 20));
+    if(pd > now) pd = now;
+    s.payments.push({
+      id:"pay_"+si, studentId:st.id, month:cm, amount:amt,
+      method:methods[si % 3], note:(si % 3 === 0 ? "TrxID DEMO"+(1000+si) : ""),
+      date: isoDay(pd)
+    });
+  });
+  /* One exam with marks for SSC batch */
+  var ssc = s.students.filter(function(st){ return st.batchId==="b_ssc"; });
+  var marks = {}, scores = [88,76,92,64,81,95,70,58];
+  ssc.forEach(function(st, i){ marks[st.id] = scores[i % scores.length]; });
+  s.exams.push({ id:"ex_1", name:"মাসিক পরীক্ষা", batchId:"b_ssc", subject:"গণিত", full:100, marks:marks });
+  s.demoNotice = false;
+  return s;
+}
+
+/* ---------------- Lookups & calcs ---------------- */
+function batchById(id){ for(var i=0;i<state.batches.length;i++) if(state.batches[i].id===id) return state.batches[i]; return null; }
+function studentById(id){ for(var i=0;i<state.students.length;i++) if(state.students[i].id===id) return state.students[i]; return null; }
+function studentsOfBatch(bid){ return state.students.filter(function(s){ return s.batchId===bid; }); }
+function paidInMonth(stuId, ym){
+  var t = 0;
+  state.payments.forEach(function(p){ if(p.studentId===stuId && p.month===ym) t += Number(p.amount)||0; });
+  return t;
+}
+function dueOf(stu, ym){
+  var b = batchById(stu.batchId); if(!b) return 0;
+  return Math.max(0, b.fee - paidInMonth(stu.id, ym));
+}
+function monthTotals(ym){
+  var collected = 0, due = 0, dueCount = 0;
+  state.payments.forEach(function(p){ if(p.month===ym) collected += Number(p.amount)||0; });
+  state.students.forEach(function(st){ var du = dueOf(st, ym); if(du>0){ due += du; dueCount++; } });
+  return { collected:collected, due:due, dueCount:dueCount };
+}
+function attPctThisMonth(stuId){
+  var ym = curMonth(), total = 0, present = 0;
+  Object.keys(state.attendance).forEach(function(day){
+    if(day.slice(0,7) !== ym) return;
+    var rec = state.attendance[day];
+    if(rec && rec[stuId]){ total++; if(rec[stuId]==="P") present++; }
+  });
+  if(!total) return null;
+  return Math.round(present*100/total);
+}
+
+/* ---------------- Rendering ---------------- */
+function renderHeader(){
+  $("todayDateLabel").textContent = fmtDateBn(todayISO());
+  $("hdrCentre").textContent = state.profile.name || "—";
+  $("demoNote").style.display = state.demoNotice ? "none" : "flex";
+}
+function dueListHtml(ym){
+  var rows = state.students.map(function(st){ return { st:st, due:dueOf(st, ym) }; })
+    .filter(function(r){ return r.due>0; })
+    .sort(function(a,b){ return b.due-a.due; });
+  if(!rows.length) return '<div class="empty"><div class="big">🎉</div><p><strong>কারো বকেয়া নেই</strong>এই মাসে সবার ফি পরিশোধ হয়েছে।</p></div>';
+  return rows.map(function(r){
+    var b = batchById(r.st.batchId);
+    var paid = paidInMonth(r.st.id, ym);
+    return '<div class="row-item"><div class="row-top"><div><div class="row-name">'+esc(r.st.name)+'</div>'
+      + '<div class="row-meta">'+esc(b?b.name:"")+' · মাসিক ফি '+money(b?b.fee:0)+' · দেওয়া হয়েছে '+money(paid)+'</div>'
+      + '<div class="row-meta">📞 '+esc(toBn(r.st.phone))+'</div></div>'
+      + '<span class="pill red">বকেয়া '+money(r.due)+'</span></div></div>';
+  }).join("");
+}
+function renderDash(){
+  var cm = curMonth(), t = monthTotals(cm);
+  $("stStudents").textContent = toBn(state.students.length);
+  $("stBatches").textContent = toBn(state.batches.length);
+  var todayRec = state.attendance[todayISO()];
+  if(todayRec){
+    var ids = Object.keys(todayRec), p = 0;
+    ids.forEach(function(id){ if(todayRec[id]==="P") p++; });
+    $("stAttToday").textContent = ids.length ? toBn(Math.round(p*100/ids.length))+"%" : "—";
+  } else $("stAttToday").textContent = "—";
+  $("stFeeMonth").textContent = money(t.collected);
+  $("stDueTotal").textContent = money(t.due);
+  $("stDueCount").textContent = toBn(t.dueCount);
+  $("dashDueList").innerHTML = dueListHtml(cm);
+  if(!state.batches.length){
+    $("dashBatchList").innerHTML = '<div class="empty"><div class="big">🏫</div><p><strong>কোনো ব্যাচ নেই</strong>সেটিংস থেকে প্রথম ব্যাচ যোগ করুন।</p></div>';
+  } else {
+    $("dashBatchList").innerHTML = state.batches.map(function(b){
+      var n = studentsOfBatch(b.id).length;
+      return '<div class="row-item"><div class="row-top"><div><div class="row-name">'+esc(b.name)+'</div>'
+        + '<div class="row-meta">শ্রেণি: '+esc(b.cls||"—")+'</div></div>'
+        + '<span class="pill blue">'+toBn(n)+' জন · '+money(b.fee)+'/মাস</span></div></div>';
+    }).join("");
+  }
+}
+function batchOptions(sel, includeAll){
+  var h = includeAll ? '<option value="">সব ব্যাচ</option>' : "";
+  state.batches.forEach(function(b){ h += '<option value="'+b.id+'">'+esc(b.name)+'</option>'; });
+  sel.innerHTML = h;
+}
+function renderStudents(){
+  batchOptions($("fStuBatch"), false);
+  batchOptions($("stuBatchFilter"), true);
+  var f = $("stuBatchFilter").value;
+  var list = state.students.filter(function(s){ return !f || s.batchId===f; });
+  if(!list.length){
+    $("stuList").innerHTML = '<div class="empty"><div class="big">👩‍🎓</div><p><strong>কোনো শিক্ষার্থী নেই</strong>উপরের ফর্ম থেকে নতুন শিক্ষার্থী ভর্তি করুন।</p></div>';
+    return;
+  }
+  $("stuList").innerHTML = list.map(function(st){
+    var b = batchById(st.batchId);
+    var pct = attPctThisMonth(st.id);
+    return '<div class="row-item"><div class="row-top"><div><div class="row-name">'+esc(st.name)+'</div>'
+      + '<div class="row-meta">'+esc(b?b.name:"")+' · শ্রেণি '+esc(st.cls||"—")+' · মাসিক ফি '+money(b?b.fee:0)+'</div>'
+      + '<div class="row-meta">📞 অভিভাবক: '+esc(toBn(st.phone))+(st.adm ? ' · ভর্তি: '+fmtDateBn(st.adm) : '')+'</div></div>'
+      + (pct===null ? '<span class="pill grey">হাজিরা নেই</span>' : '<span class="pill '+(pct>=75?"green":"amber")+'">উপস্থিতি '+toBn(pct)+'%</span>')
+      + '</div><div class="row-actions">'
+      + '<button class="btn btn-ghost btn-sm" data-edit-stu="'+st.id+'" type="button">✏️ সম্পাদনা</button>'
+      + '<button class="btn btn-danger btn-sm" data-del-stu="'+st.id+'" type="button">🗑️ মুছুন</button>'
+      + '</div></div>';
+  }).join("");
+}
+
+/* Attendance working state (not saved until সেভ) */
+var attWork = {};
+function renderAtt(){
+  batchOptions($("attBatch"), false);
+  var bid = $("attBatch").value, day = $("attDate").value || todayISO();
+  var list = studentsOfBatch(bid);
+  if(!list.length){
+    $("attList").innerHTML = '<div class="empty"><div class="big">✅</div><p><strong>এই ব্যাচে শিক্ষার্থী নেই</strong>আগে শিক্ষার্থী ভর্তি করুন।</p></div>';
+    return;
+  }
+  var saved = state.attendance[day] || {};
+  attWork = {};
+  list.forEach(function(st){ attWork[st.id] = attWork[st.id] || saved[st.id] || "P"; });
+  $("attList").innerHTML = list.map(function(st){
+    var v = attWork[st.id];
+    return '<div class="att-row"><div class="who"><div class="row-name">'+esc(st.name)+'</div>'
+      + '<div class="row-meta">শ্রেণি '+esc(st.cls||"—")+'</div></div>'
+      + '<button type="button" class="att-btn'+(v==="P"?" p-on":"")+'" data-att="'+st.id+':P">উপস্থিত</button>'
+      + '<button type="button" class="att-btn'+(v==="A"?" a-on":"")+'" data-att="'+st.id+':A">অনুপস্থিত</button></div>';
+  }).join("");
+}
+function renderFees(){
+  var sel = $("fFeeStudent");
+  sel.innerHTML = state.students.map(function(st){
+    var b = batchById(st.batchId);
+    return '<option value="'+st.id+'">'+esc(st.name)+' ('+esc(b?b.name:"")+')</option>';
+  }).join("");
+  syncFeeAmount();
+  var ym = $("feeViewMonth").value || curMonth();
+  var t = monthTotals(ym);
+  $("feeCollected").textContent = money(t.collected);
+  $("feeDue").textContent = money(t.due);
+  $("feeDueList").innerHTML = dueListHtml(ym);
+  var hist = state.payments.filter(function(p){ return p.month===ym; })
+    .sort(function(a,b){ return a.date < b.date ? 1 : -1; });
+  if(!hist.length){
+    $("feeHistory").innerHTML = '<div class="empty"><div class="big">💰</div><p><strong>এই মাসে কোনো ফি জমা হয়নি</strong></p></div>';
+  } else {
+    $("feeHistory").innerHTML = hist.map(function(p){
+      var st = studentById(p.studentId);
+      return '<div class="row-item"><div class="row-top"><div><div class="row-name">'+esc(st?st.name:"(মুছে ফেলা)")+'</div>'
+        + '<div class="row-meta">'+fmtMonthBn(p.month)+' · '+fmtDateBn(p.date)+(p.note ? ' · '+esc(p.note) : '')+'</div></div>'
+        + '<span class="pill green">'+money(p.amount)+' · '+esc(p.method)+'</span></div></div>';
+    }).join("");
+  }
+}
+function syncFeeAmount(){
+  var st = studentById($("fFeeStudent").value);
+  if(st){ var b = batchById(st.batchId); if(b) $("fFeeAmount").value = b.fee; }
+}
+function renderExams(){
+  batchOptions($("fExamBatch"), false);
+  var pick = $("examPick"), cur = pick.value;
+  pick.innerHTML = state.exams.length
+    ? state.exams.map(function(e){ return '<option value="'+e.id+'">'+esc(e.name)+' — '+esc(e.subject)+' ('+esc((batchById(e.batchId)||{}).name||"")+')</option>'; }).join("")
+    : '<option value="">কোনো পরীক্ষা নেই</option>';
+  if(cur && state.exams.some(function(e){ return e.id===cur; })) pick.value = cur;
+  renderExamArea();
+}
+function renderExamArea(){
+  var e = null;
+  for(var i=0;i<state.exams.length;i++) if(state.exams[i].id === $("examPick").value) e = state.exams[i];
+  if(!e){ $("examArea").innerHTML = '<div class="empty"><div class="big">📝</div><p><strong>আগে একটি পরীক্ষা তৈরি করুন</strong></p></div>'; return; }
+  var list = studentsOfBatch(e.batchId);
+  var entry = list.map(function(st){
+    var v = (e.marks && e.marks[st.id] != null) ? e.marks[st.id] : "";
+    return '<div class="att-row"><div class="who"><div class="row-name">'+esc(st.name)+'</div>'
+      + '<div class="row-meta">পূর্ণমান '+toBn(e.full)+'</div></div>'
+      + '<input type="number" min="0" max="'+e.full+'" data-mark="'+st.id+'" value="'+v+'" placeholder="নম্বর" style="width:110px" inputmode="numeric"></div>';
+  }).join("");
+  var rows = list.filter(function(st){ return e.marks && e.marks[st.id] != null && e.marks[st.id] !== ""; })
+    .map(function(st){ return { st:st, m:Number(e.marks[st.id]) }; })
+    .sort(function(a,b){ return b.m-a.m; });
+  var merit = "";
+  if(rows.length){
+    var sum = 0; rows.forEach(function(r){ sum += r.m; });
+    var avg = (sum/rows.length).toFixed(1);
+    merit = '<h2 style="font-size:1rem;margin:16px 0 8px">🏆 মেধা তালিকা — গড় নম্বর '+toBn(avg)+' ('+toBn(Math.round(sum*100/(rows.length*e.full)))+'%)</h2>'
+      + '<table class="merit"><tr><th>স্থান</th><th>নাম</th><th>নম্বর</th><th>শতকরা</th></tr>'
+      + rows.map(function(r, i){
+          return '<tr><td class="pos">'+toBn(i+1)+'</td><td>'+esc(r.st.name)+'</td><td>'+toBn(r.m)+'</td><td>'+toBn(Math.round(r.m*100/e.full))+'%</td></tr>';
+        }).join("") + '</table>';
+  } else {
+    merit = '<p class="sub" style="margin-top:12px">নম্বর বসিয়ে সেভ করলেই মেধা তালিকা তৈরি হয়ে যাবে।</p>';
+  }
+  $("examArea").innerHTML = entry
+    + '<button class="btn btn-primary" type="button" id="marksSave" style="margin-top:6px">নম্বর সেভ করুন</button>'
+    + '<div class="saved-note" id="marksSaved">✓ নম্বর সেভ হয়েছে</div>' + merit;
+  $("marksSave").addEventListener("click", function(){
+    var inputs = $("examArea").querySelectorAll("[data-mark]");
+    e.marks = e.marks || {};
+    inputs.forEach(function(inp){
+      var v = inp.value.trim();
+      if(v === "") delete e.marks[inp.getAttribute("data-mark")];
+      else e.marks[inp.getAttribute("data-mark")] = Math.max(0, Math.min(e.full, Number(v)||0));
+    });
+    save(); renderExamArea();
+    var n = $("marksSaved"); if(n) n.classList.add("show");
+    toast("নম্বর সেভ হয়েছে");
+  });
+}
+function renderSettings(){
+  $("setCentreName").value = state.profile.name || "";
+  $("setCentrePhone").value = state.profile.phone || "";
+  if(!state.batches.length){
+    $("batchMgrList").innerHTML = '<div class="empty"><div class="big">🏫</div><p><strong>কোনো ব্যাচ নেই</strong></p></div>';
+    return;
+  }
+  $("batchMgrList").innerHTML = state.batches.map(function(b){
+    return '<div class="row-item"><div class="row-top"><div><div class="row-name">'+esc(b.name)+'</div>'
+      + '<div class="row-meta">শ্রেণি '+esc(b.cls||"—")+' · '+toBn(studentsOfBatch(b.id).length)+' জন শিক্ষার্থী</div></div>'
+      + '<span class="pill blue">'+money(b.fee)+'/মাস</span></div></div>';
+  }).join("");
+}
+function renderAll(){ renderHeader(); renderDash(); renderStudents(); renderAtt(); renderFees(); renderExams(); renderSettings(); }
+
+/* ---------------- Events ---------------- */
+$("demoNoteClose").addEventListener("click", function(){ state.demoNotice = true; save(); renderHeader(); });
+
+$("mainTabs").addEventListener("click", function(ev){
+  var btn = ev.target.closest("button[data-view]"); if(!btn) return;
+  $("mainTabs").querySelectorAll("button").forEach(function(b){ b.classList.toggle("active", b===btn); });
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-"+btn.getAttribute("data-view")); });
+  window.scrollTo({ top:0, behavior:"smooth" });
+});
+
+/* Students */
+function resetStuForm(){
+  $("stuForm").reset(); $("fStuId").value = "";
+  $("stuFormTitle").textContent = "➕ নতুন শিক্ষার্থী ভর্তি";
+  $("stuSubmitBtn").textContent = "ভর্তি করুন";
+  $("stuCancelEdit").classList.add("hidden");
+  $("stuErr").classList.remove("show");
+}
+$("stuBatchFilter").addEventListener("change", renderStudents);
+$("stuForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var name = $("fStuName").value.trim(), phone = $("fStuPhone").value.trim();
+  var bid = $("fStuBatch").value, err = $("stuErr");
+  if(!name || !phone || !bid){ err.textContent = "নাম, মোবাইল নম্বর ও ব্যাচ অবশ্যই দিতে হবে।"; err.classList.add("show"); return; }
+  err.classList.remove("show");
+  var b = batchById(bid);
+  var data = { name:name, phone:phone, cls:$("fStuClass").value.trim() || (b ? b.cls : ""), batchId:bid, adm:$("fStuAdm").value || todayISO() };
+  var editId = $("fStuId").value;
+  if(editId){
+    var st = studentById(editId);
+    if(st){ Object.keys(data).forEach(function(k){ st[k] = data[k]; }); }
+    toast("তথ্য আপডেট হয়েছে");
+  } else {
+    data.id = uid("stu");
+    state.students.push(data);
+    toast("নতুন শিক্ষার্থী ভর্তি হয়েছে");
+  }
+  save(); resetStuForm(); renderAll();
+});
+$("stuList").addEventListener("click", function(ev){
+  var ed = ev.target.closest("[data-edit-stu]"), del = ev.target.closest("[data-del-stu]");
+  if(ed){
+    var st = studentById(ed.getAttribute("data-edit-stu")); if(!st) return;
+    $("fStuId").value = st.id; $("fStuName").value = st.name; $("fStuPhone").value = st.phone;
+    $("fStuClass").value = st.cls || ""; $("fStuBatch").value = st.batchId; $("fStuAdm").value = st.adm || "";
+    $("stuFormTitle").textContent = "✏️ শিক্ষার্থীর তথ্য সম্পাদনা";
+    $("stuSubmitBtn").textContent = "আপডেট করুন";
+    $("stuCancelEdit").classList.remove("hidden");
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+  if(del){
+    var id = del.getAttribute("data-del-stu"), st2 = studentById(id);
+    if(!confirm("“"+(st2?st2.name:"")+"” কে মুছে ফেলবেন? তার হাজিরা ও ফির রেকর্ডও মুছে যাবে।")) return;
+    state.students = state.students.filter(function(s){ return s.id !== id; });
+    state.payments = state.payments.filter(function(p){ return p.studentId !== id; });
+    Object.keys(state.attendance).forEach(function(day){ if(state.attendance[day]) delete state.attendance[day][id]; });
+    state.exams.forEach(function(e){ if(e.marks) delete e.marks[id]; });
+    save(); renderAll(); toast("মুছে ফেলা হয়েছে");
+  }
+});
+$("stuCancelEdit").addEventListener("click", resetStuForm);
+
+/* Attendance */
+$("attBatch").addEventListener("change", renderAtt);
+$("attDate").addEventListener("change", renderAtt);
+$("attList").addEventListener("click", function(ev){
+  var btn = ev.target.closest("[data-att]"); if(!btn) return;
+  var parts = btn.getAttribute("data-att").split(":");
+  attWork[parts[0]] = parts[1];
+  var row = btn.closest(".att-row");
+  row.querySelectorAll(".att-btn").forEach(function(b){
+    var p2 = b.getAttribute("data-att").split(":");
+    b.classList.toggle("p-on", p2[1]==="P" && attWork[p2[0]]==="P");
+    b.classList.toggle("a-on", p2[1]==="A" && attWork[p2[0]]==="A");
+  });
+});
+$("attAllP").addEventListener("click", function(){
+  Object.keys(attWork).forEach(function(k){ attWork[k] = "P"; });
+  renderAtt();
+});
+$("attSave").addEventListener("click", function(){
+  var day = $("attDate").value || todayISO();
+  state.attendance[day] = state.attendance[day] || {};
+  Object.keys(attWork).forEach(function(k){ state.attendance[day][k] = attWork[k]; });
+  save(); renderDash(); renderStudents();
+  $("attSaved").classList.add("show");
+  setTimeout(function(){ $("attSaved").classList.remove("show"); }, 2500);
+  toast("হাজিরা সেভ হয়েছে");
+});
+
+/* Fees */
+$("fFeeStudent").addEventListener("change", syncFeeAmount);
+$("feeViewMonth").addEventListener("change", renderFees);
+$("feeForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var sid = $("fFeeStudent").value, ym = $("fFeeMonth").value, amt = Number($("fFeeAmount").value);
+  var err = $("feeErr");
+  if(!sid || !ym || !amt || amt <= 0){ err.textContent = "শিক্ষার্থী, মাস ও সঠিক পরিমাণ দিতে হবে।"; err.classList.add("show"); return; }
+  err.classList.remove("show");
+  state.payments.push({ id:uid("pay"), studentId:sid, month:ym, amount:amt, method:$("fFeeMethod").value, note:$("fFeeNote").value.trim(), date:todayISO() });
+  save();
+  $("feeViewMonth").value = ym;
+  renderAll();
+  toast("ফি জমা হয়েছে — "+money(amt));
+});
+
+/* Exams */
+$("examForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var name = $("fExamName").value.trim(), sub = $("fExamSubject").value.trim(), full = Number($("fExamFull").value);
+  var err = $("examErr");
+  if(!name || !sub || !full || full <= 0 || !$("fExamBatch").value){ err.textContent = "পরীক্ষার নাম, ব্যাচ, বিষয় ও পূর্ণমান দিতে হবে।"; err.classList.add("show"); return; }
+  err.classList.remove("show");
+  var e = { id:uid("ex"), name:name, batchId:$("fExamBatch").value, subject:sub, full:full, marks:{} };
+  state.exams.push(e);
+  save(); $("examForm").reset(); renderExams();
+  $("examPick").value = e.id; renderExamArea();
+  toast("পরীক্ষা তৈরি হয়েছে");
+});
+$("examPick").addEventListener("change", renderExamArea);
+
+/* Settings */
+$("btnSaveProfile").addEventListener("click", function(){
+  state.profile.name = $("setCentreName").value.trim();
+  state.profile.phone = $("setCentrePhone").value.trim();
+  save(); renderHeader(); renderSettings();
+  $("profileSaved").classList.add("show");
+  setTimeout(function(){ $("profileSaved").classList.remove("show"); }, 2500);
+});
+$("batchForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var name = $("fBatchName").value.trim(), fee = Number($("fBatchFee").value);
+  var err = $("batchErr");
+  if(!name || isNaN(fee) || fee < 0){ err.textContent = "ব্যাচের নাম ও মাসিক ফি দিতে হবে।"; err.classList.add("show"); return; }
+  err.classList.remove("show");
+  state.batches.push({ id:uid("b"), name:name, cls:$("fBatchClass").value.trim(), fee:fee });
+  save(); $("batchForm").reset(); renderAll();
+  toast("নতুন ব্যাচ যোগ হয়েছে");
+});
+$("btnExport").addEventListener("click", function(){
+  var blob = new Blob([JSON.stringify(state, null, 2)], { type:"application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "coaching-manager-backup-" + todayISO() + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast("ব্যাকআপ ডাউনলোড হয়েছে");
+});
+$("importFile").addEventListener("change", function(){
+  var f = this.files && this.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    try{
+      var data = JSON.parse(r.result);
+      if(!data || !Array.isArray(data.students) || !Array.isArray(data.batches)) throw new Error("bad");
+      state = data; save(); renderAll();
+      $("dataNote").textContent = "✓ ব্যাকআপ ফিরিয়ে আনা হয়েছে"; $("dataNote").classList.add("show");
+      toast("ব্যাকআপ ফিরিয়ে আনা হয়েছে");
+    }catch(e){ alert("ফাইলটি পড়া যায়নি — সঠিক ব্যাকআপ ফাইল বাছুন।"); }
+  };
+  r.readAsText(f);
+  this.value = "";
+});
+$("btnLoadSample").addEventListener("click", function(){
+  if(!confirm("নমুনা তথ্য লোড করলে বর্তমান সব তথ্য বদলে যাবে। এগিয়ে যাবেন?")) return;
+  state = buildSample(); save(); renderAll();
+  $("dataNote").textContent = "✓ নমুনা তথ্য লোড হয়েছে"; $("dataNote").classList.add("show");
+  toast("নমুনা তথ্য লোড হয়েছে");
+});
+$("btnErase").addEventListener("click", function(){
+  if(!confirm("সব তথ্য মুছে যাবে। আপনি কি নিশ্চিত?")) return;
+  state = emptyState(); save(); renderAll();
+  $("dataNote").textContent = "✓ সব তথ্য মুছে ফেলা হয়েছে"; $("dataNote").classList.add("show");
+  toast("সব তথ্য মুছে ফেলা হয়েছে");
+});
+
+/* ---------------- Init ---------------- */
+load();
+$("attDate").value = todayISO();
+$("fFeeMonth").value = curMonth();
+$("feeViewMonth").value = curMonth();
+renderAll();
+})();
+</script>
+</body>
+</html>
