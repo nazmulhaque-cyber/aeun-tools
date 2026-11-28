@@ -15,8 +15,8 @@
         --danger:#DC2626; --danger-bg:#FEF2F2;
         --warn-bg:#FFFBEB; --warn-ink:#92400E;
         --ok-bg:#ECFDF5; --ok-ink:#065F46;
-        --radius:10px;
-        --shadow:0 1px 3px rgba(11,31,58,.08),0 4px 14px rgba(11,31,58,.05);
+        --radius:14px;
+        --shadow:0 1px 2px rgba(11,31,58,.05),0 10px 28px rgba(11,31,58,.07);
       }
       *{box-sizing:border-box}
       html,body{margin:0;padding:0}
@@ -280,6 +280,32 @@
         .form-grid{grid-template-columns:1fr}
         .view-head h1{font-size:21px}
       }
+
+      /* ---------- Premium polish (v1.1) ---------- */
+      body{background:linear-gradient(180deg,#EAF0F8 0,#F4F7FB 260px)}
+      .sidebar{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 55%,var(--navy-3) 135%)}
+      .nav button{transition:background .15s ease,color .15s ease}
+      .btn{transition:border-color .15s ease,color .15s ease,background .15s ease,box-shadow .15s ease}
+      .btn.primary{box-shadow:0 4px 12px rgba(29,111,242,.28)}
+      .btn.primary:hover{box-shadow:0 6px 18px rgba(29,111,242,.36)}
+      .btn.teal{box-shadow:0 4px 12px rgba(0,194,168,.25)}
+      .card,.stat{transition:box-shadow .18s ease}
+      .stat:hover{box-shadow:0 2px 4px rgba(11,31,58,.05),0 14px 32px rgba(11,31,58,.10)}
+      .field input:focus,.field select:focus,.field textarea:focus{box-shadow:0 0 0 3px rgba(29,111,242,.15)}
+      .view-head h1{letter-spacing:-.3px}
+      .sample-notice{
+        display:flex;gap:12px;align-items:flex-start;justify-content:space-between;
+        background:#EAF2FF;border:1px solid #BFD8FF;color:#12325F;
+        border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:14px;
+        box-shadow:0 4px 14px rgba(29,111,242,.10);
+      }
+      .sample-notice[hidden]{display:none}
+      .sample-notice strong{color:var(--navy)}
+      .sample-notice-x{
+        flex:0 0 auto;background:transparent;border:0;color:#3D5A85;font-size:15px;
+        min-height:1.6rem;line-height:1;padding:2px 6px;border-radius:6px;
+      }
+      .sample-notice-x:hover{background:rgba(29,111,242,.12);color:var(--navy)}
     </style>
   </head>
   <body>
@@ -305,6 +331,11 @@
 
       <main class="main">
         <div class="main-inner">
+
+          <div class="sample-notice" id="sampleNotice" hidden>
+            <span><strong>Sample data is loaded so you can explore.</strong> This is a fictional café team — add your own staff in Employees, or erase everything in Settings when you are ready.</span>
+            <button type="button" class="sample-notice-x" id="sampleNoticeClose" aria-label="Dismiss notice">✕</button>
+          </div>
 
           <!-- ================= DASHBOARD ================= -->
           <section class="view active" id="view-dashboard">
@@ -514,7 +545,7 @@
             <div class="card settings-block">
               <h2>Try it out</h2>
               <p style="color:var(--muted);font-size:13.5px;margin:4px 0 14px">Load a ready-made example — a small café with six staff, four shift templates, this week&rsquo;s rota and some leave requests — to see how everything works. It replaces whatever is currently saved.</p>
-              <button type="button" class="btn teal" id="demoBtn">Load demo data</button>
+              <button type="button" class="btn teal" id="demoBtn">Load sample data</button>
             </div>
 
             <div class="card danger-zone">
@@ -957,6 +988,17 @@ document.getElementById("mainNav").addEventListener("click", function(e){
 });
 document.querySelectorAll("[data-goto]").forEach(function(el){
   el.addEventListener("click", function(){ showView(el.getAttribute("data-goto")); });
+});
+function updateSampleNotice(){
+  var el = document.getElementById("sampleNotice");
+  if(!el) return;
+  var show = !!(state.settings.sampleData && !state.settings.sampleNoticeDismissed);
+  el.hidden = !show;
+}
+var sampleNoticeCloseBtn = document.getElementById("sampleNoticeClose");
+if(sampleNoticeCloseBtn) sampleNoticeCloseBtn.addEventListener("click", function(){
+  state.settings.sampleNoticeDismissed = true;
+  saveState(); updateSampleNotice();
 });
 function updatePendingBadge(){
   var n = state.leaves.filter(function(l){ return l.status === "Pending"; }).length;
@@ -1737,11 +1779,11 @@ document.getElementById("eraseBtn").addEventListener("click", function(){
   });
 });
 document.getElementById("demoBtn").addEventListener("click", function(){
-  askConfirm("Load demo data?", "This replaces everything currently saved with the example café data.", "Load demo data", function(){
+  askConfirm("Load sample data?", "This replaces everything currently saved with the example café data.", "Load sample data", function(){
     state = buildDemoData();
     rotaAnchor = todayISO();
     saveState(); fillSettingsForm(); renderAll();
-    toast("Demo data loaded — explore the rota");
+    toast("Sample data loaded — explore the rota");
     showView("dashboard");
   });
 });
@@ -1752,21 +1794,22 @@ document.getElementById("demoBtn").addEventListener("click", function(){
 function buildDemoData(){
   var demo = defaultState();
   demo.settings.businessName = "The Corner Café";
-  demo.settings.address = "14 Market Street, Springfield";
-  demo.settings.phone = "(555) 014-2288";
-  demo.settings.email = "hello@thecornercafe.example";
+  demo.settings.sampleData = true;
+  demo.settings.address = "";
+  demo.settings.phone = "";
+  demo.settings.email = "";
   demo.settings.currency = "USD";
   demo.settings.weekStart = "monday";
   demo.settings.defaultEntitlement = 25;
   demo.settings.rotaNote = "Please arrive 10 minutes before your shift. Swap requests go through Maya.";
 
   var emps = [
-    { name: "Maya Rahman", role: "Manager", rate: 18.50, contractedHours: 40, entitlement: 25, phone: "(555) 010-1101", email: "maya@thecornercafe.example", notes: "Key holder. Opens the café." },
-    { name: "Tom Becker", role: "Barista", rate: 14.00, contractedHours: 37.5, entitlement: 25, phone: "(555) 010-1102", email: "tom@thecornercafe.example", notes: "" },
-    { name: "Sofia Rossi", role: "Barista", rate: 13.75, contractedHours: 30, entitlement: 25, phone: "(555) 010-1103", email: "sofia@thecornercafe.example", notes: "Latte art trainer." },
-    { name: "James O'Neill", role: "Chef", rate: 17.25, contractedHours: 40, entitlement: 28, phone: "(555) 010-1104", email: "james@thecornercafe.example", notes: "" },
-    { name: "Priya Nair", role: "Server", rate: 12.90, contractedHours: 25, entitlement: 25, phone: "(555) 010-1105", email: "priya@thecornercafe.example", notes: "Weekends preferred." },
-    { name: "Leo Fischer", role: "Kitchen Assistant", rate: 12.50, contractedHours: 20, entitlement: 20, phone: "(555) 010-1106", email: "leo@thecornercafe.example", notes: "Student — evenings only during term." }
+    { name: "Maya Rahman", role: "Manager", rate: 18.50, contractedHours: 40, entitlement: 25, phone: "", email: "", notes: "Key holder. Opens the café." },
+    { name: "Tom Becker", role: "Barista", rate: 14.00, contractedHours: 37.5, entitlement: 25, phone: "", email: "", notes: "" },
+    { name: "Sofia Rossi", role: "Barista", rate: 13.75, contractedHours: 30, entitlement: 25, phone: "", email: "", notes: "Latte art trainer." },
+    { name: "James O'Neill", role: "Chef", rate: 17.25, contractedHours: 40, entitlement: 28, phone: "", email: "", notes: "" },
+    { name: "Priya Nair", role: "Server", rate: 12.90, contractedHours: 25, entitlement: 25, phone: "", email: "", notes: "Weekends preferred." },
+    { name: "Leo Fischer", role: "Kitchen Assistant", rate: 12.50, contractedHours: 20, entitlement: 20, phone: "", email: "", notes: "Student — evenings only during term." }
   ];
   var startBase = addDaysISO(todayISO(), -300);
   emps.forEach(function(e, i){
@@ -1952,6 +1995,7 @@ document.querySelectorAll(".modal-back").forEach(function(back){
 /* ---------- Render ---------- */
 function renderAll(){
   updatePendingBadge();
+  updateSampleNotice();
   if(currentView === "dashboard") renderDashboard();
   else if(currentView === "rota") renderRota();
   else if(currentView === "leave") renderLeave();
@@ -1959,6 +2003,17 @@ function renderAll(){
   else if(currentView === "templates") renderTemplates();
   else if(currentView === "settings") fillSettingsForm();
 }
+/* First run only: if nothing has ever been saved in this browser, pre-load
+   the sample café so the app opens alive. Once anything is saved —
+   including an erase — the key exists and this never runs again. */
+(function seedFirstRun(){
+  try{
+    if(!localStorage.getItem(LS_KEY)){
+      state = buildDemoData();
+      saveState();
+    }
+  }catch(e){ /* storage unavailable — start empty */ }
+})();
 fillSettingsForm();
 renderAll();
 </script>
