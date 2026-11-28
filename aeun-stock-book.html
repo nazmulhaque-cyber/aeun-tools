@@ -180,6 +180,75 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 .app-ic{ width:58px; height:58px; flex:0 0 58px; border-radius:17px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; font-size:29px; margin-bottom:12px; }
 .brand-row .app-ic, .brandrow .app-ic{ margin-bottom:0; }
 </style>
+<style id="aeun-ui5">
+/* ===== UI5 layout upgrade, round 2 pattern (composition/layout only — no behaviour changes) ===== */
+:root{ --shadow:0 1px 3px rgba(11,31,58,.06),0 12px 32px rgba(11,31,58,.07); }
+@media (prefers-color-scheme: dark){ :root{ --shadow:0 1px 3px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.3); } }
+
+/* ---------- Header: light surface, navy as accent/text (was a navy block) ---------- */
+header.topbar{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F5F9FF 100%) !important;
+  color:var(--text);
+  border-bottom:1px solid var(--border) !important;
+  border-radius:0 0 26px 26px;
+  box-shadow:0 10px 28px rgba(11,31,58,.06) !important;
+  padding:20px 16px 22px;
+}
+@media (prefers-color-scheme: dark){
+  header.topbar{ background:linear-gradient(180deg,#14273F 0%,#0E2038 100%) !important; }
+}
+.app-title{ color:var(--heading); }
+.app-sub{ color:var(--muted); }
+.app-ic{ background:#0B1F3A !important; border-color:#0B1F3A !important; }
+.tb-pills span{ background:#EAF1FA; border:1px solid #BFD7F8; color:#0B1F3A; }
+@media (prefers-color-scheme: dark){
+  .tb-pills span{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#E7F0FE; }
+}
+.dl-btn{ background:var(--blue); color:#FFFFFF; box-shadow:0 6px 16px rgba(29,111,242,.28); }
+
+/* ---------- Header stats: premium light summary cards ---------- */
+.stats .stat{
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; box-shadow:var(--shadow); padding:12px 14px;
+}
+.stat .num{ color:var(--heading); font-variant-numeric:tabular-nums; }
+.stat .lbl{ color:var(--muted); }
+.stat.hl .num{ color:var(--blue); }
+
+/* ---------- Consistent radius scale (cards 20 / panels 16 / controls 14) ---------- */
+.d-card{ border-radius:20px; padding:20px; }
+.low-box{ border-radius:18px; }
+.d-stock{ border-radius:16px; }
+.kv div{ border-radius:14px; }
+.btn{ border-radius:14px; }
+.btn-teal{ color:#FFFFFF; }
+.search-box input, .field input, .field textarea{ border-radius:14px; }
+.sheet{ border-radius:22px 22px 0 0; }
+@media(min-width:640px){ .sheet{ border-radius:20px; } }
+
+/* ---------- Product list: one clean divided list instead of loose cards ---------- */
+#productList:has(.p-card){
+  border:1px solid var(--border); border-radius:20px; overflow:hidden;
+  background:var(--card); box-shadow:var(--shadow);
+}
+#productList .p-card{
+  border:none; border-radius:0; box-shadow:none; margin:0;
+  padding:16px 18px; background:transparent;
+}
+#productList .p-card + .p-card{ border-top:1px solid var(--border); }
+#productList .p-card:hover{ background:rgba(29,111,242,.035); }
+#productList .p-card.low{ background:var(--red-bg); }
+#productList .p-card.low:hover{ background:var(--red-bg); }
+@media (prefers-color-scheme: dark){
+  #productList .p-card:hover{ background:rgba(127,179,255,.06); }
+}
+.p-stock .n, .p-foot .val, .kv .v, .d-stock .n{ font-variant-numeric:tabular-nums; }
+
+/* ---------- Desktop: a touch more room ---------- */
+@media (min-width:1100px){
+  .wrap, .topbar-inner{ max-width:860px; }
+}
+</style>
 </head>
 <body>
 <nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>

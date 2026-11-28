@@ -249,6 +249,88 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 .brand-row .app-ic, .brandrow .app-ic{ margin-bottom:0; }
 </style>
 <style id="aeun-ui3-fix">.tb-pills span{ background:#EAF1FA !important; border-color:#BFD7F8 !important; color:#0B1F3A !important; }</style>
+<style id="aeun-ui5">
+/* ===== UI5 layout upgrade, round 2 pattern (composition/layout only — no behaviour changes) ===== */
+:root{ --shadow:0 10px 30px rgba(11,31,58,.07); }
+@media (prefers-color-scheme: dark){ :root{ --shadow:0 10px 30px rgba(0,0,0,.35); } }
+
+/* ---------- Consistent radius scale (cards 20 / panels 16 / controls 14) ---------- */
+.card{ border-radius:20px; padding:20px; }
+.hero-result{ border-radius:20px; }
+.stat{ border-radius:16px; }
+input[type="number"], input[type="text"]{ border-radius:14px; }
+.btn{ border-radius:14px; }
+
+/* ---------- Step flow: numbered headers + a clear header zone ---------- */
+.card.stepped h2{ display:flex; align-items:center; gap:11px; }
+.card.stepped .hint{ border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px; }
+
+.step-chip{
+  flex:0 0 34px; width:34px; height:34px; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg,#2B7FFF,#1D6FF2); color:#fff;
+  font-size:1.05rem; font-weight:700; line-height:1;
+  box-shadow:0 5px 12px rgba(29,111,242,.30);
+}
+
+.field{ margin-bottom:16px; }
+
+/* ---------- Hero result: light premium summary card (navy kept for dark mode) ---------- */
+.hero-result{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F5F9FF 100%);
+  color:var(--ink); border:1px solid var(--border);
+}
+.hero-result .k{ color:var(--muted); opacity:1; font-weight:600; }
+.hero-result .big{ color:var(--navy); font-variant-numeric:tabular-nums; }
+.hero-result .big.pos{ color:var(--good); }
+.hero-result .big.neg{ color:var(--bad); }
+.hero-result .note{ color:var(--muted); opacity:1; }
+@media (prefers-color-scheme: dark){
+  .hero-result{ background:var(--navy-card); color:var(--navy-card-ink); border-color:transparent; }
+  .hero-result .k{ color:var(--navy-card-ink); opacity:.85; }
+  .hero-result .big{ color:#FFFFFF; }
+  .hero-result .big.pos{ color:#4FE3C1; }
+  .hero-result .big.neg{ color:#FF9D8F; }
+  .hero-result .note{ color:var(--navy-card-ink); opacity:.8; }
+}
+
+/* ---------- Numbers line up everywhere ---------- */
+.stat .v, .rows .amt{ font-variant-numeric:tabular-nums; }
+
+/* ---------- Breakdown: premium summary total row ---------- */
+.rows li.total{
+  border-top:2px solid rgba(11,31,58,.16); border-bottom:none;
+  margin-top:2px; padding-top:12px;
+}
+@media (prefers-color-scheme: dark){
+  .rows li.total{ border-top-color:rgba(255,255,255,.22); }
+}
+
+/* ---------- What-if joins the single-blue family ---------- */
+.whatif{ border-color:rgba(29,111,242,.45); }
+.compare .box.after{ background:rgba(29,111,242,.08); outline-color:var(--blue); }
+
+/* ---------- Desktop: wider canvas, calmer gap ---------- */
+@media (min-width:920px){
+  .wrap{ max-width:1180px; }
+  .layout{ gap:24px; }
+}
+
+/* ---------- Phone: sticky bottom action bar (the same buttons, CSS only) ---------- */
+@media (max-width:919px){
+  body{ padding-bottom:calc(94px + env(safe-area-inset-bottom)); }
+  .actions{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    display:flex; flex-wrap:nowrap; gap:8px; margin:0;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:var(--surface); border-top:1px solid var(--border);
+    box-shadow:0 -10px 28px rgba(11,31,58,.12);
+  }
+  .actions .btn-wa{ flex:1.5 1 0; width:auto; min-height:52px; font-size:.98rem; padding:8px 6px; }
+  .actions .btn-ghost{ flex:1 1 0; min-height:52px; font-size:.84rem; line-height:1.25; padding:8px 6px; }
+}
+@media print{ .actions{ position:static; } }
+</style>
 </head>
   <body>
 <nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
@@ -270,8 +352,8 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
       <div class="layout">
         <!-- ============ INPUTS ============ -->
         <div>
-          <section class="card" aria-labelledby="h-inputs">
-            <h2 id="h-inputs">আপনার সংখ্যাগুলো বসান</h2>
+          <section class="card stepped" aria-labelledby="h-inputs">
+            <h2 id="h-inputs"><span class="step-chip" aria-hidden="true">১</span>আপনার সংখ্যাগুলো বসান</h2>
             <p class="hint">একটা পণ্যের হিসাব ধরে বসান। সংখ্যা বদলালেই ডানদিকে (মোবাইলে নিচে) ফলাফল বদলে যাবে।</p>
 
             <div class="field">
@@ -366,8 +448,8 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
             </div>
           </div>
 
-          <section class="card" style="margin-top:14px;" aria-labelledby="h-break">
-            <h2 id="h-break">এক অর্ডারের হিসাব ভেঙে দেখুন</h2>
+          <section class="card stepped" style="margin-top:14px;" aria-labelledby="h-break">
+            <h2 id="h-break"><span class="step-chip" aria-hidden="true">২</span>এক অর্ডারের হিসাব ভেঙে দেখুন</h2>
             <ul class="rows">
               <li><span>বিক্রয়মূল্য</span><span class="amt plus" id="bdPrice">৳০</span></li>
               <li><span>পণ্যের কেনা দাম</span><span class="amt minus" id="bdCost">−৳০</span></li>
@@ -379,8 +461,8 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
             </ul>
           </section>
 
-          <section class="card whatif" aria-labelledby="h-whatif">
-            <h2 id="h-whatif">💡 রিটার্ন কমালে কী হবে?</h2>
+          <section class="card whatif stepped" aria-labelledby="h-whatif">
+            <h2 id="h-whatif"><span class="step-chip" aria-hidden="true">৩</span>💡 রিটার্ন কমালে কী হবে?</h2>
             <p class="hint" style="margin-bottom:0;">রিটার্নের হার <strong id="wiFrom">০%</strong> থেকে <strong>১০% পয়েন্ট কমে</strong> <strong id="wiTo">০%</strong> হলে — যেমন ডেলিভারি চার্জ অগ্রিম নিলে যেভাবে রিটার্ন কমে:</p>
             <div class="compare">
               <div class="box">

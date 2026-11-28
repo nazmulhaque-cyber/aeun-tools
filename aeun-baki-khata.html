@@ -178,6 +178,86 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 .app-ic{ width:58px; height:58px; flex:0 0 58px; border-radius:17px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; font-size:29px; margin-bottom:12px; }
 .brand-row .app-ic, .brandrow .app-ic{ margin-bottom:0; }
 </style>
+<style id="aeun-ui5">
+/* ===== UI5 layout upgrade, round 2 pattern (composition/layout only — no behaviour changes) ===== */
+:root{ --shadow:0 10px 30px rgba(11,31,58,.07); }
+@media (prefers-color-scheme: dark){ :root{ --shadow:0 10px 30px rgba(0,0,0,.35); } }
+
+/* ---------- Header: light surface, navy as accent/text (was a navy block) ---------- */
+header.top{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F5F9FF 100%) !important;
+  color:var(--body);
+  border-bottom:1px solid var(--line) !important;
+  border-radius:0 0 26px 26px;
+  box-shadow:0 10px 28px rgba(11,31,58,.06) !important;
+  padding:20px 14px 22px;
+}
+@media (prefers-color-scheme: dark){
+  header.top{ background:linear-gradient(180deg,#14273F 0%,#0E2038 100%) !important; }
+}
+.brand h1{ color:var(--ink); }
+.brand h1 .en{ color:var(--blue); }
+.brand p{ color:var(--muted); }
+.app-ic{ background:#0B1F3A !important; border-color:#0B1F3A !important; }
+.tb-pills span{ background:#EAF1FA; border:1px solid #BFD7F8; color:#0B1F3A; }
+@media (prefers-color-scheme: dark){
+  .tb-pills span{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#E7F0FE; }
+}
+.dl-btn{ background:var(--blue); color:#FFFFFF; box-shadow:0 6px 16px rgba(29,111,242,.28); }
+
+/* ---------- Consistent radius scale (cards 20 / controls 14) ---------- */
+.summary{ border-radius:20px; padding:18px 20px; }
+.shop-card{ border-radius:18px; }
+.panel{ border-radius:20px; padding:20px; }
+input[type="text"], input[type="tel"], input[type="number"], input[type="date"], input[type="search"], textarea{ border-radius:14px; }
+.btn{ border-radius:14px; }
+.btn-teal{ color:#FFFFFF; }
+.sheet{ border-radius:22px 22px 0 0; }
+@media(min-width:640px){ .sheet{ border-radius:20px; } }
+
+/* ---------- Summary: premium card, aligned numbers ---------- */
+.summary .amt, .sum-side b, .due .d-amt, .entry .e-amt{ font-variant-numeric:tabular-nums; }
+.sum-side{ border-left:1px solid var(--line); }
+
+/* ---------- Customer list: one clean divided list instead of loose cards ---------- */
+#custList.list{ gap:0; }
+#custList:has(.cust){
+  border:1px solid var(--line); border-radius:20px; overflow:hidden;
+  background:var(--card); box-shadow:var(--shadow);
+}
+#custList .cust{ border:none; border-radius:0; box-shadow:none; margin:0; padding:16px 18px; background:transparent; }
+#custList .cust + .cust{ border-top:1px solid var(--line); }
+#custList .cust:hover{ background:rgba(29,111,242,.035); }
+@media (prefers-color-scheme: dark){
+  #custList .cust:hover{ background:rgba(127,179,255,.06); }
+}
+
+/* ---------- Detail head: light premium summary card (was a navy block) ---------- */
+.detail-head{
+  background:var(--card); color:var(--body);
+  border:1px solid var(--line); border-radius:20px;
+  box-shadow:var(--shadow); padding:20px;
+}
+.detail-head .nm{ color:var(--ink); }
+.detail-head .ph{ color:var(--muted); }
+.detail-head .due-lbl{ color:var(--muted); }
+.detail-head .due-big{ color:var(--red); font-variant-numeric:tabular-nums; }
+.detail-head .due-big.zero{ color:var(--green); }
+
+/* ---------- History: one clean divided list ---------- */
+#histList.hist{ gap:0; }
+#histList:has(.entry){
+  border:1px solid var(--line); border-radius:20px; overflow:hidden;
+  background:var(--card); box-shadow:var(--shadow);
+}
+#histList .entry{ border:none; border-radius:0; margin:0; padding:14px 16px; background:transparent; }
+#histList .entry + .entry{ border-top:1px solid var(--line); }
+
+/* ---------- Desktop: a touch more room ---------- */
+@media (min-width:920px){
+  .wrap, .top-in{ max-width:740px; }
+}
+</style>
 </head>
 <body>
 <nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
