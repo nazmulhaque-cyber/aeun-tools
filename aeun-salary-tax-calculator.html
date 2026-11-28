@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salary &amp; Tax Calculator by AEUN</title>
+<style>
+/* Salary & Tax Calculator by AEUN — styles.css
+   Brand values live in the :root variables below. System font
+   stack only — no external fonts, works fully offline. */
+:root{
+  --navy:#0B2239;
+  --navy-soft:#33506e;
+  --accent:#1D6FF2;
+  --accent-dark:#1559C7;
+  --accent-soft:#E7F0FE;
+  --bg:#F5F8FA;
+  --card:#FFFFFF;
+  --line:#E2EAF0;
+  --muted:#6B7D90;
+  --danger:#D64545;
+  --danger-soft:#FDECEC;
+  --amber:#B7791F;
+  --amber-soft:#FBF3DC;
+  --radius:14px;
+  --shadow:0 1px 3px rgba(11,34,57,.06),0 8px 24px rgba(11,34,57,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--navy);line-height:1.5;font-size:15px;
+}
+button{font:inherit;cursor:pointer}
+input,select{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+
+/* ---------- Header ---------- */
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:18px 0 6px}
+.logo{
+  width:46px;height:46px;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:24px;box-shadow:var(--shadow);
+}
+.title-block h1{font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.title-block p{color:var(--muted);font-size:13.5px}
+.top-actions{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.btn{
+  border:1px solid var(--line);background:var(--card);color:var(--navy);
+  padding:8px 14px;border-radius:10px;font-weight:600;font-size:13.5px;
+  display:inline-flex;align-items:center;gap:6px;transition:.15s;
+}
+.btn:hover{border-color:#C6D5E0;background:#FBFDFE}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn.danger-ghost{color:var(--danger)}
+.btn.danger-ghost:hover{background:var(--danger-soft);border-color:#F3C2C2}
+.btn.small{padding:5px 10px;font-size:12.5px;border-radius:8px}
+
+/* ---------- Banners ---------- */
+.disclaimer{
+  background:var(--amber-soft);border:1.5px solid #EBD9A0;color:#7A5B12;
+  border-radius:12px;padding:12px 16px;font-size:14px;font-weight:700;margin-top:16px;
+}
+.demo-banner{
+  display:none;align-items:center;gap:10px;background:var(--accent-soft);border:1px solid #BCD6FB;
+  color:var(--navy);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;margin-top:12px;
+}
+.demo-banner.show{display:flex}
+.demo-banner button{margin-left:auto}
+
+/* ---------- Cards & layout ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card h2{font-size:16px;letter-spacing:-.01em;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.grid-main{display:grid;grid-template-columns:1fr 400px;gap:18px;align-items:start;margin-top:18px}
+@media(max-width:920px){.grid-main{grid-template-columns:1fr}}
+.stack{display:grid;gap:18px}
+
+/* ---------- Stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+@media(max-width:920px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+.stat .label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.stat .value{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.stat .hint{font-size:12.5px;color:var(--muted);margin-top:2px}
+.stat.hero-stat{background:linear-gradient(135deg,var(--accent),var(--accent-dark));border-color:transparent;color:#fff}
+.stat.hero-stat .label,.stat.hero-stat .hint{color:#CFE2FD}
+
+/* ---------- Forms ---------- */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .full{grid-column:1/-1}
+@media(max-width:520px){.form-grid{grid-template-columns:1fr}}
+label.f{display:block;font-size:12.5px;font-weight:700;color:var(--navy-soft);margin-bottom:5px}
+.field input,.field select{
+  width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;
+  background:#FBFDFE;color:var(--navy);outline:none;transition:.15s;
+}
+.field input:focus,.field select:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-soft)}
+.field .hint{font-size:12px;color:var(--muted);margin-top:4px}
+.form-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+
+/* ---------- Period toggle ---------- */
+.seg{display:flex;background:#EDF3F6;border-radius:11px;padding:4px;gap:4px}
+.seg button{
+  flex:1;border:0;background:transparent;padding:9px 10px;border-radius:8px;
+  font-weight:700;font-size:13.5px;color:var(--navy-soft);transition:.15s;
+}
+.seg button.active{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(11,34,57,.14)}
+
+/* ---------- Tables ---------- */
+.table-scroll{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+thead th{
+  background:#F2F7FA;text-align:left;padding:9px 12px;
+  font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--navy-soft);
+  border-bottom:1px solid var(--line);
+}
+tbody td{padding:8px 12px;border-bottom:1px solid #EFF4F8}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.total-row td{font-weight:800;background:#F8FBFF;border-top:2px solid var(--line)}
+table.rates td{padding:5px 8px}
+table.rates input{
+  width:100%;min-width:74px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;
+  background:#FBFDFE;color:var(--navy);outline:none;font-size:13px;
+}
+table.rates input:focus{border-color:var(--accent);background:#fff}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px;
+  display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:var(--navy-soft);
+}
+.icon-btn:hover{background:#F2F7FA}
+.icon-btn.del:hover{background:var(--danger-soft);color:var(--danger);border-color:#F3C2C2}
+
+/* ---------- Breakdown ---------- */
+.bar{display:flex;height:26px;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.bar > div{height:100%;min-width:0;transition:width .25s}
+.seg-net{background:var(--accent)}
+.seg-tax{background:#E4572E}
+.seg-payroll{background:#F2A93B}
+.seg-pension{background:#7C5CBF}
+.seg-other{background:#93A7BB}
+.legend{list-style:none;margin-top:12px;display:grid;gap:7px;font-size:13.5px}
+.legend li{display:flex;align-items:center;gap:9px}
+.legend .dot{width:12px;height:12px;border-radius:4px;flex:0 0 auto}
+.legend .amt{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.legend .pct{color:var(--muted);font-size:12.5px;min-width:52px;text-align:right}
+
+/* ---------- Scenarios ---------- */
+.scenario-item{
+  border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  display:flex;gap:12px;align-items:center;background:#fff;
+}
+.scenario-item + .scenario-item{margin-top:10px}
+.scenario-item .s-main{flex:1;min-width:0}
+.scenario-item .s-name{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scenario-item .s-meta{font-size:12.5px;color:var(--muted)}
+.scenario-item .s-net{text-align:right}
+.scenario-item .s-net .amt{font-weight:800;font-size:15px}
+.scenario-item .s-net .lbl{font-size:11.5px;color:var(--muted)}
+.check-line{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--navy-soft)}
+.check-line input{width:16px;height:16px;accent-color:var(--accent)}
+
+footer.app{margin-top:34px;text-align:center;color:var(--muted);font-size:12.5px}
+footer.app .brand{font-weight:700;color:var(--navy-soft)}
+
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
+  background:var(--navy);color:#fff;padding:11px 18px;border-radius:11px;font-size:13.5px;font-weight:600;
+  opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 30px rgba(11,34,57,.3);z-index:50;max-width:92vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media print{
+  body{background:#fff;font-size:12px}
+  .no-print{display:none !important}
+  .wrap{max-width:none;padding:0}
+  .card,.stat{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo" aria-hidden="true">💰</div>
+    <div class="title-block">
+      <h1>Salary &amp; Tax Calculator</h1>
+      <p>See your real take-home pay — US, UK, Canada, Australia &amp; Germany.</p>
+    </div>
+    <div class="top-actions no-print">
+      <button class="btn" id="btnExportTop" type="button">⬇ Export backup</button>
+      <button class="btn" id="btnImportTop" type="button">⬆ Import backup</button>
+      <input type="file" id="fileImport" accept="application/json,.json" hidden>
+      <button class="btn" id="btnPrint" type="button">🖨 Print</button>
+    </div>
+  </header>
+
+  <div class="disclaimer" role="note">
+    ⚠️ Estimates only — simplified model, not tax advice. Check official sources or a tax professional for exact figures.
+  </div>
+
+  <div class="demo-banner no-print" id="sampleBanner">
+    <span>✨ Sample data is loaded so you can explore — a fictional US salary and one saved UK scenario.</span>
+    <button class="btn small" id="btnDismissSample" type="button">Dismiss</button>
+  </div>
+
+  <!-- Stats -->
+  <section class="stats" aria-label="Take-home summary">
+    <div class="stat hero-stat">
+      <div class="label">Net take-home / year</div>
+      <div class="value" id="stNetYear">—</div>
+      <div class="hint" id="stNetMonth">— per month</div>
+    </div>
+    <div class="stat">
+      <div class="label">Income tax</div>
+      <div class="value" id="stTax">—</div>
+      <div class="hint">Per year, after allowance</div>
+    </div>
+    <div class="stat">
+      <div class="label">Payroll / social</div>
+      <div class="value" id="stPayroll">—</div>
+      <div class="hint">Per year, on gross pay</div>
+    </div>
+    <div class="stat">
+      <div class="label">Effective tax rate</div>
+      <div class="value" id="stEffective">—</div>
+      <div class="hint" id="stMarginal">Marginal rate —</div>
+    </div>
+  </section>
+
+  <div class="grid-main">
+    <!-- LEFT -->
+    <div class="stack">
+      <section class="card no-print">
+        <h2>Your salary</h2>
+        <p class="sub">Pick a country, type your gross salary, and everything updates as you type.</p>
+        <div class="form-grid">
+          <div class="field full">
+            <label class="f" for="fCountry">Country</label>
+            <select id="fCountry"></select>
+          </div>
+          <div class="field">
+            <label class="f" for="fAmount">Gross salary (<span class="curSym">$</span>)</label>
+            <input id="fAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+          </div>
+          <div class="field">
+            <label class="f">Salary period</label>
+            <div class="seg" role="tablist" aria-label="Salary period">
+              <button type="button" id="segAnnual" class="active">Per year</button>
+              <button type="button" id="segMonthly">Per month</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="f" for="fPension">Pension / retirement contribution (%)</label>
+            <input id="fPension" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="0">
+            <div class="hint">Taken from gross <strong>before</strong> tax, so it lowers your taxable income.</div>
+          </div>
+          <div class="field">
+            <label class="f" for="fOther">Other deductions (<span class="curSym">$</span> / year)</label>
+            <input id="fOther" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+            <div class="hint">Taken <strong>after</strong> tax (e.g. union dues, insurance you pay yourself).</div>
+          </div>
+        </div>
+        <p class="hint" id="countryNote" style="font-size:12.5px;color:var(--muted);margin-top:12px"></p>
+      </section>
+
+      <section class="card">
+        <h2>Yearly &amp; monthly breakdown</h2>
+        <p class="sub">The same result two ways — per year and per month, side by side.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th></th><th class="num">Per year</th><th class="num">Per month</th></tr></thead>
+            <tbody id="resultRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Where your gross pay goes</h2>
+        <p class="sub">Every slice of your gross salary, per year.</p>
+        <div class="bar" id="breakBar" aria-hidden="true"></div>
+        <ul class="legend" id="breakLegend"></ul>
+      </section>
+
+      <section class="card" id="compareCard">
+        <h2>Compare scenarios</h2>
+        <p class="sub">Tick “Compare” on two saved scenarios to see them side by side.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th></th><th class="num" id="cmpHeadA">Scenario A</th><th class="num" id="cmpHeadB">Scenario B</th></tr></thead>
+            <tbody id="compareRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="stack">
+      <section class="card no-print">
+        <h2>Save this as a scenario</h2>
+        <p class="sub">Save the current country, salary and deductions under a name — handy for comparing two job offers.</p>
+        <div class="field">
+          <label class="f" for="fScenarioName">Scenario name</label>
+          <input id="fScenarioName" type="text" maxlength="60" placeholder="e.g. London offer, Remote US role">
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" id="btnSaveScenario" type="button">+ Save scenario</button>
+        </div>
+        <div id="scenarioList" style="margin-top:16px"></div>
+      </section>
+
+      <section class="card no-print">
+        <h2>Tax rates — <span id="ratesCountryName">United States</span></h2>
+        <p class="sub">Built-in simplified 2024/25 figures. Every number is editable — your changes save automatically and apply only to this country.</p>
+
+        <div class="field" style="margin-bottom:14px">
+          <label class="f" for="fAllowance">Standard deduction / personal allowance (<span class="curSym">$</span>)</label>
+          <input id="fAllowance" type="number" inputmode="decimal" min="0" step="any">
+          <div class="hint">Tax-free amount deducted before the brackets apply.</div>
+        </div>
+
+        <div class="field" id="flatWrap" style="margin-bottom:14px;display:none">
+          <label class="f" for="fFlatRate"><span id="flatName">Extra flat tax</span> (% of taxable income)</label>
+          <input id="fFlatRate" type="number" inputmode="decimal" min="0" step="any">
+        </div>
+
+        <label class="f">Income tax brackets (on taxable income)</label>
+        <div class="table-scroll" style="margin-bottom:8px">
+          <table class="rates">
+            <thead><tr><th>Taxable up to</th><th>Rate %</th><th></th></tr></thead>
+            <tbody id="bracketRows"></tbody>
+          </table>
+        </div>
+        <button class="btn small" id="btnAddBracket" type="button">+ Add bracket</button>
+
+        <label class="f" style="margin-top:18px">Payroll / social contributions (on gross pay)</label>
+        <div id="payrollEditors"></div>
+        <div class="form-actions">
+          <button class="btn small" id="btnAddComponent" type="button">+ Add component</button>
+        </div>
+
+        <div class="form-actions" style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px">
+          <button class="btn danger-ghost" id="btnResetRates" type="button">↺ Reset to built-in defaults</button>
+        </div>
+      </section>
+
+      <section class="card no-print">
+        <h2>Settings &amp; data</h2>
+        <p class="sub">Everything is stored only in this browser (localStorage). Export a backup before switching devices.</p>
+        <div class="form-actions" style="margin-top:0">
+          <button class="btn" id="btnLoadSample" type="button">✨ Load sample data</button>
+          <button class="btn" id="btnExport" type="button">⬇ Export backup</button>
+          <button class="btn" id="btnImport" type="button">⬆ Import backup</button>
+        </div>
+        <div class="form-actions">
+          <button class="btn danger-ghost" id="btnErase" type="button">🗑 Erase all data</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="app">
+    <span class="brand">Salary &amp; Tax Calculator by AEUN</span> — estimates only, not tax advice.<br>
+    Your data never leaves this browser. No account, no tracking.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/*
+ * Salary & Tax Calculator by AEUN — js/rates-data.js
+ * ------------------------------------------------------------
+ * Built-in SIMPLIFIED tax tables (2024/25-ish published figures).
+ * These are deliberately simple approximations for estimation:
+ *   - `allowance`  : standard deduction / personal allowance /
+ *                    tax-free threshold, deducted before brackets.
+ *   - `brackets`   : applied to TAXABLE income (gross − pension −
+ *                    allowance). `upTo` is the top of the band in
+ *                    taxable-income terms; null = no upper limit.
+ *   - `extraFlat`  : optional flat % on taxable income (Canada's
+ *                    provincial estimate). null elsewhere.
+ *   - `payroll`    : social-security / payroll components. Each has
+ *                    bands on GROSS pay: { from, upTo, rate }.
+ *                    upTo null = no cap; a 0% band above a cap
+ *                    models a contribution ceiling.
+ *
+ * Users can edit every figure in the app; edits are stored per
+ * country and can be reset back to these defaults at any time.
+ *
+ * Estimates only — simplified model, not tax advice.
+ */
+(function (global) {
+  "use strict";
+
+  var COUNTRIES = {
+    US: {
+      code: "US", name: "United States", currency: "USD", symbol: "$",
+      note: "2024 federal brackets, single filer. State tax not included. FICA: Social Security 6.2% up to the $168,600 wage base, Medicare 1.45% on all pay.",
+      allowance: 14600,
+      brackets: [
+        { upTo: 11600, rate: 10 },
+        { upTo: 47150, rate: 12 },
+        { upTo: 100525, rate: 22 },
+        { upTo: 191950, rate: 24 },
+        { upTo: 243725, rate: 32 },
+        { upTo: 609350, rate: 35 },
+        { upTo: null, rate: 37 }
+      ],
+      extraFlat: null,
+      payroll: [
+        { name: "Social Security (FICA)", bands: [
+          { from: 0, upTo: 168600, rate: 6.2 },
+          { from: 168600, upTo: null, rate: 0 }
+        ] },
+        { name: "Medicare (FICA)", bands: [
+          { from: 0, upTo: null, rate: 1.45 }
+        ] }
+      ]
+    },
+
+    UK: {
+      code: "UK", name: "United Kingdom", currency: "GBP", symbol: "£",
+      note: "2024/25 England, Wales & Northern Ireland rates. The personal-allowance taper above £100,000 is not modelled. National Insurance: 8% main rate, 2% above the upper earnings limit.",
+      allowance: 12570,
+      brackets: [
+        { upTo: 37700, rate: 20 },
+        { upTo: 125140, rate: 40 },
+        { upTo: null, rate: 45 }
+      ],
+      extraFlat: null,
+      payroll: [
+        { name: "National Insurance", bands: [
+          { from: 0, upTo: 12570, rate: 0 },
+          { from: 12570, upTo: 50270, rate: 8 },
+          { from: 50270, upTo: null, rate: 2 }
+        ] }
+      ]
+    },
+
+    CA: {
+      code: "CA", name: "Canada", currency: "CAD", symbol: "$",
+      note: "2024 federal brackets + CPP/EI. Provincial tax varies a lot by province, so it is a single editable flat % on taxable income (default 10%) — set it to your province's rough effective rate, or 0.",
+      allowance: 15705,
+      brackets: [
+        { upTo: 55867, rate: 15 },
+        { upTo: 111733, rate: 20.5 },
+        { upTo: 173205, rate: 26 },
+        { upTo: 246752, rate: 29 },
+        { upTo: null, rate: 33 }
+      ],
+      extraFlat: { name: "Provincial tax (flat estimate)", rate: 10 },
+      payroll: [
+        { name: "CPP (pension plan)", bands: [
+          { from: 0, upTo: 3500, rate: 0 },
+          { from: 3500, upTo: 68500, rate: 5.95 },
+          { from: 68500, upTo: 73200, rate: 4 }
+        ] },
+        { name: "EI (employment insurance)", bands: [
+          { from: 0, upTo: 63200, rate: 1.66 },
+          { from: 63200, upTo: null, rate: 0 }
+        ] }
+      ]
+    },
+
+    AU: {
+      code: "AU", name: "Australia", currency: "AUD", symbol: "$",
+      note: "2024/25 resident rates including the $18,200 tax-free threshold. Medicare levy 2% (simplified: on gross pay). Superannuation is paid by the employer on top, so it is not deducted here.",
+      allowance: 18200,
+      brackets: [
+        { upTo: 26800, rate: 16 },
+        { upTo: 116800, rate: 30 },
+        { upTo: 171800, rate: 37 },
+        { upTo: null, rate: 45 }
+      ],
+      extraFlat: null,
+      payroll: [
+        { name: "Medicare levy", bands: [
+          { from: 0, upTo: null, rate: 2 }
+        ] }
+      ]
+    },
+
+    DE: {
+      code: "DE", name: "Germany", currency: "EUR", symbol: "€",
+      note: "Simplified step approximation of the 2024 formula tariff (the real tariff is a smooth formula, not steps) with the €11,784 basic allowance. Employee social contributions ≈ 20.35%: pension 9.3%, health 8.15%, unemployment 1.3%, long-term care 1.7%, with the usual contribution ceilings.",
+      allowance: 11784,
+      brackets: [
+        { upTo: 5221, rate: 14 },
+        { upTo: 54977, rate: 30 },
+        { upTo: 266041, rate: 42 },
+        { upTo: null, rate: 45 }
+      ],
+      extraFlat: null,
+      payroll: [
+        { name: "Pension insurance (employee)", bands: [
+          { from: 0, upTo: 90600, rate: 9.3 },
+          { from: 90600, upTo: null, rate: 0 }
+        ] },
+        { name: "Health insurance (employee)", bands: [
+          { from: 0, upTo: 62100, rate: 8.15 },
+          { from: 62100, upTo: null, rate: 0 }
+        ] },
+        { name: "Unemployment insurance (employee)", bands: [
+          { from: 0, upTo: 90600, rate: 1.3 },
+          { from: 90600, upTo: null, rate: 0 }
+        ] },
+        { name: "Long-term care insurance (employee)", bands: [
+          { from: 0, upTo: null, rate: 1.7 }
+        ] }
+      ]
+    }
+  };
+
+  var ORDER = ["US", "UK", "CA", "AU", "DE"];
+
+  function defaults(code) {
+    return JSON.parse(JSON.stringify(COUNTRIES[code]));
+  }
+
+  var RatesData = { COUNTRIES: COUNTRIES, ORDER: ORDER, defaults: defaults };
+  global.RatesData = RatesData;
+  if (typeof module !== "undefined" && module.exports) module.exports = RatesData;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/*
+ * Salary & Tax Calculator by AEUN — js/tax.js
+ * ------------------------------------------------------------
+ * PURE tax engine. No DOM, no storage. Pass an input + a country
+ * rate table in, get every figure out. See docs/method.md.
+ *
+ * input = {
+ *   amount: number,          // gross salary as typed
+ *   period: "annual"|"monthly",
+ *   pensionPct: number,      // % of gross paid into pension/retirement
+ *   otherAnnual: number      // other deductions, per year, after tax
+ * }
+ * rates = a country table from js/rates-data.js (possibly edited):
+ *   { allowance, brackets:[{upTo,rate}], extraFlat:{name,rate}|null,
+ *     payroll:[{ name, bands:[{from,upTo,rate}] }] }
+ *
+ * Model (deliberately simple, documented in docs/method.md):
+ *   gross        = amount (annualised if period is monthly)
+ *   pension      = gross × pensionPct/100        (BEFORE tax)
+ *   taxable      = max(0, gross − pension − allowance)
+ *   incomeTax    = brackets(taxable) + extraFlat% × taxable
+ *   payroll      = Σ components, each banded on GROSS pay
+ *   net          = gross − pension − incomeTax − payroll − other
+ */
+(function (global) {
+  "use strict";
+
+  function bracketTax(taxable, brackets) {
+    var sorted = (brackets || []).slice().sort(function (a, b) {
+      var au = a.upTo === null || a.upTo === undefined ? Infinity : a.upTo;
+      var bu = b.upTo === null || b.upTo === undefined ? Infinity : b.upTo;
+      return au - bu;
+    });
+    var tax = 0, marginal = 0, prev = 0;
+    for (var i = 0; i < sorted.length; i++) {
+      var limit = sorted[i].upTo === null || sorted[i].upTo === undefined ? Infinity : Number(sorted[i].upTo) || 0;
+      var rate = Number(sorted[i].rate) || 0;
+      if (taxable > prev) {
+        marginal = rate;
+        var width = Math.min(taxable, limit) - prev;
+        if (width > 0) tax += width * rate / 100;
+      }
+      if (taxable <= limit) break;
+      prev = limit;
+    }
+    return { tax: tax, marginal: marginal };
+  }
+
+  function bandAmount(gross, bands) {
+    var total = 0;
+    (bands || []).forEach(function (b) {
+      var from = Number(b.from) || 0;
+      var upTo = b.upTo === null || b.upTo === undefined ? Infinity : Number(b.upTo) || 0;
+      var width = Math.min(gross, upTo) - from;
+      if (width > 0) total += width * (Number(b.rate) || 0) / 100;
+    });
+    return total;
+  }
+
+  function compute(input, rates) {
+    var gross = input.period === "monthly" ? (Number(input.amount) || 0) * 12 : (Number(input.amount) || 0);
+    gross = Math.max(0, gross);
+    var pensionPct = Math.min(100, Math.max(0, Number(input.pensionPct) || 0));
+    var pension = gross * pensionPct / 100;
+    var other = Math.max(0, Number(input.otherAnnual) || 0);
+
+    var taxable = Math.max(0, gross - pension - (Number(rates.allowance) || 0));
+    var bt = bracketTax(taxable, rates.brackets);
+    var flatTax = rates.extraFlat ? taxable * (Number(rates.extraFlat.rate) || 0) / 100 : 0;
+    var incomeTax = bt.tax + flatTax;
+
+    var payrollParts = (rates.payroll || []).map(function (c) {
+      return { name: c.name, amount: bandAmount(gross, c.bands) };
+    });
+    var payroll = payrollParts.reduce(function (s, p) { return s + p.amount; }, 0);
+
+    var totalDeductions = pension + incomeTax + payroll + other;
+    var net = gross - totalDeductions;
+    var taxOnly = incomeTax + payroll;
+
+    return {
+      gross: gross,
+      pension: pension,
+      taxable: taxable,
+      incomeTax: incomeTax,
+      bracketTax: bt.tax,
+      flatTax: flatTax,
+      payroll: payroll,
+      payrollParts: payrollParts,
+      other: other,
+      totalDeductions: totalDeductions,
+      net: net,
+      effectiveRate: gross > 0 ? taxOnly / gross * 100 : 0,
+      marginalRate: bt.marginal,
+      monthly: {
+        gross: gross / 12, pension: pension / 12, incomeTax: incomeTax / 12,
+        payroll: payroll / 12, other: other / 12,
+        totalDeductions: totalDeductions / 12, net: net / 12
+      }
+    };
+  }
+
+  var Tax = { compute: compute, bracketTax: bracketTax, bandAmount: bandAmount };
+  global.Tax = Tax;
+  if (typeof module !== "undefined" && module.exports) module.exports = Tax;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/*
+ * Salary & Tax Calculator by AEUN — js/storage.js
+ * ------------------------------------------------------------
+ * All persistence lives here. The entire app state is one JSON
+ * object under a single versioned localStorage key:
+ *
+ *   salary_tax_calculator_v1
+ *     { seeded, sample, bannerDismissed,
+ *       input: { country, amount, period, pensionPct, otherAnnual },
+ *       rates: { US: {...edited table...}, ... },   // overrides only
+ *       scenarios: [ { id, name, country, amount, period,
+ *                      pensionPct, otherAnnual } ],
+ *       compare: [scenarioId, scenarioId] }
+ *
+ * `rates` only holds countries the user has edited; anything else
+ * falls back to the built-in tables in js/rates-data.js.
+ * `seeded` stays true forever once the first-run sample has been
+ * planted, so erasing all data never re-seeds.
+ *
+ * IMPORTANT: never rename LS_KEY in a shipped version.
+ */
+(function (global) {
+  "use strict";
+
+  var LS_KEY = "salary_tax_calculator_v1";
+  var COUNTRY_CODES = ["US", "UK", "CA", "AU", "DE"];
+
+  function defaultInput() {
+    return { country: "US", amount: 0, period: "annual", pensionPct: 0, otherAnnual: 0 };
+  }
+
+  function freshState(seeded) {
+    return {
+      seeded: !!seeded,
+      sample: false,
+      bannerDismissed: false,
+      input: defaultInput(),
+      rates: {},
+      scenarios: [],
+      compare: []
+    };
+  }
+
+  function cleanInput(raw, base) {
+    var out = base || defaultInput();
+    if (!raw || typeof raw !== "object") return out;
+    if (COUNTRY_CODES.indexOf(raw.country) >= 0) out.country = raw.country;
+    if (typeof raw.amount === "number" && isFinite(raw.amount)) out.amount = Math.max(0, raw.amount);
+    if (raw.period === "monthly" || raw.period === "annual") out.period = raw.period;
+    if (typeof raw.pensionPct === "number" && isFinite(raw.pensionPct)) out.pensionPct = Math.min(100, Math.max(0, raw.pensionPct));
+    if (typeof raw.otherAnnual === "number" && isFinite(raw.otherAnnual)) out.otherAnnual = Math.max(0, raw.otherAnnual);
+    return out;
+  }
+
+  function cleanScenario(raw) {
+    if (!raw || typeof raw !== "object" || !raw.name) return null;
+    var s = cleanInput(raw, defaultInput());
+    return {
+      id: raw.id ? String(raw.id) : uid(),
+      name: String(raw.name).slice(0, 60),
+      country: s.country, amount: s.amount, period: s.period,
+      pensionPct: s.pensionPct, otherAnnual: s.otherAnnual
+    };
+  }
+
+  function uid() {
+    return "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return null; // key absent = first run
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== "object") return freshState(true);
+      var s = freshState(true);
+      s.sample = !!d.sample;
+      s.bannerDismissed = !!d.bannerDismissed;
+      s.input = cleanInput(d.input);
+      if (d.rates && typeof d.rates === "object") {
+        COUNTRY_CODES.forEach(function (c) {
+          if (d.rates[c] && typeof d.rates[c] === "object") s.rates[c] = d.rates[c];
+        });
+      }
+      if (Array.isArray(d.scenarios)) {
+        s.scenarios = d.scenarios.map(cleanScenario).filter(function (x) { return x; });
+      }
+      if (Array.isArray(d.compare)) {
+        s.compare = d.compare.filter(function (id) {
+          return s.scenarios.some(function (sc) { return sc.id === id; });
+        }).slice(0, 2);
+      }
+      return s;
+    } catch (e) { return freshState(true); }
+  }
+
+  function save(state) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function buildImportedState(parsed) {
+    var d = parsed && parsed.data ? parsed.data : parsed;
+    if (!d || typeof d !== "object" || !d.input) return null;
+    var s = freshState(true);
+    s.sample = !!d.sample;
+    s.input = cleanInput(d.input);
+    if (d.rates && typeof d.rates === "object") {
+      COUNTRY_CODES.forEach(function (c) {
+        if (d.rates[c] && typeof d.rates[c] === "object") s.rates[c] = d.rates[c];
+      });
+    }
+    if (Array.isArray(d.scenarios)) {
+      s.scenarios = d.scenarios.map(cleanScenario).filter(function (x) { return x; });
+    }
+    return s;
+  }
+
+  var Storage = {
+    LS_KEY: LS_KEY,
+    COUNTRY_CODES: COUNTRY_CODES,
+    defaultInput: defaultInput,
+    freshState: freshState,
+    load: load,
+    save: save,
+    buildImportedState: buildImportedState,
+    uid: uid
+  };
+  global.Storage = Storage;
+  if (typeof module !== "undefined" && module.exports) module.exports = Storage;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/*
+ * Salary & Tax Calculator by AEUN — js/sample-data.js
+ * ------------------------------------------------------------
+ * Fictional sample content, planted automatically on FIRST run
+ * only (and again any time the user clicks "Load sample data" in
+ * Settings): a pre-filled example salary plus one saved scenario,
+ * so the calculator, results and compare view can be explored
+ * straight away. No real people, no real salaries.
+ */
+(function (global) {
+  "use strict";
+
+  function sampleInput() {
+    return { country: "US", amount: 85000, period: "annual", pensionPct: 5, otherAnnual: 0 };
+  }
+
+  function sampleScenarios() {
+    return [{
+      id: "sample-uk-offer",
+      name: "Sample: UK offer £55,000",
+      country: "UK", amount: 55000, period: "annual", pensionPct: 5, otherAnnual: 0
+    }];
+  }
+
+  // Apply the sample to a state object (keeps any edited rate tables).
+  function applyTo(state) {
+    state.input = sampleInput();
+    state.scenarios = sampleScenarios();
+    state.compare = [];
+    state.sample = true;
+    state.bannerDismissed = false;
+    return state;
+  }
+
+  var SampleData = { sampleInput: sampleInput, sampleScenarios: sampleScenarios, applyTo: applyTo };
+  global.SampleData = SampleData;
+  if (typeof module !== "undefined" && module.exports) module.exports = SampleData;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/*
+ * Salary & Tax Calculator by AEUN — js/ui.js
+ * ------------------------------------------------------------
+ * Entry point: all DOM wiring and rendering. All maths is
+ * delegated to js/tax.js, all persistence to js/storage.js,
+ * all built-in tables to js/rates-data.js.
+ */
+(function () {
+  "use strict";
+
+  /* ---------------- State ---------------- */
+  var state = Storage.load();
+  if (state === null) {
+    // First run ever: plant the fictional sample exactly once.
+    state = Storage.freshState(true);
+    SampleData.applyTo(state);
+    Storage.save(state);
+  }
+
+  function ratesFor(code) {
+    return state.rates[code] || RatesData.defaults(code);
+  }
+  function ensureRates(code) {
+    if (!state.rates[code]) state.rates[code] = RatesData.defaults(code);
+    return state.rates[code];
+  }
+  function country() { return RatesData.COUNTRIES[state.input.country]; }
+  function computeCurrent() { return Tax.compute(state.input, ratesFor(state.input.country)); }
+  function computeScenario(sc) {
+    return Tax.compute(
+      { amount: sc.amount, period: sc.period, pensionPct: sc.pensionPct, otherAnnual: sc.otherAnnual },
+      ratesFor(sc.country)
+    );
+  }
+
+  /* ---------------- DOM helpers ---------------- */
+  function $(id) { return document.getElementById(id); }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function money(n, sym) {
+    var v = Math.round((Number(n) || 0) * 100) / 100;
+    var neg = v < 0; v = Math.abs(v);
+    var parts = v.toFixed(2).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "-" : "") + sym + parts[0] + "." + parts[1];
+  }
+  function pct(n) { return (Math.round((Number(n) || 0) * 10) / 10).toFixed(1) + "%"; }
+  function numOrBlank(v) { return v === null || v === undefined ? "" : String(v); }
+
+  /* ---------------- Render ---------------- */
+  function render() {
+    var c = country();
+    var res = computeCurrent();
+    document.querySelectorAll(".curSym").forEach(function (el) { el.textContent = c.symbol; });
+    $("sampleBanner").classList.toggle("show", !!state.sample && !state.bannerDismissed);
+    renderStats(res, c);
+    renderResultTable(res, c);
+    renderBreakdown(res, c);
+    renderScenarios();
+    renderCompare();
+    renderRatesEditor();
+    syncInputs();
+  }
+
+  function syncInputs() {
+    var inp = state.input;
+    if (document.activeElement !== $("fCountry")) $("fCountry").value = inp.country;
+    if (document.activeElement !== $("fAmount")) $("fAmount").value = inp.amount ? String(inp.amount) : "";
+    if (document.activeElement !== $("fPension")) $("fPension").value = inp.pensionPct ? String(inp.pensionPct) : "";
+    if (document.activeElement !== $("fOther")) $("fOther").value = inp.otherAnnual ? String(inp.otherAnnual) : "";
+    $("segAnnual").classList.toggle("active", inp.period === "annual");
+    $("segMonthly").classList.toggle("active", inp.period === "monthly");
+    $("countryNote").textContent = country().note;
+  }
+
+  function renderStats(res, c) {
+    $("stNetYear").textContent = money(res.net, c.symbol);
+    $("stNetMonth").textContent = money(res.monthly.net, c.symbol) + " per month";
+    $("stTax").textContent = money(res.incomeTax, c.symbol);
+    $("stPayroll").textContent = money(res.payroll, c.symbol);
+    $("stEffective").textContent = pct(res.effectiveRate);
+    $("stMarginal").textContent = "Marginal rate " + pct(res.marginalRate) + " · total deductions " + money(res.totalDeductions, c.symbol) + "/yr";
+  }
+
+  function renderResultTable(res, c) {
+    var rows = [
+      ["Gross salary", res.gross, res.monthly.gross, false],
+      ["Pension / retirement contribution", -res.pension, -res.monthly.pension, false],
+      ["Income tax", -res.incomeTax, -res.monthly.incomeTax, false],
+      ["Payroll / social contributions", -res.payroll, -res.monthly.payroll, false],
+      ["Other deductions", -res.other, -res.monthly.other, false],
+      ["Net take-home pay", res.net, res.monthly.net, true]
+    ];
+    $("resultRows").innerHTML = rows.map(function (r) {
+      return "<tr" + (r[3] ? ' class="total-row"' : "") + "><td>" + r[0] + "</td>" +
+        '<td class="num">' + money(r[1], c.symbol) + "</td>" +
+        '<td class="num">' + money(r[2], c.symbol) + "</td></tr>";
+    }).join("");
+  }
+
+  function renderBreakdown(res, c) {
+    var slices = [
+      { key: "net", label: "Net take-home", amount: Math.max(0, res.net) },
+      { key: "tax", label: "Income tax", amount: res.incomeTax },
+      { key: "payroll", label: "Payroll / social", amount: res.payroll },
+      { key: "pension", label: "Pension contribution", amount: res.pension },
+      { key: "other", label: "Other deductions", amount: res.other }
+    ];
+    var gross = res.gross;
+    $("breakBar").innerHTML = gross > 0 ? slices.map(function (s) {
+      var w = Math.max(0, s.amount) / gross * 100;
+      return '<div class="seg-' + s.key + '" style="width:' + w.toFixed(2) + '%" title="' + esc(s.label) + '"></div>';
+    }).join("") : "";
+    $("breakLegend").innerHTML = slices.map(function (s) {
+      var p = gross > 0 ? s.amount / gross * 100 : 0;
+      return '<li><span class="dot seg-' + s.key + '"></span>' + esc(s.label) +
+        '<span class="pct">' + pct(p) + '</span><span class="amt">' + money(s.amount, c.symbol) + "</span></li>";
+    }).join("");
+  }
+
+  /* ---------------- Scenarios ---------------- */
+  function renderScenarios() {
+    var list = $("scenarioList");
+    if (!state.scenarios.length) {
+      list.innerHTML = '<p style="color:var(--muted);font-size:13.5px">No saved scenarios yet.</p>';
+      return;
+    }
+    list.innerHTML = "";
+    state.scenarios.forEach(function (sc) {
+      var cc = RatesData.COUNTRIES[sc.country];
+      var r = computeScenario(sc);
+      var inCompare = state.compare.indexOf(sc.id) >= 0;
+      var item = document.createElement("div");
+      item.className = "scenario-item";
+      item.innerHTML =
+        '<div class="s-main"><div class="s-name">' + esc(sc.name) + '</div>' +
+        '<div class="s-meta">' + esc(cc.name) + " · " + money(sc.period === "monthly" ? sc.amount * 12 : sc.amount, cc.symbol) + "/yr gross" +
+        (sc.pensionPct ? " · " + sc.pensionPct + "% pension" : "") + "</div>" +
+        '<label class="check-line" style="margin-top:6px"><input type="checkbox" data-cmp="' + sc.id + '"' + (inCompare ? " checked" : "") + "> Compare</label></div>" +
+        '<div class="s-net"><div class="amt">' + money(r.net, cc.symbol) + '</div><div class="lbl">net / year</div></div>' +
+        '<div style="display:flex;flex-direction:column;gap:6px">' +
+          '<button class="icon-btn" type="button" data-load="' + sc.id + '" title="Load into calculator" aria-label="Load scenario">↩</button>' +
+          '<button class="icon-btn del" type="button" data-del="' + sc.id + '" title="Delete scenario" aria-label="Delete scenario">🗑</button>' +
+        "</div>";
+      list.appendChild(item);
+    });
+    list.querySelectorAll("[data-cmp]").forEach(function (box) {
+      box.addEventListener("change", function () {
+        var id = box.getAttribute("data-cmp");
+        if (box.checked) {
+          state.compare.push(id);
+          if (state.compare.length > 2) state.compare.shift();
+        } else {
+          state.compare = state.compare.filter(function (x) { return x !== id; });
+        }
+        Storage.save(state); render();
+      });
+    });
+    list.querySelectorAll("[data-load]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var sc = state.scenarios.filter(function (x) { return x.id === b.getAttribute("data-load"); })[0];
+        if (!sc) return;
+        state.input = { country: sc.country, amount: sc.amount, period: sc.period, pensionPct: sc.pensionPct, otherAnnual: sc.otherAnnual };
+        state.sample = false;
+        Storage.save(state); render();
+        toast("Scenario loaded into the calculator.");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+    list.querySelectorAll("[data-del]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-del");
+        var sc = state.scenarios.filter(function (x) { return x.id === id; })[0];
+        if (!sc || !window.confirm('Delete scenario "' + sc.name + '"?')) return;
+        state.scenarios = state.scenarios.filter(function (x) { return x.id !== id; });
+        state.compare = state.compare.filter(function (x) { return x !== id; });
+        Storage.save(state); render();
+        toast("Scenario deleted.");
+      });
+    });
+  }
+
+  function renderCompare() {
+    var a = state.scenarios.filter(function (x) { return x.id === state.compare[0]; })[0];
+    var b = state.scenarios.filter(function (x) { return x.id === state.compare[1]; })[0];
+    $("cmpHeadA").textContent = a ? a.name : "Scenario A";
+    $("cmpHeadB").textContent = b ? b.name : "Scenario B";
+    if (!a || !b) {
+      $("compareRows").innerHTML = '<tr><td colspan="3" style="color:var(--muted)">Tick “Compare” on two saved scenarios and their take-home pay will appear here side by side. Note: amounts are in each scenario’s own currency — no conversion is applied.</td></tr>';
+      return;
+    }
+    var ra = computeScenario(a), rb = computeScenario(b);
+    var ca = RatesData.COUNTRIES[a.country], cb = RatesData.COUNTRIES[b.country];
+    function row(label, va, vb) {
+      return "<tr><td>" + label + '</td><td class="num">' + va + '</td><td class="num">' + vb + "</td></tr>";
+    }
+    $("compareRows").innerHTML =
+      row("Country", esc(ca.name), esc(cb.name)) +
+      row("Gross / year", money(ra.gross, ca.symbol), money(rb.gross, cb.symbol)) +
+      row("Income tax / year", money(ra.incomeTax, ca.symbol), money(rb.incomeTax, cb.symbol)) +
+      row("Payroll / social / year", money(ra.payroll, ca.symbol), money(rb.payroll, cb.symbol)) +
+      row("Pension / year", money(ra.pension, ca.symbol), money(rb.pension, cb.symbol)) +
+      row("Net / year", "<strong>" + money(ra.net, ca.symbol) + "</strong>", "<strong>" + money(rb.net, cb.symbol) + "</strong>") +
+      row("Net / month", money(ra.monthly.net, ca.symbol), money(rb.monthly.net, cb.symbol)) +
+      row("Effective tax rate", pct(ra.effectiveRate), pct(rb.effectiveRate)) +
+      row("Marginal rate", pct(ra.marginalRate), pct(rb.marginalRate));
+  }
+
+  /* ---------------- Rates editor ---------------- */
+  function renderRatesEditor() {
+    var code = state.input.country;
+    var c = RatesData.COUNTRIES[code];
+    var r = ratesFor(code);
+    $("ratesCountryName").textContent = c.name;
+
+    if (document.activeElement !== $("fAllowance")) $("fAllowance").value = String(r.allowance || 0);
+    $("flatWrap").style.display = r.extraFlat ? "block" : "none";
+    if (r.extraFlat) {
+      $("flatName").textContent = r.extraFlat.name;
+      if (document.activeElement !== $("fFlatRate")) $("fFlatRate").value = String(r.extraFlat.rate || 0);
+    }
+
+    // Brackets
+    var bt = $("bracketRows");
+    bt.innerHTML = "";
+    r.brackets.forEach(function (br, i) {
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td><input type="number" min="0" step="any" data-br-upto="' + i + '" value="' + numOrBlank(br.upTo) + '" placeholder="No limit"></td>' +
+        '<td><input type="number" min="0" step="any" data-br-rate="' + i + '" value="' + (br.rate || 0) + '"></td>' +
+        '<td><button class="icon-btn del" type="button" data-br-del="' + i + '" aria-label="Delete bracket">🗑</button></td>';
+      bt.appendChild(tr);
+    });
+    bt.querySelectorAll("[data-br-upto]").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        var rr = ensureRates(code);
+        var i = Number(inp.getAttribute("data-br-upto"));
+        rr.brackets[i].upTo = inp.value.trim() === "" ? null : Math.max(0, Number(inp.value) || 0);
+        Storage.save(state); renderResultsOnly();
+      });
+      inp.addEventListener("change", render);
+    });
+    bt.querySelectorAll("[data-br-rate]").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        var rr = ensureRates(code);
+        rr.brackets[Number(inp.getAttribute("data-br-rate"))].rate = Math.max(0, Number(inp.value) || 0);
+        Storage.save(state); renderResultsOnly();
+      });
+      inp.addEventListener("change", render);
+    });
+    bt.querySelectorAll("[data-br-del]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var rr = ensureRates(code);
+        rr.brackets.splice(Number(b.getAttribute("data-br-del")), 1);
+        Storage.save(state); render();
+      });
+    });
+
+    // Payroll components
+    var wrap = $("payrollEditors");
+    wrap.innerHTML = "";
+    r.payroll.forEach(function (comp, ci) {
+      var box = document.createElement("div");
+      box.style.marginBottom = "14px";
+      var head = document.createElement("div");
+      head.style.cssText = "display:flex;gap:8px;align-items:center;margin-bottom:6px";
+      head.innerHTML =
+        '<input type="text" data-comp-name="' + ci + '" value="' + esc(comp.name) + '" maxlength="50" style="flex:1;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:#FBFDFE;outline:none;font-weight:600;font-size:13.5px">' +
+        '<button class="icon-btn del" type="button" data-comp-del="' + ci + '" aria-label="Delete component">🗑</button>';
+      box.appendChild(head);
+      var tbl = document.createElement("div");
+      tbl.className = "table-scroll";
+      var rowsHtml = comp.bands.map(function (bd, bi) {
+        return "<tr>" +
+          '<td><input type="number" min="0" step="any" data-band-from="' + ci + ":" + bi + '" value="' + (bd.from || 0) + '"></td>' +
+          '<td><input type="number" min="0" step="any" data-band-upto="' + ci + ":" + bi + '" value="' + numOrBlank(bd.upTo) + '" placeholder="No cap"></td>' +
+          '<td><input type="number" min="0" step="any" data-band-rate="' + ci + ":" + bi + '" value="' + (bd.rate || 0) + '"></td>' +
+          '<td><button class="icon-btn del" type="button" data-band-del="' + ci + ":" + bi + '" aria-label="Delete band">🗑</button></td></tr>';
+      }).join("");
+      tbl.innerHTML = '<table class="rates"><thead><tr><th>From</th><th>Up to</th><th>Rate %</th><th></th></tr></thead><tbody>' + rowsHtml + "</tbody></table>";
+      box.appendChild(tbl);
+      var add = document.createElement("button");
+      add.className = "btn small"; add.type = "button"; add.textContent = "+ Add band";
+      add.setAttribute("data-band-add", String(ci));
+      add.style.marginTop = "6px";
+      box.appendChild(add);
+      wrap.appendChild(box);
+    });
+
+    wrap.querySelectorAll("[data-comp-name]").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        ensureRates(code).payroll[Number(inp.getAttribute("data-comp-name"))].name = inp.value;
+        Storage.save(state);
+      });
+      inp.addEventListener("change", render);
+    });
+    wrap.querySelectorAll("[data-comp-del]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        ensureRates(code).payroll.splice(Number(b.getAttribute("data-comp-del")), 1);
+        Storage.save(state); render();
+      });
+    });
+    wrap.querySelectorAll("[data-band-add]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        ensureRates(code).payroll[Number(b.getAttribute("data-band-add"))].bands.push({ from: 0, upTo: null, rate: 0 });
+        Storage.save(state); render();
+      });
+    });
+    wrap.querySelectorAll("[data-band-del]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = b.getAttribute("data-band-del").split(":");
+        ensureRates(code).payroll[Number(p[0])].bands.splice(Number(p[1]), 1);
+        Storage.save(state); render();
+      });
+    });
+    [["data-band-from", "from"], ["data-band-upto", "upTo"], ["data-band-rate", "rate"]].forEach(function (pair) {
+      wrap.querySelectorAll("[" + pair[0] + "]").forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          var p = inp.getAttribute(pair[0]).split(":");
+          var band = ensureRates(code).payroll[Number(p[0])].bands[Number(p[1])];
+          if (pair[1] === "upTo") band.upTo = inp.value.trim() === "" ? null : Math.max(0, Number(inp.value) || 0);
+          else band[pair[1]] = Math.max(0, Number(inp.value) || 0);
+          Storage.save(state); renderResultsOnly();
+        });
+        inp.addEventListener("change", render);
+      });
+    });
+  }
+
+  // Recompute the numbers without rebuilding the rates editor
+  // (so typing in a rate field never loses focus).
+  function renderResultsOnly() {
+    var c = country();
+    var res = computeCurrent();
+    renderStats(res, c);
+    renderResultTable(res, c);
+    renderBreakdown(res, c);
+    renderScenarios();
+    renderCompare();
+  }
+
+  /* ---------------- Input wiring ---------------- */
+  var countrySel = $("fCountry");
+  RatesData.ORDER.forEach(function (code) {
+    var o = document.createElement("option");
+    o.value = code;
+    o.textContent = RatesData.COUNTRIES[code].name + " (" + RatesData.COUNTRIES[code].currency + ")";
+    countrySel.appendChild(o);
+  });
+  countrySel.value = state.input.country;
+  countrySel.addEventListener("change", function () {
+    state.input.country = countrySel.value;
+    state.sample = false;
+    Storage.save(state); render();
+  });
+  $("fAmount").addEventListener("input", function () {
+    state.input.amount = Math.max(0, Number(this.value) || 0);
+    state.sample = state.sample && state.input.country === "US";
+    Storage.save(state); renderResultsOnly(); syncInputs();
+  });
+  $("fPension").addEventListener("input", function () {
+    state.input.pensionPct = Math.min(100, Math.max(0, Number(this.value) || 0));
+    Storage.save(state); renderResultsOnly();
+  });
+  $("fOther").addEventListener("input", function () {
+    state.input.otherAnnual = Math.max(0, Number(this.value) || 0);
+    Storage.save(state); renderResultsOnly();
+  });
+  $("segAnnual").addEventListener("click", function () {
+    state.input.period = "annual"; Storage.save(state); render();
+  });
+  $("segMonthly").addEventListener("click", function () {
+    state.input.period = "monthly"; Storage.save(state); render();
+  });
+
+  $("fAllowance").addEventListener("input", function () {
+    ensureRates(state.input.country).allowance = Math.max(0, Number(this.value) || 0);
+    Storage.save(state); renderResultsOnly();
+  });
+  $("fFlatRate").addEventListener("input", function () {
+    var r = ensureRates(state.input.country);
+    if (r.extraFlat) r.extraFlat.rate = Math.max(0, Number(this.value) || 0);
+    Storage.save(state); renderResultsOnly();
+  });
+  $("btnAddBracket").addEventListener("click", function () {
+    ensureRates(state.input.country).brackets.push({ upTo: null, rate: 0 });
+    Storage.save(state); render();
+  });
+  $("btnAddComponent").addEventListener("click", function () {
+    ensureRates(state.input.country).payroll.push({ name: "New component", bands: [{ from: 0, upTo: null, rate: 0 }] });
+    Storage.save(state); render();
+  });
+  $("btnResetRates").addEventListener("click", function () {
+    var code = state.input.country;
+    if (!window.confirm("Reset all " + RatesData.COUNTRIES[code].name + " rates, brackets and payroll figures to the built-in defaults?")) return;
+    delete state.rates[code];
+    Storage.save(state); render();
+    toast(RatesData.COUNTRIES[code].name + " rates reset to built-in defaults.");
+  });
+
+  /* ---------------- Scenarios wiring ---------------- */
+  $("btnSaveScenario").addEventListener("click", function () {
+    var name = $("fScenarioName").value.trim();
+    if (!name) { toast("Give the scenario a name first."); $("fScenarioName").focus(); return; }
+    var inp = state.input;
+    state.scenarios.push({
+      id: Storage.uid(), name: name, country: inp.country, amount: inp.amount,
+      period: inp.period, pensionPct: inp.pensionPct, otherAnnual: inp.otherAnnual
+    });
+    state.sample = false;
+    $("fScenarioName").value = "";
+    Storage.save(state); render();
+    toast('Scenario "' + name + '" saved.');
+  });
+
+  /* ---------------- Settings / backup ---------------- */
+  $("btnDismissSample").addEventListener("click", function () {
+    state.bannerDismissed = true;
+    Storage.save(state); render();
+  });
+  $("btnLoadSample").addEventListener("click", function () {
+    if (state.scenarios.length && !state.sample) {
+      if (!window.confirm("Loading sample data will replace your current salary and saved scenarios. Export a backup first if you need them. Continue?")) return;
+    }
+    SampleData.applyTo(state);
+    Storage.save(state); render();
+    toast("Sample data loaded — a fictional US salary and one UK scenario.");
+  });
+  $("btnErase").addEventListener("click", function () {
+    if (!window.confirm("Erase ALL data — salary, edited rates, scenarios and settings? This can't be undone.")) return;
+    state = Storage.freshState(true); // seeded stays true: never re-seeds
+    Storage.save(state); render();
+    toast("All data erased. The calculator is empty and ready.");
+  });
+
+  function exportBackup() {
+    var payload = {
+      app: "Salary & Tax Calculator by AEUN",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      data: state
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "salary-tax-calculator-backup.json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    toast("Backup downloaded.");
+  }
+  $("btnExport").addEventListener("click", exportBackup);
+  $("btnExportTop").addEventListener("click", exportBackup);
+  function triggerImport() { $("fileImport").click(); }
+  $("btnImport").addEventListener("click", triggerImport);
+  $("btnImportTop").addEventListener("click", triggerImport);
+  $("fileImport").addEventListener("change", function () {
+    var file = this.files && this.files[0];
+    this.value = "";
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result));
+        var imported = Storage.buildImportedState(parsed);
+        if (!imported) throw new Error("bad format");
+        state = imported;
+        Storage.save(state); render();
+        toast("Backup imported — your data has been restored.");
+      } catch (e) {
+        toast("That file doesn't look like a valid Salary & Tax Calculator backup.");
+      }
+    };
+    reader.readAsText(file);
+  });
+  $("btnPrint").addEventListener("click", function () { window.print(); });
+
+  /* ---------------- Init ---------------- */
+  render();
+})();
+
+</script>
+</body>
+</html>

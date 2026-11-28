@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savings Goal Tracker by AEUN</title>
+<style>
+/* ============================================================
+   Savings Goal Tracker by AEUN — styles.css
+   ------------------------------------------------------------
+   BRANDING
+   Every brand value for the app lives in the :root variables
+   directly below this comment. To re-theme the whole app,
+   change those variables only — nothing else hard-codes brand
+   colours, radii or shadows:
+
+     --accent / --accent-dark / --accent-soft  primary green
+     --navy / --navy-soft                      text / headings
+     --bg / --card / --line                    surfaces
+     --danger / --amber                        status colours
+     --radius / --shadow                       shape & depth
+
+   Per-goal accent colours come from the fixed palette in
+   js/storage.js (Storage.COLORS) and are applied inline.
+   ============================================================ */
+  :root{
+    --navy:#0B2239;
+    --navy-soft:#33506e;
+    --accent:#0E9F6E;
+    --accent-dark:#0B7A55;
+    --accent-soft:#E5F6EF;
+    --bg:#F5F8FA;
+    --card:#FFFFFF;
+    --line:#E2EAF0;
+    --muted:#6B7D90;
+    --danger:#D64545;
+    --danger-soft:#FDECEC;
+    --amber:#B7791F;
+    --amber-soft:#FBF3DC;
+    --radius:14px;
+    --shadow:0 1px 3px rgba(11,34,57,.06),0 8px 24px rgba(11,34,57,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--navy);line-height:1.5;font-size:15px;
+  }
+  button{font:inherit;cursor:pointer}
+  input,select,textarea{font:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+  [hidden]{display:none !important}
+
+  /* ---------- Header ---------- */
+  header.top{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:18px 0 6px}
+  .logo{
+    width:46px;height:46px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:24px;box-shadow:var(--shadow);
+  }
+  .title-block h1{font-size:24px;letter-spacing:-.02em;line-height:1.15}
+  .title-block p{color:var(--muted);font-size:13.5px}
+  .top-actions{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    border:1px solid var(--line);background:var(--card);color:var(--navy);
+    padding:8px 14px;border-radius:10px;font-weight:600;font-size:13.5px;
+    display:inline-flex;align-items:center;gap:6px;transition:.15s;
+  }
+  .btn:hover{border-color:#C6D5E0;background:#FBFDFE}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+  .btn.danger-ghost{color:var(--danger)}
+  .btn.danger-ghost:hover{background:var(--danger-soft);border-color:#F3C2C2}
+  .btn.small{padding:5px 10px;font-size:12.5px;border-radius:8px}
+
+  /* ---------- Cards ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .card h2{font-size:16px;letter-spacing:-.01em;margin-bottom:4px}
+  .card .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+
+  /* ---------- Stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+  @media(max-width:920px){.stats{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:460px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+  .stat .label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  .stat .value{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+  .stat .hint{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .stat.hero-stat{background:linear-gradient(135deg,var(--accent),var(--accent-dark));border-color:transparent;color:#fff}
+  .stat.hero-stat .label,.stat.hero-stat .hint{color:#CDEBDD}
+
+  /* ---------- Banner ---------- */
+  .sample-banner{
+    display:none;align-items:center;gap:10px;background:var(--amber-soft);border:1px solid #EBD9A0;
+    color:#7A5B12;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;margin-top:18px;
+  }
+  .sample-banner.show{display:flex}
+  .sample-banner button{margin-left:auto}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 14px}
+  .toolbar h2{font-size:19px;letter-spacing:-.01em}
+  .toolbar .spacer{flex:1}
+
+  /* ---------- Goal cards ---------- */
+  .goal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .goal-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px;border-top:5px solid var(--accent);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .goal-card .gc-head{display:flex;align-items:flex-start;gap:12px}
+  .goal-card .gc-icon{
+    width:44px;height:44px;border-radius:12px;flex:0 0 auto;font-size:23px;
+    display:flex;align-items:center;justify-content:center;background:var(--bg);
+  }
+  .goal-card .gc-name{font-weight:800;font-size:16.5px;line-height:1.25}
+  .goal-card .gc-target{font-size:12.5px;color:var(--muted)}
+  .goal-card .gc-actions{margin-left:auto;display:flex;gap:6px;flex:0 0 auto}
+  .icon-btn{
+    border:1px solid var(--line);background:#fff;border-radius:8px;width:32px;height:32px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:var(--navy-soft);
+  }
+  .icon-btn:hover{background:#F2F7FA}
+  .icon-btn.del:hover{background:var(--danger-soft);color:var(--danger);border-color:#F3C2C2}
+  .gc-amounts{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .gc-amounts .saved{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .gc-amounts .of{color:var(--muted);font-size:13px}
+  .gc-amounts .pct{margin-left:auto;font-weight:800;font-size:15px}
+  .bar{height:10px;border-radius:99px;background:#EDF3F6;overflow:hidden}
+  .bar > div{height:100%;border-radius:99px;transition:width .3s}
+  .gc-meta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;
+    padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent-dark);
+  }
+  .chip.behind{background:var(--danger-soft);color:#8F2626}
+  .chip.neutral{background:#EDF3F6;color:var(--navy-soft)}
+  .chip.reached{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff}
+  .gc-foot{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+  .reached-banner{
+    background:var(--accent-soft);border:1px solid #BDE8D2;color:var(--accent-dark);
+    border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px;text-align:center;
+  }
+
+  /* ---------- Forms ---------- */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form-grid .full{grid-column:1/-1}
+  @media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+  label.f{display:block;font-size:12.5px;font-weight:700;color:var(--navy-soft);margin-bottom:5px}
+  .field input,.field select{
+    width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;
+    background:#FBFDFE;color:var(--navy);outline:none;transition:.15s;
+  }
+  .field input:focus,.field select:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-soft)}
+  .field .err{display:none;color:var(--danger);font-size:12px;margin-top:4px;font-weight:600}
+  .field.invalid input,.field.invalid select{border-color:var(--danger)}
+  .field.invalid .err{display:block}
+  .form-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .picker{display:flex;flex-wrap:wrap;gap:6px}
+  .picker button{
+    border:1.5px solid var(--line);background:#FBFDFE;border-radius:10px;
+    width:42px;height:42px;font-size:20px;display:inline-flex;align-items:center;justify-content:center;transition:.15s;
+  }
+  .picker button.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+  .picker .swatch{width:34px;height:34px;border-radius:50%;font-size:0}
+  .picker .swatch.sel{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--navy)}
+  .seg{display:flex;background:#EDF3F6;border-radius:11px;padding:4px;gap:4px}
+  .seg button{
+    flex:1;border:0;background:transparent;padding:9px 10px;border-radius:8px;
+    font-weight:700;font-size:13.5px;color:var(--navy-soft);transition:.15s;
+  }
+  .seg button.active{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(11,34,57,.14)}
+
+  /* ---------- Empty state ---------- */
+  .empty{
+    text-align:center;padding:38px 20px;border:2px dashed var(--line);border-radius:var(--radius);
+    background:#FBFDFE;
+  }
+  .empty .big{font-size:40px;margin-bottom:8px}
+  .empty h3{font-size:17px;margin-bottom:6px}
+  .empty p{color:var(--muted);font-size:13.5px;max-width:420px;margin:0 auto 16px}
+
+  /* ---------- Detail view ---------- */
+  .detail-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+  .detail-head .gc-icon{width:54px;height:54px;font-size:29px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center}
+  .detail-head h2{font-size:22px;margin:0}
+  .detail-head .sub{margin:0}
+  .detail-head .head-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  @media(max-width:700px){.mini-stats{grid-template-columns:1fr}}
+  .dep-list{list-style:none}
+  .dep-item{display:flex;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line)}
+  .dep-item:last-child{border-bottom:0}
+  .dep-item .d-date{font-weight:700;font-size:13.5px;white-space:nowrap;min-width:96px}
+  .dep-item .d-note{color:var(--muted);font-size:13px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dep-item .d-amt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dep-item .d-amt.neg{color:var(--danger)}
+  .dep-item .d-amt.pos{color:var(--accent-dark)}
+  .dep-item .d-actions{display:flex;gap:6px}
+  .proj-box{background:#FBFDFE;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+  .proj-box .big-line{font-size:16px;font-weight:800;margin-bottom:4px}
+  .stack{display:grid;gap:18px;margin-top:18px}
+  .back-row{margin-top:18px}
+
+  /* ---------- Settings ---------- */
+  .settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .settings-grid h3{font-size:14px;margin-bottom:6px}
+  .settings-grid p{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+
+  footer.app{margin-top:34px;text-align:center;color:var(--muted);font-size:12.5px}
+  footer.app .brand{font-weight:700;color:var(--navy-soft)}
+
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
+    background:var(--navy);color:#fff;padding:11px 18px;border-radius:11px;font-size:13.5px;font-weight:600;
+    opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 30px rgba(11,34,57,.3);z-index:50;max-width:92vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media print{
+    body{background:#fff}
+    .no-print{display:none !important}
+    .wrap{max-width:none;padding:0}
+    .card,.stat,.goal-card{box-shadow:none}
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo" aria-hidden="true">🐷</div>
+    <div class="title-block">
+      <h1>Savings Goal Tracker</h1>
+      <p>Set a goal, log every deposit, and see the date you'll get there.</p>
+    </div>
+    <div class="top-actions no-print">
+      <button class="btn primary" id="btnAddGoalTop" type="button">＋ Add goal</button>
+      <button class="btn" id="btnSettings" type="button">⚙ Settings</button>
+    </div>
+  </header>
+
+  <!-- ================= DASHBOARD VIEW ================= -->
+  <div id="viewDash">
+    <div class="sample-banner no-print" id="sampleBanner">
+      <span>✨ <strong>Sample data is loaded so you can explore</strong> — three example goals with deposit history. Erase it any time in Settings.</span>
+      <button class="btn small" id="btnDismissBanner" type="button">Dismiss</button>
+    </div>
+
+    <section class="stats" aria-label="Savings summary">
+      <div class="stat hero-stat">
+        <div class="label">Total saved</div>
+        <div class="value" id="stSaved">—</div>
+        <div class="hint" id="stSavedHint">Across all active goals</div>
+      </div>
+      <div class="stat">
+        <div class="label">Total targets</div>
+        <div class="value" id="stTarget">—</div>
+        <div class="hint" id="stTargetHint">What you're aiming for</div>
+      </div>
+      <div class="stat">
+        <div class="label">Overall progress</div>
+        <div class="value" id="stPct">—</div>
+        <div class="hint" id="stPctHint">Of all targets combined</div>
+      </div>
+      <div class="stat">
+        <div class="label">Goals completed</div>
+        <div class="value" id="stDone">—</div>
+        <div class="hint" id="stDoneHint">Fully funded goals</div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="card no-print" id="settingsCard" hidden style="margin-top:18px">
+      <h2>Settings</h2>
+      <p class="sub">Currency, sample data, backups and erasing — everything stays on this device.</p>
+      <div class="settings-grid">
+        <div>
+          <h3>Currency</h3>
+          <p>Changes the symbol shown next to amounts. Amounts themselves are never converted.</p>
+          <div class="field">
+            <select id="currencySel" aria-label="Currency">
+              <option value="USD">USD — $</option>
+              <option value="GBP">GBP — £</option>
+              <option value="EUR">EUR — €</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <h3>Sample data</h3>
+          <p>Load the three example goals (Emergency Fund, Japan Trip, New Laptop) to explore the app.</p>
+          <button class="btn" id="btnLoadSample" type="button">✨ Load sample data</button>
+        </div>
+        <div>
+          <h3>Backup</h3>
+          <p>Download a JSON copy of everything, or restore one on this or another device.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" id="btnExport" type="button">⬇ Export backup</button>
+            <button class="btn" id="btnImport" type="button">⬆ Import backup</button>
+            <input type="file" id="fileImport" accept="application/json,.json" hidden>
+          </div>
+        </div>
+        <div>
+          <h3>Erase</h3>
+          <p>Remove every goal, deposit and setting from this browser. This can't be undone.</p>
+          <button class="btn danger-ghost" id="btnErase" type="button">🗑 Erase all data</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <h2>Your goals</h2>
+      <div class="spacer"></div>
+      <button class="btn primary no-print" id="btnAddGoal" type="button">＋ Add a goal</button>
+    </div>
+
+    <!-- Goal form -->
+    <section class="card no-print" id="goalFormCard" hidden style="margin-bottom:18px">
+      <h2 id="goalFormTitle">Add a goal</h2>
+      <p class="sub">What are you saving for, and how much do you need?</p>
+      <form id="goalForm" novalidate>
+        <div class="form-grid">
+          <div class="field full">
+            <label class="f" for="fName">Goal name</label>
+            <input id="fName" type="text" placeholder="e.g. Emergency Fund, Holiday, New Car" maxlength="60" autocomplete="off">
+            <div class="err">Please give this goal a name.</div>
+          </div>
+          <div class="field">
+            <label class="f" for="fTarget">Target amount (<span class="curSym">$</span>)</label>
+            <input id="fTarget" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+            <div class="err">Enter a target greater than 0.</div>
+          </div>
+          <div class="field">
+            <label class="f" for="fStart">Already saved (<span class="curSym">$</span>)</label>
+            <input id="fStart" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+            <div class="err">Starting amount can't be negative.</div>
+          </div>
+          <div class="field">
+            <label class="f" for="fDate">Target date (optional)</label>
+            <input id="fDate" type="date">
+            <div class="err"></div>
+          </div>
+          <div class="field">
+            <label class="f">Icon</label>
+            <div class="picker" id="iconPicker"></div>
+          </div>
+          <div class="field full">
+            <label class="f">Colour accent</label>
+            <div class="picker" id="colorPicker"></div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="submit" id="btnSubmitGoal">+ Add goal</button>
+          <button class="btn" type="button" id="btnCancelGoal">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="goal-grid" id="goalGrid"></div>
+
+    <div class="empty" id="emptyState">
+      <div class="big">🐷</div>
+      <h3>No savings goals yet</h3>
+      <p>Add your first goal — an emergency fund, a trip, a new laptop — then log deposits as you save and watch the finish date come closer. No account, no sign-up, everything stays in your browser.</p>
+      <button class="btn primary" id="btnAddGoalEmpty" type="button">＋ Add your first goal</button>
+    </div>
+
+    <div id="archivedWrap" hidden>
+      <div class="toolbar"><h2>Archived</h2></div>
+      <div class="goal-grid" id="archivedGrid"></div>
+    </div>
+  </div>
+
+  <!-- ================= GOAL DETAIL VIEW ================= -->
+  <div id="viewDetail" hidden>
+    <div class="back-row">
+      <button class="btn" id="btnBack" type="button">← All goals</button>
+    </div>
+    <div class="stack">
+      <section class="card">
+        <div class="detail-head">
+          <div class="gc-icon" id="dIcon">🎯</div>
+          <div>
+            <h2 id="dName">Goal</h2>
+            <p class="sub" id="dTargetLine">—</p>
+          </div>
+          <div class="head-actions no-print">
+            <button class="btn" id="btnEditGoal2" type="button">✏️ Edit goal</button>
+            <button class="btn" id="btnArchiveGoal" type="button">📦 Archive</button>
+          </div>
+        </div>
+        <div class="gc-amounts" style="margin-top:16px">
+          <span class="saved" id="dSaved">—</span>
+          <span class="of" id="dOf">—</span>
+          <span class="pct" id="dPct">—</span>
+        </div>
+        <div class="bar" style="margin-top:8px"><div id="dBar" style="width:0%"></div></div>
+        <div class="reached-banner" id="dReached" hidden style="margin-top:12px">🎉 Goal reached — fully funded!</div>
+        <div class="mini-stats">
+          <div class="stat">
+            <div class="label">Total deposited</div>
+            <div class="value" id="dTotalIn" style="font-size:20px">—</div>
+            <div class="hint" id="dCountHint">0 deposits</div>
+          </div>
+          <div class="stat">
+            <div class="label">Average per month</div>
+            <div class="value" id="dAvg" style="font-size:20px">—</div>
+            <div class="hint">Recent pace (last 90 days)</div>
+          </div>
+          <div class="stat">
+            <div class="label">Still to save</div>
+            <div class="value" id="dRemaining" style="font-size:20px">—</div>
+            <div class="hint" id="dRemainingHint">To reach the target</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Projection</h2>
+        <p class="sub">Based on your recent saving pace — the last 90 days, or since your first deposit if the goal is younger.</p>
+        <div class="proj-box" id="projBox">—</div>
+      </section>
+
+      <section class="card no-print">
+        <h2 id="depFormTitle">Add a deposit</h2>
+        <p class="sub">Log money in — or a withdrawal when life happens.</p>
+        <form id="depForm" novalidate>
+          <div class="seg" role="tablist" aria-label="Entry type" style="max-width:340px;margin-bottom:12px">
+            <button type="button" id="segDeposit" class="active">＋ Deposit</button>
+            <button type="button" id="segWithdraw">− Withdrawal</button>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label class="f" for="dAmt">Amount (<span class="curSym">$</span>)</label>
+              <input id="dAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+              <div class="err">Enter an amount greater than 0.</div>
+            </div>
+            <div class="field">
+              <label class="f" for="dDate">Date</label>
+              <input id="dDate" type="date">
+              <div class="err">Please pick a date.</div>
+            </div>
+            <div class="field full">
+              <label class="f" for="dNote">Note (optional)</label>
+              <input id="dNote" type="text" placeholder="e.g. Payday top-up" maxlength="120" autocomplete="off">
+              <div class="err"></div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" type="submit" id="btnSubmitDep">+ Add deposit</button>
+            <button class="btn" type="button" id="btnCancelDep" hidden>Cancel editing</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Deposit history</h2>
+        <p class="sub" id="depSummary">No deposits yet.</p>
+        <ul class="dep-list" id="depList"></ul>
+        <div class="empty" id="depEmpty">
+          <div class="big">🌱</div>
+          <h3>No deposits yet</h3>
+          <p>Log your first deposit above — even a small one starts your pace and your projected finish date.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="app">
+    <span class="brand">Savings Goal Tracker by AEUN</span> — projections are estimates based on your recent pace, not financial advice.<br>
+    Your data never leaves this browser. No account, no tracking.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/*
+ * Savings Goal Tracker by AEUN — js/goals.js
+ * ------------------------------------------------------------
+ * PURE goal logic. No DOM, no storage, no "now" — today's date
+ * is always passed in as a "YYYY-MM-DD" string so every result
+ * is deterministic and testable (see tests/goals.test.js).
+ *
+ * A "goal" is {
+ *   id, name, target:number, targetDate:"YYYY-MM-DD"|"",
+ *   icon, color, startAmount:number, archived:boolean,
+ *   createdAt, deposits: [ { id, date:"YYYY-MM-DD",
+ *                            amount:number (signed: + deposit,
+ *                            - withdrawal), note, createdAt } ]
+ * }
+ *
+ * Progress & projection method (see docs/method.md):
+ *   saved     = startAmount + sum(deposit.amount)
+ *   pace      = net deposits inside the pace window / months in window
+ *   window    = from max(first deposit date, today - 90 days) to today
+ *   months    = windowDays / 30.4375  (average month length)
+ *   projected = today + (remaining / pace) months, when pace > 0
+ */
+(function (global) {
+  "use strict";
+
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var DAYS_PER_MONTH = 30.4375; // 365.25 / 12
+  var PACE_WINDOW_DAYS = 90;
+
+  /* ---------- date helpers (all on "YYYY-MM-DD" strings) ---------- */
+  function parseDate(s) {
+    var p = String(s || "").split("-");
+    if (p.length !== 3) return null;
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if (!y || !m || !d) return null;
+    return { y: y, m: m, d: d };
+  }
+  function toUTC(s) {
+    var p = parseDate(s);
+    return p ? Date.UTC(p.y, p.m - 1, p.d) : NaN;
+  }
+  function fmtUTC(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+  }
+  function addDays(dateStr, days) { return fmtUTC(toUTC(dateStr) + days * 86400000); }
+  function daysBetween(a, b) { return Math.round((toUTC(b) - toUTC(a)) / 86400000); }
+  function fmtDate(dateStr) {
+    var p = parseDate(dateStr);
+    if (!p) return dateStr || "—";
+    return MONTHS[p.m - 1] + " " + p.d + ", " + p.y;
+  }
+  function todayStr(d) {
+    d = d || new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  /* ---------- progress ---------- */
+  function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+
+  function savedOf(goal) {
+    var sum = Number(goal.startAmount) || 0;
+    (goal.deposits || []).forEach(function (d) { sum += Number(d.amount) || 0; });
+    return round2(sum);
+  }
+
+  function progressOf(goal) {
+    var saved = savedOf(goal);
+    var target = Number(goal.target) || 0;
+    var remaining = round2(Math.max(0, target - saved));
+    var pct = target > 0 ? (saved / target) * 100 : 0;
+    return {
+      saved: saved,
+      target: target,
+      remaining: remaining,
+      pct: pct,
+      pctDisplay: Math.max(0, Math.min(100, pct)),
+      complete: target > 0 && saved >= target
+    };
+  }
+
+  /* ---------- pace & projection ---------- */
+  // Net signed deposits with fromStr <= date <= toStr.
+  function netBetween(goal, fromStr, toStr) {
+    var sum = 0;
+    (goal.deposits || []).forEach(function (d) {
+      if (d.date >= fromStr && d.date <= toStr) sum += Number(d.amount) || 0;
+    });
+    return round2(sum);
+  }
+
+  function firstDepositDate(goal) {
+    var first = null;
+    (goal.deposits || []).forEach(function (d) { if (!first || d.date < first) first = d.date; });
+    return first;
+  }
+
+  /*
+   * Pace over the recent window: the last 90 days, or since the
+   * first deposit when the goal is younger than 90 days.
+   */
+  function paceOf(goal, today) {
+    var deposits = goal.deposits || [];
+    if (!deposits.length) {
+      return { hasData: false, pacePerMonth: 0, net: 0, windowDays: 0, windowStart: null, windowEnd: today, count: 0 };
+    }
+    var first = firstDepositDate(goal);
+    var floor = addDays(today, -PACE_WINDOW_DAYS);
+    var windowStart = first > floor ? first : floor;
+    var windowDays = Math.max(1, daysBetween(windowStart, today));
+    var net = netBetween(goal, windowStart, today);
+    var months = windowDays / DAYS_PER_MONTH;
+    var count = deposits.filter(function (d) { return d.date >= windowStart && d.date <= today; }).length;
+    return {
+      hasData: true,
+      pacePerMonth: round2(net / months),
+      net: net,
+      windowDays: windowDays,
+      windowStart: windowStart,
+      windowEnd: today,
+      count: count
+    };
+  }
+
+  /*
+   * Full projection for one goal as of `today` ("YYYY-MM-DD").
+   * status: "complete" | "no-data" | "stalled" | "on-track" |
+   *         "behind" | "no-target-date"
+   */
+  function project(goal, today) {
+    var prog = progressOf(goal);
+    var pace = paceOf(goal, today);
+    var out = {
+      saved: prog.saved, target: prog.target, remaining: prog.remaining,
+      pct: prog.pct, complete: prog.complete,
+      hasData: pace.hasData, pacePerMonth: pace.pacePerMonth,
+      monthsToFinish: null, projectedDate: null, status: "no-data"
+    };
+    if (prog.complete) { out.status = "complete"; out.monthsToFinish = 0; return out; }
+    if (!pace.hasData) { out.status = "no-data"; return out; }
+    if (pace.pacePerMonth <= 0) { out.status = "stalled"; return out; }
+    out.monthsToFinish = prog.remaining / pace.pacePerMonth;
+    out.projectedDate = addDays(today, Math.round(out.monthsToFinish * DAYS_PER_MONTH));
+    if (goal.targetDate) {
+      out.status = out.projectedDate <= goal.targetDate ? "on-track" : "behind";
+    } else {
+      out.status = "no-target-date";
+    }
+    return out;
+  }
+
+  /* ---------- pace stats for the detail view ---------- */
+  function paceStats(goal, today) {
+    var deposits = goal.deposits || [];
+    var totalIn = 0, totalOut = 0;
+    deposits.forEach(function (d) {
+      var a = Number(d.amount) || 0;
+      if (a >= 0) totalIn += a; else totalOut += -a;
+    });
+    var pace = paceOf(goal, today);
+    return {
+      totalDeposited: round2(totalIn),
+      totalWithdrawn: round2(totalOut),
+      netDeposits: round2(totalIn - totalOut),
+      count: deposits.length,
+      avgPerMonth: pace.hasData ? pace.pacePerMonth : 0
+    };
+  }
+
+  /* ---------- dashboard ---------- */
+  function dashboard(goals) {
+    var active = (goals || []).filter(function (g) { return !g.archived; });
+    var totalSaved = 0, totalTarget = 0, completed = 0;
+    active.forEach(function (g) {
+      var p = progressOf(g);
+      totalSaved += p.saved; totalTarget += p.target;
+      if (p.complete) completed++;
+    });
+    return {
+      totalSaved: round2(totalSaved),
+      totalTarget: round2(totalTarget),
+      overallPct: totalTarget > 0 ? (totalSaved / totalTarget) * 100 : 0,
+      completed: completed,
+      activeCount: active.length
+    };
+  }
+
+  // Deposits newest first (by date, then creation). Returns a copy.
+  function sortDeposits(deposits) {
+    return (deposits || []).slice().sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+  }
+
+  var Goals = {
+    MONTHS: MONTHS,
+    DAYS_PER_MONTH: DAYS_PER_MONTH,
+    PACE_WINDOW_DAYS: PACE_WINDOW_DAYS,
+    parseDate: parseDate, addDays: addDays, daysBetween: daysBetween,
+    fmtDate: fmtDate, todayStr: todayStr,
+    savedOf: savedOf, progressOf: progressOf,
+    netBetween: netBetween, firstDepositDate: firstDepositDate,
+    paceOf: paceOf, project: project, paceStats: paceStats,
+    dashboard: dashboard, sortDeposits: sortDeposits
+  };
+  global.Goals = Goals;
+  if (typeof module !== "undefined" && module.exports) module.exports = Goals;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/*
+ * Savings Goal Tracker by AEUN — js/storage.js
+ * ------------------------------------------------------------
+ * All persistence lives here. The entire app state is one JSON
+ * object under a single versioned localStorage key:
+ *
+ *   savings_goal_tracker_v1
+ *     { currency, goals: [...], sample:boolean, bannerDismissed:boolean }
+ *
+ * `seeded` is not stored as a separate flag: the app seeds sample
+ * data only when the key is ABSENT (first run). Once any state —
+ * including an erased, empty one — has been saved, the key exists
+ * and the app never re-seeds. Erasing all data therefore sticks.
+ *
+ * Nothing ever leaves the browser. Export/import use the same
+ * shape, wrapped as { app, version, exportedAt, data }.
+ *
+ * IMPORTANT: never rename LS_KEY in a shipped version — users'
+ * saved data is under it. If the shape ever changes, add a
+ * migration in load() instead.
+ */
+(function (global) {
+  "use strict";
+
+  var LS_KEY = "savings_goal_tracker_v1";
+  var SYMBOLS = { USD: "$", GBP: "£", EUR: "€" };
+  var ICONS = ["🎯", "🛡️", "✈️", "💻", "🏠", "🚗", "🎓", "💍", "🎁", "📚", "🏖️", "🐷"];
+  var COLORS = ["#0E9F6E", "#2563EB", "#7C3AED", "#DB2777", "#D97706", "#0891B2", "#DC2626", "#4B5563"];
+
+  function freshState() {
+    return { currency: "USD", goals: [], sample: false, bannerDismissed: false };
+  }
+
+  function uid(prefix) {
+    return (prefix || "g") + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  // True only when nothing has ever been saved (the first run).
+  function isFirstRun() {
+    try { return localStorage.getItem(LS_KEY) === null; } catch (e) { return false; }
+  }
+
+  function cleanGoal(g) {
+    if (!g || typeof g !== "object") return null;
+    var target = Number(g.target);
+    if (!g.name || !(target > 0)) return null;
+    var deposits = [];
+    if (Array.isArray(g.deposits)) {
+      g.deposits.forEach(function (d) {
+        if (!d || !d.date || typeof Number(d.amount) !== "number" || isNaN(Number(d.amount))) return;
+        deposits.push({
+          id: d.id ? String(d.id) : uid("d"),
+          date: String(d.date).slice(0, 10),
+          amount: Number(d.amount),
+          note: String(d.note || "").slice(0, 120),
+          createdAt: Number(d.createdAt) || 0
+        });
+      });
+    }
+    return {
+      id: g.id ? String(g.id) : uid("g"),
+      name: String(g.name).slice(0, 60),
+      target: target,
+      targetDate: g.targetDate ? String(g.targetDate).slice(0, 10) : "",
+      icon: ICONS.indexOf(g.icon) >= 0 ? g.icon : ICONS[0],
+      color: COLORS.indexOf(g.color) >= 0 ? g.color : COLORS[0],
+      startAmount: Math.max(0, Number(g.startAmount) || 0),
+      archived: !!g.archived,
+      createdAt: Number(g.createdAt) || 0,
+      deposits: deposits
+    };
+  }
+
+  function cleanState(d) {
+    var s = freshState();
+    if (!d || typeof d !== "object") return s;
+    if (SYMBOLS[d.currency]) s.currency = d.currency;
+    if (Array.isArray(d.goals)) {
+      s.goals = d.goals.map(cleanGoal).filter(function (g) { return !!g; });
+    }
+    s.sample = !!d.sample;
+    s.bannerDismissed = !!d.bannerDismissed;
+    return s;
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return freshState();
+      return cleanState(JSON.parse(raw));
+    } catch (e) { return freshState(); }
+  }
+
+  function save(state) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /*
+   * Validate + normalise a parsed backup file. Accepts either the
+   * wrapped export ({ data: {...} }) or a bare state object.
+   * Returns the cleaned state, or null when unusable.
+   */
+  function buildImportedState(parsed) {
+    var d = parsed && parsed.data ? parsed.data : parsed;
+    if (!d || !Array.isArray(d.goals)) return null;
+    return cleanState(d);
+  }
+
+  var Storage = {
+    LS_KEY: LS_KEY,
+    SYMBOLS: SYMBOLS,
+    ICONS: ICONS,
+    COLORS: COLORS,
+    freshState: freshState,
+    uid: uid,
+    isFirstRun: isFirstRun,
+    cleanGoal: cleanGoal,
+    cleanState: cleanState,
+    load: load,
+    save: save,
+    buildImportedState: buildImportedState
+  };
+  global.Storage = Storage;
+  if (typeof module !== "undefined" && module.exports) module.exports = Storage;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/*
+ * Savings Goal Tracker by AEUN — js/sample-data.js
+ * ------------------------------------------------------------
+ * Fictional sample content: three goals with deposit history
+ * spread over the past months, so progress bars and completion
+ * projections are meaningful the moment the app first opens.
+ * Dates are generated relative to today. No real people, no
+ * real accounts — everything here is invented.
+ *
+ * Loaded automatically on the FIRST run only (when no saved
+ * state exists), and again whenever the user picks "Load sample
+ * data" in Settings. Loading replaces the current goals — the
+ * UI confirms first when real goals exist.
+ */
+(function (global) {
+  "use strict";
+
+  function uid(prefix) {
+    return (prefix || "g") + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  // "YYYY-MM-DD" for `day` of the month `monthOffset` months ago (0 = this month).
+  function dateIn(monthOffset, day) {
+    var now = new Date();
+    var t = new Date(now.getFullYear(), now.getMonth() - monthOffset, day);
+    if (t > now) t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+  }
+  function dateAhead(monthOffset, day) {
+    var now = new Date();
+    var t = new Date(now.getFullYear(), now.getMonth() + monthOffset, day);
+    return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+  }
+
+  function dep(monthOffset, day, amount, note, i) {
+    return {
+      id: uid("d") + i,
+      date: dateIn(monthOffset, day),
+      amount: amount,
+      note: note,
+      createdAt: Date.now() - (100 - i) * 60000
+    };
+  }
+
+  function goals() {
+    var stamp = Date.now();
+    return [
+      {
+        id: uid("g") + "1", name: "Emergency Fund", target: 6000, targetDate: dateAhead(9, 1),
+        icon: "🛡️", color: "#0E9F6E", startAmount: 500, archived: false, createdAt: stamp - 3,
+        deposits: [
+          dep(4, 3, 400, "Payday top-up", 1),
+          dep(3, 3, 400, "Payday top-up", 2),
+          dep(2, 4, 450, "Payday + overtime", 3),
+          dep(1, 3, 400, "Payday top-up", 4),
+          dep(0, 3, 400, "Payday top-up", 5)
+        ]
+      },
+      {
+        id: uid("g") + "2", name: "Japan Trip", target: 2500, targetDate: dateAhead(7, 15),
+        icon: "✈️", color: "#2563EB", startAmount: 0, archived: false, createdAt: stamp - 2,
+        deposits: [
+          dep(3, 10, 200, "Flight fund started", 6),
+          dep(2, 11, 220, "Monthly saving", 7),
+          dep(1, 10, 200, "Monthly saving", 8),
+          dep(1, 24, -60, "Passport renewal", 9),
+          dep(0, 10, 210, "Monthly saving", 10)
+        ]
+      },
+      {
+        id: uid("g") + "3", name: "New Laptop", target: 1200, targetDate: dateAhead(2, 20),
+        icon: "💻", color: "#7C3AED", startAmount: 100, archived: false, createdAt: stamp - 1,
+        deposits: [
+          dep(2, 15, 250, "Sold old tablet", 11),
+          dep(1, 15, 250, "Monthly saving", 12),
+          dep(0, 15, 240, "Monthly saving", 13)
+        ]
+      }
+    ];
+  }
+
+  var SampleData = { goals: goals };
+  global.SampleData = SampleData;
+  if (typeof module !== "undefined" && module.exports) module.exports = SampleData;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/*
+ * Savings Goal Tracker by AEUN — js/ui.js
+ * ------------------------------------------------------------
+ * Entry point and ALL DOM code: dashboard stats + goal cards,
+ * the goal form (icon/colour pickers), the goal detail view
+ * (pace stats, projection, deposit form + history), settings
+ * (currency, sample data, backup, erase) and the sample banner.
+ *
+ * It owns no business logic of its own:
+ *   progress/pace/projection -> js/goals.js      (window.Goals)
+ *   persistence              -> js/storage.js    (window.Storage)
+ *   sample content           -> js/sample-data.js (window.SampleData)
+ *
+ * Load order in index.html matters: this file must come last.
+ *
+ * First-run seeding: when localStorage has NO saved state at
+ * all, the app seeds the sample goals once and saves. After
+ * that the key always exists — erasing all data saves an empty
+ * state, so the app stays empty and never re-seeds.
+ */
+(function () {
+  "use strict";
+
+  var SYMBOLS = Storage.SYMBOLS;
+
+  /* ---------------- State ---------------- */
+  var state;
+  if (Storage.isFirstRun()) {
+    state = Storage.freshState();
+    state.goals = SampleData.goals();
+    state.sample = true;
+    Storage.save(state);
+  } else {
+    state = Storage.load();
+  }
+
+  var currentGoalId = null;   // goal open in the detail view
+  var editingGoalId = null;   // goal loaded into the goal form
+  var editingDepId = null;    // deposit loaded into the deposit form
+  var formIcon = Storage.ICONS[0];
+  var formColor = Storage.COLORS[0];
+  var depType = "deposit";    // "deposit" | "withdrawal"
+
+  function save() { Storage.save(state); }
+  function today() { return Goals.todayStr(); }
+  function goalById(id) {
+    for (var i = 0; i < state.goals.length; i++) if (state.goals[i].id === id) return state.goals[i];
+    return null;
+  }
+
+  /* ---------------- Formatting ---------------- */
+  function sym() { return SYMBOLS[state.currency] || "$"; }
+  function money(n) {
+    var v = Math.round((Number(n) || 0) * 100) / 100;
+    var neg = v < 0; v = Math.abs(v);
+    var parts = v.toFixed(2).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "-" : "") + sym() + parts[0] + "." + parts[1];
+  }
+  function pctTxt(p) { return (Math.round(p * 10) / 10).toString().replace(/\.0$/, "") + "%"; }
+  function monthsTxt(m) {
+    if (m === null || m === undefined) return "—";
+    if (m < 0.05) return "less than a month";
+    var r = Math.round(m * 10) / 10;
+    return "≈ " + r + (r === 1 ? " month" : " months");
+  }
+
+  /* ---------------- DOM helpers ---------------- */
+  function $(id) { return document.getElementById(id); }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ---------------- Projection wording ---------------- */
+  function projChip(g) {
+    var p = Goals.project(g, today());
+    if (p.complete) return '<span class="chip reached">Goal reached 🎉</span>';
+    if (p.status === "no-data") return '<span class="chip neutral">Log a deposit to see your finish date</span>';
+    if (p.status === "stalled") return '<span class="chip behind">Pace stalled — deposits needed</span>';
+    if (p.status === "on-track") return '<span class="chip">✓ On track · done ' + Goals.fmtDate(p.projectedDate) + '</span>';
+    if (p.status === "behind") return '<span class="chip behind">Behind · done ' + Goals.fmtDate(p.projectedDate) + '</span>';
+    return '<span class="chip neutral">Done ' + Goals.fmtDate(p.projectedDate) + ' at current pace</span>';
+  }
+
+  /* ---------------- Dashboard render ---------------- */
+  function render() {
+    renderStats();
+    renderGoals();
+    $("sampleBanner").classList.toggle("show", !!state.sample && !state.bannerDismissed && state.goals.length > 0);
+    $("currencySel").value = state.currency;
+    document.querySelectorAll(".curSym").forEach(function (el) { el.textContent = sym(); });
+    if (currentGoalId) renderDetail();
+  }
+
+  function renderStats() {
+    var d = Goals.dashboard(state.goals);
+    $("stSaved").textContent = money(d.totalSaved);
+    $("stSavedHint").textContent = d.activeCount + (d.activeCount === 1 ? " active goal" : " active goals");
+    $("stTarget").textContent = money(d.totalTarget);
+    $("stPct").textContent = d.totalTarget > 0 ? pctTxt(d.overallPct) : "—";
+    $("stDone").textContent = String(d.completed);
+    $("stDoneHint").textContent = d.completed ? "Fully funded — nice work 🎉" : "Fully funded goals";
+  }
+
+  function goalCard(g, archived) {
+    var p = Goals.progressOf(g);
+    var card = document.createElement("article");
+    card.className = "goal-card";
+    card.style.borderTopColor = g.color;
+    var targetLine = "Target " + money(g.target) + (g.targetDate ? " · by " + Goals.fmtDate(g.targetDate) : "");
+    card.innerHTML =
+      '<div class="gc-head">' +
+        '<div class="gc-icon" aria-hidden="true">' + esc(g.icon) + '</div>' +
+        '<div><div class="gc-name">' + esc(g.name) + '</div><div class="gc-target">' + targetLine + '</div></div>' +
+        '<div class="gc-actions no-print">' +
+          '<button class="icon-btn" type="button" data-edit="' + g.id + '" title="Edit goal" aria-label="Edit ' + esc(g.name) + '">✏️</button>' +
+          '<button class="icon-btn del" type="button" data-del="' + g.id + '" title="Delete goal" aria-label="Delete ' + esc(g.name) + '">🗑</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="gc-amounts"><span class="saved">' + money(p.saved) + '</span>' +
+        '<span class="of">of ' + money(p.target) + '</span>' +
+        '<span class="pct" style="color:' + g.color + '">' + pctTxt(p.pct) + '</span></div>' +
+      '<div class="bar"><div style="width:' + p.pctDisplay + '%;background:' + g.color + '"></div></div>' +
+      (p.complete
+        ? '<div class="reached-banner">Goal reached 🎉</div>'
+        : '<div class="gc-meta"><span>' + money(p.remaining) + ' to go</span><span>' + (g.deposits.length) + (g.deposits.length === 1 ? ' deposit' : ' deposits') + '</span></div>' +
+          '<div>' + projChip(g) + '</div>') +
+      '<div class="gc-foot no-print">' +
+        '<button class="btn small primary" type="button" data-view="' + g.id + '">View details</button>' +
+        (archived
+          ? '<button class="btn small" type="button" data-unarchive="' + g.id + '">↩ Unarchive</button>'
+          : (p.complete ? '' : '<button class="btn small" type="button" data-dep="' + g.id + '">＋ Add deposit</button>') +
+            '<button class="btn small" type="button" data-archive="' + g.id + '">📦 Archive</button>') +
+      '</div>';
+    return card;
+  }
+
+  function wireCardActions(scope) {
+    scope.querySelectorAll("[data-view]").forEach(function (b) {
+      b.addEventListener("click", function () { openDetail(b.getAttribute("data-view")); });
+    });
+    scope.querySelectorAll("[data-dep]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        openDetail(b.getAttribute("data-dep"));
+        $("dAmt").focus();
+      });
+    });
+    scope.querySelectorAll("[data-edit]").forEach(function (b) {
+      b.addEventListener("click", function () { startEditGoal(b.getAttribute("data-edit")); });
+    });
+    scope.querySelectorAll("[data-del]").forEach(function (b) {
+      b.addEventListener("click", function () { deleteGoal(b.getAttribute("data-del")); });
+    });
+    scope.querySelectorAll("[data-archive]").forEach(function (b) {
+      b.addEventListener("click", function () { setArchived(b.getAttribute("data-archive"), true); });
+    });
+    scope.querySelectorAll("[data-unarchive]").forEach(function (b) {
+      b.addEventListener("click", function () { setArchived(b.getAttribute("data-unarchive"), false); });
+    });
+  }
+
+  function renderGoals() {
+    var grid = $("goalGrid");
+    grid.innerHTML = "";
+    var active = state.goals.filter(function (g) { return !g.archived; });
+    var archived = state.goals.filter(function (g) { return g.archived; });
+    active.forEach(function (g) { grid.appendChild(goalCard(g, false)); });
+    $("emptyState").style.display = active.length ? "none" : "block";
+    var aw = $("archivedWrap");
+    aw.hidden = !archived.length;
+    var ag = $("archivedGrid");
+    ag.innerHTML = "";
+    archived.forEach(function (g) { ag.appendChild(goalCard(g, true)); });
+    wireCardActions(grid);
+    wireCardActions(ag);
+  }
+
+  /* ---------------- Goal form ---------------- */
+  function buildPickers() {
+    var ip = $("iconPicker");
+    ip.innerHTML = "";
+    Storage.ICONS.forEach(function (ic) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = ic; b.setAttribute("aria-label", "Icon " + ic);
+      if (ic === formIcon) b.className = "sel";
+      b.addEventListener("click", function () { formIcon = ic; buildPickers(); });
+      ip.appendChild(b);
+    });
+    var cp = $("colorPicker");
+    cp.innerHTML = "";
+    Storage.COLORS.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "swatch" + (c === formColor ? " sel" : "");
+      b.style.background = c; b.title = c; b.setAttribute("aria-label", "Colour " + c);
+      b.addEventListener("click", function () { formColor = c; buildPickers(); });
+      cp.appendChild(b);
+    });
+  }
+
+  function openGoalForm() {
+    $("goalFormCard").hidden = false;
+    buildPickers();
+    $("goalFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("fName").focus();
+  }
+  function closeGoalForm() {
+    editingGoalId = null;
+    $("goalForm").reset();
+    $("goalFormTitle").textContent = "Add a goal";
+    $("btnSubmitGoal").textContent = "+ Add goal";
+    ["fName", "fTarget", "fStart"].forEach(function (id) { $(id).closest(".field").classList.remove("invalid"); });
+    $("goalFormCard").hidden = true;
+  }
+
+  function startEditGoal(id) {
+    var g = goalById(id);
+    if (!g) return;
+    showDash();
+    editingGoalId = id;
+    formIcon = g.icon; formColor = g.color;
+    $("fName").value = g.name;
+    $("fTarget").value = g.target;
+    $("fStart").value = g.startAmount || "";
+    $("fDate").value = g.targetDate || "";
+    $("goalFormTitle").textContent = "Edit goal";
+    $("btnSubmitGoal").textContent = "✓ Save changes";
+    openGoalForm();
+  }
+
+  function setInvalid(input, bad) {
+    input.closest(".field").classList.toggle("invalid", bad);
+    return !bad;
+  }
+
+  $("goalForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("fName").value.trim();
+    var target = parseFloat($("fTarget").value);
+    var startRaw = $("fStart").value.trim();
+    var start = startRaw === "" ? 0 : parseFloat(startRaw);
+    var ok = true;
+    ok = setInvalid($("fName"), !name) && ok;
+    ok = setInvalid($("fTarget"), !(target > 0)) && ok;
+    ok = setInvalid($("fStart"), !(start >= 0)) && ok;
+    if (!ok) { toast("Please fix the highlighted fields."); return; }
+    var targetDate = $("fDate").value || "";
+    if (editingGoalId) {
+      var g = goalById(editingGoalId);
+      if (g) {
+        g.name = name; g.target = target; g.startAmount = start;
+        g.targetDate = targetDate; g.icon = formIcon; g.color = formColor;
+      }
+      toast("Goal updated.");
+    } else {
+      state.goals.push({
+        id: Storage.uid("g"), name: name, target: target, targetDate: targetDate,
+        icon: formIcon, color: formColor, startAmount: start,
+        archived: false, createdAt: Date.now(), deposits: []
+      });
+      if (state.sample) { /* adding to sample data keeps the sample flag until erased */ }
+      toast("Goal added — time to save!");
+    }
+    closeGoalForm();
+    save(); render();
+  });
+  $("btnCancelGoal").addEventListener("click", closeGoalForm);
+  ["btnAddGoalTop", "btnAddGoal", "btnAddGoalEmpty"].forEach(function (id) {
+    $(id).addEventListener("click", function () {
+      if (editingGoalId) closeGoalForm();
+      formIcon = Storage.ICONS[0]; formColor = Storage.COLORS[0];
+      openGoalForm();
+    });
+  });
+
+  function deleteGoal(id) {
+    var g = goalById(id);
+    if (!g) return;
+    if (!window.confirm('Delete "' + g.name + '" and all its deposits? This can\'t be undone.')) return;
+    state.goals = state.goals.filter(function (x) { return x.id !== id; });
+    if (editingGoalId === id) closeGoalForm();
+    if (currentGoalId === id) showDash();
+    if (!state.goals.length) state.sample = false;
+    save(); render();
+    toast("Goal deleted.");
+  }
+
+  function setArchived(id, val) {
+    var g = goalById(id);
+    if (!g) return;
+    g.archived = val;
+    if (currentGoalId === id && val) showDash();
+    save(); render();
+    toast(val ? "Goal archived." : "Goal restored.");
+  }
+
+  /* ---------------- Detail view ---------------- */
+  function showDash() {
+    currentGoalId = null;
+    $("viewDetail").hidden = true;
+    $("viewDash").hidden = false;
+  }
+  function openDetail(id) {
+    if (!goalById(id)) return;
+    currentGoalId = id;
+    cancelDepEdit();
+    $("viewDash").hidden = true;
+    $("viewDetail").hidden = false;
+    renderDetail();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("btnBack").addEventListener("click", function () { showDash(); render(); });
+  $("btnEditGoal2").addEventListener("click", function () { if (currentGoalId) startEditGoal(currentGoalId); });
+  $("btnArchiveGoal").addEventListener("click", function () { if (currentGoalId) setArchived(currentGoalId, true); });
+
+  function renderDetail() {
+    var g = goalById(currentGoalId);
+    if (!g) { showDash(); return; }
+    var p = Goals.progressOf(g);
+    var proj = Goals.project(g, today());
+    var stats = Goals.paceStats(g, today());
+
+    $("dIcon").textContent = g.icon;
+    $("dName").textContent = g.name;
+    $("dTargetLine").textContent = "Target " + money(g.target) + (g.targetDate ? " · by " + Goals.fmtDate(g.targetDate) : " · no target date");
+    $("dSaved").textContent = money(p.saved);
+    $("dOf").textContent = "of " + money(p.target) + " saved";
+    $("dPct").textContent = pctTxt(p.pct);
+    $("dPct").style.color = g.color;
+    var bar = $("dBar");
+    bar.style.width = p.pctDisplay + "%";
+    bar.style.background = g.color;
+    $("dReached").hidden = !p.complete;
+
+    $("dTotalIn").textContent = money(stats.totalDeposited);
+    $("dCountHint").textContent = stats.count + (stats.count === 1 ? " deposit" : " deposits") +
+      (stats.totalWithdrawn > 0 ? " · " + money(stats.totalWithdrawn) + " withdrawn" : "");
+    $("dAvg").textContent = stats.count ? money(stats.avgPerMonth) : "—";
+    $("dRemaining").textContent = money(p.remaining);
+    $("dRemainingHint").textContent = p.complete ? "Target reached 🎉" : "To reach the target";
+
+    /* projection box */
+    var box = $("projBox");
+    if (p.complete) {
+      box.innerHTML = '<div class="big-line">🎉 Goal reached!</div>' +
+        "You've saved " + money(p.saved) + " of " + money(p.target) + ". Time to enjoy it — or set the next goal.";
+    } else if (proj.status === "no-data") {
+      box.innerHTML = '<div class="big-line">No projection yet</div>' +
+        "Log your first deposit and this will show your saving pace, your estimated finish date, and whether you're on track.";
+    } else if (proj.status === "stalled") {
+      box.innerHTML = '<div class="big-line">Your pace has stalled</div>' +
+        "Withdrawals matched or beat deposits over the recent window, so there's no finish date to project yet. One fresh deposit restarts the projection.";
+    } else {
+      var vs = "";
+      if (g.targetDate) {
+        var diff = Goals.daysBetween(proj.projectedDate, g.targetDate);
+        if (proj.status === "on-track") {
+          vs = " That's <strong>" + Math.abs(diff) + (Math.abs(diff) === 1 ? " day" : " days") + " ahead</strong> of your target date — on track ✓.";
+        } else {
+          vs = " That's <strong>" + Math.abs(diff) + (Math.abs(diff) === 1 ? " day" : " days") + " past</strong> your target date of " + Goals.fmtDate(g.targetDate) +
+               " — saving about " + money(Math.ceil(p.remaining / Math.max(1, Goals.daysBetween(today(), g.targetDate) / Goals.DAYS_PER_MONTH))) + "/month from now would close the gap.";
+        }
+      }
+      box.innerHTML = '<div class="big-line">On your current pace: ' + Goals.fmtDate(proj.projectedDate) + '</div>' +
+        "You're saving about <strong>" + money(proj.pacePerMonth) + "/month</strong> (recent pace), with <strong>" + money(p.remaining) +
+        "</strong> left — that's " + monthsTxt(proj.monthsToFinish) + " to go." + vs;
+    }
+
+    renderDeposits(g);
+  }
+
+  function renderDeposits(g) {
+    var list = $("depList");
+    list.innerHTML = "";
+    var sorted = Goals.sortDeposits(g.deposits);
+    $("depEmpty").style.display = sorted.length ? "none" : "block";
+    $("depSummary").textContent = sorted.length
+      ? sorted.length + (sorted.length === 1 ? " entry" : " entries") + " · net " + money(Goals.savedOf(g) - (Number(g.startAmount) || 0)) + " from deposits"
+      : "No deposits yet.";
+    sorted.forEach(function (d) {
+      var li = document.createElement("li");
+      li.className = "dep-item";
+      var neg = d.amount < 0;
+      li.innerHTML =
+        '<span class="d-date">' + Goals.fmtDate(d.date) + '</span>' +
+        '<span class="d-note">' + (d.note ? esc(d.note) : (neg ? "Withdrawal" : "Deposit")) + '</span>' +
+        '<span class="d-amt ' + (neg ? "neg" : "pos") + '">' + (neg ? "−" : "+") + money(Math.abs(d.amount)).replace("-", "") + '</span>' +
+        '<span class="d-actions no-print">' +
+          '<button class="icon-btn" type="button" data-edep="' + d.id + '" title="Edit entry" aria-label="Edit entry">✏️</button>' +
+          '<button class="icon-btn del" type="button" data-ddep="' + d.id + '" title="Delete entry" aria-label="Delete entry">🗑</button>' +
+        '</span>';
+      list.appendChild(li);
+    });
+    list.querySelectorAll("[data-edep]").forEach(function (b) {
+      b.addEventListener("click", function () { startEditDep(b.getAttribute("data-edep")); });
+    });
+    list.querySelectorAll("[data-ddep]").forEach(function (b) {
+      b.addEventListener("click", function () { deleteDep(b.getAttribute("data-ddep")); });
+    });
+  }
+
+  /* ---------------- Deposit form ---------------- */
+  function setDepType(t) {
+    depType = t;
+    $("segDeposit").classList.toggle("active", t === "deposit");
+    $("segWithdraw").classList.toggle("active", t === "withdrawal");
+    if (!editingDepId) $("btnSubmitDep").textContent = t === "deposit" ? "+ Add deposit" : "− Add withdrawal";
+  }
+  $("segDeposit").addEventListener("click", function () { setDepType("deposit"); });
+  $("segWithdraw").addEventListener("click", function () { setDepType("withdrawal"); });
+
+  function cancelDepEdit() {
+    editingDepId = null;
+    $("depForm").reset();
+    $("dDate").value = today();
+    setDepType("deposit");
+    $("depFormTitle").textContent = "Add a deposit";
+    $("btnCancelDep").hidden = true;
+    ["dAmt", "dDate"].forEach(function (id) { $(id).closest(".field").classList.remove("invalid"); });
+  }
+  $("btnCancelDep").addEventListener("click", cancelDepEdit);
+
+  function startEditDep(id) {
+    var g = goalById(currentGoalId);
+    if (!g) return;
+    var d = null;
+    g.deposits.forEach(function (x) { if (x.id === id) d = x; });
+    if (!d) return;
+    editingDepId = id;
+    setDepType(d.amount < 0 ? "withdrawal" : "deposit");
+    $("dAmt").value = Math.abs(d.amount);
+    $("dDate").value = d.date;
+    $("dNote").value = d.note || "";
+    $("depFormTitle").textContent = "Edit entry";
+    $("btnSubmitDep").textContent = "✓ Save changes";
+    $("btnCancelDep").hidden = false;
+    $("dAmt").focus();
+  }
+
+  function deleteDep(id) {
+    var g = goalById(currentGoalId);
+    if (!g) return;
+    if (!window.confirm("Delete this entry? This can't be undone.")) return;
+    g.deposits = g.deposits.filter(function (x) { return x.id !== id; });
+    if (editingDepId === id) cancelDepEdit();
+    save(); render();
+    toast("Entry deleted.");
+  }
+
+  $("depForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var g = goalById(currentGoalId);
+    if (!g) return;
+    var amt = parseFloat($("dAmt").value);
+    var date = $("dDate").value;
+    var ok = true;
+    ok = setInvalid($("dAmt"), !(amt > 0)) && ok;
+    ok = setInvalid($("dDate"), !date) && ok;
+    if (!ok) { toast("Please fix the highlighted fields."); return; }
+    var signed = depType === "withdrawal" ? -amt : amt;
+    var note = $("dNote").value.trim();
+    if (editingDepId) {
+      g.deposits.forEach(function (x) {
+        if (x.id === editingDepId) { x.amount = signed; x.date = date; x.note = note; }
+      });
+      toast("Entry updated.");
+    } else {
+      g.deposits.push({ id: Storage.uid("d"), date: date, amount: signed, note: note, createdAt: Date.now() });
+      toast(depType === "withdrawal" ? "Withdrawal logged." : "Deposit added — nice saving!");
+    }
+    cancelDepEdit();
+    save(); render();
+    if (Goals.progressOf(g).complete) toast("🎉 Goal reached — fully funded!");
+  });
+
+  /* ---------------- Settings ---------------- */
+  $("btnSettings").addEventListener("click", function () {
+    var c = $("settingsCard");
+    c.hidden = !c.hidden;
+    if (!c.hidden) c.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("currencySel").addEventListener("change", function () {
+    state.currency = this.value;
+    save(); render();
+    toast("Currency set to " + state.currency + ".");
+  });
+  $("btnDismissBanner").addEventListener("click", function () {
+    state.bannerDismissed = true;
+    save(); render();
+  });
+
+  function loadSample() {
+    state.goals = SampleData.goals();
+    state.sample = true;
+    state.bannerDismissed = false;
+    closeGoalForm();
+    showDash();
+    save(); render();
+    toast("Sample data loaded — three example goals.");
+  }
+  $("btnLoadSample").addEventListener("click", function () {
+    if (state.goals.length && !state.sample) {
+      if (!window.confirm("Loading sample data will replace your current goals. Export a backup first if you need them. Continue?")) return;
+    }
+    loadSample();
+  });
+
+  $("btnErase").addEventListener("click", function () {
+    if (!window.confirm("Erase ALL data — every goal, deposit and setting? This can't be undone.")) return;
+    state = Storage.freshState();
+    closeGoalForm();
+    showDash();
+    save(); render();
+    toast("All data erased. The tracker is empty.");
+  });
+
+  /* ---------------- Backup export / import ---------------- */
+  $("btnExport").addEventListener("click", function () {
+    var payload = {
+      app: "Savings Goal Tracker by AEUN",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      data: state
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "savings-goal-tracker-backup.json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    toast("Backup downloaded.");
+  });
+
+  $("btnImport").addEventListener("click", function () { $("fileImport").click(); });
+  $("fileImport").addEventListener("change", function () {
+    var file = this.files && this.files[0];
+    this.value = "";
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result));
+        var imported = Storage.buildImportedState(parsed);
+        if (!imported) throw new Error("bad format");
+        state = imported;
+        closeGoalForm();
+        showDash();
+        save(); render();
+        toast("Backup imported — your goals have been restored.");
+      } catch (e) {
+        toast("That file doesn't look like a valid Savings Goal Tracker backup.");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  /* ---------------- Init ---------------- */
+  $("dDate").value = today();
+  render();
+})();
+
+</script>
+</body>
+</html>

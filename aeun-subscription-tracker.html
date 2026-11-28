@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscription Tracker by AEUN</title>
+<style>
+/* Subscription Tracker by AEUN — styles.css
+   Brand values live in the :root variables below. System font
+   stack only — no webfonts, no external resources, works offline. */
+:root{
+  --navy:#0B2239;
+  --navy-soft:#33506e;
+  --accent:#1D6FF2;
+  --accent-dark:#1559C7;
+  --accent-soft:#E7F0FE;
+  --bg:#F5F8FA;
+  --card:#FFFFFF;
+  --line:#E2EAF0;
+  --muted:#6B7D90;
+  --danger:#D64545;
+  --danger-soft:#FDECEC;
+  --amber:#B7791F;
+  --amber-soft:#FBF3DC;
+  --radius:14px;
+  --shadow:0 1px 3px rgba(11,34,57,.06),0 8px 24px rgba(11,34,57,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--navy);line-height:1.5;font-size:15px;
+}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+
+/* ---------- Header ---------- */
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:18px 0 6px}
+.logo{
+  width:46px;height:46px;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:24px;box-shadow:var(--shadow);
+}
+.title-block h1{font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.title-block p{color:var(--muted);font-size:13.5px}
+.top-actions{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.btn{
+  border:1px solid var(--line);background:var(--card);color:var(--navy);
+  padding:8px 14px;border-radius:10px;font-weight:600;font-size:13.5px;
+  display:inline-flex;align-items:center;gap:6px;transition:.15s;
+}
+.btn:hover{border-color:#C6D5E0;background:#FBFDFE}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn.danger-ghost{color:var(--danger)}
+.btn.danger-ghost:hover{background:var(--danger-soft);border-color:#F3C2C2}
+.btn.small{padding:5px 10px;font-size:12.5px;border-radius:8px}
+
+/* ---------- Banner ---------- */
+.banner{
+  margin-top:16px;background:var(--amber-soft);border:1px solid #EBD9A0;
+  border-radius:var(--radius);padding:12px 16px;display:flex;flex-wrap:wrap;
+  align-items:center;gap:10px;font-size:14px;
+}
+.banner .spacer{flex:1}
+
+/* ---------- Cards & layout ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card h2{font-size:16px;letter-spacing:-.01em;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.grid-main{display:grid;grid-template-columns:1fr 380px;gap:18px;align-items:start;margin-top:18px}
+@media(max-width:920px){.grid-main{grid-template-columns:1fr}}
+.stack{display:grid;gap:18px}
+
+/* ---------- Stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+@media(max-width:920px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+.stat .label{color:var(--muted);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.stat .value{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.stat .note{color:var(--muted);font-size:12.5px;margin-top:2px}
+
+/* ---------- Coming up ---------- */
+.due-list{display:grid;gap:8px}
+.due-item{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;
+  border:1px solid var(--line);border-radius:10px;background:#FBFDFE;
+}
+.due-item .who{flex:1;min-width:0}
+.due-item .who strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.due-item .who span{color:var(--muted);font-size:12.5px}
+.due-item .amt{font-weight:700;font-size:14.5px;white-space:nowrap}
+.pill{
+  flex:0 0 auto;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent-dark);white-space:nowrap;
+}
+.pill.soon{background:var(--danger-soft);color:var(--danger)}
+.pill.week{background:var(--amber-soft);color:var(--amber)}
+.empty-note{color:var(--muted);font-size:13.5px;padding:6px 0}
+h3.mini{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--navy-soft);margin:14px 0 8px}
+h3.mini:first-of-type{margin-top:0}
+
+/* ---------- Filters ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filters select{
+  border:1px solid var(--line);border-radius:9px;padding:7px 10px;
+  background:var(--card);font-size:13.5px;color:var(--navy);
+}
+.filters label{font-size:12.5px;color:var(--muted);font-weight:600;display:flex;flex-direction:column;gap:3px}
+
+/* ---------- Subscription rows ---------- */
+.sub-list{display:grid;gap:10px}
+.sub-row{
+  border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff;
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+}
+.sub-row.paused{opacity:.62;background:#FAFCFD}
+.sub-row .main{flex:1 1 210px;min-width:0}
+.sub-row .main strong{font-size:15px}
+.sub-row .meta{color:var(--muted);font-size:12.5px;margin-top:1px}
+.chip{
+  display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent-dark);vertical-align:1px;margin-left:6px;
+}
+.chip.paused-chip{background:#EDF1F5;color:var(--navy-soft)}
+.sub-row .amounts{text-align:right;flex:0 0 auto}
+.sub-row .amounts .big{font-weight:700;font-size:15.5px}
+.sub-row .amounts .per{color:var(--muted);font-size:12px}
+.sub-row .next{text-align:right;flex:0 0 auto;min-width:104px}
+.sub-row .next .d{font-weight:600;font-size:13.5px}
+.sub-row .next .l{color:var(--muted);font-size:12px}
+.sub-row .actions{display:flex;gap:6px;flex:0 0 auto}
+
+/* ---------- Category bars ---------- */
+.cat-row{margin-bottom:12px}
+.cat-row .cat-head{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px}
+.cat-row .cat-head .v{font-weight:700}
+.bar{height:10px;border-radius:999px;background:#EDF1F5;overflow:hidden}
+.bar > div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-dark));border-radius:999px}
+
+/* ---------- Form ---------- */
+.field{margin-bottom:13px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;
+  background:#fff;color:var(--navy);font-size:14.5px;
+}
+.field textarea{resize:vertical;min-height:56px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-actions{display:flex;gap:8px;margin-top:4px}
+.hidden{display:none !important}
+
+/* ---------- Settings ---------- */
+.settings-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
+  background:var(--navy);color:#fff;padding:11px 18px;border-radius:11px;font-size:14px;
+  box-shadow:0 10px 30px rgba(11,34,57,.3);opacity:0;pointer-events:none;transition:.25s;z-index:50;
+  max-width:92vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer.foot{margin-top:26px;color:var(--muted);font-size:12.5px;text-align:center}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo">🔁</div>
+    <div class="title-block">
+      <h1>Subscription Tracker</h1>
+      <p>Every recurring payment, one clear monthly number. By AEUN.</p>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="btnExport" type="button">⬇ Export backup</button>
+      <button class="btn" id="btnImport" type="button">⬆ Import backup</button>
+      <input type="file" id="fileImport" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <div class="banner hidden" id="sampleBanner">
+    <span>✨ <strong>Sample data is loaded so you can explore</strong> — 8 fictional subscriptions. Replace them with your own whenever you're ready.</span>
+    <span class="spacer"></span>
+    <button class="btn small" id="btnDismissBanner" type="button">Dismiss</button>
+  </div>
+
+  <!-- ================= Dashboard ================= -->
+  <section class="stats" id="dashboard">
+    <div class="stat">
+      <div class="label">Monthly spend</div>
+      <div class="value" id="statMonthly">–</div>
+      <div class="note">Monthly-equivalent, active subs</div>
+    </div>
+    <div class="stat">
+      <div class="label">Yearly spend</div>
+      <div class="value" id="statYearly">–</div>
+      <div class="note">Monthly equivalent × 12</div>
+    </div>
+    <div class="stat">
+      <div class="label">Active subscriptions</div>
+      <div class="value" id="statCount">–</div>
+      <div class="note" id="statCountNote">–</div>
+    </div>
+    <div class="stat">
+      <div class="label">Biggest subscription</div>
+      <div class="value" id="statBiggest" style="font-size:20px">–</div>
+      <div class="note" id="statBiggestNote">–</div>
+    </div>
+  </section>
+
+  <div class="grid-main">
+    <div class="stack">
+
+      <!-- ================= Coming up ================= -->
+      <section class="card" id="comingUpCard">
+        <h2>⏰ Coming up</h2>
+        <p class="sub">Your next payments, soonest first — so nothing renews by surprise.</p>
+        <h3 class="mini">Next 7 days</h3>
+        <div class="due-list" id="due7"></div>
+        <h3 class="mini">Next 30 days</h3>
+        <div class="due-list" id="due30"></div>
+      </section>
+
+      <!-- ================= Subscription list ================= -->
+      <section class="card" id="listCard">
+        <h2>📋 Your subscriptions</h2>
+        <p class="sub">Paused subscriptions are kept in the list but excluded from every total.</p>
+        <div class="filters">
+          <label>Category
+            <select id="filterCategory">
+              <option value="">All categories</option>
+            </select>
+          </label>
+          <label>Status
+            <select id="filterStatus">
+              <option value="">All</option>
+              <option value="active">Active</option>
+              <option value="paused">Paused</option>
+            </select>
+          </label>
+          <label>Sort by
+            <select id="sortBy">
+              <option value="next">Next payment</option>
+              <option value="amount">Amount (monthly equiv.)</option>
+              <option value="name">Name</option>
+            </select>
+          </label>
+        </div>
+        <div class="sub-list" id="subList"></div>
+      </section>
+
+    </div>
+    <div class="stack">
+
+      <!-- ================= Add / edit form ================= -->
+      <section class="card" id="formCard">
+        <h2 id="formTitle">➕ Add a subscription</h2>
+        <p class="sub">The next payment date works itself out from the first payment date and the billing cycle.</p>
+        <form id="subForm" novalidate>
+          <div class="field">
+            <label for="fName">Name</label>
+            <input type="text" id="fName" placeholder="e.g. StreamFlix" maxlength="60" required>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="fAmount">Amount (<span class="curSym">$</span>)</label>
+              <input type="number" id="fAmount" min="0" step="0.01" placeholder="9.99" required>
+            </div>
+            <div class="field">
+              <label for="fCategory">Category</label>
+              <select id="fCategory"></select>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="fCycle">Billing cycle</label>
+              <select id="fCycle">
+                <option value="weekly">Weekly</option>
+                <option value="monthly" selected>Monthly</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="yearly">Yearly</option>
+                <option value="custom">Custom days</option>
+              </select>
+            </div>
+            <div class="field hidden" id="customDaysField">
+              <label for="fCustomDays">Every … days</label>
+              <input type="number" id="fCustomDays" min="1" step="1" value="30">
+            </div>
+            <div class="field" id="startDateField">
+              <label for="fStart">First payment date</label>
+              <input type="date" id="fStart" required>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="fMethod">Payment method (optional)</label>
+              <input type="text" id="fMethod" placeholder="e.g. Visa •• 4242" maxlength="40">
+            </div>
+            <div class="field">
+              <label for="fStatus">Status</label>
+              <select id="fStatus">
+                <option value="active">Active</option>
+                <option value="paused">Paused</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fNotes">Notes (optional)</label>
+            <textarea id="fNotes" placeholder="Plan details, who shares it, renewal terms…" maxlength="300"></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn primary" id="btnSave" type="submit">Add subscription</button>
+            <button class="btn hidden" id="btnCancelEdit" type="button">Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================= Category breakdown ================= -->
+      <section class="card" id="categoryCard">
+        <h2>📊 Spending by category</h2>
+        <p class="sub">Monthly-equivalent spend per category, active subscriptions only.</p>
+        <div id="catBreakdown"></div>
+      </section>
+
+      <!-- ================= Settings ================= -->
+      <section class="card" id="settingsCard">
+        <h2>⚙️ Settings &amp; data</h2>
+        <p class="sub">Everything is stored only in this browser (localStorage). Amounts are kept in the one currency you pick here — the app never converts between currencies.</p>
+        <div class="field" style="max-width:220px">
+          <label for="currencySel">Currency</label>
+          <select id="currencySel">
+            <option value="USD">USD $</option>
+            <option value="GBP">GBP £</option>
+            <option value="EUR">EUR €</option>
+          </select>
+        </div>
+        <div class="settings-actions">
+          <button class="btn" id="btnLoadSample" type="button">✨ Load sample data</button>
+          <button class="btn danger-ghost" id="btnErase" type="button">🗑 Erase all data</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer class="foot">Subscription Tracker by AEUN · Works fully offline · Your data never leaves this browser · Totals are estimates based on the amounts and cycles you enter.</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*
+ * Subscription Tracker by AEUN — js/subs.js
+ * ------------------------------------------------------------
+ * PURE subscription logic: billing-cycle date math, monthly-
+ * equivalent amounts, dashboard summary, coming-up lists,
+ * category totals and sorting. No DOM, no localStorage.
+ *
+ * All dates are "YYYY-MM-DD" strings. All arithmetic is done in
+ * UTC so daylight-saving changes can never shift a payment date.
+ * "today" is always passed in — this module never reads the
+ * clock — which is what makes it testable (tests/subs.test.js).
+ *
+ * The method is documented in docs/method.md. If the math
+ * changes, update the doc AND the tests in the same commit.
+ */
+(function (global) {
+  "use strict";
+
+  var CYCLES = ["weekly", "monthly", "quarterly", "yearly", "custom"];
+  var CATEGORIES = ["Streaming", "Music", "Software", "Cloud", "Fitness", "News", "Gaming", "Other"];
+  var DAY_MS = 86400000;
+
+  /* ---------- date helpers ---------- */
+
+  // "YYYY-MM-DD" -> milliseconds since epoch (UTC midnight).
+  function parseDate(str) {
+    var p = String(str).split("-");
+    return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+
+  // milliseconds -> "YYYY-MM-DD" (UTC).
+  function fmtDate(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + "-" +
+      String(d.getUTCMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getUTCDate()).padStart(2, "0");
+  }
+
+  function daysInMonthUTC(year, monthIdx) {
+    return new Date(Date.UTC(year, monthIdx + 1, 0)).getUTCDate();
+  }
+
+  // Whole days from date a to date b (b - a).
+  function daysBetween(aStr, bStr) {
+    return Math.round((parseDate(bStr) - parseDate(aStr)) / DAY_MS);
+  }
+
+  // Add whole calendar months to a UTC timestamp, clamping the
+  // day-of-month to the target month's length (Jan 31 + 1mo = Feb 28/29).
+  function addMonths(ms, months) {
+    var d = new Date(ms);
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + months, day = d.getUTCDate();
+    var ny = y + Math.floor(m / 12), nm = ((m % 12) + 12) % 12;
+    var clamped = Math.min(day, daysInMonthUTC(ny, nm));
+    return Date.UTC(ny, nm, clamped);
+  }
+
+  // Advance a timestamp by n billing cycles, always measured from
+  // the ORIGINAL date. This matters for month-end starts: Jan 31
+  // monthly clamps to Feb 28 for February, but March goes back to
+  // Mar 31 — the billing day is the start day, clamped per month,
+  // never a drifting clamped date.
+  function addCycles(ms, cycle, customDays, n) {
+    if (cycle === "weekly") return ms + n * 7 * DAY_MS;
+    if (cycle === "monthly") return addMonths(ms, n);
+    if (cycle === "quarterly") return addMonths(ms, 3 * n);
+    if (cycle === "yearly") return addMonths(ms, 12 * n);
+    // custom
+    var days = Math.max(1, Math.floor(Number(customDays) || 0) || 30);
+    return ms + n * days * DAY_MS;
+  }
+
+  // Advance a timestamp by exactly one billing cycle.
+  function addCycle(ms, cycle, customDays) {
+    return addCycles(ms, cycle, customDays, 1);
+  }
+
+  /*
+   * Next payment date ("YYYY-MM-DD") for a subscription whose first
+   * payment was on startStr: the first occurrence of start + n*cycle
+   * that is on or after todayStr. A future start date is returned
+   * unchanged; a start date of today returns today.
+   */
+  function nextPayment(startStr, cycle, customDays, todayStr) {
+    var start = parseDate(startStr), today = parseDate(todayStr);
+    var n = 0, t = start;
+    while (t < today && n < 100000) {
+      n++;
+      t = addCycles(start, cycle, customDays, n);
+    }
+    return fmtDate(t);
+  }
+
+  /* ---------- money math ---------- */
+
+  /*
+   * Monthly-equivalent amount for one billing charge:
+   *   weekly    amount * 52 / 12
+   *   monthly   amount
+   *   quarterly amount / 3
+   *   yearly    amount / 12
+   *   custom    amount * 30.44 / days   (30.44 = average month length)
+   */
+  function monthlyEquivalent(amount, cycle, customDays) {
+    var a = Number(amount) || 0;
+    if (cycle === "weekly") return a * 52 / 12;
+    if (cycle === "quarterly") return a / 3;
+    if (cycle === "yearly") return a / 12;
+    if (cycle === "custom") {
+      var days = Math.max(1, Number(customDays) || 30);
+      return a * 30.44 / days;
+    }
+    return a; // monthly
+  }
+
+  function yearlyEquivalent(amount, cycle, customDays) {
+    return monthlyEquivalent(amount, cycle, customDays) * 12;
+  }
+
+  /* ---------- labels ---------- */
+
+  // 0 -> "today", 1 -> "tomorrow", n -> "in n days"
+  function daysLabel(days) {
+    if (days <= 0) return "today";
+    if (days === 1) return "tomorrow";
+    return "in " + days + " days";
+  }
+
+  function cycleLabel(sub) {
+    if (sub.cycle === "weekly") return "Weekly";
+    if (sub.cycle === "quarterly") return "Quarterly";
+    if (sub.cycle === "yearly") return "Yearly";
+    if (sub.cycle === "custom") return "Every " + (Number(sub.customDays) || 30) + " days";
+    return "Monthly";
+  }
+
+  /* ---------- aggregations (active subscriptions only) ---------- */
+
+  function isActive(sub) { return sub.status !== "paused"; }
+
+  function summarize(subs) {
+    var active = subs.filter(isActive);
+    var totalMonthly = 0, biggest = null, biggestMonthly = -1;
+    active.forEach(function (s) {
+      var m = monthlyEquivalent(s.amount, s.cycle, s.customDays);
+      totalMonthly += m;
+      if (m > biggestMonthly) { biggestMonthly = m; biggest = s; }
+    });
+    return {
+      totalMonthly: totalMonthly,
+      totalYearly: totalMonthly * 12,
+      activeCount: active.length,
+      totalCount: subs.length,
+      biggest: biggest,
+      biggestMonthly: biggest ? biggestMonthly : 0
+    };
+  }
+
+  // Active subs with a payment due within [today, today + withinDays],
+  // sorted by next payment date, then name. Each entry is a copy of
+  // the sub plus nextDate and daysLeft.
+  function comingUp(subs, todayStr, withinDays) {
+    var out = [];
+    subs.forEach(function (s) {
+      if (!isActive(s)) return;
+      var next = nextPayment(s.startDate, s.cycle, s.customDays, todayStr);
+      var left = daysBetween(todayStr, next);
+      if (left >= 0 && left <= withinDays) {
+        var copy = {};
+        for (var k in s) copy[k] = s[k];
+        copy.nextDate = next;
+        copy.daysLeft = left;
+        out.push(copy);
+      }
+    });
+    out.sort(function (a, b) {
+      if (a.nextDate !== b.nextDate) return a.nextDate < b.nextDate ? -1 : 1;
+      return String(a.name).localeCompare(String(b.name));
+    });
+    return out;
+  }
+
+  // [{ category, monthly }] for active subs, highest first.
+  function categoryTotals(subs) {
+    var map = {};
+    subs.forEach(function (s) {
+      if (!isActive(s)) return;
+      var cat = CATEGORIES.indexOf(s.category) >= 0 ? s.category : "Other";
+      map[cat] = (map[cat] || 0) + monthlyEquivalent(s.amount, s.cycle, s.customDays);
+    });
+    return Object.keys(map).map(function (cat) {
+      return { category: cat, monthly: map[cat] };
+    }).sort(function (a, b) { return b.monthly - a.monthly; });
+  }
+
+  // Returns a sorted copy. key: "next" | "amount" (monthly-equivalent) | "name".
+  // "next" needs todayStr to compute each sub's next payment date.
+  function sortSubs(subs, key, todayStr) {
+    var out = subs.slice();
+    if (key === "amount") {
+      out.sort(function (a, b) {
+        return monthlyEquivalent(b.amount, b.cycle, b.customDays) -
+               monthlyEquivalent(a.amount, a.cycle, a.customDays);
+      });
+    } else if (key === "name") {
+      out.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+    } else {
+      out.sort(function (a, b) {
+        var na = nextPayment(a.startDate, a.cycle, a.customDays, todayStr);
+        var nb = nextPayment(b.startDate, b.cycle, b.customDays, todayStr);
+        if (na !== nb) return na < nb ? -1 : 1;
+        return String(a.name).localeCompare(String(b.name));
+      });
+    }
+    return out;
+  }
+
+  var Subs = {
+    CYCLES: CYCLES,
+    CATEGORIES: CATEGORIES,
+    parseDate: parseDate,
+    fmtDate: fmtDate,
+    daysBetween: daysBetween,
+    addCycle: addCycle,
+    addCycles: addCycles,
+    nextPayment: nextPayment,
+    monthlyEquivalent: monthlyEquivalent,
+    yearlyEquivalent: yearlyEquivalent,
+    daysLabel: daysLabel,
+    cycleLabel: cycleLabel,
+    isActive: isActive,
+    summarize: summarize,
+    comingUp: comingUp,
+    categoryTotals: categoryTotals,
+    sortSubs: sortSubs
+  };
+  global.Subs = Subs;
+  if (typeof module !== "undefined" && module.exports) module.exports = Subs;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/*
+ * Subscription Tracker by AEUN — js/storage.js
+ * ------------------------------------------------------------
+ * All persistence lives here. The entire app state is one JSON
+ * object under a single versioned localStorage key:
+ *
+ *   subscription_tracker_v1
+ *     { currency, seeded, showSampleBanner, subs: [...] }
+ *
+ * `seeded` matters: sample data is only auto-loaded on the very
+ * first run (key absent). Once the key exists — even if the user
+ * erases every subscription — the app starts with whatever is
+ * stored and never re-seeds on its own.
+ *
+ * Nothing ever leaves the browser. Export/import use the same
+ * shape, wrapped as { app, version, exportedAt, data }.
+ *
+ * IMPORTANT: never rename LS_KEY in a shipped version — users'
+ * saved data is under it. If the shape ever changes, add a
+ * migration in load() instead.
+ */
+(function (global) {
+  "use strict";
+
+  var LS_KEY = "subscription_tracker_v1";
+  var SYMBOLS = { USD: "$", GBP: "£", EUR: "€" };
+  var CYCLES = ["weekly", "monthly", "quarterly", "yearly", "custom"];
+  var CATEGORIES = ["Streaming", "Music", "Software", "Cloud", "Fitness", "News", "Gaming", "Other"];
+
+  var DEFAULTS = {
+    currency: "USD",
+    seeded: false,
+    showSampleBanner: false,
+    subs: []
+  };
+
+  function freshDefaults() { return JSON.parse(JSON.stringify(DEFAULTS)); }
+
+  function uid() { return "s" + Date.now().toString(36) + Math.floor(Math.random() * 99999); }
+
+  // Keep only well-formed subscriptions; normalise anything else.
+  function cleanSub(s) {
+    if (!s || typeof s !== "object") return null;
+    var amount = Number(s.amount);
+    if (!s.name || isNaN(amount) || amount < 0) return null;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s.startDate || ""))) return null;
+    return {
+      id: s.id ? String(s.id) : uid(),
+      name: String(s.name),
+      amount: amount,
+      cycle: CYCLES.indexOf(s.cycle) >= 0 ? s.cycle : "monthly",
+      customDays: Math.max(1, Math.floor(Number(s.customDays) || 30)),
+      category: CATEGORIES.indexOf(s.category) >= 0 ? s.category : "Other",
+      startDate: String(s.startDate),
+      paymentMethod: String(s.paymentMethod || ""),
+      notes: String(s.notes || ""),
+      status: s.status === "paused" ? "paused" : "active",
+      createdAt: Number(s.createdAt) || Date.now()
+    };
+  }
+
+  function cleanState(d) {
+    var s = freshDefaults();
+    if (!d || typeof d !== "object") return s;
+    if (SYMBOLS[d.currency]) s.currency = d.currency;
+    s.seeded = d.seeded === true;
+    s.showSampleBanner = d.showSampleBanner === true;
+    if (Array.isArray(d.subs)) {
+      s.subs = d.subs.map(cleanSub).filter(function (x) { return x !== null; });
+    }
+    return s;
+  }
+
+  // Returns { state, isFirstRun }. isFirstRun is true only when the
+  // key was completely absent — the caller seeds sample data then.
+  function load() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return { state: freshDefaults(), isFirstRun: true };
+      return { state: cleanState(JSON.parse(raw)), isFirstRun: false };
+    } catch (e) {
+      return { state: freshDefaults(), isFirstRun: false };
+    }
+  }
+
+  function save(state) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /*
+   * Validate + normalise a parsed backup file. Accepts either the
+   * wrapped export ({ data: {...} }) or a bare state object.
+   * Returns a clean state, or null if the file is not usable.
+   */
+  function buildImportedState(parsed) {
+    if (!parsed || typeof parsed !== "object") return null;
+    var d = parsed.data && typeof parsed.data === "object" ? parsed.data : parsed;
+    if (!Array.isArray(d.subs)) return null;
+    var s = cleanState(d);
+    s.seeded = true; // an imported backup must never trigger re-seeding
+    return s;
+  }
+
+  var Storage = {
+    LS_KEY: LS_KEY,
+    SYMBOLS: SYMBOLS,
+    load: load,
+    save: save,
+    cleanSub: cleanSub,
+    cleanState: cleanState,
+    buildImportedState: buildImportedState,
+    uid: uid
+  };
+  global.Storage = Storage;
+  if (typeof module !== "undefined" && module.exports) module.exports = Storage;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/*
+ * Subscription Tracker by AEUN — js/sample-data.js
+ * ------------------------------------------------------------
+ * Fictional demo subscriptions behind first-run seeding and the
+ * "Load sample data" button in Settings. All service names are
+ * invented — no real brands, no real account details.
+ *
+ * Start dates are generated relative to today, so the dashboard,
+ * the coming-up lists and the next-payment dates always look
+ * alive whenever the demo is loaded.
+ */
+(function (global) {
+  "use strict";
+
+  function uid() { return "s" + Date.now().toString(36) + Math.floor(Math.random() * 99999); }
+
+  // "YYYY-MM-DD" for today + offset days (local time).
+  function dateOffset(offset) {
+    var d = new Date();
+    var t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + offset);
+    return t.getFullYear() + "-" +
+      String(t.getMonth() + 1).padStart(2, "0") + "-" +
+      String(t.getDate()).padStart(2, "0");
+  }
+
+  // off = start date, in days relative to today.
+  var DEMO = [
+    { off: -20,  name: "StreamFlix",       amount: 15.99,  cycle: "monthly",   customDays: 30, category: "Streaming", paymentMethod: "Visa •• 4242",  notes: "Family plan, shared with 2 people", status: "active" },
+    { off: -25,  name: "MusicPlus",        amount: 9.99,   cycle: "monthly",   customDays: 30, category: "Music",     paymentMethod: "Visa •• 4242",  notes: "", status: "active" },
+    { off: -2,   name: "CloudVault",       amount: 2.99,   cycle: "monthly",   customDays: 30, category: "Cloud",     paymentMethod: "PayPal",        notes: "200 GB storage tier", status: "active" },
+    { off: -40,  name: "DesignPro Suite",  amount: 54.99,  cycle: "monthly",   customDays: 30, category: "Software",  paymentMethod: "Mastercard •• 8810", notes: "All-apps plan for work", status: "active" },
+    { off: -5,   name: "FitTrack Premium", amount: 3.99,   cycle: "weekly",    customDays: 30, category: "Fitness",   paymentMethod: "App Store",     notes: "Billed weekly via the app store", status: "active" },
+    { off: -10,  name: "GamePass Arena",   amount: 16.99,  cycle: "monthly",   customDays: 30, category: "Gaming",    paymentMethod: "Visa •• 4242",  notes: "", status: "active" },
+    { off: -300, name: "PhotoCloud Backup", amount: 59.99, cycle: "yearly",    customDays: 30, category: "Cloud",     paymentMethod: "PayPal",        notes: "Annual photo backup, 2 TB", status: "active" },
+    { off: -15,  name: "NewsDaily Pro",    amount: 8.99,   cycle: "monthly",   customDays: 30, category: "News",      paymentMethod: "Mastercard •• 8810", notes: "Paused while travelling", status: "paused" }
+  ];
+
+  function subs() {
+    return DEMO.map(function (d, i) {
+      return {
+        id: uid() + i,
+        name: d.name,
+        amount: d.amount,
+        cycle: d.cycle,
+        customDays: d.customDays,
+        category: d.category,
+        startDate: dateOffset(d.off),
+        paymentMethod: d.paymentMethod,
+        notes: d.notes,
+        status: d.status,
+        createdAt: Date.now() - (DEMO.length - i) * 1000
+      };
+    });
+  }
+
+  var SampleData = { subs: subs, demo: DEMO };
+  global.SampleData = SampleData;
+  if (typeof module !== "undefined" && module.exports) module.exports = SampleData;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/*
+ * Subscription Tracker by AEUN — js/ui.js
+ * ------------------------------------------------------------
+ * Entry point: all DOM wiring and rendering. Every calculation
+ * is delegated to the pure module (js/subs.js), all persistence
+ * to js/storage.js, and the demo content to js/sample-data.js.
+ */
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  var loaded = Storage.load();
+  var state = loaded.state;
+  var editingId = null;
+
+  // First run only (key absent): seed the fictional sample data.
+  if (loaded.isFirstRun) {
+    state.subs = SampleData.subs();
+    state.seeded = true;
+    state.showSampleBanner = true;
+    Storage.save(state);
+  }
+
+  /* ---------- helpers ---------- */
+
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + "-" +
+      String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
+  }
+
+  function sym() { return Storage.SYMBOLS[state.currency] || "$"; }
+
+  function fmt(n) {
+    return sym() + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function prettyDate(str) {
+    var p = String(str).split("-");
+    var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return Number(p[2]) + " " + months[Number(p[1]) - 1] + " " + p[0];
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  function save() { Storage.save(state); }
+
+  function findSub(id) {
+    for (var i = 0; i < state.subs.length; i++) if (state.subs[i].id === id) return state.subs[i];
+    return null;
+  }
+
+  /* ---------- rendering ---------- */
+
+  function renderBanner() {
+    $("sampleBanner").classList.toggle("hidden", !state.showSampleBanner);
+  }
+
+  function renderStats() {
+    var s = Subs.summarize(state.subs);
+    $("statMonthly").textContent = fmt(s.totalMonthly);
+    $("statYearly").textContent = fmt(s.totalYearly);
+    $("statCount").textContent = s.activeCount;
+    $("statCountNote").textContent = s.totalCount === s.activeCount
+      ? s.totalCount + " total tracked"
+      : s.totalCount + " total · " + (s.totalCount - s.activeCount) + " paused";
+    if (s.biggest) {
+      $("statBiggest").textContent = s.biggest.name;
+      $("statBiggestNote").textContent = fmt(s.biggestMonthly) + "/month (" + fmt(s.biggest.amount) + " " + Subs.cycleLabel(s.biggest).toLowerCase() + ")";
+    } else {
+      $("statBiggest").textContent = "—";
+      $("statBiggestNote").textContent = "No active subscriptions yet";
+    }
+  }
+
+  function dueItemHTML(item) {
+    var pillCls = item.daysLeft <= 2 ? "pill soon" : (item.daysLeft <= 7 ? "pill week" : "pill");
+    return '<div class="due-item">' +
+      '<div class="who"><strong>' + esc(item.name) + '</strong>' +
+      '<span>' + esc(item.category) + ' · ' + prettyDate(item.nextDate) + '</span></div>' +
+      '<div class="amt">' + fmt(item.amount) + '</div>' +
+      '<span class="' + pillCls + '">' + Subs.daysLabel(item.daysLeft) + '</span></div>';
+  }
+
+  function renderComingUp() {
+    var today = todayStr();
+    var d7 = Subs.comingUp(state.subs, today, 7);
+    var d30 = Subs.comingUp(state.subs, today, 30);
+    $("due7").innerHTML = d7.length ? d7.map(dueItemHTML).join("") :
+      '<p class="empty-note">Nothing due in the next 7 days. 🎉</p>';
+    $("due30").innerHTML = d30.length ? d30.map(dueItemHTML).join("") :
+      '<p class="empty-note">Nothing due in the next 30 days.</p>';
+  }
+
+  function renderList() {
+    var today = todayStr();
+    var cat = $("filterCategory").value;
+    var status = $("filterStatus").value;
+    var list = state.subs.filter(function (s) {
+      if (cat && s.category !== cat) return false;
+      if (status && s.status !== status) return false;
+      return true;
+    });
+    list = Subs.sortSubs(list, $("sortBy").value, today);
+
+    if (!list.length) {
+      $("subList").innerHTML = '<p class="empty-note">' +
+        (state.subs.length ? "No subscriptions match these filters." :
+          "No subscriptions yet — add your first one with the form, or load the sample data from Settings.") + '</p>';
+      return;
+    }
+
+    $("subList").innerHTML = list.map(function (s) {
+      var next = Subs.nextPayment(s.startDate, s.cycle, s.customDays, today);
+      var left = Subs.daysBetween(today, next);
+      var monthly = Subs.monthlyEquivalent(s.amount, s.cycle, s.customDays);
+      var meta = Subs.cycleLabel(s) + (s.paymentMethod ? " · " + esc(s.paymentMethod) : "") +
+        (s.notes ? " · " + esc(s.notes) : "");
+      return '<div class="sub-row' + (s.status === "paused" ? " paused" : "") + '">' +
+        '<div class="main"><strong>' + esc(s.name) + '</strong>' +
+        '<span class="chip">' + esc(s.category) + '</span>' +
+        (s.status === "paused" ? '<span class="chip paused-chip">Paused</span>' : "") +
+        '<div class="meta">' + meta + '</div></div>' +
+        '<div class="amounts"><div class="big">' + fmt(s.amount) + '</div>' +
+        '<div class="per">' + fmt(monthly) + '/month equiv.</div></div>' +
+        '<div class="next"><div class="d">' + (s.status === "paused" ? "—" : prettyDate(next)) + '</div>' +
+        '<div class="l">' + (s.status === "paused" ? "paused" : "next · " + Subs.daysLabel(left)) + '</div></div>' +
+        '<div class="actions">' +
+        '<button class="btn small" data-act="edit" data-id="' + s.id + '" type="button">Edit</button>' +
+        '<button class="btn small" data-act="toggle" data-id="' + s.id + '" type="button">' + (s.status === "paused" ? "Resume" : "Pause") + '</button>' +
+        '<button class="btn small danger-ghost" data-act="del" data-id="' + s.id + '" type="button">Delete</button>' +
+        '</div></div>';
+    }).join("");
+  }
+
+  function renderCategories() {
+    var totals = Subs.categoryTotals(state.subs);
+    if (!totals.length) {
+      $("catBreakdown").innerHTML = '<p class="empty-note">No active subscriptions yet.</p>';
+      return;
+    }
+    var max = totals[0].monthly;
+    var grand = totals.reduce(function (a, t) { return a + t.monthly; }, 0);
+    $("catBreakdown").innerHTML = totals.map(function (t) {
+      var pct = grand > 0 ? Math.round(t.monthly / grand * 100) : 0;
+      var w = max > 0 ? Math.max(3, Math.round(t.monthly / max * 100)) : 0;
+      return '<div class="cat-row"><div class="cat-head"><span>' + esc(t.category) + ' · ' + pct + '%</span>' +
+        '<span class="v">' + fmt(t.monthly) + '/mo</span></div>' +
+        '<div class="bar"><div style="width:' + w + '%"></div></div></div>';
+    }).join("");
+  }
+
+  function renderCurrency() {
+    $("currencySel").value = state.currency;
+    var nodes = document.querySelectorAll(".curSym");
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = sym();
+  }
+
+  function render() {
+    renderBanner();
+    renderStats();
+    renderComingUp();
+    renderList();
+    renderCategories();
+    renderCurrency();
+  }
+
+  /* ---------- form ---------- */
+
+  function fillCategorySelects() {
+    var opts = Subs.CATEGORIES.map(function (c) { return '<option value="' + c + '">' + c + '</option>'; }).join("");
+    $("fCategory").innerHTML = opts;
+    $("filterCategory").innerHTML = '<option value="">All categories</option>' + opts;
+  }
+
+  function syncCustomDays() {
+    var custom = $("fCycle").value === "custom";
+    $("customDaysField").classList.toggle("hidden", !custom);
+    // Keep the two-column row balanced: the start-date field sits
+    // beside the cycle field either way.
+    $("startDateField").style.gridColumn = "";
+  }
+
+  function resetForm() {
+    editingId = null;
+    $("subForm").reset();
+    $("fCycle").value = "monthly";
+    $("fCustomDays").value = 30;
+    $("fStart").value = todayStr();
+    $("formTitle").textContent = "➕ Add a subscription";
+    $("btnSave").textContent = "Add subscription";
+    $("btnCancelEdit").classList.add("hidden");
+    syncCustomDays();
+  }
+
+  function startEdit(id) {
+    var s = findSub(id);
+    if (!s) return;
+    editingId = id;
+    $("fName").value = s.name;
+    $("fAmount").value = s.amount;
+    $("fCategory").value = s.category;
+    $("fCycle").value = s.cycle;
+    $("fCustomDays").value = s.customDays || 30;
+    $("fStart").value = s.startDate;
+    $("fMethod").value = s.paymentMethod || "";
+    $("fStatus").value = s.status;
+    $("fNotes").value = s.notes || "";
+    $("formTitle").textContent = "✏️ Edit subscription";
+    $("btnSave").textContent = "Save changes";
+    $("btnCancelEdit").classList.remove("hidden");
+    syncCustomDays();
+    $("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("fName").focus();
+  }
+
+  $("subForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var name = $("fName").value.trim();
+    var amount = parseFloat($("fAmount").value);
+    var start = $("fStart").value;
+    if (!name) { toast("Please give the subscription a name."); $("fName").focus(); return; }
+    if (isNaN(amount) || amount < 0) { toast("Please enter a valid amount."); $("fAmount").focus(); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) { toast("Please pick the first payment date."); $("fStart").focus(); return; }
+    var data = {
+      name: name,
+      amount: amount,
+      category: $("fCategory").value,
+      cycle: $("fCycle").value,
+      customDays: Math.max(1, Math.floor(Number($("fCustomDays").value) || 30)),
+      startDate: start,
+      paymentMethod: $("fMethod").value.trim(),
+      status: $("fStatus").value,
+      notes: $("fNotes").value.trim()
+    };
+    if (editingId) {
+      var s = findSub(editingId);
+      if (s) for (var k in data) s[k] = data[k];
+      toast("Subscription updated.");
+    } else {
+      data.id = Storage.uid();
+      data.createdAt = Date.now();
+      state.subs.push(data);
+      toast("Subscription added.");
+    }
+    save();
+    resetForm();
+    render();
+  });
+
+  $("btnCancelEdit").addEventListener("click", resetForm);
+  $("fCycle").addEventListener("change", syncCustomDays);
+
+  /* ---------- list actions (event delegation) ---------- */
+
+  $("subList").addEventListener("click", function (ev) {
+    var btn = ev.target.closest ? ev.target.closest("button[data-act]") : null;
+    if (!btn) return;
+    var id = btn.getAttribute("data-id");
+    var act = btn.getAttribute("data-act");
+    var s = findSub(id);
+    if (!s) return;
+    if (act === "edit") { startEdit(id); return; }
+    if (act === "toggle") {
+      s.status = s.status === "paused" ? "active" : "paused";
+      save(); render();
+      toast(s.status === "paused" ? "Paused — excluded from all totals." : "Resumed — back in the totals.");
+      return;
+    }
+    if (act === "del") {
+      if (!window.confirm('Delete "' + s.name + '"? This can\'t be undone.')) return;
+      state.subs = state.subs.filter(function (x) { return x.id !== id; });
+      if (editingId === id) resetForm();
+      save(); render();
+      toast("Subscription deleted.");
+    }
+  });
+
+  $("filterCategory").addEventListener("change", renderList);
+  $("filterStatus").addEventListener("change", renderList);
+  $("sortBy").addEventListener("change", renderList);
+
+  /* ---------- banner / settings ---------- */
+
+  $("btnDismissBanner").addEventListener("click", function () {
+    state.showSampleBanner = false;
+    save(); renderBanner();
+  });
+
+  $("currencySel").addEventListener("change", function () {
+    state.currency = $("currencySel").value;
+    save(); render();
+    toast("Currency set to " + state.currency + ". Amounts are not converted.");
+  });
+
+  $("btnLoadSample").addEventListener("click", function () {
+    if (state.subs.length && !window.confirm("Loading sample data will replace your current subscriptions. Export a backup first if you need them. Continue?")) return;
+    state.subs = SampleData.subs();
+    state.seeded = true;
+    state.showSampleBanner = true;
+    if (editingId) resetForm();
+    save(); render();
+    toast("Sample data loaded — 8 fictional subscriptions.");
+  });
+
+  $("btnErase").addEventListener("click", function () {
+    if (!window.confirm("Erase ALL data — every subscription and your settings? This can't be undone.")) return;
+    state = { currency: "USD", seeded: true, showSampleBanner: false, subs: [] };
+    resetForm();
+    save(); render();
+    toast("All data erased. The list stays empty until you add something.");
+  });
+
+  /* ---------- backup export / import ---------- */
+
+  $("btnExport").addEventListener("click", function () {
+    var payload = {
+      app: "subscription-tracker",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      data: state
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "subscription-tracker-backup.json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    toast("Backup downloaded.");
+  });
+
+  $("btnImport").addEventListener("click", function () { $("fileImport").click(); });
+
+  $("fileImport").addEventListener("change", function () {
+    var file = $("fileImport").files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result));
+        var imported = Storage.buildImportedState(parsed);
+        if (!imported) { toast("That file doesn't look like a Subscription Tracker backup."); return; }
+        state = imported;
+        resetForm();
+        save(); render();
+        toast("Backup imported — " + state.subs.length + " subscriptions restored.");
+      } catch (e) {
+        toast("Could not read that file — it isn't valid JSON.");
+      }
+      $("fileImport").value = "";
+    };
+    reader.readAsText(file);
+  });
+
+  /* ---------- init ---------- */
+
+  fillCategorySelects();
+  resetForm();
+  render();
+})();
+
+</script>
+</body>
+</html>
