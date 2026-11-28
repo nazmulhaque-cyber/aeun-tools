@@ -249,6 +249,68 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 .app-ic{ width:58px; height:58px; flex:0 0 58px; border-radius:17px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; font-size:29px; margin-bottom:12px; }
 .brand-row .app-ic, .brandrow .app-ic{ margin-bottom:0; }
 </style>
+<style id="aeun-ui5">
+/* ===== UI5 layout upgrade, round 2 pattern (composition/layout only — no behaviour changes) ===== */
+:root{ --shadow:0 10px 30px rgba(11,31,58,.07); }
+@media (prefers-color-scheme: dark){ :root{ --shadow:0 10px 30px rgba(0,0,0,.35); } }
+
+/* ---------- Hero: light surface, navy as accent/text (was a navy block) ---------- */
+header.hero{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F5F9FF 100%) !important;
+  color:var(--body);
+  border-bottom:1px solid var(--line) !important;
+  box-shadow:0 10px 28px rgba(11,31,58,.06);
+}
+.hero h1{ color:var(--ink); }
+.hero .sub{ color:var(--muted); }
+.hero-note{ color:var(--muted); }
+.btn-amber{ background:var(--blue); color:#fff; box-shadow:0 6px 16px rgba(29,111,242,.28); }
+@media (prefers-color-scheme: dark){
+  header.hero{ background:linear-gradient(180deg,#14273F 0%,#0E2038 100%) !important; border-bottom:1px solid #1E3A5C !important; }
+  .hero h1{ color:#fff; }
+  .hero .sub{ color:#B9CCE8; }
+  .hero-note{ color:#8FA9CC; }
+}
+
+/* ---------- Consistent radius scale (cards 20 / panels 16 / controls 14) ---------- */
+.panel{ border-radius:20px; }
+.step{ border-radius:20px; }
+.link-row{ border-radius:16px; }
+.empty-note{ border-radius:16px; }
+.btn{ border-radius:14px; }
+.icon-btn{ border-radius:12px; }
+.field input[type="text"], .field input[type="tel"], .field input[type="url"], .link-row input{ border-radius:14px; }
+
+/* ---------- Step numbers: round-2 gradient chip ---------- */
+.step .num{
+  background:linear-gradient(180deg,#2B7FFF,#1D6FF2); color:#fff;
+  box-shadow:0 5px 12px rgba(29,111,242,.30);
+}
+
+/* ---------- Link count badge: light-blue pill ---------- */
+.count-badge{ background:#EAF1FA; border:1px solid #BFD7F8; color:#0B1F3A; }
+@media (prefers-color-scheme: dark){
+  .count-badge{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#E7F0FE; }
+}
+
+/* ---------- Phone: sticky page-download bar (the same button, CSS only) ---------- */
+@media (max-width:899px){
+  body{ padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
+  #downloadPageBtn{
+    position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom));
+    width:auto; z-index:45;
+    box-shadow:0 12px 28px rgba(29,111,242,.35);
+  }
+  .toast.show{ bottom:calc(94px + env(safe-area-inset-bottom)); }
+}
+@media print{ #downloadPageBtn{ position:static; } }
+
+/* ---------- Header pills on the light header: pale-blue pill, navy text ---------- */
+.tb-pills span{ background:#EAF1FA; border:1px solid #BFD7F8; color:#0B1F3A; }
+@media (prefers-color-scheme: dark){
+  .tb-pills span{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#E7F0FE; }
+}
+</style>
 </head>
   <body>
 <nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
@@ -663,28 +725,7 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
             + "\n"
             + "\n"
             + "<style>" + css + "</style>\n</head>\n<body>\n<div class=\"page\">\n" + inner + "\n</div>\n"
-            + "<script>" + js + "<\/script>\n<footer class="aeun-foot">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।<br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
-<script src="core.js"></script>
-<script>
-(function(){
-  if (!window.AEUNCore) return;
-  function $(id){ return document.getElementById(id); }
-  function fire(el){ el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }
-  var map = { shopName:'name', bkash:'bkash', whatsapp:'whatsapp' };
-  var prof = AEUNCore.getProfile();
-  Object.keys(map).forEach(function(id){
-    var el = $(id); if (!el) return;
-    if (!el.value && prof[map[id]]){ el.value = prof[map[id]]; fire(el); }
-    el.addEventListener('change', function(){
-      var patch = {}; Object.keys(map).forEach(function(i2){ var e2 = $(i2); if (e2) patch[map[i2]] = e2.value.trim(); });
-      AEUNCore.setProfile(patch);
-    });
-  });
-})();
-</script>
-
-</body>\n</html>";
+            + "<script>" + js + "<\/script>\n<footer class=\"aeun-foot\">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।<br><a href=\"https://aeun.vercel.app/tools.html\">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>\n<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}<\/script>\n<script src=\"core.js\"><\/script>\n<script>\n(function(){\n  if (!window.AEUNCore) return;\n  function $(id){ return document.getElementById(id); }\n  function fire(el){ el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }\n  var map = { shopName:'name', bkash:'bkash', whatsapp:'whatsapp' };\n  var prof = AEUNCore.getProfile();\n  Object.keys(map).forEach(function(id){\n    var el = $(id); if (!el) return;\n    if (!el.value && prof[map[id]]){ el.value = prof[map[id]]; fire(el); }\n    el.addEventListener('change', function(){\n      var patch = {}; Object.keys(map).forEach(function(i2){ var e2 = $(i2); if (e2) patch[map[i2]] = e2.value.trim(); });\n      AEUNCore.setProfile(patch);\n    });\n  });\n})();\n<\/script>\n\n</body>\n</html>";
         }
         $("downloadPageBtn").addEventListener("click", function(){
           if(!state.shopName.trim() && !state.whatsapp.trim() && !state.links.length){
@@ -712,5 +753,25 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
         renderPreview();
       })();
     </script>
+  <footer class="aeun-foot">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।<br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+<script src="core.js"></script>
+<script>
+(function(){
+  if (!window.AEUNCore) return;
+  function $(id){ return document.getElementById(id); }
+  function fire(el){ el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }
+  var map = { shopName:'name', bkash:'bkash', whatsapp:'whatsapp' };
+  var prof = AEUNCore.getProfile();
+  Object.keys(map).forEach(function(id){
+    var el = $(id); if (!el) return;
+    if (!el.value && prof[map[id]]){ el.value = prof[map[id]]; fire(el); }
+    el.addEventListener('change', function(){
+      var patch = {}; Object.keys(map).forEach(function(i2){ var e2 = $(i2); if (e2) patch[map[i2]] = e2.value.trim(); });
+      AEUNCore.setProfile(patch);
+    });
+  });
+})();
+</script>
   </body>
 </html>
