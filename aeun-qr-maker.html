@@ -184,6 +184,66 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 .brand-row .app-ic, .brandrow .app-ic{ margin-bottom:0; }
 </style>
 <style id="aeun-ui3-fix">.tb-pills span{ background:#EAF1FA !important; border-color:#BFD7F8 !important; color:#0B1F3A !important; }</style>
+<style id="aeun-ui5">
+/* ===== UI5 layout upgrade, round 2 pattern (composition/layout only — no behaviour changes) ===== */
+:root{ --shadow:0 10px 30px rgba(11,31,58,.07); }
+@media (prefers-color-scheme: dark){ :root{ --shadow:0 10px 30px rgba(0,0,0,.35); } }
+
+/* ---------- Hero: light premium summary card (navy kept for dark mode) ---------- */
+.hero{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F5F9FF 100%);
+  color:var(--body); border:1px solid var(--line);
+  border-radius:20px; box-shadow:var(--shadow);
+}
+.hero::after{ background:rgba(29,111,242,.12); }
+.hero::before{ background:rgba(29,111,242,.10); }
+.hero h2{ color:var(--navy); }
+.hero p{ color:var(--muted); }
+.step{ background:#EAF1FA; border-color:#BFD7F8; color:#0B1F3A; }
+.step b{ background:linear-gradient(180deg,#2B7FFF,#1D6FF2); color:#fff; }
+@media (prefers-color-scheme: dark){
+  .hero{ background:var(--navy); border-color:transparent; color:#EAF1FA; }
+  .hero::after{ background:rgba(0,194,168,.22); }
+  .hero::before{ background:rgba(29,111,242,.30); }
+  .hero h2{ color:#EAF1FA; }
+  .hero p{ color:#BFD2EA; }
+  .step{ background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.16); color:#EAF1FA; }
+  .step b{ background:var(--teal); color:#00382f; }
+}
+
+/* ---------- Buttons join the single-blue family (white text, blue hovers) ---------- */
+.btn-download{ background:var(--blue); color:#fff; box-shadow:0 6px 18px rgba(29,111,242,.30); }
+.btn-download:hover{ background:#0f5fe0; }
+.btn-teal{ color:#fff; }
+.btn-teal:hover{ background:#0f5fe0; }
+.btn{ border-radius:14px; }
+
+/* ---------- Consistent radius scale (cards 20 / panels 16 / controls 14) ---------- */
+.card{ border-radius:20px; padding:20px; }
+.type-card{ border-radius:16px; }
+.toggle-row{ border-radius:16px; }
+.preview-frame{ border-radius:16px; }
+.qr-value-box{ border-radius:14px; }
+.empty{ border-radius:16px; }
+.err, .okmsg{ border-radius:14px; }
+input[type="text"], input[type="tel"], input[type="url"], textarea{ border-radius:14px; }
+
+/* ---------- Card heading dot: gradient accent ---------- */
+.card h3 .dot{ background:linear-gradient(180deg,#2B7FFF,#1D6FF2); box-shadow:0 3px 8px rgba(29,111,242,.35); }
+
+/* ---------- Saved stands: one clean divided list ---------- */
+#savedList .saved-item{
+  border:none; border-radius:0; margin:0; padding:12px 2px; background:transparent;
+}
+#savedList .saved-item + .saved-item{ border-top:1px solid var(--line); }
+.saved-item .meta .v, .qr-value-box{ font-variant-numeric:tabular-nums; }
+
+/* ---------- Header pills on the light header: pale-blue pill, navy text ---------- */
+.tb-pills span{ background:#EAF1FA; border:1px solid #BFD7F8; color:#0B1F3A; }
+@media (prefers-color-scheme: dark){
+  .tb-pills span{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#E7F0FE; }
+}
+</style>
 </head>
 <body>
 <nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>

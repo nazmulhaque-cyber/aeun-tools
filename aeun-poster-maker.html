@@ -178,6 +178,60 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 .brand-row .app-ic, .brandrow .app-ic{ margin-bottom:0; }
 </style>
 <style id="aeun-ui3-fix">.tb-pills span{ background:#EAF1FA !important; border-color:#BFD7F8 !important; color:#0B1F3A !important; }</style>
+<style id="aeun-ui5">
+/* ===== UI5 layout upgrade, round 2 pattern (composition/layout only — no behaviour changes) ===== */
+:root{ --shadow:0 10px 30px rgba(11,31,58,.07); }
+@media (prefers-color-scheme: dark){ :root{ --shadow:0 10px 30px rgba(0,0,0,.35); } }
+
+/* ---------- Consistent radius scale (cards 20 / panels 16 / controls 14) ---------- */
+.panel{ border-radius:20px; padding:20px; }
+.btn{ border-radius:14px; }
+.tpl{ border-radius:16px; }
+.tpl .swatch{ border-radius:10px; }
+.photo-drop{ border-radius:16px; }
+.field input[type="text"], .field input[type="tel"], .field textarea{ border-radius:14px; }
+.canvas-box{ border-radius:16px; }
+canvas#poster{ border-radius:12px; }
+
+/* ---------- Step badges: round-2 gradient chip ---------- */
+.panel h2 .step{
+  width:30px; height:30px; font-size:.95rem;
+  background:linear-gradient(180deg,#2B7FFF,#1D6FF2); color:#fff;
+  box-shadow:0 5px 12px rgba(29,111,242,.30);
+}
+
+/* ---------- Grouped chunks: each section header gets its own zone ---------- */
+.section .sub{ border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:16px; }
+
+/* ---------- Download buttons join the single-blue family (white text) ---------- */
+.btn-download-page{
+  background:var(--blue); color:#fff; border-radius:14px;
+  box-shadow:0 6px 16px rgba(29,111,242,.28);
+}
+.btn-poster{
+  background:var(--blue); color:#fff; border-radius:14px;
+  box-shadow:0 8px 20px rgba(29,111,242,.35);
+}
+.range-val{ font-variant-numeric:tabular-nums; }
+
+/* ---------- Phone: sticky poster-download bar (the same button, CSS only) ---------- */
+@media (max-width:919px){
+  body{ padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
+  #downloadPngBtn{
+    position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom));
+    width:auto; margin:0; z-index:45;
+    box-shadow:0 12px 28px rgba(29,111,242,.35);
+  }
+  .toast.show{ bottom:calc(94px + env(safe-area-inset-bottom)); }
+}
+@media print{ #downloadPngBtn{ position:static; } }
+
+/* ---------- Header pills on the light header: pale-blue pill, navy text ---------- */
+.tb-pills span{ background:#EAF1FA; border:1px solid #BFD7F8; color:#0B1F3A; }
+@media (prefers-color-scheme: dark){
+  .tb-pills span{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#E7F0FE; }
+}
+</style>
 </head>
 <body>
 <nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>

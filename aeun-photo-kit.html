@@ -211,6 +211,70 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 .app-ic{ width:58px; height:58px; flex:0 0 58px; border-radius:17px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; font-size:29px; margin-bottom:12px; }
 .brand-row .app-ic, .brandrow .app-ic{ margin-bottom:0; }
 </style>
+<style id="aeun-ui5">
+/* ===== UI5 layout upgrade, round 2 pattern (composition/layout only — no behaviour changes) ===== */
+:root{ --shadow:0 10px 30px rgba(11,31,58,.07); }
+@media (prefers-color-scheme: dark){ :root{ --shadow:0 10px 30px rgba(0,0,0,.35); } }
+
+/* ---------- Top band: light surface, navy as accent/text (was a navy block) ---------- */
+.topband{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F5F9FF 100%) !important;
+  color:var(--text);
+  border-bottom:1px solid var(--line) !important;
+  border-radius:0 0 26px 26px;
+  box-shadow:0 10px 28px rgba(11,31,58,.06);
+}
+.topband h1{ color:var(--heading); }
+.topband p{ color:var(--muted); }
+.brandmark{ background:#0B1F3A; color:#fff; }
+.brandname{ color:var(--heading); }
+.top-actions > span{ color:var(--muted) !important; }
+.btn-amber{ background:var(--blue); color:#fff; box-shadow:0 6px 16px rgba(29,111,242,.28); }
+.btn-amber:hover{ background:#0f5fe0; }
+@media (prefers-color-scheme: dark){
+  .topband{ background:linear-gradient(180deg,#14273F 0%,#0E2038 100%) !important; border-bottom:1px solid #1E3A5C !important; }
+  .topband h1{ color:#fff; }
+  .topband p{ color:#B9C8DE; }
+  .brandname{ color:#fff; }
+  .brandmark{ background:#1D6FF2; color:#fff; }
+  .top-actions > span{ color:#9DB2CE !important; }
+}
+
+/* ---------- Consistent radius scale (cards 20 / panels 16 / controls 14) ---------- */
+.card{ border-radius:20px; padding:20px; }
+.dropzone{ border-radius:16px; }
+.canvasbox{ border-radius:16px; }
+.btn{ border-radius:14px; }
+.swatch{ border-radius:12px; }
+.seg button{ border-radius:11px; }
+.field input[type="text"], .field select{ border-radius:14px; }
+
+/* ---------- Step numbers: round-2 gradient chip + header zone ---------- */
+.stepnum{
+  width:30px; height:30px; border-radius:50%; font-size:.95rem;
+  background:linear-gradient(180deg,#2B7FFF,#1D6FF2); color:#fff;
+  box-shadow:0 5px 12px rgba(29,111,242,.30);
+}
+.card .sub{ border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:16px; }
+
+/* ---------- Phone: sticky export bar once a photo is ready (the same button, CSS only) ---------- */
+@media (max-width:879px){
+  body{ padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
+  #btnExport:not(:disabled){
+    position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom));
+    width:auto; z-index:45;
+    box-shadow:0 12px 28px rgba(29,111,242,.35);
+  }
+  .toast.show{ bottom:calc(92px + env(safe-area-inset-bottom)); }
+}
+@media print{ #btnExport{ position:static; } }
+
+/* ---------- Header pills on the light header: pale-blue pill, navy text ---------- */
+.tb-pills span{ background:#EAF1FA; border:1px solid #BFD7F8; color:#0B1F3A; }
+@media (prefers-color-scheme: dark){
+  .tb-pills span{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#E7F0FE; }
+}
+</style>
 </head>
 <body>
 <nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>

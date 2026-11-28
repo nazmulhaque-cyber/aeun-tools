@@ -175,6 +175,56 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 .app-ic{ width:58px; height:58px; flex:0 0 58px; border-radius:17px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; font-size:29px; margin-bottom:12px; }
 .brand-row .app-ic, .brandrow .app-ic{ margin-bottom:0; }
 </style>
+<style id="aeun-ui5">
+/* ===== UI5 layout upgrade, round 2 pattern (composition/layout only — no behaviour changes) ===== */
+
+/* ---------- Header: light surface, navy as accent/text (was a navy block) ---------- */
+header.topbar{
+  background:linear-gradient(180deg,#FFFFFF 0%,#F5F9FF 100%) !important;
+  color:var(--body);
+  border-bottom:1px solid var(--line) !important;
+  box-shadow:0 10px 28px rgba(11,31,58,.06);
+}
+.topbar h1{ color:var(--ink); }
+.topbar p{ color:var(--muted); }
+.logo-badge{ background:#0B1F3A; color:#fff; }
+@media (prefers-color-scheme: dark){
+  header.topbar{ background:linear-gradient(180deg,#14273F 0%,#0E2038 100%) !important; border-bottom:1px solid #1E3A5C !important; }
+  .topbar h1{ color:#fff; }
+  .topbar p{ color:#B9CBE2; }
+  .logo-badge{ background:#1D6FF2; color:#fff; }
+}
+
+/* ---------- Header actions join the single-blue family (white text) ---------- */
+.btn-amber, .btn-teal{
+  background:var(--blue); color:#fff;
+  box-shadow:0 6px 16px rgba(29,111,242,.28);
+}
+
+/* ---------- Consistent radius scale (cards 20 / panels 16 / controls 14) ---------- */
+.card{ border-radius:20px; padding:20px; }
+.entry{ border-radius:16px; }
+.btn{ border-radius:14px; }
+.add-btn{ border-radius:14px; }
+.view-tabs button{ border-radius:14px; }
+.file-btn{ border-radius:14px; }
+.photo-thumb{ border-radius:14px; }
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], textarea, select{ border-radius:14px; }
+
+/* ---------- Step numbers: round-2 gradient chip + header zone ---------- */
+.card h2 .num{
+  width:30px; height:30px; font-size:15px;
+  background:linear-gradient(180deg,#2B7FFF,#1D6FF2); color:#fff;
+  box-shadow:0 5px 12px rgba(29,111,242,.30);
+}
+.card .hint{ border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:14px; }
+
+/* ---------- Header pills on the light header: pale-blue pill, navy text ---------- */
+.tb-pills span{ background:#EAF1FA; border:1px solid #BFD7F8; color:#0B1F3A; }
+@media (prefers-color-scheme: dark){
+  .tb-pills span{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#E7F0FE; }
+}
+</style>
 </head>
 <body data-view="form">
 <nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
