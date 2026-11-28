@@ -331,147 +331,155 @@ input[type="number"], input[type="text"]{ border-radius:14px; }
 }
 @media print{ .actions{ position:static; } }
 </style>
+<style id="aeun-i18n">
+/* ===== Language toggle (বাংলা | EN) ===== */
+.lang-row{ display:flex; justify-content:flex-end; margin-bottom:12px; }
+.lang-toggle{ display:inline-flex; gap:2px; padding:3px; border-radius:99px; background:var(--surface-2); border:1px solid var(--border); }
+.lang-btn{ border:none; background:transparent; color:var(--muted); font-family:inherit; font-weight:700; font-size:.88rem; padding:6px 15px; border-radius:99px; min-height:34px; line-height:1.2; cursor:pointer; }
+.lang-btn.active{ background:var(--blue); color:#fff; box-shadow:0 4px 10px rgba(29,111,242,.30); }
+</style>
 </head>
   <body>
-<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
+<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html" data-i18n="navAllTools">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
     <div class="wrap">
+      <div class="lang-row"><div class="lang-toggle"><button type="button" id="langBn" class="lang-btn active" aria-pressed="true">বাংলা</button><button type="button" id="langEn" class="lang-btn" aria-pressed="false">EN</button></div></div>
 
       <div class="topbar">
 <div class="app-ic" aria-hidden="true">📊</div>
         <div class="brand">
           <div class="brand-badge">AEUN<span>.</span></div>
-          <small>Profit Calculator · by AEUN<br />ফেসবুক বিক্রেতাদের জন্য ফ্রি টুল</small>
+          <small>Profit Calculator · by AEUN<br /><span data-i18n="brandSmall">ফেসবুক বিক্রেতাদের জন্য ফ্রি টুল</span></small>
         </div>
-        <button class="btn btn-download" id="btnDownload" type="button">📥 ডাউনলোড করুন</button>
-      <div class="tb-pills"><span>✓ সম্পূর্ণ ফ্রি</span><span>✓ অফলাইনেও চলে</span><span>✓ ডেটা আপনার ফোনেই থাকে</span></div>
+        <button class="btn btn-download" id="btnDownload" type="button" data-i18n="btnDownload">📥 ডাউনলোড করুন</button>
+      <div class="tb-pills"><span data-i18n="pillFree">✓ সম্পূর্ণ ফ্রি</span><span data-i18n="pillOffline">✓ অফলাইনেও চলে</span><span data-i18n="pillPrivate">✓ ডেটা আপনার ফোনেই থাকে</span></div>
 </div>
 
-      <h1>আসল লাভের <span class="accent">হিসাব</span></h1>
-      <p class="lede">ফেসবুকে বিক্রি করেন, কিন্তু মাস শেষে টাকা কোথায় যায় বুঝতে পারেন না? খরচগুলো বসান — <strong>প্রতি অর্ডারে আসল লাভ, রিটার্নে চুপিচুপি খেয়ে ফেলা টাকা আর লোকসান ছাড়া সর্বনিম্ন বিক্রয়মূল্য</strong> সাথে সাথে দেখে নিন।</p>
+      <h1><span data-i18n="h1Pre">আসল লাভের </span><span class="accent" data-i18n="h1Accent">হিসাব</span></h1>
+      <p class="lede"><span data-i18n="ledePre">ফেসবুকে বিক্রি করেন, কিন্তু মাস শেষে টাকা কোথায় যায় বুঝতে পারেন না? খরচগুলো বসান — </span><strong data-i18n="ledeStrong">প্রতি অর্ডারে আসল লাভ, রিটার্নে চুপিচুপি খেয়ে ফেলা টাকা আর লোকসান ছাড়া সর্বনিম্ন বিক্রয়মূল্য</strong><span data-i18n="ledePost"> সাথে সাথে দেখে নিন।</span></p>
 
       <div class="layout">
         <!-- ============ INPUTS ============ -->
         <div>
           <section class="card stepped" aria-labelledby="h-inputs">
-            <h2 id="h-inputs"><span class="step-chip" aria-hidden="true">১</span>আপনার সংখ্যাগুলো বসান</h2>
-            <p class="hint">একটা পণ্যের হিসাব ধরে বসান। সংখ্যা বদলালেই ডানদিকে (মোবাইলে নিচে) ফলাফল বদলে যাবে।</p>
+            <h2 id="h-inputs"><span class="step-chip" aria-hidden="true">১</span><span data-i18n="inputsTitle">আপনার সংখ্যাগুলো বসান</span></h2>
+            <p class="hint" data-i18n="inputsHint">একটা পণ্যের হিসাব ধরে বসান। সংখ্যা বদলালেই ডানদিকে (মোবাইলে নিচে) ফলাফল বদলে যাবে।</p>
 
             <div class="field">
-              <label for="inCost">পণ্যের কেনা দাম <span class="sub">একটা পণ্য কিনতে / বানাতে আপনার খরচ</span></label>
-              <div class="input-wrap"><span class="unit">৳</span><input type="number" id="inCost" inputmode="decimal" min="0" placeholder="০" /></div>
+              <label for="inCost"><span data-i18n="costLbl">পণ্যের কেনা দাম </span><span class="sub" data-i18n="costSub">একটা পণ্য কিনতে / বানাতে আপনার খরচ</span></label>
+              <div class="input-wrap"><span class="unit">৳</span><input type="number" id="inCost" inputmode="decimal" min="0" placeholder="০" data-i18n-ph="zeroPh" /></div>
             </div>
 
             <div class="field">
-              <label for="inPrice">বিক্রয়মূল্য <span class="sub">কাস্টমার পণ্যের জন্য যে দাম দেয় (ডেলিভারি চার্জ ছাড়া)</span></label>
-              <div class="input-wrap"><span class="unit">৳</span><input type="number" id="inPrice" inputmode="decimal" min="0" placeholder="০" /></div>
+              <label for="inPrice"><span data-i18n="priceLbl">বিক্রয়মূল্য </span><span class="sub" data-i18n="priceSub">কাস্টমার পণ্যের জন্য যে দাম দেয় (ডেলিভারি চার্জ ছাড়া)</span></label>
+              <div class="input-wrap"><span class="unit">৳</span><input type="number" id="inPrice" inputmode="decimal" min="0" placeholder="০" data-i18n-ph="zeroPh" /></div>
             </div>
 
             <div class="field">
-              <label for="inDelivery">ডেলিভারি খরচ (প্রতি অর্ডারে) <span class="sub">কুরিয়ারকে আপনি যে টাকা দেন — এলাকা অনুযায়ী বেছে নিন, চাইলে বদলেও লিখতে পারেন</span></label>
-              <div class="input-wrap"><span class="unit">৳</span><input type="number" id="inDelivery" inputmode="decimal" min="0" placeholder="০" /></div>
+              <label for="inDelivery"><span data-i18n="deliveryLbl">ডেলিভারি খরচ (প্রতি অর্ডারে) </span><span class="sub" data-i18n="deliverySub">কুরিয়ারকে আপনি যে টাকা দেন — এলাকা অনুযায়ী বেছে নিন, চাইলে বদলেও লিখতে পারেন</span></label>
+              <div class="input-wrap"><span class="unit">৳</span><input type="number" id="inDelivery" inputmode="decimal" min="0" placeholder="০" data-i18n-ph="zeroPh" /></div>
               <div class="chips">
-                <button type="button" class="chip" id="chipInside" aria-pressed="false">ঢাকার ভিতরে · ৳৭০</button>
-                <button type="button" class="chip" id="chipOutside" aria-pressed="false">ঢাকার বাইরে · ৳১৩০</button>
+                <button type="button" class="chip" id="chipInside" aria-pressed="false" data-i18n="chipInside">ঢাকার ভিতরে · ৳৭০</button>
+                <button type="button" class="chip" id="chipOutside" aria-pressed="false" data-i18n="chipOutside">ঢাকার বাইরে · ৳১৩০</button>
               </div>
             </div>
 
             <div class="field">
-              <label for="inPack">প্যাকেজিং খরচ <span class="sub">বাক্স, পলি, টেপ, প্রিন্ট — প্রতি অর্ডারে</span></label>
-              <div class="input-wrap"><span class="unit">৳</span><input type="number" id="inPack" inputmode="decimal" min="0" placeholder="০" /></div>
+              <label for="inPack"><span data-i18n="packLbl">প্যাকেজিং খরচ </span><span class="sub" data-i18n="packSub">বাক্স, পলি, টেপ, প্রিন্ট — প্রতি অর্ডারে</span></label>
+              <div class="input-wrap"><span class="unit">৳</span><input type="number" id="inPack" inputmode="decimal" min="0" placeholder="০" data-i18n-ph="zeroPh" /></div>
             </div>
 
             <div class="field">
-              <label for="inAd">বিজ্ঞাপনের খরচ (প্রতি অর্ডারে) <span class="sub">মাসের মোট অ্যাড খরচ ÷ মোট অর্ডার সংখ্যা</span></label>
-              <div class="input-wrap"><span class="unit">৳</span><input type="number" id="inAd" inputmode="decimal" min="0" placeholder="০" /></div>
+              <label for="inAd"><span data-i18n="adLbl">বিজ্ঞাপনের খরচ (প্রতি অর্ডারে) </span><span class="sub" data-i18n="adSub">মাসের মোট অ্যাড খরচ ÷ মোট অর্ডার সংখ্যা</span></label>
+              <div class="input-wrap"><span class="unit">৳</span><input type="number" id="inAd" inputmode="decimal" min="0" placeholder="০" data-i18n-ph="zeroPh" /></div>
             </div>
 
             <div class="field">
-              <label for="inOrders">মাসে মোট অর্ডার <span class="sub">রিটার্নসহ যতগুলো অর্ডার আসে</span></label>
-              <div class="input-wrap no-unit"><input type="number" id="inOrders" inputmode="numeric" min="0" placeholder="০" /></div>
+              <label for="inOrders"><span data-i18n="ordersLbl">মাসে মোট অর্ডার </span><span class="sub" data-i18n="ordersSub">রিটার্নসহ যতগুলো অর্ডার আসে</span></label>
+              <div class="input-wrap no-unit"><input type="number" id="inOrders" inputmode="numeric" min="0" placeholder="০" data-i18n-ph="zeroPh" /></div>
             </div>
 
             <div class="field">
-              <label for="inReturn">রিটার্নের হার <span class="sub">১০০টা অর্ডারের মধ্যে কয়টা ফেরত আসে — যেমন ২০ মানে ২০%</span></label>
+              <label for="inReturn"><span data-i18n="returnLbl">রিটার্নের হার </span><span class="sub" data-i18n="returnSub">১০০টা অর্ডারের মধ্যে কয়টা ফেরত আসে — যেমন ২০ মানে ২০%</span></label>
               <div class="range-row">
-                <input type="range" id="inReturnRange" min="0" max="90" step="1" value="0" aria-label="রিটার্নের হার (স্লাইডার)" />
+                <input type="range" id="inReturnRange" min="0" max="90" step="1" value="0" aria-label="রিটার্নের হার (স্লাইডার)" data-i18n-aria="returnAria" />
                 <div class="input-wrap has-suffix" style="width:110px; flex:none;">
-                  <input type="number" id="inReturn" inputmode="decimal" min="0" max="90" placeholder="০" style="padding-left:12px; text-align:center;" />
+                  <input type="number" id="inReturn" inputmode="decimal" min="0" max="90" placeholder="০" data-i18n-ph="zeroPh" style="padding-left:12px; text-align:center;" />
                   <span class="suffix">%</span>
                 </div>
               </div>
             </div>
 
-            <p class="saved-note"><span class="saved-dot"></span> আপনার বসানো সংখ্যা এই ফোনের ব্রাউজারেই সেভ থাকে — পরে খুললে আবার পাবেন।</p>
+            <p class="saved-note"><span class="saved-dot"></span><span data-i18n="savedNote"> আপনার বসানো সংখ্যা এই ফোনের ব্রাউজারেই সেভ থাকে — পরে খুললে আবার পাবেন।</span></p>
           </section>
 
           <section class="card" aria-labelledby="h-how">
-            <h2 id="h-how">হিসাবটা যেভাবে করা হয়</h2>
+            <h2 id="h-how" data-i18n="howTitle">হিসাবটা যেভাবে করা হয়</h2>
             <ul class="rows">
-              <li><span>ডেলিভারি হওয়া অর্ডারে লাভ</span><span class="amt">বিক্রয়মূল্য − সব খরচ</span></li>
-              <li><span>রিটার্ন হওয়া অর্ডারে লোকসান</span><span class="amt">ডেলিভারি + প্যাকেজিং + বিজ্ঞাপন</span></li>
-              <li><span>পণ্যের কেনা দাম রিটার্নে লোকসান ধরা হয়নি</span><span class="amt">পণ্য ফেরত আসে বলে</span></li>
+              <li><span data-i18n="howRow1Lbl">ডেলিভারি হওয়া অর্ডারে লাভ</span><span class="amt" data-i18n="howRow1Val">বিক্রয়মূল্য − সব খরচ</span></li>
+              <li><span data-i18n="howRow2Lbl">রিটার্ন হওয়া অর্ডারে লোকসান</span><span class="amt" data-i18n="howRow2Val">ডেলিভারি + প্যাকেজিং + বিজ্ঞাপন</span></li>
+              <li><span data-i18n="howRow3Lbl">পণ্যের কেনা দাম রিটার্নে লোকসান ধরা হয়নি</span><span class="amt" data-i18n="howRow3Val">পণ্য ফেরত আসে বলে</span></li>
             </ul>
-            <p class="fineprint" style="margin-top:10px;">আসল লাভ বের করতে রিটার্নের লোকসান ডেলিভারি হওয়া অর্ডারগুলোর ওপর ভাগ করে দেওয়া হয়েছে — তাই সংখ্যাটা কাগজের লাভের চেয়ে কম, কিন্তু এটাই পকেটের আসল চিত্র।</p>
+            <p class="fineprint" style="margin-top:10px;" data-i18n="howFine">আসল লাভ বের করতে রিটার্নের লোকসান ডেলিভারি হওয়া অর্ডারগুলোর ওপর ভাগ করে দেওয়া হয়েছে — তাই সংখ্যাটা কাগজের লাভের চেয়ে কম, কিন্তু এটাই পকেটের আসল চিত্র।</p>
           </section>
         </div>
 
         <!-- ============ RESULTS ============ -->
         <div class="results-col">
           <div class="hero-result" role="status" aria-live="polite">
-            <p class="k">প্রতি ডেলিভারি অর্ডারে আপনার আসল লাভ</p>
+            <p class="k" data-i18n="heroLabel">প্রতি ডেলিভারি অর্ডারে আপনার আসল লাভ</p>
             <p class="big" id="outProfitPerOrder">৳০</p>
             <p class="note" id="outProfitNote">রিটার্নের লোকসান ভাগ করে দেওয়ার পরের হিসাব</p>
           </div>
 
-          <div class="empty-note" id="emptyNote">👆 বামদিকে (মোবাইলে উপরে) আপনার কেনা দাম আর বিক্রয়মূল্য বসান — হিসাব সাথে সাথে এখানে দেখা যাবে।</div>
+          <div class="empty-note" id="emptyNote" data-i18n="emptyNote">👆 বামদিকে (মোবাইলে উপরে) আপনার কেনা দাম আর বিক্রয়মূল্য বসান — হিসাব সাথে সাথে এখানে দেখা যাবে।</div>
 
           <div class="stat-grid">
             <div class="stat danger">
-              <p class="k">🔥 রিটার্নে মাসে চুপিচুপি গায়েব</p>
+              <p class="k" data-i18n="statReturnK">🔥 রিটার্নে মাসে চুপিচুপি গায়েব</p>
               <p class="v" id="outReturnLoss">৳০</p>
               <p class="d" id="outReturnLossDetail">মাসে ০টা রিটার্ন অর্ডার</p>
             </div>
             <div class="stat good">
-              <p class="k">মাসে মোট লাভ (সব মিলিয়ে)</p>
+              <p class="k" data-i18n="statMonthlyK">মাসে মোট লাভ (সব মিলিয়ে)</p>
               <p class="v" id="outMonthlyProfit">৳০</p>
               <p class="d" id="outMonthlyDetail">ডেলিভারি ০টা · রিটার্ন ০টা</p>
             </div>
             <div class="stat amber">
-              <p class="k">ব্রেক-ইভেন বিক্রয়মূল্য</p>
+              <p class="k" data-i18n="statBreakK">ব্রেক-ইভেন বিক্রয়মূল্য</p>
               <p class="v" id="outBreakEven">৳০</p>
-              <p class="d">এর নিচে দাম রাখলে লোকসান হবেই</p>
+              <p class="d" data-i18n="statBreakD">এর নিচে দাম রাখলে লোকসান হবেই</p>
             </div>
             <div class="stat">
-              <p class="k">শুধু ডেলিভারি হলে লাভ (রিটার্ন ছাড়া)</p>
+              <p class="k" data-i18n="statGrossK">শুধু ডেলিভারি হলে লাভ (রিটার্ন ছাড়া)</p>
               <p class="v" id="outGrossPerOrder">৳০</p>
-              <p class="d">কাগজে-কলমে যে লাভটা দেখায়</p>
+              <p class="d" data-i18n="statGrossD">কাগজে-কলমে যে লাভটা দেখায়</p>
             </div>
           </div>
 
           <section class="card stepped" style="margin-top:14px;" aria-labelledby="h-break">
-            <h2 id="h-break"><span class="step-chip" aria-hidden="true">২</span>এক অর্ডারের হিসাব ভেঙে দেখুন</h2>
+            <h2 id="h-break"><span class="step-chip" aria-hidden="true">২</span><span data-i18n="breakTitle">এক অর্ডারের হিসাব ভেঙে দেখুন</span></h2>
             <ul class="rows">
-              <li><span>বিক্রয়মূল্য</span><span class="amt plus" id="bdPrice">৳০</span></li>
-              <li><span>পণ্যের কেনা দাম</span><span class="amt minus" id="bdCost">−৳০</span></li>
-              <li><span>ডেলিভারি খরচ</span><span class="amt minus" id="bdDelivery">−৳০</span></li>
-              <li><span>প্যাকেজিং</span><span class="amt minus" id="bdPack">−৳০</span></li>
-              <li><span>বিজ্ঞাপন (প্রতি অর্ডার)</span><span class="amt minus" id="bdAd">−৳০</span></li>
-              <li><span>রিটার্নের ভাগ (প্রতি ডেলিভারি অর্ডারে)</span><span class="amt minus" id="bdReturnShare">−৳০</span></li>
-              <li class="total"><span>আসল লাভ</span><span class="amt" id="bdTotal">৳০</span></li>
+              <li><span data-i18n="bdPriceLbl">বিক্রয়মূল্য</span><span class="amt plus" id="bdPrice">৳০</span></li>
+              <li><span data-i18n="bdCostLbl">পণ্যের কেনা দাম</span><span class="amt minus" id="bdCost">−৳০</span></li>
+              <li><span data-i18n="bdDeliveryLbl">ডেলিভারি খরচ</span><span class="amt minus" id="bdDelivery">−৳০</span></li>
+              <li><span data-i18n="bdPackLbl">প্যাকেজিং</span><span class="amt minus" id="bdPack">−৳০</span></li>
+              <li><span data-i18n="bdAdLbl">বিজ্ঞাপন (প্রতি অর্ডার)</span><span class="amt minus" id="bdAd">−৳০</span></li>
+              <li><span data-i18n="bdReturnShareLbl">রিটার্নের ভাগ (প্রতি ডেলিভারি অর্ডারে)</span><span class="amt minus" id="bdReturnShare">−৳০</span></li>
+              <li class="total"><span data-i18n="bdTotalLbl">আসল লাভ</span><span class="amt" id="bdTotal">৳০</span></li>
             </ul>
           </section>
 
           <section class="card whatif stepped" aria-labelledby="h-whatif">
-            <h2 id="h-whatif"><span class="step-chip" aria-hidden="true">৩</span>💡 রিটার্ন কমালে কী হবে?</h2>
-            <p class="hint" style="margin-bottom:0;">রিটার্নের হার <strong id="wiFrom">০%</strong> থেকে <strong>১০% পয়েন্ট কমে</strong> <strong id="wiTo">০%</strong> হলে — যেমন ডেলিভারি চার্জ অগ্রিম নিলে যেভাবে রিটার্ন কমে:</p>
+            <h2 id="h-whatif"><span class="step-chip" aria-hidden="true">৩</span><span data-i18n="whatifTitle">💡 রিটার্ন কমালে কী হবে?</span></h2>
+            <p class="hint" style="margin-bottom:0;"><span data-i18n="wiHintA">রিটার্নের হার </span><strong id="wiFrom">০%</strong><span data-i18n="wiHintB"> থেকে </span><strong data-i18n="wiHintC">১০% পয়েন্ট কমে</strong> <strong id="wiTo">০%</strong><span data-i18n="wiHintD"> হলে — যেমন ডেলিভারি চার্জ অগ্রিম নিলে যেভাবে রিটার্ন কমে:</span></p>
             <div class="compare">
               <div class="box">
-                <p class="k">এখন মাসে লাভ</p>
+                <p class="k" data-i18n="compareNowK">এখন মাসে লাভ</p>
                 <p class="v" id="wiNow">৳০</p>
               </div>
               <div class="arrow" aria-hidden="true">→</div>
               <div class="box after">
-                <p class="k">রিটার্ন কমলে মাসে লাভ</p>
+                <p class="k" data-i18n="compareAfterK">রিটার্ন কমলে মাসে লাভ</p>
                 <p class="v" id="wiAfter">৳০</p>
               </div>
             </div>
@@ -479,18 +487,18 @@ input[type="number"], input[type="text"]{ border-radius:14px; }
           </section>
 
           <div class="actions">
-            <button class="btn btn-wa" id="btnWhatsApp" type="button">📲 ফলাফল WhatsApp-এ পাঠান</button>
-            <button class="btn btn-ghost" id="btnReset" type="button">সব সংখ্যা মুছে আবার শুরু করুন</button>
+            <button class="btn btn-wa" id="btnWhatsApp" type="button" data-i18n="btnWhatsApp">📲 ফলাফল WhatsApp-এ পাঠান</button>
+            <button class="btn btn-ghost" id="btnReset" type="button" data-i18n="btnReset">সব সংখ্যা মুছে আবার শুরু করুন</button>
           </div>
 
           <div class="fineprint">
-            <p>WhatsApp বোতামে চাপলে হিসাবের সারসংক্ষেপ লেখা আকারে তৈরি হয়ে WhatsApp খুলবে — কাকে পাঠাবেন, আপনি নিজে বেছে নেবেন।</p>
+            <p data-i18n="waFine">WhatsApp বোতামে চাপলে হিসাবের সারসংক্ষেপ লেখা আকারে তৈরি হয়ে WhatsApp খুলবে — কাকে পাঠাবেন, আপনি নিজে বেছে নেবেন।</p>
           </div>
         </div>
       </div>
 
       <footer>
-        <p><strong>AEUN</strong> — AI Engineering &amp; Utility Network · ছোট ব্যবসার জন্য সহজ বাংলা টুল</p>
+        <p><strong>AEUN</strong> — AI Engineering &amp; Utility Network<span data-i18n="footerTools"> · ছোট ব্যবসার জন্য সহজ বাংলা টুল</span></p>
       </footer>
     </div>
 
@@ -499,7 +507,20 @@ input[type="number"], input[type="text"]{ border-radius:14px; }
         "use strict";
 
         var KEY = "aeun_profit_calc_v1";
+        var LS_LANG = "aeun_profit_lang_v1";
         var BN = "০১২৩৪৫৬৭৮৯";
+        var lang = "bn";
+        try { if (localStorage.getItem(LS_LANG) === "en") lang = "en"; } catch (e) { /* ignore */ }
+        var T = {"bn": {"docTitle": "Profit Calculator by AEUN — আসল লাভের হিসাব", "navAllTools": "← সব টুল", "brandSmall": "ফেসবুক বিক্রেতাদের জন্য ফ্রি টুল", "btnDownload": "📥 ডাউনলোড করুন", "pillFree": "✓ সম্পূর্ণ ফ্রি", "pillOffline": "✓ অফলাইনেও চলে", "pillPrivate": "✓ ডেটা আপনার ফোনেই থাকে", "h1Pre": "আসল লাভের ", "h1Accent": "হিসাব", "ledePre": "ফেসবুকে বিক্রি করেন, কিন্তু মাস শেষে টাকা কোথায় যায় বুঝতে পারেন না? খরচগুলো বসান — ", "ledeStrong": "প্রতি অর্ডারে আসল লাভ, রিটার্নে চুপিচুপি খেয়ে ফেলা টাকা আর লোকসান ছাড়া সর্বনিম্ন বিক্রয়মূল্য", "ledePost": " সাথে সাথে দেখে নিন।", "inputsTitle": "আপনার সংখ্যাগুলো বসান", "inputsHint": "একটা পণ্যের হিসাব ধরে বসান। সংখ্যা বদলালেই ডানদিকে (মোবাইলে নিচে) ফলাফল বদলে যাবে।", "costLbl": "পণ্যের কেনা দাম ", "costSub": "একটা পণ্য কিনতে / বানাতে আপনার খরচ", "priceLbl": "বিক্রয়মূল্য ", "priceSub": "কাস্টমার পণ্যের জন্য যে দাম দেয় (ডেলিভারি চার্জ ছাড়া)", "deliveryLbl": "ডেলিভারি খরচ (প্রতি অর্ডারে) ", "deliverySub": "কুরিয়ারকে আপনি যে টাকা দেন — এলাকা অনুযায়ী বেছে নিন, চাইলে বদলেও লিখতে পারেন", "chipInside": "ঢাকার ভিতরে · ৳৭০", "chipOutside": "ঢাকার বাইরে · ৳১৩০", "packLbl": "প্যাকেজিং খরচ ", "packSub": "বাক্স, পলি, টেপ, প্রিন্ট — প্রতি অর্ডারে", "adLbl": "বিজ্ঞাপনের খরচ (প্রতি অর্ডারে) ", "adSub": "মাসের মোট অ্যাড খরচ ÷ মোট অর্ডার সংখ্যা", "ordersLbl": "মাসে মোট অর্ডার ", "ordersSub": "রিটার্নসহ যতগুলো অর্ডার আসে", "returnLbl": "রিটার্নের হার ", "returnSub": "১০০টা অর্ডারের মধ্যে কয়টা ফেরত আসে — যেমন ২০ মানে ২০%", "returnAria": "রিটার্নের হার (স্লাইডার)", "zeroPh": "০", "savedNote": " আপনার বসানো সংখ্যা এই ফোনের ব্রাউজারেই সেভ থাকে — পরে খুললে আবার পাবেন।", "howTitle": "হিসাবটা যেভাবে করা হয়", "howRow1Lbl": "ডেলিভারি হওয়া অর্ডারে লাভ", "howRow1Val": "বিক্রয়মূল্য − সব খরচ", "howRow2Lbl": "রিটার্ন হওয়া অর্ডারে লোকসান", "howRow2Val": "ডেলিভারি + প্যাকেজিং + বিজ্ঞাপন", "howRow3Lbl": "পণ্যের কেনা দাম রিটার্নে লোকসান ধরা হয়নি", "howRow3Val": "পণ্য ফেরত আসে বলে", "howFine": "আসল লাভ বের করতে রিটার্নের লোকসান ডেলিভারি হওয়া অর্ডারগুলোর ওপর ভাগ করে দেওয়া হয়েছে — তাই সংখ্যাটা কাগজের লাভের চেয়ে কম, কিন্তু এটাই পকেটের আসল চিত্র।", "heroLabel": "প্রতি ডেলিভারি অর্ডারে আপনার আসল লাভ", "profitNoteNormal": "রিটার্নের লোকসান ভাগ করে দেওয়ার পরের হিসাব", "profitNoteLoss": "⚠️ এই দামে প্রতিটা ডেলিভারিতে লোকসান হচ্ছে — ব্রেক-ইভেন দামটা দেখুন", "emptyNote": "👆 বামদিকে (মোবাইলে উপরে) আপনার কেনা দাম আর বিক্রয়মূল্য বসান — হিসাব সাথে সাথে এখানে দেখা যাবে।", "statReturnK": "🔥 রিটার্নে মাসে চুপিচুপি গায়েব", "statMonthlyK": "মাসে মোট লাভ (সব মিলিয়ে)", "statBreakK": "ব্রেক-ইভেন বিক্রয়মূল্য", "statBreakD": "এর নিচে দাম রাখলে লোকসান হবেই", "statGrossK": "শুধু ডেলিভারি হলে লাভ (রিটার্ন ছাড়া)", "statGrossD": "কাগজে-কলমে যে লাভটা দেখায়", "returnLossDetail": "মাসে {r}টা রিটার্ন অর্ডার · প্রতি রিটার্নে লোকসান {amt}", "monthlyDetail": "ডেলিভারি {d}টা · রিটার্ন {r}টা", "breakTitle": "এক অর্ডারের হিসাব ভেঙে দেখুন", "bdPriceLbl": "বিক্রয়মূল্য", "bdCostLbl": "পণ্যের কেনা দাম", "bdDeliveryLbl": "ডেলিভারি খরচ", "bdPackLbl": "প্যাকেজিং", "bdAdLbl": "বিজ্ঞাপন (প্রতি অর্ডার)", "bdReturnShareLbl": "রিটার্নের ভাগ (প্রতি ডেলিভারি অর্ডারে)", "bdTotalLbl": "আসল লাভ", "whatifTitle": "💡 রিটার্ন কমালে কী হবে?", "wiHintA": "রিটার্নের হার ", "wiHintB": " থেকে ", "wiHintC": "১০% পয়েন্ট কমে", "wiHintD": " হলে — যেমন ডেলিভারি চার্জ অগ্রিম নিলে যেভাবে রিটার্ন কমে:", "compareNowK": "এখন মাসে লাভ", "compareAfterK": "রিটার্ন কমলে মাসে লাভ", "gainPre": "মাসে বাড়তি লাভ: ", "gainMid": " · বছরে ", "btnWhatsApp": "📲 ফলাফল WhatsApp-এ পাঠান", "btnReset": "সব সংখ্যা মুছে আবার শুরু করুন", "waFine": "WhatsApp বোতামে চাপলে হিসাবের সারসংক্ষেপ লেখা আকারে তৈরি হয়ে WhatsApp খুলবে — কাকে পাঠাবেন, আপনি নিজে বেছে নেবেন।", "footerTools": " · ছোট ব্যবসার জন্য সহজ বাংলা টুল", "footPrivacy": "আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।"}, "en": {"docTitle": "Profit Calculator by AEUN — Know Your Real Profit", "navAllTools": "← All Tools", "brandSmall": "Free tool for Facebook sellers", "btnDownload": "📥 Download", "pillFree": "✓ Completely free", "pillOffline": "✓ Works offline", "pillPrivate": "✓ Your data stays on your phone", "h1Pre": "Your Real ", "h1Accent": "Profit", "ledePre": "You sell on Facebook, but by the end of the month you can't tell where the money went? Enter your costs — ", "ledeStrong": "your real profit on every order, the money returns quietly eat away, and the lowest price you can charge without making a loss", "ledePost": " — all shown instantly.", "inputsTitle": "Enter Your Numbers", "inputsHint": "Work through the numbers for one product. Change any figure and the results update straight away — on the right, or below on mobile.", "costLbl": "Product cost price ", "costSub": "What it costs you to buy or make one product", "priceLbl": "Selling price ", "priceSub": "What the customer pays for the product (delivery charge not included)", "deliveryLbl": "Delivery cost (per order) ", "deliverySub": "What you pay the courier — pick by area, or type your own amount", "chipInside": "Inside Dhaka · ৳70", "chipOutside": "Outside Dhaka · ৳130", "packLbl": "Packaging cost ", "packSub": "Box, poly bag, tape, printing — per order", "adLbl": "Advertising cost (per order) ", "adSub": "Total monthly ad spend ÷ total number of orders", "ordersLbl": "Total orders per month ", "ordersSub": "Every order that comes in, including returns", "returnLbl": "Return rate ", "returnSub": "How many out of every 100 orders come back — e.g. 20 means 20%", "returnAria": "Return rate (slider)", "zeroPh": "0", "savedNote": " Your numbers are saved in this phone's browser — they'll be here when you open the tool again.", "howTitle": "How the Calculation Works", "howRow1Lbl": "Profit on a delivered order", "howRow1Val": "Selling price − all costs", "howRow2Lbl": "Loss on a returned order", "howRow2Val": "Delivery + packaging + advertising", "howRow3Lbl": "The product's cost price is not counted as a loss on returns", "howRow3Val": "Because the product comes back to you", "howFine": "To find the real profit, the loss from returns is shared across the delivered orders — so the figure is lower than the profit on paper, but it's the true picture of what's in your pocket.", "heroLabel": "Your real profit per delivered order", "profitNoteNormal": "After the loss from returns has been shared out", "profitNoteLoss": "⚠️ At this price you are losing money on every delivery — check the break-even price", "emptyNote": "👆 Enter your cost price and selling price on the left (above, on mobile) — the results will appear here straight away.", "statReturnK": "🔥 Quietly disappearing into returns each month", "statMonthlyK": "Total monthly profit (all in)", "statBreakK": "Break-even selling price", "statBreakD": "Price any lower and a loss is guaranteed", "statGrossK": "Profit per delivered order (before returns)", "statGrossD": "The profit it shows on paper", "returnLossDetail": "{r} return orders this month · loss per return {amt}", "monthlyDetail": "Delivered {d} · Returned {r}", "breakTitle": "One Order, Broken Down", "bdPriceLbl": "Selling price", "bdCostLbl": "Product cost price", "bdDeliveryLbl": "Delivery cost", "bdPackLbl": "Packaging", "bdAdLbl": "Advertising (per order)", "bdReturnShareLbl": "Share of return losses (per delivered order)", "bdTotalLbl": "Real profit", "whatifTitle": "💡 What If Returns Drop?", "wiHintA": "If the return rate drops from ", "wiHintB": ", down ", "wiHintC": "10 percentage points, it becomes", "wiHintD": " — the way returns fall when you take the delivery charge in advance:", "compareNowK": "Monthly profit now", "compareAfterK": "Monthly profit if returns drop", "gainPre": "Extra profit per month: ", "gainMid": " · per year ", "btnWhatsApp": "📲 Send the Results on WhatsApp", "btnReset": "Clear all numbers and start again", "waFine": "Tap the WhatsApp button and a written summary of your calculation is created and WhatsApp opens — you choose who to send it to yourself.", "footerTools": " · Simple tools for small businesses", "footPrivacy": "All your data stays on this phone — it is never sent anywhere."}};
+        function t(key) {
+          var d = T[lang] || T.bn;
+          return (key in d) ? d[key] : (T.bn[key] || key);
+        }
+        function tf(key, vals) {
+          var s = t(key);
+          for (var k in vals) { s = s.split("{" + k + "}").join(vals[k]); }
+          return s;
+        }
 
         var els = {
           cost: document.getElementById("inCost"),
@@ -536,10 +557,15 @@ input[type="number"], input[type="text"]{ border-radius:14px; }
         };
 
         function toBn(str) {
+          if (lang === "en") return String(str);
           return String(str).replace(/[0-9]/g, function (d) { return BN[Number(d)]; });
         }
         // Indian/Bangladeshi digit grouping (lakh style), Bengali digits
         function fmtNum(n) {
+          if (lang === "en") {
+            var negEn = n < 0;
+            return (negEn ? "-" : "") + Math.abs(Math.round(n)).toLocaleString("en-US");
+          }
           var neg = n < 0;
           var abs = Math.abs(Math.round(n));
           var s = String(abs);
@@ -613,14 +639,14 @@ input[type="number"], input[type="text"]{ border-radius:14px; }
           els.profitPerOrder.classList.toggle("neg", res.truePerDelivered < 0);
           els.profitPerOrder.classList.toggle("pos", res.truePerDelivered > 0);
           els.profitNote.textContent = res.truePerDelivered < 0
-            ? "⚠️ এই দামে প্রতিটা ডেলিভারিতে লোকসান হচ্ছে — ব্রেক-ইভেন দামটা দেখুন"
-            : "রিটার্নের লোকসান ভাগ করে দেওয়ার পরের হিসাব";
+            ? t("profitNoteLoss")
+            : t("profitNoteNormal");
 
           // Stats
           els.returnLoss.textContent = money(res.monthlyReturnLoss);
-          els.returnLossDetail.textContent = "মাসে " + toBn(String(Math.round(res.returned))) + "টা রিটার্ন অর্ডার · প্রতি রিটার্নে লোকসান " + money(res.lossPerReturn);
+          els.returnLossDetail.textContent = tf("returnLossDetail", { r: toBn(String(Math.round(res.returned))), amt: money(res.lossPerReturn) });
           els.monthlyProfit.textContent = moneySigned(res.monthlyProfit);
-          els.monthlyDetail.textContent = "ডেলিভারি " + toBn(String(Math.round(res.delivered))) + "টা · রিটার্ন " + toBn(String(Math.round(res.returned))) + "টা";
+          els.monthlyDetail.textContent = tf("monthlyDetail", { d: toBn(String(Math.round(res.delivered))), r: toBn(String(Math.round(res.returned))) });
           els.breakEven.textContent = money(Math.ceil(res.breakEven));
           els.grossPerOrder.textContent = moneySigned(res.grossPerDelivered);
 
@@ -643,9 +669,9 @@ input[type="number"], input[type="text"]{ border-radius:14px; }
           els.wiAfter.textContent = moneySigned(res2.monthlyProfit);
           var gain = res2.monthlyProfit - res.monthlyProfit;
           els.wiGain.innerHTML = "";
-          var g1 = document.createTextNode("মাসে বাড়তি লাভ: ");
+          var g1 = document.createTextNode(t("gainPre"));
           var s1 = document.createElement("strong"); s1.textContent = money(gain);
-          var g2 = document.createTextNode(" · বছরে ");
+          var g2 = document.createTextNode(t("gainMid"));
           var s2 = document.createElement("strong"); s2.textContent = money(gain * 12);
           els.wiGain.appendChild(g1); els.wiGain.appendChild(s1);
           els.wiGain.appendChild(g2); els.wiGain.appendChild(s2);
@@ -712,12 +738,8 @@ input[type="number"], input[type="text"]{ border-radius:14px; }
           render();
         });
 
-        document.getElementById("btnWhatsApp").addEventListener("click", function () {
-          var inp = lastInputs || readInputs();
-          var res = lastResult || calc(inp, inp.ret);
-          var ret2 = Math.max(0, inp.ret - 10);
-          var res2 = calc(inp, ret2);
-          var lines = [
+        function waLinesBn(inp, res, ret2, res2) {
+          return [
             "📊 *আমার ব্যবসার আসল লাভের হিসাব* (Profit Calculator by AEUN)",
             "",
             "পণ্যের কেনা দাম: " + money(inp.cost),
@@ -732,6 +754,30 @@ input[type="number"], input[type="text"]{ border-radius:14px; }
             "",
             "💡 রিটার্ন " + pct(ret2) + " হলে মাসে লাভ হতো " + moneySigned(res2.monthlyProfit) + " — বাড়তি " + money(res2.monthlyProfit - res.monthlyProfit) + "!"
           ];
+        }
+        function waLinesEn(inp, res, ret2, res2) {
+          return [
+            "📊 *My business's real profit breakdown* (Profit Calculator by AEUN)",
+            "",
+            "Product cost price: " + money(inp.cost),
+            "Selling price: " + money(inp.price),
+            "Delivery cost: " + money(inp.delivery) + " · Packaging: " + money(inp.pack) + " · Ad cost/order: " + money(inp.ad),
+            "Orders per month: " + toBn(String(Math.round(inp.orders))) + " · Return rate: " + pct(inp.ret),
+            "",
+            "✅ Real profit per delivered order: *" + moneySigned(res.truePerDelivered) + "*",
+            "🔥 Lost to returns each month: *" + money(res.monthlyReturnLoss) + "*",
+            "💰 Total monthly profit: *" + moneySigned(res.monthlyProfit) + "*",
+            "⚖️ Break-even selling price: *" + money(Math.ceil(res.breakEven)) + "*",
+            "",
+            "💡 At a " + pct(ret2) + " return rate, monthly profit would be " + moneySigned(res2.monthlyProfit) + " — an extra " + money(res2.monthlyProfit - res.monthlyProfit) + "!"
+          ];
+        }
+        document.getElementById("btnWhatsApp").addEventListener("click", function () {
+          var inp = lastInputs || readInputs();
+          var res = lastResult || calc(inp, inp.ret);
+          var ret2 = Math.max(0, inp.ret - 10);
+          var res2 = calc(inp, ret2);
+          var lines = lang === "en" ? waLinesEn(inp, res, ret2, res2) : waLinesBn(inp, res, ret2, res2);
           var url = "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
           window.open(url, "_blank");
         });
@@ -750,11 +796,35 @@ input[type="number"], input[type="text"]{ border-radius:14px; }
           }, 400);
         });
 
+        /* ---------- Language (বাংলা / English) ---------- */
+        function applyLang(l, skipStore) {
+          lang = (l === "en") ? "en" : "bn";
+          if (!skipStore) { try { localStorage.setItem(LS_LANG, lang); } catch (e) { /* ignore */ } }
+          document.documentElement.lang = lang;
+          document.title = t("docTitle");
+          var nodes = document.querySelectorAll("[data-i18n]");
+          for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
+          var phs = document.querySelectorAll("[data-i18n-ph]");
+          for (var j = 0; j < phs.length; j++) phs[j].placeholder = t(phs[j].getAttribute("data-i18n-ph"));
+          var ars = document.querySelectorAll("[data-i18n-aria]");
+          for (var a = 0; a < ars.length; a++) ars[a].setAttribute("aria-label", t(ars[a].getAttribute("data-i18n-aria")));
+          var stepChips = document.querySelectorAll(".step-chip");
+          for (var c = 0; c < stepChips.length; c++) stepChips[c].textContent = toBn(String(c + 1));
+          document.getElementById("langBn").classList.toggle("active", lang === "bn");
+          document.getElementById("langEn").classList.toggle("active", lang === "en");
+          document.getElementById("langBn").setAttribute("aria-pressed", lang === "bn" ? "true" : "false");
+          document.getElementById("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+          render();
+        }
+        document.getElementById("langBn").addEventListener("click", function () { if (lang !== "bn") applyLang("bn"); });
+        document.getElementById("langEn").addEventListener("click", function () { if (lang !== "en") applyLang("en"); });
+
         load();
         render();
+        applyLang(lang, true);
       })();
     </script>
-  <footer class="aeun-foot">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।<br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
+  <footer class="aeun-foot"><span data-i18n="footPrivacy">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।</span><br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 <script src="core.js"></script>
 </body>

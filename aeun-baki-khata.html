@@ -258,21 +258,29 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
   .wrap, .top-in{ max-width:740px; }
 }
 </style>
+<style id="aeun-i18n">
+/* ===== Language toggle (বাংলা | EN) ===== */
+.lang-row{ display:flex; justify-content:flex-end; margin-top:14px; }
+.lang-toggle{ display:inline-flex; gap:2px; padding:3px; border-radius:99px; background:var(--input-bg); border:1px solid var(--line); }
+.lang-btn{ border:none; background:transparent; color:var(--muted); font-family:inherit; font-weight:700; font-size:.88rem; padding:6px 15px; border-radius:99px; min-height:34px; line-height:1.2; cursor:pointer; }
+.lang-btn.active{ background:var(--blue); color:#fff; box-shadow:0 4px 10px rgba(29,111,242,.30); }
+</style>
 </head>
 <body>
-<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
+<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html" data-i18n="navAllTools">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
 
 <header class="top">
   <div class="top-in">
     <div class="brand-row">
 <div class="app-ic" aria-hidden="true">📒</div>
       <div class="brand">
-        <h1><span class="en">Baki Khata by AEUN</span>বাকির খাতা</h1>
-        <p>দোকানের বাকির হিসাব — সহজ, পরিষ্কার, সবসময় হাতের কাছে</p>
+        <h1><span class="en">Baki Khata by AEUN</span><span data-i18n="h1Text">বাকির খাতা</span></h1>
+        <p data-i18n="tagline">দোকানের বাকির হিসাব — সহজ, পরিষ্কার, সবসময় হাতের কাছে</p>
       </div>
-      <button class="dl-btn" id="btnDownload" type="button">📥 ডাউনলোড করুন</button>
+      <button class="dl-btn" id="btnDownload" type="button" data-i18n="btnDownload">📥 ডাউনলোড করুন</button>
     </div>
-  <div class="tb-pills"><span>✓ সম্পূর্ণ ফ্রি</span><span>✓ অফলাইনেও চলে</span><span>✓ ডেটা আপনার ফোনেই থাকে</span></div>
+  <div class="tb-pills"><span data-i18n="pillFree">✓ সম্পূর্ণ ফ্রি</span><span data-i18n="pillOffline">✓ অফলাইনেও চলে</span><span data-i18n="pillPrivate">✓ ডেটা আপনার ফোনেই থাকে</span></div>
+    <div class="lang-row"><div class="lang-toggle"><button type="button" id="langBn" class="lang-btn active" aria-pressed="true">বাংলা</button><button type="button" id="langEn" class="lang-btn" aria-pressed="false">EN</button></div></div>
 </div>
 </header>
 
@@ -282,121 +290,121 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
   <section id="homeView">
     <div class="summary">
       <div class="sum-main">
-        <div class="lbl">মোট বাকি (সব কাস্টমার)</div>
+        <div class="lbl" data-i18n="sumTotalLbl">মোট বাকি (সব কাস্টমার)</div>
         <div class="amt" id="totalDue">৳০</div>
       </div>
       <div class="sum-side">
-        <div>মোট কাস্টমার: <b id="totalCust">০</b> জন</div>
-        <div>বাকি আছে: <b id="dueCust">০</b> জনের কাছে</div>
+        <div><span data-i18n="sumCustPre">মোট কাস্টমার: </span><b id="totalCust">০</b><span data-i18n="sumCustSuf"> জন</span></div>
+        <div><span data-i18n="sumDuePre">বাকি আছে: </span><b id="dueCust">০</b><span data-i18n="sumDueSuf"> জনের কাছে</span></div>
       </div>
     </div>
 
     <details class="shop-card" id="shopDetails">
-      <summary>🏪 দোকানের সেটিংস <span class="chev">▾</span></summary>
+      <summary><span data-i18n="shopSummary">🏪 দোকানের সেটিংস</span> <span class="chev">▾</span></summary>
       <div class="shop-body">
-        <label for="shopName">দোকানের নাম</label>
+        <label for="shopName" data-i18n="shopNameLbl">দোকানের নাম</label>
         <div class="row">
-          <input type="text" id="shopName" placeholder="যেমন: রহিম স্টোর" autocomplete="off">
-          <button class="btn btn-blue" id="btnSaveShop" type="button">সেভ করুন</button>
+          <input type="text" id="shopName" placeholder="যেমন: রহিম স্টোর" data-i18n-ph="shopNamePh" autocomplete="off">
+          <button class="btn btn-blue" id="btnSaveShop" type="button" data-i18n="btnSaveShop">সেভ করুন</button>
         </div>
-        <p class="hint">এই নামটা WhatsApp রিমাইন্ডার মেসেজে যাবে, যাতে কাস্টমার বুঝতে পারেন কোন দোকান থেকে মেসেজ এসেছে।</p>
+        <p class="hint" data-i18n="shopHint">এই নামটা WhatsApp রিমাইন্ডার মেসেজে যাবে, যাতে কাস্টমার বুঝতে পারেন কোন দোকান থেকে মেসেজ এসেছে।</p>
       </div>
     </details>
 
     <div class="toolbar">
       <div class="search">
         <span>🔍</span>
-        <input type="search" id="searchInput" placeholder="কাস্টমারের নাম খুঁজুন…" autocomplete="off">
+        <input type="search" id="searchInput" placeholder="কাস্টমারের নাম খুঁজুন…" data-i18n-ph="searchPh" autocomplete="off">
       </div>
-      <button class="btn btn-blue add-btn" id="btnAddCust" type="button">＋ নতুন কাস্টমার</button>
+      <button class="btn btn-blue add-btn" id="btnAddCust" type="button" data-i18n="btnAddCust">＋ নতুন কাস্টমার</button>
     </div>
 
     <div id="custList" class="list"></div>
     <div id="emptyState" class="empty hidden">
       <div class="big">📒</div>
-      <h2>এখনো কোনো কাস্টমার নেই</h2>
-      <p>“＋ নতুন কাস্টমার” বোতামে চাপ দিয়ে প্রথম কাস্টমার যোগ করুন,<br>তারপর তার বাকি আর পরিশোধের হিসাব রাখুন।</p>
+      <h2 data-i18n="emptyTitle">এখনো কোনো কাস্টমার নেই</h2>
+      <p><span data-i18n="emptyLine1">“＋ নতুন কাস্টমার” বোতামে চাপ দিয়ে প্রথম কাস্টমার যোগ করুন,</span><br><span data-i18n="emptyLine2">তারপর তার বাকি আর পরিশোধের হিসাব রাখুন।</span></p>
     </div>
     <div id="noResult" class="empty hidden">
       <div class="big">🔍</div>
-      <h2>কাউকে পাওয়া গেল না</h2>
-      <p>এই নামে কোনো কাস্টমার নেই। অন্য নামে খুঁজে দেখুন।</p>
+      <h2 data-i18n="noResTitle">কাউকে পাওয়া গেল না</h2>
+      <p data-i18n="noResText">এই নামে কোনো কাস্টমার নেই। অন্য নামে খুঁজে দেখুন।</p>
     </div>
   </section>
 
   <!-- ============ DETAIL VIEW ============ -->
   <section id="detailView" class="hidden">
-    <button class="back-btn" id="btnBack" type="button">← সব কাস্টমার</button>
+    <button class="back-btn" id="btnBack" type="button" data-i18n="btnBack">← সব কাস্টমার</button>
     <div class="detail-head">
       <div class="nm" id="dName">—</div>
       <div class="ph" id="dPhone">—</div>
       <div class="due-row">
         <div>
-          <div class="due-lbl">বর্তমান বাকি</div>
+          <div class="due-lbl" data-i18n="dueLblDetail">বর্তমান বাকি</div>
           <div class="due-big" id="dDue">৳০</div>
         </div>
-        <button class="btn btn-wa" id="btnWaDetail" type="button">💬 WhatsApp রিমাইন্ডার</button>
+        <button class="btn btn-wa" id="btnWaDetail" type="button" data-i18n="btnWaDetail">💬 WhatsApp রিমাইন্ডার</button>
       </div>
-      <button class="btn btn-ghost" id="btnStmt" type="button" style="margin-top:12px;width:100%">📷 হিসাবের ছবি বানান (কাস্টমারকে পাঠাতে)</button>
+      <button class="btn btn-ghost" id="btnStmt" type="button" style="margin-top:12px;width:100%" data-i18n="btnStmt">📷 হিসাবের ছবি বানান (কাস্টমারকে পাঠাতে)</button>
     </div>
 
     <div class="panel">
-      <h2>নতুন হিসাব যোগ করুন</h2>
-      <div class="type-toggle" role="group" aria-label="হিসাবের ধরন">
-        <button type="button" id="typeDue" class="sel-due">➕ বাকি নিল</button>
-        <button type="button" id="typePay">✔ টাকা দিল</button>
+      <h2 data-i18n="entryPanelTitle">নতুন হিসাব যোগ করুন</h2>
+      <div class="type-toggle" role="group" aria-label="হিসাবের ধরন" data-i18n-aria="typeToggleAria">
+        <button type="button" id="typeDue" class="sel-due" data-i18n="typeDueBtn">➕ বাকি নিল</button>
+        <button type="button" id="typePay" data-i18n="typePayBtn">✔ টাকা দিল</button>
       </div>
-      <label class="f" for="eAmount">টাকার পরিমাণ (৳)</label>
-      <input type="number" id="eAmount" inputmode="decimal" min="0" placeholder="যেমন: ৫০০">
-      <label class="f" for="eNote">নোট (কী কিনল / কেন)</label>
-      <input type="text" id="eNote" placeholder="যেমন: চাল, ডাল, তেল" autocomplete="off">
-      <label class="f" for="eDate">তারিখ</label>
+      <label class="f" for="eAmount" data-i18n="amtLbl">টাকার পরিমাণ (৳)</label>
+      <input type="number" id="eAmount" inputmode="decimal" min="0" placeholder="যেমন: ৫০০" data-i18n-ph="amtPh">
+      <label class="f" for="eNote" data-i18n="noteLbl">নোট (কী কিনল / কেন)</label>
+      <input type="text" id="eNote" placeholder="যেমন: চাল, ডাল, তেল" data-i18n-ph="notePh" autocomplete="off">
+      <label class="f" for="eDate" data-i18n="dateLbl">তারিখ</label>
       <input type="date" id="eDate">
       <div style="margin-top:14px">
-        <button class="btn btn-blue btn-block" id="btnAddEntry" type="button">হিসাব যোগ করুন</button>
+        <button class="btn btn-blue btn-block" id="btnAddEntry" type="button" data-i18n="btnAddEntry">হিসাব যোগ করুন</button>
       </div>
     </div>
 
-    <h3 class="sec-title">📜 পুরো হিসাবের ইতিহাস</h3>
+    <h3 class="sec-title" data-i18n="histTitle">📜 পুরো হিসাবের ইতিহাস</h3>
     <div id="histList" class="hist"></div>
     <div id="histEmpty" class="empty hidden">
       <div class="big">🧾</div>
-      <h2>এখনো কোনো হিসাব নেই</h2>
-      <p>উপরের ফর্ম থেকে প্রথম বাকি বা পরিশোধের হিসাব যোগ করুন।</p>
+      <h2 data-i18n="histEmptyTitle">এখনো কোনো হিসাব নেই</h2>
+      <p data-i18n="histEmptyText">উপরের ফর্ম থেকে প্রথম বাকি বা পরিশোধের হিসাব যোগ করুন।</p>
     </div>
 
     <div style="margin-top:22px">
-      <button class="btn btn-red-ghost btn-block" id="btnDeleteCust" type="button">🗑 এই কাস্টমার মুছে ফেলুন</button>
+      <button class="btn btn-red-ghost btn-block" id="btnDeleteCust" type="button" data-i18n="btnDeleteCust">🗑 এই কাস্টমার মুছে ফেলুন</button>
     </div>
   </section>
 
-  <footer class="foot">Baki Khata by AEUN • আপনার সব হিসাব এই ফোনের ব্রাউজারেই সেভ থাকে</footer>
+  <footer class="foot" data-i18n="footLine">Baki Khata by AEUN • আপনার সব হিসাব এই ফোনের ব্রাউজারেই সেভ থাকে</footer>
 </div>
 
 <!-- ============ ADD CUSTOMER SHEET ============ -->
 <div class="overlay" id="custOverlay">
-  <div class="sheet" role="dialog" aria-modal="true" aria-label="নতুন কাস্টমার">
-    <h2>নতুন কাস্টমার যোগ করুন</h2>
-    <label class="f" for="cName">কাস্টমারের নাম *</label>
-    <input type="text" id="cName" placeholder="যেমন: করিম উদ্দিন" autocomplete="off">
-    <label class="f" for="cPhone">মোবাইল নম্বর (WhatsApp)</label>
-    <input type="tel" id="cPhone" inputmode="tel" placeholder="যেমন: 01XXXXXXXXX" autocomplete="off">
-    <p class="hint">মোবাইল নম্বর দিলে WhatsApp রিমাইন্ডার পাঠানো যাবে।</p>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="নতুন কাস্টমার" data-i18n-aria="custOverlayAria">
+    <h2 data-i18n="addCustTitle">নতুন কাস্টমার যোগ করুন</h2>
+    <label class="f" for="cName" data-i18n="cNameLbl">কাস্টমারের নাম *</label>
+    <input type="text" id="cName" placeholder="যেমন: করিম উদ্দিন" data-i18n-ph="cNamePh" autocomplete="off">
+    <label class="f" for="cPhone" data-i18n="cPhoneLbl">মোবাইল নম্বর (WhatsApp)</label>
+    <input type="tel" id="cPhone" inputmode="tel" placeholder="যেমন: 01XXXXXXXXX" data-i18n-ph="cPhonePh" autocomplete="off">
+    <p class="hint" data-i18n="custHint">মোবাইল নম্বর দিলে WhatsApp রিমাইন্ডার পাঠানো যাবে।</p>
     <div class="acts">
-      <button class="btn btn-ghost" id="btnCancelCust" type="button">বাতিল</button>
-      <button class="btn btn-blue" id="btnSaveCust" type="button">কাস্টমার যোগ করুন</button>
+      <button class="btn btn-ghost" id="btnCancelCust" type="button" data-i18n="btnCancel">বাতিল</button>
+      <button class="btn btn-blue" id="btnSaveCust" type="button" data-i18n="btnSaveCust">কাস্টমার যোগ করুন</button>
     </div>
   </div>
 </div>
 
 <!-- ============ CONFIRM SHEET ============ -->
 <div class="overlay" id="confirmOverlay">
-  <div class="sheet" role="dialog" aria-modal="true" aria-label="নিশ্চিত করুন">
-    <h2 id="confirmTitle">নিশ্চিত করুন</h2>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="নিশ্চিত করুন" data-i18n-aria="confirmOverlayAria">
+    <h2 id="confirmTitle" data-i18n="confirmTitleDefault">নিশ্চিত করুন</h2>
     <p id="confirmText" style="margin:4px 0 0"></p>
     <div class="acts">
-      <button class="btn btn-ghost" id="btnConfirmNo" type="button">না, থাক</button>
-      <button class="btn" id="btnConfirmYes" type="button" style="background:var(--red);color:#fff">হ্যাঁ, মুছুন</button>
+      <button class="btn btn-ghost" id="btnConfirmNo" type="button" data-i18n="btnConfirmNo">না, থাক</button>
+      <button class="btn" id="btnConfirmYes" type="button" style="background:var(--red);color:#fff" data-i18n="btnConfirmYes">হ্যাঁ, মুছুন</button>
     </div>
   </div>
 </div>
@@ -407,22 +415,30 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
 (function(){
   "use strict";
   var KEY = "aeun_baki_khata_v1";
+  var LANG_KEY = "aeun_baki_lang_v1";
+  var lang = "bn";
+  try{ if(localStorage.getItem(LANG_KEY) === "en") lang = "en"; }catch(e){}
   var BN = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
   var MONTHS_BN = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+  var MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var T = {"bn": {"docTitle": "Baki Khata by AEUN — বাকির খাতা", "navAllTools": "← সব টুল", "h1Text": "বাকির খাতা", "tagline": "দোকানের বাকির হিসাব — সহজ, পরিষ্কার, সবসময় হাতের কাছে", "btnDownload": "📥 ডাউনলোড করুন", "pillFree": "✓ সম্পূর্ণ ফ্রি", "pillOffline": "✓ অফলাইনেও চলে", "pillPrivate": "✓ ডেটা আপনার ফোনেই থাকে", "sumTotalLbl": "মোট বাকি (সব কাস্টমার)", "sumCustPre": "মোট কাস্টমার: ", "sumCustSuf": " জন", "sumDuePre": "বাকি আছে: ", "sumDueSuf": " জনের কাছে", "shopSummary": "🏪 দোকানের সেটিংস", "shopNameLbl": "দোকানের নাম", "shopNamePh": "যেমন: রহিম স্টোর", "btnSaveShop": "সেভ করুন", "shopHint": "এই নামটা WhatsApp রিমাইন্ডার মেসেজে যাবে, যাতে কাস্টমার বুঝতে পারেন কোন দোকান থেকে মেসেজ এসেছে।", "searchPh": "কাস্টমারের নাম খুঁজুন…", "btnAddCust": "＋ নতুন কাস্টমার", "emptyTitle": "এখনো কোনো কাস্টমার নেই", "emptyLine1": "“＋ নতুন কাস্টমার” বোতামে চাপ দিয়ে প্রথম কাস্টমার যোগ করুন,", "emptyLine2": "তারপর তার বাকি আর পরিশোধের হিসাব রাখুন।", "noResTitle": "কাউকে পাওয়া গেল না", "noResText": "এই নামে কোনো কাস্টমার নেই। অন্য নামে খুঁজে দেখুন।", "btnBack": "← সব কাস্টমার", "dueLblDetail": "বর্তমান বাকি", "btnWaDetail": "💬 WhatsApp রিমাইন্ডার", "btnStmt": "📷 হিসাবের ছবি বানান (কাস্টমারকে পাঠাতে)", "entryPanelTitle": "নতুন হিসাব যোগ করুন", "typeToggleAria": "হিসাবের ধরন", "typeDueBtn": "➕ বাকি নিল", "typePayBtn": "✔ টাকা দিল", "amtLbl": "টাকার পরিমাণ (৳)", "amtPh": "যেমন: ৫০০", "noteLbl": "নোট (কী কিনল / কেন)", "notePh": "যেমন: চাল, ডাল, তেল", "dateLbl": "তারিখ", "btnAddEntry": "হিসাব যোগ করুন", "histTitle": "📜 পুরো হিসাবের ইতিহাস", "histEmptyTitle": "এখনো কোনো হিসাব নেই", "histEmptyText": "উপরের ফর্ম থেকে প্রথম বাকি বা পরিশোধের হিসাব যোগ করুন।", "btnDeleteCust": "🗑 এই কাস্টমার মুছে ফেলুন", "footLine": "Baki Khata by AEUN • আপনার সব হিসাব এই ফোনের ব্রাউজারেই সেভ থাকে", "addCustTitle": "নতুন কাস্টমার যোগ করুন", "custOverlayAria": "নতুন কাস্টমার", "cNameLbl": "কাস্টমারের নাম *", "cNamePh": "যেমন: করিম উদ্দিন", "cPhoneLbl": "মোবাইল নম্বর (WhatsApp)", "cPhonePh": "যেমন: 01XXXXXXXXX", "custHint": "মোবাইল নম্বর দিলে WhatsApp রিমাইন্ডার পাঠানো যাবে।", "btnCancel": "বাতিল", "btnSaveCust": "কাস্টমার যোগ করুন", "confirmOverlayAria": "নিশ্চিত করুন", "confirmTitleDefault": "নিশ্চিত করুন", "btnConfirmNo": "না, থাক", "btnConfirmYes": "হ্যাঁ, মুছুন", "footPrivacy": "আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।", "dueCardLbl": "বাকি", "metaLastPre": "সর্বশেষ: ", "metaPay": "টাকা দিল ", "metaDue": "বাকি নিল ", "noEntries": "এখনো কোনো হিসাব যোগ হয়নি", "btnViewLedger": "📖 হিসাব দেখুন", "btnReminder": "💬 রিমাইন্ডার", "noPhoneDetail": "মোবাইল নম্বর দেওয়া নেই", "overpaidSuf": " বেশি দেওয়া আছে", "settledSuf": " — পরিশোধ সম্পূর্ণ ✔", "entryPay": "টাকা দিল", "entryDue": "বাকি নিল", "entryDelTitle": "মুছুন", "entryDelAria": "এই হিসাব মুছুন", "toastNoPhone": "এই কাস্টমারের মোবাইল নম্বর দেওয়া নেই", "toastEntryDeleted": "হিসাব মোছা হয়েছে", "toastPayAdded": "পরিশোধ যোগ হয়েছে ✔", "toastDueAdded": "বাকি যোগ হয়েছে ✔", "toastBadAmount": "সঠিক টাকার পরিমাণ লিখুন", "toastCustDeleted": "কাস্টমার মোছা হয়েছে", "toastCustAdded": "কাস্টমার যোগ হয়েছে ✔", "toastNameReq": "কাস্টমারের নাম লিখুন", "toastShopSaved": "দোকানের নাম সেভ হয়েছে ✔", "toastDownload": "ফাইল ডাউনলোড হচ্ছে 📥", "toastStmt": "হিসাবের ছবি ডাউনলোড হয়েছে 📷", "confirmEntryTitle": "এই হিসাবটা মুছবেন?", "confirmEntryText": "{type} {amt} — এই হিসাবটা মুছে যাবে।", "confirmCustTitle": "কাস্টমার মুছে ফেলবেন?", "confirmCustText": "{name}-এর সব হিসাবসহ পুরো তথ্য মুছে যাবে। এটা ফেরত আনা যাবে না।", "waShopFallback": "আমাদের দোকান", "waDueMsg": "আসসালামু আলাইকুম {name},\n{shop} থেকে বলছি। আমাদের খাতায় আপনার বাকি আছে {due}। অনুগ্রহ করে আপনার সুবিধামতো সময়ে টাকাটা পরিশোধ করলে আমরা কৃতজ্ঞ থাকব।\nধন্যবাদ।", "waSettledMsg": "আসসালামু আলাইকুম {name},\n{shop} থেকে বলছি। আপনার আগের সব বাকি পরিশোধ হয়ে গেছে, আলহামদুলিল্লাহ। ধন্যবাদ।", "stmtShopFallback": "আমার দোকান", "stmtSubtitle": "বাকির হিসাব — Baki Khata by AEUN", "stmtCustFallback": "কাস্টমার", "stmtEmpty": "এখনো কোনো হিসাব যোগ হয়নি।", "stmtTotalPre": "বর্তমান বাকি: ", "stmtCredit": "AEUN Baki Khata দিয়ে তৈরি"}, "en": {"docTitle": "Baki Khata by AEUN — Customer Credit Ledger", "navAllTools": "← All Tools", "h1Text": "Credit Ledger", "tagline": "Your shop's credit ledger — simple, clear, always at hand", "btnDownload": "📥 Download", "pillFree": "✓ Completely free", "pillOffline": "✓ Works offline", "pillPrivate": "✓ Your data stays on your phone", "sumTotalLbl": "Total outstanding (all customers)", "sumCustPre": "Total customers: ", "sumCustSuf": "", "sumDuePre": "With outstanding dues: ", "sumDueSuf": "", "shopSummary": "🏪 Shop Settings", "shopNameLbl": "Shop name", "shopNamePh": "e.g. Rahim Store", "btnSaveShop": "Save", "shopHint": "This name appears in the WhatsApp reminder message, so the customer knows which shop it came from.", "searchPh": "Search customer name…", "btnAddCust": "＋ New Customer", "emptyTitle": "No customers yet", "emptyLine1": "Tap the “＋ New Customer” button to add your first customer,", "emptyLine2": "then keep track of their credit and payments.", "noResTitle": "No one found", "noResText": "No customer matches that name. Try searching with a different name.", "btnBack": "← All Customers", "dueLblDetail": "Current balance due", "btnWaDetail": "💬 WhatsApp Reminder", "btnStmt": "📷 Create Statement Image (to send the customer)", "entryPanelTitle": "Add a New Entry", "typeToggleAria": "Entry type", "typeDueBtn": "➕ Took on Credit", "typePayBtn": "✔ Paid", "amtLbl": "Amount (৳)", "amtPh": "e.g. 500", "noteLbl": "Note (what they bought / why)", "notePh": "e.g. rice, lentils, oil", "dateLbl": "Date", "btnAddEntry": "Add Entry", "histTitle": "📜 Full Ledger History", "histEmptyTitle": "No entries yet", "histEmptyText": "Add your first credit or payment entry using the form above.", "btnDeleteCust": "🗑 Delete This Customer", "footLine": "Baki Khata by AEUN • All your records are saved in this phone's browser", "addCustTitle": "Add a New Customer", "custOverlayAria": "New customer", "cNameLbl": "Customer name *", "cNamePh": "e.g. Karim Uddin", "cPhoneLbl": "Mobile number (WhatsApp)", "cPhonePh": "e.g. 01XXXXXXXXX", "custHint": "With a mobile number, you can send WhatsApp reminders.", "btnCancel": "Cancel", "btnSaveCust": "Add Customer", "confirmOverlayAria": "Confirm", "confirmTitleDefault": "Are you sure?", "btnConfirmNo": "No, keep it", "btnConfirmYes": "Yes, delete", "footPrivacy": "All your data stays on this phone — it is never sent anywhere.", "dueCardLbl": "Due", "metaLastPre": "Last: ", "metaPay": "Paid ", "metaDue": "Took on credit ", "noEntries": "No entries yet", "btnViewLedger": "📖 View Ledger", "btnReminder": "💬 Reminder", "noPhoneDetail": "No mobile number saved", "overpaidSuf": " overpaid", "settledSuf": " — fully settled ✔", "entryPay": "Paid", "entryDue": "Took on credit", "entryDelTitle": "Delete", "entryDelAria": "Delete this entry", "toastNoPhone": "This customer has no mobile number saved", "toastEntryDeleted": "Entry deleted", "toastPayAdded": "Payment added ✔", "toastDueAdded": "Credit added ✔", "toastBadAmount": "Please enter a valid amount", "toastCustDeleted": "Customer deleted", "toastCustAdded": "Customer added ✔", "toastNameReq": "Please enter the customer's name", "toastShopSaved": "Shop name saved ✔", "toastDownload": "Downloading file 📥", "toastStmt": "Statement image downloaded 📷", "confirmEntryTitle": "Delete this entry?", "confirmEntryText": "{type} {amt} — this entry will be deleted.", "confirmCustTitle": "Delete this customer?", "confirmCustText": "All of {name}'s records and details will be permanently deleted. This cannot be undone.", "waShopFallback": "our shop", "waDueMsg": "Assalamu Alaikum {name},\nThis is {shop}. Our records show an outstanding balance of {due}. We would be grateful if you could settle it at your convenience.\nThank you.", "waSettledMsg": "Assalamu Alaikum {name},\nThis is {shop}. All your previous dues have been fully paid, Alhamdulillah. Thank you.", "stmtShopFallback": "My Shop", "stmtSubtitle": "Credit Statement — Baki Khata by AEUN", "stmtCustFallback": "Customer", "stmtEmpty": "No entries have been added yet.", "stmtTotalPre": "Current balance due: ", "stmtCredit": "Created with AEUN Baki Khata"}};
+  function t(key){ var d = T[lang] || T.bn; return (key in d) ? d[key] : (T.bn[key] || key); }
+  function tf(key, vals){ var s = t(key); for(var k in vals) s = s.split("{" + k + "}").join(String(vals[k])); return s; }
 
-  function toBn(str){ return String(str).replace(/[0-9]/g, function(d){ return BN[+d]; }); }
+  function toBn(str){ if(lang === "en") return String(str); return String(str).replace(/[0-9]/g, function(d){ return BN[+d]; }); }
   function money(n){
     var neg = n < 0; var v = Math.abs(Math.round(n*100)/100);
     var s = (v % 1 === 0) ? String(Math.round(v)) : v.toFixed(2);
     var parts = s.split(".");
-    parts[0] = Number(parts[0]).toLocaleString("en-IN");
+    parts[0] = Number(parts[0]).toLocaleString(lang === "en" ? "en-US" : "en-IN");
     return (neg ? "−" : "") + "৳" + toBn(parts.join("."));
   }
   function fmtDate(iso){
     if(!iso) return "";
     var p = iso.split("-"); if(p.length !== 3) return toBn(iso);
     var d = new Date(+p[0], +p[1]-1, +p[2]);
-    return toBn(d.getDate()) + " " + MONTHS_BN[d.getMonth()] + " " + toBn(d.getFullYear());
+    var months = (lang === "en") ? MONTHS_EN : MONTHS_BN;
+    return toBn(d.getDate()) + " " + months[d.getMonth()] + " " + toBn(d.getFullYear());
   }
   function todayISO(){
     var d = new Date();
@@ -459,14 +475,14 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
   }
   function openWhatsApp(c){
     var num = waNumber(c.phone);
-    if(!num){ toast("এই কাস্টমারের মোবাইল নম্বর দেওয়া নেই"); return; }
+    if(!num){ toast(t("toastNoPhone")); return; }
     var due = custDue(c);
-    var shop = state.shopName ? state.shopName : "আমাদের দোকান";
+    var shop = state.shopName ? state.shopName : t("waShopFallback");
     var msg;
     if(due > 0){
-      msg = "আসসালামু আলাইকুম " + c.name + ",\n" + shop + " থেকে বলছি। আমাদের খাতায় আপনার বাকি আছে " + money(due) + "। অনুগ্রহ করে আপনার সুবিধামতো সময়ে টাকাটা পরিশোধ করলে আমরা কৃতজ্ঞ থাকব।\nধন্যবাদ।";
+      msg = tf("waDueMsg", { name: c.name, shop: shop, due: money(due) });
     } else {
-      msg = "আসসালামু আলাইকুম " + c.name + ",\n" + shop + " থেকে বলছি। আপনার আগের সব বাকি পরিশোধ হয়ে গেছে, আলহামদুলিল্লাহ। ধন্যবাদ।";
+      msg = tf("waSettledMsg", { name: c.name, shop: shop });
     }
     window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(msg), "_blank");
   }
@@ -523,17 +539,17 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
       var last = lastActivity(c);
       var card = document.createElement("div");
       card.className = "cust";
-      var meta = last ? ("সর্বশেষ: " + (last.type === "pay" ? "টাকা দিল " : "বাকি নিল ") + money(last.amount) + " • " + fmtDate(last.date)) : "এখনো কোনো হিসাব যোগ হয়নি";
+      var meta = last ? (t("metaLastPre") + (last.type === "pay" ? t("metaPay") : t("metaDue")) + money(last.amount) + " • " + fmtDate(last.date)) : t("noEntries");
       card.innerHTML =
         '<div class="cust-top">' +
           '<div><div class="cust-name">' + esc(c.name) + '</div>' +
           (c.phone ? '<div class="cust-phone">📱 ' + esc(toBn(c.phone)) + '</div>' : '') + '</div>' +
-          '<div class="due"><div class="d-lbl">বাকি</div><div class="d-amt' + (d <= 0 ? ' zero' : '') + '">' + (d <= 0 ? money(0) : money(d)) + '</div></div>' +
+          '<div class="due"><div class="d-lbl">' + t("dueCardLbl") + '</div><div class="d-amt' + (d <= 0 ? ' zero' : '') + '">' + (d <= 0 ? money(0) : money(d)) + '</div></div>' +
         '</div>' +
         '<div class="cust-meta">' + esc(meta) + '</div>' +
         '<div class="cust-actions">' +
-          '<button class="btn btn-blue" type="button" data-act="detail">📖 হিসাব দেখুন</button>' +
-          '<button class="btn btn-wa" type="button" data-act="wa">💬 রিমাইন্ডার</button>' +
+          '<button class="btn btn-blue" type="button" data-act="detail">' + t("btnViewLedger") + '</button>' +
+          '<button class="btn btn-wa" type="button" data-act="wa">' + t("btnReminder") + '</button>' +
         '</div>';
       card.querySelector('[data-act="detail"]').addEventListener("click", function(){ openDetail(c.id); });
       card.querySelector('[data-act="wa"]').addEventListener("click", function(){ openWhatsApp(c); });
@@ -577,9 +593,9 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
     var c = getCust(currentId); if(!c){ closeDetail(); return; }
     var d = custDue(c);
     document.getElementById("dName").textContent = c.name;
-    document.getElementById("dPhone").textContent = c.phone ? ("📱 " + toBn(c.phone)) : "মোবাইল নম্বর দেওয়া নেই";
+    document.getElementById("dPhone").textContent = c.phone ? ("📱 " + toBn(c.phone)) : t("noPhoneDetail");
     var dueEl = document.getElementById("dDue");
-    dueEl.textContent = d > 0 ? money(d) : (d < 0 ? money(-d) + " বেশি দেওয়া আছে" : money(0) + " — পরিশোধ সম্পূর্ণ ✔");
+    dueEl.textContent = d > 0 ? money(d) : (d < 0 ? money(-d) + t("overpaidSuf") : money(0) + t("settledSuf"));
     dueEl.className = "due-big" + (d <= 0 ? " zero" : "");
 
     var hist = document.getElementById("histList");
@@ -594,16 +610,16 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
       row.innerHTML =
         '<div class="e-ic">' + (e.type === "pay" ? "✔" : "+") + '</div>' +
         '<div class="e-main">' +
-          '<div class="e-top"><span class="e-type">' + (e.type === "pay" ? "টাকা দিল" : "বাকি নিল") + '</span>' +
+          '<div class="e-top"><span class="e-type">' + (e.type === "pay" ? t("entryPay") : t("entryDue")) + '</span>' +
           '<span class="e-amt">' + (e.type === "pay" ? "− " : "+ ") + money(e.amount) + '</span></div>' +
           (e.note ? '<div class="e-note">' + esc(e.note) + '</div>' : '') +
           '<div class="e-date">' + esc(fmtDate(e.date)) + '</div>' +
         '</div>' +
-        '<button class="e-del" type="button" title="মুছুন" aria-label="এই হিসাব মুছুন">🗑</button>';
+        '<button class="e-del" type="button" title="' + t("entryDelTitle") + '" aria-label="' + t("entryDelAria") + '">🗑</button>';
       row.querySelector(".e-del").addEventListener("click", function(){
-        askConfirm("এই হিসাবটা মুছবেন?", (e.type === "pay" ? "টাকা দিল " : "বাকি নিল ") + money(e.amount) + " — এই হিসাবটা মুছে যাবে।", function(){
+        askConfirm(t("confirmEntryTitle"), tf("confirmEntryText", { type: (e.type === "pay" ? t("metaPay") : t("metaDue")), amt: money(e.amount) }), function(){
           c.entries = c.entries.filter(function(x){ return x.id !== e.id; });
-          save(); renderDetail(); toast("হিসাব মোছা হয়েছে");
+          save(); renderDetail(); toast(t("toastEntryDeleted"));
         });
       });
       hist.appendChild(row);
@@ -624,20 +640,20 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
     x.fillStyle = "#FFFFFF"; x.fillRect(0,0,W,H);
     x.fillStyle = "#0B1F3A"; x.fillRect(0,0,W,130);
     x.fillStyle = "#FFFFFF"; x.font = "700 40px Bornomala, sans-serif"; x.textAlign = "left";
-    x.fillText(state.shopName || "আমার দোকান", 40, 58);
+    x.fillText(state.shopName || t("stmtShopFallback"), 40, 58);
     x.fillStyle = "#9CC2FF"; x.font = "700 24px Bornomala, sans-serif";
-    x.fillText("বাকির হিসাব — Baki Khata by AEUN", 40, 100);
+    x.fillText(t("stmtSubtitle"), 40, 100);
     x.fillStyle = "#0B1F3A"; x.font = "700 32px Bornomala, sans-serif";
-    x.fillText(c.name || "কাস্টমার", 40, 168);
+    x.fillText(c.name || t("stmtCustFallback"), 40, 168);
     x.fillStyle = "#64748B"; x.font = "400 24px Bornomala, sans-serif";
     var y = headH + 10;
     x.font = "400 25px Bornomala, sans-serif";
     if (!entries.length){
-      x.fillStyle = "#64748B"; x.fillText("এখনো কোনো হিসাব যোগ হয়নি।", 40, y + 30); y += rowH;
+      x.fillStyle = "#64748B"; x.fillText(t("stmtEmpty"), 40, y + 30); y += rowH;
     }
     entries.forEach(function(e){
       x.fillStyle = "#334155";
-      var left = toBn(e.date || "") + (e.note ? "  ·  " + e.note : "") + "  ·  " + (e.type === "pay" ? "টাকা দিল" : "বাকি নিল");
+      var left = (lang === "en" ? fmtDate(e.date || "") : toBn(e.date || "")) + (e.note ? "  ·  " + e.note : "") + "  ·  " + (e.type === "pay" ? t("entryPay") : t("entryDue"));
       x.fillText(left, 40, y + 32);
       x.textAlign = "right";
       x.fillStyle = e.type === "pay" ? "#12805C" : "#C81E1E";
@@ -648,20 +664,20 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
       y += rowH;
     });
     x.fillStyle = "#0B1F3A"; x.font = "700 34px Bornomala, sans-serif";
-    x.fillText("বর্তমান বাকি: " + money(custDue(c)), 40, y + 52);
+    x.fillText(t("stmtTotalPre") + money(custDue(c)), 40, y + 52);
     x.fillStyle = "#94A3B8"; x.font = "400 21px Bornomala, sans-serif";
-    x.fillText("AEUN Baki Khata দিয়ে তৈরি", 40, y + 88);
+    x.fillText(t("stmtCredit"), 40, y + 88);
     var a = document.createElement("a");
     a.href = cv.toDataURL("image/png");
     a.download = "baki-hisab-" + (c.name || "customer") + ".png";
     document.body.appendChild(a); a.click(); a.remove();
-    toast("হিসাবের ছবি ডাউনলোড হয়েছে 📷");
+    toast(t("toastStmt"));
   });
 
   document.getElementById("btnAddEntry").addEventListener("click", function(){
     var c = getCust(currentId); if(!c) return;
     var amt = parseFloat(document.getElementById("eAmount").value);
-    if(!amt || amt <= 0){ toast("সঠিক টাকার পরিমাণ লিখুন"); document.getElementById("eAmount").focus(); return; }
+    if(!amt || amt <= 0){ toast(t("toastBadAmount")); document.getElementById("eAmount").focus(); return; }
     var note = document.getElementById("eNote").value.trim();
     var date = document.getElementById("eDate").value || todayISO();
     c.entries = c.entries || [];
@@ -670,14 +686,14 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
     document.getElementById("eAmount").value = "";
     document.getElementById("eNote").value = "";
     renderDetail();
-    toast(entryType === "pay" ? "পরিশোধ যোগ হয়েছে ✔" : "বাকি যোগ হয়েছে ✔");
+    toast(entryType === "pay" ? t("toastPayAdded") : t("toastDueAdded"));
   });
 
   document.getElementById("btnDeleteCust").addEventListener("click", function(){
     var c = getCust(currentId); if(!c) return;
-    askConfirm("কাস্টমার মুছে ফেলবেন?", c.name + "-এর সব হিসাবসহ পুরো তথ্য মুছে যাবে। এটা ফেরত আনা যাবে না।", function(){
+    askConfirm(t("confirmCustTitle"), tf("confirmCustText", { name: c.name }), function(){
       state.customers = state.customers.filter(function(x){ return x.id !== c.id; });
-      save(); closeDetail(); toast("কাস্টমার মোছা হয়েছে");
+      save(); closeDetail(); toast(t("toastCustDeleted"));
     });
   });
 
@@ -697,11 +713,11 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
   document.getElementById("btnSaveCust").addEventListener("click", function(){
     var name = document.getElementById("cName").value.trim();
     var phone = document.getElementById("cPhone").value.trim();
-    if(!name){ toast("কাস্টমারের নাম লিখুন"); document.getElementById("cName").focus(); return; }
+    if(!name){ toast(t("toastNameReq")); document.getElementById("cName").focus(); return; }
     var c = { id: uid(), name: name, phone: phone, entries: [] };
     state.customers.push(c);
     save(); overlay.classList.remove("open");
-    renderHome(); toast("কাস্টমার যোগ হয়েছে ✔");
+    renderHome(); toast(t("toastCustAdded"));
     openDetail(c.id);
   });
 
@@ -717,7 +733,7 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
   if(state.shopName){ document.getElementById("shopDetails").removeAttribute("open"); } else { document.getElementById("shopDetails").setAttribute("open",""); }
   document.getElementById("btnSaveShop").addEventListener("click", function(){
     state.shopName = shopInput.value.trim();
-    save(); toast("দোকানের নাম সেভ হয়েছে ✔");
+    save(); toast(t("toastShopSaved"));
   });
 
   /* ---------- Download self ---------- */
@@ -729,13 +745,37 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
     a.href = url; a.download = "baki-khata-by-aeun.html";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
-    toast("ফাইল ডাউনলোড হচ্ছে 📥");
+    toast(t("toastDownload"));
   });
 
-  renderHome();
+  /* ---------- Language (বাংলা / English) ---------- */
+  function applyLang(l, skipStore){
+    lang = (l === "en") ? "en" : "bn";
+    if(!skipStore){ try{ localStorage.setItem(LANG_KEY, lang); }catch(e){} }
+    document.documentElement.lang = lang;
+    document.title = t("docTitle");
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for(var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
+    var phs = document.querySelectorAll("[data-i18n-ph]");
+    for(var j = 0; j < phs.length; j++) phs[j].placeholder = t(phs[j].getAttribute("data-i18n-ph"));
+    var ars = document.querySelectorAll("[data-i18n-aria]");
+    for(var k = 0; k < ars.length; k++) ars[k].setAttribute("aria-label", t(ars[k].getAttribute("data-i18n-aria")));
+    var tls = document.querySelectorAll("[data-i18n-title]");
+    for(var m = 0; m < tls.length; m++) tls[m].setAttribute("title", t(tls[m].getAttribute("data-i18n-title")));
+    document.getElementById("langBn").classList.toggle("active", lang === "bn");
+    document.getElementById("langEn").classList.toggle("active", lang === "en");
+    document.getElementById("langBn").setAttribute("aria-pressed", lang === "bn" ? "true" : "false");
+    document.getElementById("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    renderHome();
+    if(currentId) renderDetail();
+  }
+  document.getElementById("langBn").addEventListener("click", function(){ if(lang !== "bn") applyLang("bn"); });
+  document.getElementById("langEn").addEventListener("click", function(){ if(lang !== "en") applyLang("en"); });
+
+  applyLang(lang, true);
 })();
 </script>
-<footer class="aeun-foot">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।<br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
+<footer class="aeun-foot"><span data-i18n="footPrivacy">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।</span><br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 <script src="core.js"></script>
 </body>
