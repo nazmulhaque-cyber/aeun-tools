@@ -1,12 +1,12 @@
-// AEUN Tools — shared service worker (cache: aeun-tools-v6)
-var CACHE = 'aeun-tools-v6';
+// AEUN Tools — shared service worker (cache: aeun-tools-v7)
+var CACHE = 'aeun-tools-v7';
 var CORE = [
   './', 'index.html', 'core.js',
   'aeun-memo-maker-download.html','aeun-profit-calculator.html','aeun-post-kit.html',
   'aeun-baki-khata.html','aeun-poster-maker.html','aeun-appointment-book.html',
   'aeun-cv-maker.html','aeun-qr-maker.html','aeun-photo-kit.html','aeun-link-page.html',
   'aeun-stock-book.html','aeun-order-bot.html',
-  'fonts/Bornomala-Regular.ttf','fonts/Bornomala-Bold.ttf',
+  'fonts/Bornomala-Regular.woff2','fonts/Bornomala-Bold.woff2',
   'aeun-icon-192.png','aeun-icon-512.png'
 ];
 self.addEventListener('install', function(e){
