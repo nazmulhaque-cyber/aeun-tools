@@ -1,0 +1,24 @@
+name: Unzip Preview
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'preview-nov29-deploy.zip'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract preview package
+        run: |
+          rm -rf preview-nov29
+          unzip -o preview-nov29-deploy.zip
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add preview-nov29
+          git commit -m "Deploy preview-nov29 package" || echo "no changes"
+          git push
