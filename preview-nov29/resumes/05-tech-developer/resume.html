@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Resume — James Park — Software Engineer</title><style>
+@page { size: A4; margin: 0; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#e8eaed; }
+.page { width:210mm; min-height:297mm; margin:10px auto; background:#fff; padding:16mm 15mm; box-shadow:0 2px 14px rgba(0,0,0,.18); }
+@media print { body{background:#fff;} .page{margin:0; box-shadow:none;} }
+h2.sec { margin:14px 0 6px; }
+ul { margin-left:16px; } li { margin-bottom:3px; }
+.job { margin-bottom:10px; } .job-head { display:flex; justify-content:space-between; align-items:baseline; }
+.mut { color:#5f6368; } .small { font-size:11px; }
+
+body{font-family:'Segoe UI',Arial,sans-serif;color:#1f2430;font-size:12.5px;line-height:1.48;}
+.name{font-size:26px;font-weight:700;color:#0d1117;}
+.role{font-family:Consolas,monospace;font-size:13px;color:#2563eb;}
+.contact{font-size:11px;color:#5f6368;border-bottom:2px solid #0d1117;padding-bottom:7px;}
+h2.sec{font-family:Consolas,monospace;font-size:13px;color:#2563eb;}
+h2.sec::before{content:'// ';}
+.title{font-weight:700;} code{background:#eef2f7;padding:1px 5px;border-radius:3px;font-size:11.5px;}
+.stack{color:#444;font-size:12px;}
+</style></head><body><div class="page">
+<div class="name">James Park</div>
+<div class="role">Senior Software Engineer — Backend / Platform</div>
+<div class="contact">Seattle, WA | (206) 555-0164 | james.park@devmail.com | github.com/jamespark-dev | linkedin.com/in/jamesparkdev</div>
+<h2 class="sec">Summary</h2>
+<p>Senior backend engineer with 8 years building high-traffic APIs and payment systems. At FinEdge, I led the migration to event-driven architecture that cut p95 latency 64% and supports 40M requests/day. Deep in Go, Python, PostgreSQL and AWS; I mentor engineers and write design docs people actually read.</p>
+<h2 class="sec">Experience</h2>
+<div class="job"><div class="job-head"><span><span class="title">Senior Software Engineer</span> — FinEdge Payments</span><span class="mut">2021 – Present</span></div>
+<p class="stack">Go · PostgreSQL · Kafka · AWS (ECS, RDS) · Terraform</p>
+<ul><li>Led 5-engineer migration from monolith to event-driven services; p95 latency down 64%, infra cost down 22%.</li>
+<li>Designed idempotent payment-retry system that recovered $2.1M/yr in previously failed transactions.</li>
+<li>Built internal feature-flag platform now used by 9 teams and 120 engineers.</li></ul></div>
+<div class="job"><div class="job-head"><span><span class="title">Software Engineer</span> — Cloudhaven</span><span class="mut">2018 – 2021</span></div>
+<p class="stack">Python · Django · React · Redis · Docker</p>
+<ul><li>Shipped billing and usage-metering features for a SaaS platform with 4,000 business customers.</li>
+<li>Reduced CI pipeline time from 38 to 11 minutes by parallelizing the test suite.</li></ul></div>
+<div class="job"><div class="job-head"><span><span class="title">Software Engineer</span> — Datawise Analytics</span><span class="mut">2016 – 2018</span></div>
+<p class="stack">Python · Flask · MySQL · Vue.js</p>
+<ul><li>Built ETL pipelines processing 500M rows/day for retail analytics dashboards.</li></ul></div>
+<h2 class="sec">Selected Projects</h2>
+<p><code>ratelimit-kit</code> — Open-source Go rate-limiting library, 2.3K GitHub stars, used in production by 40+ companies.<br>
+<code>oncall-rota</code> — Scheduling tool adopted by 3 former teams; Go + SQLite, zero-config binary.</p>
+<h2 class="sec">Education</h2>
+<p><span class="title">BS, Computer Science</span> — University of Washington (2016)</p>
+<h2 class="sec">Skills</h2>
+<p>Go, Python, TypeScript, SQL, PostgreSQL, Kafka, Redis, AWS, Docker, Kubernetes, Terraform, CI/CD, System Design, Technical Mentorship</p>
+</div></body></html>

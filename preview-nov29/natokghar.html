@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>নাটকঘর — বাংলা নাটক, সিনেমা ও ওয়েব সিরিজ</title>
+<meta name="description" content="বাংলাদেশের জনপ্রিয় নাটক, সিনেমা, ওয়েব সিরিজ আর কমেডি — এক ঠিকানায়, অফিসিয়াল ইউটিউব এমবেডে সরাসরি দেখুন।">
+<style>
+@font-face{font-family:'Bornomala';src:url('assets/fonts/Bornomala-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Bornomala';src:url('assets/fonts/Bornomala-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{
+  --bg:#0a0c14; --bg2:#10131f; --card:#161a2a; --line:#232842;
+  --text:#f2f3f7; --muted:#9aa1b5; --accent:#e8323f; --accent2:#ffb020;
+  --radius:14px; --header-h:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Bornomala','Hind Siliguri',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:inherit}
+::selection{background:var(--accent);color:#fff}
+::-webkit-scrollbar{width:9px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#2c3152;border-radius:99px}
+
+/* ---------- Header ---------- */
+header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;display:flex;align-items:center;gap:18px;padding:0 clamp(14px,4vw,44px);background:linear-gradient(180deg,rgba(6,7,12,.92),rgba(6,7,12,.65) 70%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;gap:9px;font-size:26px;font-weight:700;letter-spacing:.3px;white-space:nowrap;text-decoration:none;color:var(--text)}
+.logo .play-ic{width:32px;height:32px;border-radius:9px;background:var(--accent);display:grid;place-items:center;box-shadow:0 6px 18px rgba(232,50,63,.45)}
+.logo .play-ic svg{width:15px;height:15px;fill:#fff;margin-left:2px}
+.logo em{font-style:normal;color:var(--accent)}
+nav.main-nav{display:flex;gap:4px;margin-left:8px}
+nav.main-nav button{padding:8px 13px;border-radius:99px;color:var(--muted);font-size:16px;transition:.2s}
+nav.main-nav button:hover{color:var(--text)}
+nav.main-nav button.active{color:#fff;background:rgba(255,255,255,.1)}
+.search-wrap{margin-left:auto;position:relative}
+.search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;fill:var(--muted);pointer-events:none}
+#searchInput{width:min(300px,44vw);background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--text);border-radius:99px;padding:9px 14px 9px 36px;font-size:16px;outline:none;transition:.25s}
+#searchInput:focus{border-color:var(--accent);background:rgba(255,255,255,.1);width:min(340px,52vw)}
+#searchInput::placeholder{color:var(--muted)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;background:#000}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 22%;opacity:0;transition:opacity 1s ease;transform:scale(1.04)}
+.hero-bg.on{opacity:1}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,7,12,.93) 0%,rgba(6,7,12,.55) 46%,rgba(6,7,12,.05) 78%),linear-gradient(0deg,var(--bg) 2%,transparent 42%),linear-gradient(180deg,rgba(6,7,12,.5),transparent 26%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding:0 clamp(16px,4vw,48px) 74px;max-width:1280px}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(232,50,63,.16);border:1px solid rgba(232,50,63,.5);color:#ff8f97;font-size:14.5px;padding:5px 13px;border-radius:99px;margin-bottom:16px}
+.hero-kicker i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-size:clamp(38px,6.4vw,68px);line-height:1.12;font-weight:700;max-width:720px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin:15px 0 10px;color:#cfd4e2;font-size:16.5px;align-items:center}
+.hero-meta .badge{background:var(--accent2);color:#221a02;font-weight:700;font-size:13.5px;padding:2px 9px;border-radius:6px}
+.hero-meta .chan{color:#fff;font-weight:700}
+.hero-desc{max-width:600px;color:#c6cbda;font-size:17.5px;line-height:1.65}
+.hero-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:12px;font-size:18px;font-weight:700;transition:.2s;text-decoration:none}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn-watch{background:var(--accent);color:#fff;box-shadow:0 10px 26px rgba(232,50,63,.4)}
+.btn-watch:hover{background:#f04450;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-ghost.saved{background:rgba(255,176,32,.18);border-color:var(--accent2);color:var(--accent2)}
+.hero-nav{position:absolute;z-index:3;right:clamp(16px,4vw,48px);bottom:74px;display:flex;align-items:center;gap:14px}
+.hero-dots{display:flex;gap:7px}
+.hero-dots button{width:26px;height:4px;border-radius:99px;background:rgba(255,255,255,.3);transition:.3s;padding:0}
+.hero-dots button.on{background:var(--accent);width:42px}
+.hero-arrow{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,20,.45);display:grid;place-items:center;transition:.2s}
+.hero-arrow:hover{background:var(--accent);border-color:var(--accent)}
+.hero-arrow svg{width:17px;height:17px;fill:#fff}
+
+/* ---------- Rows ---------- */
+main{position:relative;z-index:3;margin-top:-26px;padding-bottom:20px}
+.row{margin:0 0 34px}
+.row-head{display:flex;align-items:baseline;gap:12px;padding:0 clamp(16px,4vw,48px);margin-bottom:14px}
+.row-head h2{font-size:clamp(21px,2.6vw,27px);font-weight:700}
+.row-head h2::before{content:'';display:inline-block;width:5px;height:20px;border-radius:3px;background:var(--accent);margin-right:10px;vertical-align:-2px}
+.row-head span{color:var(--muted);font-size:15px}
+.row-track{display:flex;gap:14px;overflow-x:auto;padding:6px clamp(16px,4vw,48px) 14px;scroll-snap-type:x proximity;scrollbar-width:none}
+.row-track::-webkit-scrollbar{display:none}
+.card{flex:0 0 auto;width:272px;scroll-snap-align:start;cursor:pointer;border-radius:var(--radius);background:var(--card);overflow:hidden;border:1px solid transparent;transition:transform .25s,border-color .25s,box-shadow .25s;text-align:left;padding:0}
+.card:hover{transform:translateY(-6px) scale(1.015);border-color:#39406b;box-shadow:0 18px 34px rgba(0,0,0,.5)}
+.card-thumb{position:relative;aspect-ratio:16/9;background:#05060a;overflow:hidden}
+.card-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .card-thumb img{transform:scale(1.07)}
+.card-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,6,10,.55),transparent 55%)}
+.card-play{position:absolute;inset:0;display:grid;place-items:center;z-index:2;opacity:0;transition:.25s}
+.card:hover .card-play{opacity:1}
+.card-play span{width:52px;height:52px;border-radius:50%;background:rgba(232,50,63,.92);display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.card-play svg{width:20px;height:20px;fill:#fff;margin-left:3px}
+.card-cat{position:absolute;z-index:2;top:9px;left:9px;background:rgba(5,6,10,.72);border:1px solid rgba(255,255,255,.18);color:#ffd9db;font-size:13px;padding:2.5px 9px;border-radius:99px;backdrop-filter:blur(4px)}
+.card-save{position:absolute;z-index:3;top:7px;right:7px;width:32px;height:32px;border-radius:50%;background:rgba(5,6,10,.66);display:grid;place-items:center;transition:.2s}
+.card-save svg{width:16px;height:16px;fill:#cfd4e2}
+.card-save:hover{background:var(--accent2)}
+.card-save:hover svg{fill:#221a02}
+.card-save.saved svg{fill:var(--accent2)}
+.card-body{padding:11px 13px 13px}
+.card-body h3{font-size:18.5px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-body p{color:var(--muted);font-size:14.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Results grid / empty ---------- */
+.results{padding:110px clamp(16px,4vw,48px) 30px;max-width:1400px;margin:0 auto}
+.results h2{font-size:24px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.grid .card{width:auto}
+.empty{text-align:center;color:var(--muted);padding:70px 20px;font-size:18px}
+.empty b{display:block;font-size:24px;color:var(--text);margin-bottom:8px}
+.hidden{display:none!important}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;background:rgba(3,4,8,.82);backdrop-filter:blur(8px);padding:26px 14px 40px}
+.modal.open{display:flex}
+.modal-box{width:min(960px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;animation:pop .3s ease;box-shadow:0 40px 90px rgba(0,0,0,.65)}
+@keyframes pop{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+.player-wrap{position:relative;aspect-ratio:16/9;background:#000}
+.player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.modal-close{position:absolute;top:12px;right:12px;z-index:5;width:40px;height:40px;border-radius:50%;background:rgba(5,6,10,.75);display:grid;place-items:center;transition:.2s}
+.modal-close:hover{background:var(--accent)}
+.modal-close svg{width:17px;height:17px;fill:#fff}
+.modal-info{padding:22px clamp(16px,3.4vw,30px) 28px}
+.modal-info h2{font-size:clamp(24px,3.4vw,33px);line-height:1.25}
+.modal-meta{display:flex;flex-wrap:wrap;gap:7px 15px;margin:11px 0 13px;color:var(--muted);font-size:16px;align-items:center}
+.modal-meta .chan{color:#fff;font-weight:700}
+.modal-meta .badge{background:var(--accent);color:#fff;font-size:13.5px;padding:2.5px 10px;border-radius:99px;font-weight:700}
+.modal-desc{color:#c6cbda;font-size:17px;line-height:1.7;max-width:760px}
+.modal-actions{display:flex;gap:11px;margin-top:20px;flex-wrap:wrap}
+.btn-sm{padding:10px 19px;font-size:16px;border-radius:10px}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);margin-top:26px;padding:36px clamp(16px,4vw,48px) 44px;color:var(--muted);background:var(--bg2)}
+footer .f-logo{font-size:23px;font-weight:700;color:var(--text);margin-bottom:10px}
+footer .f-logo em{font-style:normal;color:var(--accent)}
+footer p{max-width:760px;line-height:1.75;font-size:15.5px}
+footer .fine{margin-top:16px;font-size:13.5px;color:#6d7488}
+
+@media (max-width:760px){
+  nav.main-nav{display:none}
+  .hero{min-height:76vh}
+  .hero-inner{padding-bottom:86px}
+  .hero-nav{bottom:30px;right:16px}
+  .card{width:212px}
+  .logo{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#" id="logoHome"><span class="play-ic"><svg viewBox="0 0 24 24"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.9C7 2.4 6 3 6 3.8z"/></svg></span>নাটক<em>ঘর</em></a>
+  <nav class="main-nav" id="mainNav">
+    <button data-cat="all" class="active">হোম</button>
+    <button data-cat="natok">নাটক</button>
+    <button data-cat="cinema">সিনেমা</button>
+    <button data-cat="series">ওয়েব সিরিজ</button>
+    <button data-cat="comedy">কমেডি</button>
+  </nav>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.5-1.4-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
+    <input id="searchInput" type="search" placeholder="নাটক, সিনেমা, অভিনেতা খুঁজুন…" autocomplete="off">
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <span class="hero-kicker"><i></i><span id="heroKicker">আজকের স্পটলাইট</span></span>
+    <h1 id="heroTitle"></h1>
+    <div class="hero-meta" id="heroMeta"></div>
+    <p class="hero-desc" id="heroDesc"></p>
+    <div class="hero-actions">
+      <button class="btn btn-watch" id="heroWatch"><svg viewBox="0 0 24 24"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.9C7 2.4 6 3 6 3.8z"/></svg>এখনই দেখুন</button>
+      <button class="btn btn-ghost" id="heroSave"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.2L5 21V4a1 1 0 0 1 1-1z"/></svg><span>আমার তালিকা</span></button>
+    </div>
+  </div>
+  <div class="hero-nav">
+    <button class="hero-arrow" id="heroPrev" aria-label="আগেরটি"><svg viewBox="0 0 24 24"><path d="M15.5 3.5 7 12l8.5 8.5 1.8-1.8L10.6 12l6.7-6.7z"/></svg></button>
+    <div class="hero-dots" id="heroDots"></div>
+    <button class="hero-arrow" id="heroNext" aria-label="পরেরটি"><svg viewBox="0 0 24 24"><path d="M8.5 3.5 17 12l-8.5 8.5-1.8-1.8 6.7-6.7-6.7-6.7z"/></svg></button>
+  </div>
+</section>
+
+<main id="homeView"></main>
+
+<section class="results hidden" id="resultsView">
+  <h2 id="resultsTitle"></h2>
+  <div class="grid" id="resultsGrid"></div>
+  <div class="empty hidden" id="emptyState"><b>কিছু পাওয়া যায়নি</b>অন্য নামে খুঁজে দেখুন — যেমন “মোশাররফ করিম” বা “যমজ”।</div>
+</section>
+
+<footer>
+  <div class="f-logo">নাটক<em>ঘর</em></div>
+  <p>বাংলাদেশের জনপ্রিয় নাটক, সিনেমা, ওয়েব সিরিজ আর কমেডির সাজানো সংগ্রহ। প্রতিটি ভিডিও সংশ্লিষ্ট অফিসিয়াল ইউটিউব চ্যানেল থেকে এমবেড করে দেখানো হয় — এখানে কোনো ভিডিও ফাইল সংরক্ষণ বা হোস্ট করা হয় না। ভিডিওর সব স্বত্ব সংশ্লিষ্ট চ্যানেল ও নির্মাতাদের।</p>
+  <p class="fine">নাটকঘর — বাংলা বিনোদনের এক ঠিকানা। প্লেব্যাক: YouTube অফিসিয়াল এমবেড।</p>
+</footer>
+
+<div class="modal" id="playerModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="player-wrap">
+      <button class="modal-close" id="modalClose" aria-label="বন্ধ করুন"><svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4l5.6 5.6 1.4-1.4L13.4 12 19 6.4 17.6 5 12 10.6z"/></svg></button>
+      <iframe id="playerFrame" title="ভিডিও প্লেয়ার" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="modal-info">
+      <h2 id="mTitle"></h2>
+      <div class="modal-meta" id="mMeta"></div>
+      <p class="modal-desc" id="mDesc"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost btn-sm" id="mSave"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.2L5 21V4a1 1 0 0 1 1-1z"/></svg><span>আমার তালিকায় রাখুন</span></button>
+        <a class="btn btn-watch btn-sm" id="mYtLink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.9C7 2.4 6 3 6 3.8z"/></svg>YouTube-এ খুলুন</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATS = { natok:'জনপ্রিয় নাটক', cinema:'সিনেমা', series:'ওয়েব সিরিজ', comedy:'কমেডি' };
+
+const TITLES = [
+ /* ---------------- জনপ্রিয় নাটক ---------------- */
+ {id:'yJzuZPj8oq8', t:'বড় ছেলে', cat:'natok', ch:'CD Choice', cast:'জিয়াউল ফারুক অপূর্ব, মেহজাবিন চৌধুরী', year:'২০১৭', feat:true,
+  d:'বেকার বড় ছেলের কাঁধে পুরো পরিবারের ভার — দায়িত্ব আর ভালোবাসার মধ্যে বেছে নেওয়ার হৃদয়ছোঁয়া গল্প। মিজানুর রহমান আরিয়ানের এই টেলিফিল্মটি ইউটিউবে বাংলাদেশের সবচেয়ে বেশি দেখা নাটকগুলোর একটি।'},
+ {id:'dpQLSTP0PcQ', t:'কন্যা', cat:'natok', ch:'Banglavision Drama', cast:'মোশাররফ করিম, তানিয়া বৃষ্টি', year:'২০২৫', feat:true,
+  d:'মঞ্জিল হাসানের পরিচালনায় পারিবারিক আবেগের নাটক — এক কন্যাকে ঘিরে পরিবারের টানাপোড়েন আর ভালোবাসার গল্প।'},
+ {id:'MsmIDuuw500', t:'জামাই নিখোঁজ', cat:'natok', ch:'Jago Entertainment', cast:'মোশাররফ করিম, জান্নাতুল সুমাইয়া হিমি, মৌসুমী হামিদ', year:'২০২৫',
+  d:'বিয়ের পরপরই জামাই উধাও! সকাল আহমেদের পরিচালনায় হাসি আর রহস্যের মজার পারিবারিক নাটক।'},
+ {id:'oJunGdYaEoQ', t:'বউ প্যারা দেয়', cat:'natok', ch:'Maasranga Drama', cast:'মোশাররফ করিম, নীলাঞ্জনা নীলা', year:'',
+  d:'দাম্পত্য জীবনের খুনসুটি আর ভালোবাসা নিয়ে হালকা মেজাজের রোমান্টিক কমেডি নাটক।'},
+ {id:'qrAK1-BwpI8', t:'পোড়া কপাল', cat:'natok', ch:'Global TV Online', cast:'মোশাররফ করিম, রোবেনা রেজা জুঁই', year:'',
+  d:'ভাগ্যের পরিহাসে বারবার হোঁচট খাওয়া এক মানুষের গল্প — মহিন খানের পরিচালনায় আবেগঘন নাটক।'},
+
+ /* ---------------- সিনেমা ---------------- */
+ {id:'zmravn10D6o', t:'বিগ বস', cat:'cinema', ch:'Anupam Movies', cast:'মান্না, মৌসুমী, শাহিন আলম, ময়ূরী', year:'', feat:true,
+  d:'ঢালিউডের সুপারহিট অ্যাকশন ছবি — মান্নার দাপুটে অভিনয়ে ভরপুর পুরোনো দিনের প্রিয় সিনেমা।'},
+ {id:'WC68QkEZ3fA', t:'মিস্টার মওলা', cat:'cinema', ch:'Anupam Movies', cast:'রাজ্জাক, নূতন, অরুণা বিশ্বাস', year:'',
+  d:'নায়করাজ রাজ্জাকের ক্লাসিক পারিবারিক ছবি — আব্দুল লতিফ বাচ্চুর পরিচালনায় চিরসবুজ ঢালিউড সিনেমা।'},
+ {id:'-wCD0rH7ewU', t:'অশান্তির আগুন', cat:'cinema', ch:'Anupam Movies', cast:'শাকিব খান, শাহনাজ, অমিত হাসান', year:'',
+  d:'শাকিব খানের জনপ্রিয় অ্যাকশন ছবি — অন্যায়ের বিরুদ্ধে এক যুবকের লড়াইয়ের গল্প।'},
+ {id:'uoYXq6cOvqA', t:'টপ লিডার', cat:'cinema', ch:'Anupam Movies', cast:'শাকিব খান, নেহা, পলি, আলেকজান্ডার বো', year:'',
+  d:'অ্যাকশন, রোমান্স আর ড্রামায় ভরপুর শাকিব খানের সুপারহিট বাণিজ্যিক ছবি।'},
+ {id:'lakON0q7LWo', t:'টাকা পয়সা', cat:'cinema', ch:'Anupam Movies', cast:'জসিম, রোজিনা, মান্না', year:'',
+  d:'টাকার লোভে বদলে যাওয়া সম্পর্কের গল্প — তিন তারকার ক্লাসিক ঢালিউড ছবি।'},
+ {id:'JVDc0j3QN_M', t:'নষ্ট ছাত্র', cat:'cinema', ch:'Anupam Movies', cast:'শাকিব খান, সাহারা, মিশা সওদাগর', year:'',
+  d:'বিপথে যাওয়া এক ছাত্রের জীবনের নাটকীয় মোড় নিয়ে অ্যাকশন-ড্রামা ছবি।'},
+ {id:'B0J4l4VsfRA', t:'কলংক', cat:'cinema', ch:'Anupam Movies', cast:'সোমরাট, শিপন মিত্র, শৌমি', year:'২০২৬',
+  d:'নতুন প্রজন্মের তারকাদের নিয়ে তৈরি আধুনিক বাংলা ছবি — 4K ছবিতে দেখুন।'},
+
+ /* ---------------- ওয়েব সিরিজ ---------------- */
+ {id:'Fbmv65D3WUg', t:'বডিগার্ড — পর্ব ০১', cat:'series', ch:'Eagle Web Series', cast:'সরওয়ার কিরণ, কথা ইসলাম', year:'২০২৬',
+  d:'Eagle Team-এর অফিসিয়াল ওয়েব সিরিজের প্রথম পর্ব — দায়িত্ব আর বিপদের মুখোমুখি এক বডিগার্ডের গল্পের শুরু।'},
+ {id:'Pk4209r1bHo', t:'বডিগার্ড — শেষ পর্ব', cat:'series', ch:'Eagle Web Series', cast:'সরওয়ার কিরণ, কথা ইসলাম', year:'২০২৬',
+  d:'বডিগার্ড সিরিজের সমাপনী পর্ব — সব রহস্যের জট খুলবে এই পর্বে।'},
+ {id:'sjTLAPOhN5A', t:'এই শহরে — পর্ব ১৬', cat:'series', ch:'ATN Bangla', cast:'ফজলুর রহমান বাবু, কুসুম শিকদার, বিজরী বরকতুল্লাহ', year:'',
+  d:'শহুরে জীবনের নানা রঙের গল্প নিয়ে জনপ্রিয় ধারাবাহিক — এই পর্বে নতুন মোড়।'},
+ {id:'_f9KPMXit48', t:'কবুলীয়তনামা — পর্ব ৯৪', cat:'series', ch:'ATN Bangla', cast:'মোশাররফ করিম, সাদিয়া জাহান প্রভা, আখম হাসান', year:'',
+  d:'সালাহউদ্দিন লাভলুর দীর্ঘ ধারাবাহিকের এই পর্বে গ্রামীণ জীবনের হাসি-কান্নার নতুন অধ্যায়।'},
+ {id:'bJueOjLqWSs', t:'দুই পৃথিবীর রাজা — পর্ব ১৯', cat:'series', ch:'Prank King Entertainment', cast:'মিরাজ খান, অনন্যা ইসলাম, মানভি', year:'২০২৬',
+  d:'ক্ষমতা আর প্রতিশোধের টানটান গল্পের নতুন পর্ব — জামরুল রাজুর পরিচালনায় জনপ্রিয় ধারাবাহিক।'},
+ {id:'mc_kJqTb4BU', t:'দুই পৃথিবীর রাজা — পর্ব ১৮', cat:'series', ch:'Prank King Entertainment', cast:'মিরাজ খান, অনন্যা ইসলাম, মানভি', year:'২০২৬',
+  d:'মাফিয়া কিং হাচান চৌধুরীর উত্থানের গল্প এগিয়ে চলেছে — আগের পর্বটি দেখে নিন ধারাবাহিকতা ধরে রাখতে।'},
+
+ /* ---------------- কমেডি ---------------- */
+ {id:'k068ZjENuEg', t:'ফুল মেন্টাল জামাই', cat:'comedy', ch:'Banglavision Drama', cast:'মোশাররফ করিম, তানিয়া বৃষ্টি', year:'ঈদ নাটক',
+  d:'পাগলাটে জামাইকে নিয়ে শ্বশুরবাড়ির কাণ্ডকারখানা — হাসতে হাসতে পেটে খিল ধরিয়ে দেওয়ার মতো ঈদের কমেডি নাটক।'},
+ {id:'DCCXDPbngnY', t:'ভেজাল ফ্যামিলি', cat:'comedy', ch:'Bluebell Films', cast:'মোশাররফ করিম, রোবেনা রেজা জুঁই', year:'ঈদ নাটক',
+  d:'একটা পরিবারের সবাই যখন একেকজন একেক রকম “ভেজাল” — তখন হাসির ঝড় অবধারিত। তাইফুর জাহান আশিকের পরিচালনায় পূর্ণদৈর্ঘ্য কমেডি।'},
+ {id:'1PTLoUv-Zlk', t:'জাতের পাগল', cat:'comedy', ch:'Top One Entertainment', cast:'মীর সাব্বির, আফরেবা মুমু', year:'২০২৬',
+  d:'মীর সাব্বিরের প্রাণখোলা অভিনয়ে হাসি আর আবেগের নতুন কমেডি নাটক — পরিচালনায় আদিত্য জনি।'},
+ {id:'IrpXGwcBUB0', t:'হাড়কিপ্টে', cat:'comedy', ch:'টিভি ক্লাসিক', cast:'মোশাররফ করিম, চঞ্চল চৌধুরী, বৃন্দাবন দাস', year:'',
+  d:'কৃপণতাকে নিয়ে বাংলাদেশের কালজয়ী কমেডি ধারাবাহিক — সালাহউদ্দিন লাভলুর অমর সৃষ্টি, প্রজন্মের পর প্রজন্মের প্রিয়।'},
+ {id:'_c2xkrgE-2M', t:'পাত্রী চাই', cat:'comedy', ch:'টিভি ক্লাসিক', cast:'চঞ্চল চৌধুরী, আখম হাসান, শাহনাজ খুশি', year:'',
+  d:'পাত্রী খোঁজার অভিযানে একের পর এক হাসির কাণ্ড — বৃন্দাবন দাসের গল্পে ক্লাসিক গ্রামবাংলা কমেডি।'},
+ {id:'GMUji2rLh28', t:'যমজ ১১', cat:'comedy', ch:'Rtv Drama', cast:'মোশাররফ করিম, অপর্ণা ঘোষ', year:'ঈদ নাটক ২০১৯',
+  d:'যমজ দুই ভাইয়ের ধাঁধায় ভরা কাণ্ড — মোশাররফ করিমের দ্বৈত চরিত্রে ঈদের সুপারহিট কমেডি সিরিজের জনপ্রিয় পর্ব।'},
+ {id:'TvFhEudwwMY', t:'যমজ ১৫', cat:'comedy', ch:'Rtv Drama', cast:'মোশাররফ করিম, ফারিয়া শাহরিন', year:'ঈদ নাটক ২০২২',
+  d:'ব্লুটুথ বয় একাব্বরের নতুন কাণ্ডকারখানা — যমজ সিরিজের আরও একটি হাসির পর্ব।'}
+];
+
+const $ = s => document.querySelector(s);
+const thumb = (id, q='hqdefault') => 'https://img.youtube.com/vi/' + id + '/' + q + '.jpg';
+const myList = new Set(JSON.parse(localStorage.getItem('natokghar_mylist') || '[]'));
+const saveList = () => localStorage.setItem('natokghar_mylist', JSON.stringify([...myList]));
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Cards & rows ---------- */
+function cardHTML(item){
+  const saved = myList.has(item.id) ? ' saved' : '';
+  return '<article class="card" data-open="' + item.id + '" tabindex="0" role="button" aria-label="' + esc(item.t) + '">'
+    + '<div class="card-thumb"><img loading="lazy" src="' + thumb(item.id) + '" alt="' + esc(item.t) + '">'
+    + '<span class="card-cat">' + CATS[item.cat] + '</span>'
+    + '<button class="card-save' + saved + '" data-save="' + item.id + '" aria-label="তালিকায় রাখুন"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.2L5 21V4a1 1 0 0 1 1-1z"/></svg></button>'
+    + '<span class="card-play"><span><svg viewBox="0 0 24 24"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.9C7 2.4 6 3 6 3.8z"/></svg></span></span></div>'
+    + '<div class="card-body"><h3>' + esc(item.t) + '</h3><p>' + esc(item.ch) + ' • ' + esc(item.cast) + '</p></div></article>';
+}
+function rowHTML(cat, items){
+  if(!items.length) return '';
+  return '<section class="row"><div class="row-head"><h2>' + CATS[cat] + '</h2><span>' + items.length + 'টি টাইটেল</span></div>'
+    + '<div class="row-track">' + items.map(cardHTML).join('') + '</div></section>';
+}
+function renderHome(){
+  const home = $('#homeView');
+  let html = '';
+  const mine = TITLES.filter(x => myList.has(x.id));
+  if(mine.length) html += '<section class="row"><div class="row-head"><h2>আমার তালিকা</h2><span>' + mine.length + 'টি সেভ করা</span></div><div class="row-track">' + mine.map(cardHTML).join('') + '</div></section>';
+  for(const cat of Object.keys(CATS)) html += rowHTML(cat, TITLES.filter(x => x.cat === cat));
+  home.innerHTML = html;
+}
+
+/* ---------- Hero ---------- */
+const featured = TITLES.filter(x => x.feat);
+let heroIdx = 0, heroTimer = null;
+function setHero(i, instant){
+  heroIdx = (i + featured.length) % featured.length;
+  const f = featured[heroIdx];
+  const bg = $('#heroBg');
+  const img = new Image();
+  img.onload = () => { bg.style.backgroundImage = 'url(' + img.src + ')'; bg.classList.add('on'); };
+  img.onerror = () => { bg.style.backgroundImage = 'url(' + thumb(f.id) + ')'; bg.classList.add('on'); };
+  bg.classList.remove('on');
+  img.src = thumb(f.id, 'maxresdefault');
+  $('#heroTitle').textContent = f.t;
+  $('#heroKicker').textContent = 'আজকের স্পটলাইট • ' + CATS[f.cat];
+  $('#heroMeta').innerHTML = '<span class="badge">' + CATS[f.cat] + '</span><span class="chan">' + esc(f.ch) + '</span>'
+    + (f.year ? '<span>' + esc(f.year) + '</span>' : '') + '<span>' + esc(f.cast) + '</span>';
+  $('#heroDesc').textContent = f.d;
+  $('#heroWatch').onclick = () => openPlayer(f.id);
+  const sv = $('#heroSave');
+  sv.classList.toggle('saved', myList.has(f.id));
+  sv.querySelector('span').textContent = myList.has(f.id) ? 'তালিকায় আছে' : 'আমার তালিকা';
+  sv.onclick = () => { toggleSave(f.id); setHero(heroIdx, true); };
+  $('#heroDots').innerHTML = featured.map((_, j) => '<button data-dot="' + j + '" class="' + (j === heroIdx ? 'on' : '') + '" aria-label="স্পটলাইট ' + (j + 1) + '"></button>').join('');
+  document.querySelectorAll('[data-dot]').forEach(b => b.onclick = () => { setHero(+b.dataset.dot); restartHero(); });
+  if(!instant) restartHero();
+}
+function restartHero(){ clearInterval(heroTimer); heroTimer = setInterval(() => setHero(heroIdx + 1, true), 6500); }
+$('#heroPrev').onclick = () => setHero(heroIdx - 1);
+$('#heroNext').onclick = () => setHero(heroIdx + 1);
+$('#hero').addEventListener('mouseenter', () => clearInterval(heroTimer));
+$('#hero').addEventListener('mouseleave', restartHero);
+
+/* ---------- Player modal ---------- */
+let currentId = null;
+function openPlayer(id){
+  const item = TITLES.find(x => x.id === id); if(!item) return;
+  currentId = id;
+  $('#playerFrame').src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+  $('#mTitle').textContent = item.t;
+  $('#mMeta').innerHTML = '<span class="badge">' + CATS[item.cat] + '</span><span class="chan">' + esc(item.ch) + '</span>'
+    + (item.year ? '<span>' + esc(item.year) + '</span>' : '') + '<span>অভিনয়ে: ' + esc(item.cast) + '</span>';
+  $('#mDesc').textContent = item.d;
+  $('#mYtLink').href = 'https://www.youtube.com/watch?v=' + id;
+  syncModalSave();
+  $('#playerModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function syncModalSave(){
+  const on = myList.has(currentId);
+  $('#mSave').classList.toggle('saved', on);
+  $('#mSave').querySelector('span').textContent = on ? 'তালিকা থেকে সরান' : 'আমার তালিকায় রাখুন';
+}
+function closePlayer(){
+  $('#playerModal').classList.remove('open');
+  $('#playerFrame').src = '';
+  document.body.style.overflow = '';
+  currentId = null;
+}
+$('#modalClose').onclick = closePlayer;
+$('#playerModal').addEventListener('click', e => { if(e.target.id === 'playerModal') closePlayer(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closePlayer(); });
+$('#mSave').onclick = () => { if(currentId){ toggleSave(currentId); syncModalSave(); } };
+
+/* ---------- Save / My List ---------- */
+function toggleSave(id){
+  myList.has(id) ? myList.delete(id) : myList.add(id);
+  saveList(); renderHome();
+  document.querySelectorAll('[data-save="' + id + '"]').forEach(b => b.classList.toggle('saved', myList.has(id)));
+}
+
+/* ---------- Filter & search ---------- */
+let activeCat = 'all';
+function applyView(){
+  const q = $('#searchInput').value.trim().toLowerCase();
+  const searching = q.length > 0;
+  const showHome = !searching && activeCat === 'all';
+  $('#hero').classList.toggle('hidden', !showHome);
+  $('#homeView').classList.toggle('hidden', !showHome);
+  $('#resultsView').classList.toggle('hidden', showHome);
+  if(showHome) return;
+  let items = TITLES.slice();
+  if(activeCat !== 'all') items = items.filter(x => x.cat === activeCat);
+  if(searching) items = items.filter(x => (x.t + ' ' + x.cast + ' ' + x.ch + ' ' + CATS[x.cat]).toLowerCase().includes(q));
+  $('#resultsTitle').textContent = searching ? '“' + $('#searchInput').value.trim() + '” — ' + items.length + 'টি ফলাফল'
+    : CATS[activeCat] + ' — সব টাইটেল';
+  $('#resultsGrid').innerHTML = items.map(cardHTML).join('');
+  $('#emptyState').classList.toggle('hidden', items.length > 0);
+}
+$('#searchInput').addEventListener('input', applyView);
+document.querySelectorAll('#mainNav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#mainNav button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); activeCat = b.dataset.cat; applyView();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}));
+$('#logoHome').addEventListener('click', e => {
+  e.preventDefault(); activeCat = 'all'; $('#searchInput').value = '';
+  document.querySelectorAll('#mainNav button').forEach(x => x.classList.toggle('active', x.dataset.cat === 'all'));
+  applyView(); window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+/* ---------- Card clicks (delegated) ---------- */
+document.addEventListener('click', e => {
+  const saveBtn = e.target.closest('[data-save]');
+  if(saveBtn){ e.stopPropagation(); toggleSave(saveBtn.dataset.save); if(currentId) syncModalSave(); return; }
+  const card = e.target.closest('[data-open]');
+  if(card) openPlayer(card.dataset.open);
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Enter'){ const card = e.target.closest && e.target.closest('[data-open]'); if(card) openPlayer(card.dataset.open); }
+});
+
+/* ---------- Init ---------- */
+renderHome();
+setHero(0, true);
+restartHero();
+</script>
+</body>
+</html>

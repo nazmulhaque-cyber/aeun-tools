@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEUN UI — Component &amp; Icon Kit · Live Demo</title>
+<link rel="stylesheet" href="css/aeun-ui.css">
+<style>
+  .demo-wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  .demo-note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:14px 18px;font-size:.93rem;margin:26px 0}
+  .demo-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+  .demo-icon{border:1px solid var(--ui-border);border-radius:12px;padding:18px 8px 12px;text-align:center;background:#fff}
+  .demo-icon svg{width:26px;height:26px;stroke:var(--ui-ink)}
+  .demo-icon span{display:block;font-size:.76rem;color:var(--ui-muted);margin-top:9px;font-family:ui-monospace,Menlo,monospace}
+  .demo-label{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ui-muted);margin:0 0 18px}
+  .demo-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  code{background:var(--ui-bg-soft);border:1px solid var(--ui-border);border-radius:6px;padding:1px 7px;font-size:.86em}
+</style>
+</head>
+<body class="ui">
+
+<!-- NAVBAR -->
+<header class="ui-nav">
+  <div class="ui-nav__inner">
+    <a class="ui-logo" href="#">AEUN<span>UI</span></a>
+    <button class="ui-nav__toggle" data-ui-nav-toggle="#mainNav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+    <nav><ul class="ui-nav__links" id="mainNav">
+      <li><a href="#" class="ui-active">Home</a></li><li><a href="#components">Components</a></li>
+      <li><a href="#pricing">Pricing</a></li><li><a href="#icons">Icons</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="ui-btn ui-btn--primary ui-btn--sm" href="#cta">Get the kit</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="ui-hero">
+  <div class="ui-container">
+    <span class="ui-eyebrow">Component &amp; Icon Kit</span>
+    <h1>Build beautiful websites,<br>faster than ever.</h1>
+    <p class="ui-lead">A clean, modern, dependency-free UI kit: production-ready HTML/CSS components plus 61 matching line icons. Copy, paste, ship.</p>
+    <div class="ui-hero__cta">
+      <a class="ui-btn ui-btn--primary ui-btn--lg" href="#components">Browse components</a>
+      <a class="ui-btn ui-btn--outline ui-btn--lg" href="#icons">See the icons</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="ui-section" style="padding:44px 0">
+  <div class="ui-container ui-grid ui-grid-4">
+    <div class="ui-stat"><b>20+</b><span>Components</span></div>
+    <div class="ui-stat"><b>61</b><span>SVG line icons</span></div>
+    <div class="ui-stat"><b>0</b><span>Dependencies</span></div>
+    <div class="ui-stat"><b>100%</b><span>Responsive</span></div>
+  </div>
+</section>
+
+<!-- FEATURE CARDS -->
+<section class="ui-section ui-section--soft" id="components">
+  <div class="ui-container">
+    <div class="ui-center"><span class="ui-eyebrow">Components</span><h2>Everything a modern site needs</h2>
+    <p class="ui-lead">Feature cards, image cards, testimonials, pricing, forms, FAQs, modals, tabs and more — all in one small CSS file.</p></div>
+    <div class="ui-grid ui-grid-3" style="margin-top:44px">
+      <div class="ui-card"><div class="ui-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2.5 4.5 13.5 11 13.5 10 21.5 18.5 10 12 10"/></svg></div>
+        <h3>Fast by default</h3><p>One lightweight CSS file and a tiny vanilla-JS helper. No frameworks, no build step, no bloat.</p></div>
+      <div class="ui-card"><div class="ui-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg></div>
+        <h3>Fully responsive</h3><p>Every component adapts from wide desktop screens down to small phones, tested at real breakpoints.</p></div>
+      <div class="ui-card"><div class="ui-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3.5a2.8 2.8 0 1 1 4 4L8 20.5l-5 1 1-5z"/></svg></div>
+        <h3>Easy to rebrand</h3><p>Colors, radius and shadows live in CSS variables. Change a few tokens and the whole kit matches your brand.</p></div>
+      <div class="ui-card ui-card--img"><div class="ui-card__img">Image card</div><div class="ui-card__body">
+        <span class="ui-badge">New</span><h3 style="margin-top:10px">Image cards included</h3>
+        <p>Blog posts, products, portfolio pieces — drop in your image and go.</p>
+        <a class="ui-card__link" href="#">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></svg></a></div></div>
+      <div class="ui-quote"><div class="ui-stars">★★★★★</div>
+        <p>“I rebuilt our landing page in one afternoon with this kit. Clean code, zero fighting with frameworks.”</p>
+        <div class="ui-quote__who"><div class="ui-avatar">SR</div><div><b>Sarah Rahman</b><small>Freelance web designer</small></div></div></div>
+      <div class="ui-card"><h3>Alerts &amp; badges</h3>
+        <div class="ui-alert ui-alert--success" style="margin-top:12px">Your changes were saved successfully.</div>
+        <div class="demo-row"><span class="ui-badge">Default</span><span class="ui-badge ui-badge--green">Active</span><span class="ui-badge ui-badge--amber">Pending</span><span class="ui-badge ui-badge--red">Overdue</span><span class="ui-badge ui-badge--dark">Pro</span></div>
+        <p>Four alert styles and five badge styles cover every status your UI needs to show.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUTTONS + FORM -->
+<section class="ui-section">
+  <div class="ui-container ui-grid ui-grid-2" style="align-items:start">
+    <div>
+      <p class="demo-label">Buttons</p>
+      <div class="demo-row"><a class="ui-btn ui-btn--primary" href="#">Primary</a><a class="ui-btn ui-btn--dark" href="#">Dark</a><a class="ui-btn ui-btn--outline" href="#">Outline</a><a class="ui-btn ui-btn--ghost" href="#">Ghost</a></div>
+      <div class="demo-row"><a class="ui-btn ui-btn--primary ui-btn--lg" href="#">Large</a><a class="ui-btn ui-btn--primary" href="#">Default</a><a class="ui-btn ui-btn--primary ui-btn--sm" href="#">Small</a><button class="ui-btn ui-btn--primary" disabled>Disabled</button></div>
+      <p class="demo-label" style="margin-top:34px">Tabs</p>
+      <div data-ui-tabs>
+        <div class="ui-tabs__nav"><button class="ui-tabs__btn ui-active">Overview</button><button class="ui-tabs__btn">Specs</button><button class="ui-tabs__btn">Reviews</button></div>
+        <div class="ui-tabs__pane ui-active"><p>Overview pane — swap content without a page reload. Pure vanilla JS, a few lines.</p></div>
+        <div class="ui-tabs__pane"><p>Specs pane — put technical details, sizes or plan comparisons here.</p></div>
+        <div class="ui-tabs__pane"><p>Reviews pane — testimonials and ratings fit nicely in tabs too.</p></div>
+      </div>
+      <p class="demo-label" style="margin-top:34px">Modal</p>
+      <button class="ui-btn ui-btn--outline" onclick="uiOpenModal('demoModal')">Open the demo modal</button>
+    </div>
+    <form class="ui-form-card" onsubmit="return false">
+      <h3 style="margin-bottom:6px">Contact form</h3><p style="margin-bottom:20px">Styled inputs, selects, textarea and checkboxes.</p>
+      <div class="ui-field"><label class="ui-label" for="f1">Your name</label><input class="ui-input" id="f1" placeholder="Jane Cooper"></div>
+      <div class="ui-field"><label class="ui-label" for="f2">Email</label><input class="ui-input" id="f2" type="email" placeholder="jane@company.com"><p class="ui-help">We reply within one business day.</p></div>
+      <div class="ui-field"><label class="ui-label" for="f3">Topic</label><select class="ui-select" id="f3"><option>General question</option><option>Project quote</option><option>Support</option></select></div>
+      <div class="ui-field"><label class="ui-label" for="f4">Message</label><textarea class="ui-textarea" id="f4" placeholder="Tell us about your project…"></textarea></div>
+      <label class="ui-check" style="margin-bottom:20px"><input type="checkbox"> Email me occasional product updates</label>
+      <button class="ui-btn ui-btn--primary ui-btn--block">Send message</button>
+    </form>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="ui-section ui-section--soft" id="pricing">
+  <div class="ui-container">
+    <div class="ui-center"><span class="ui-eyebrow">Pricing tables</span><h2>Simple, honest pricing</h2><p class="ui-lead">Three-tier pricing with a highlighted featured plan — ready to copy into any SaaS or agency page.</p></div>
+    <div class="ui-grid ui-grid-3" style="margin-top:52px;align-items:start">
+      <div class="ui-price"><div class="ui-price__name">Starter</div><div class="ui-price__amount">$19<small>/mo</small></div><p>For small projects getting started.</p>
+        <ul><li>✓ 5 projects</li><li>✓ Basic analytics</li><li>✓ Email support</li><li class="ui-off">✗ Custom domain</li><li class="ui-off">✗ Team members</li></ul>
+        <a class="ui-btn ui-btn--outline ui-btn--block" href="#">Choose Starter</a></div>
+      <div class="ui-price ui-price--featured"><span class="ui-price__tag">Most popular</span><div class="ui-price__name">Professional</div><div class="ui-price__amount">$49<small>/mo</small></div><p>For growing teams and businesses.</p>
+        <ul><li>✓ Unlimited projects</li><li>✓ Advanced analytics</li><li>✓ Priority support</li><li>✓ Custom domain</li><li>✓ 5 team members</li></ul>
+        <a class="ui-btn ui-btn--primary ui-btn--block" href="#">Choose Professional</a></div>
+      <div class="ui-price"><div class="ui-price__name">Enterprise</div><div class="ui-price__amount">$99<small>/mo</small></div><p>For organisations at scale.</p>
+        <ul><li>✓ Everything in Pro</li><li>✓ Dedicated manager</li><li>✓ 24/7 phone support</li><li>✓ SLA guarantee</li><li>✓ Unlimited team</li></ul>
+        <a class="ui-btn ui-btn--outline ui-btn--block" href="#">Contact sales</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ICON       <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-arrow-right"/></svg><span>arrow-right</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-arrow-up-right"/></svg><span>arrow-up-right</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-award"/></svg><span>award</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-bar-chart"/></svg><span>bar-chart</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-bell"/></svg><span>bell</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-bookmark"/></svg><span>bookmark</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-briefcase"/></svg><span>briefcase</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-calendar"/></svg><span>calendar</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-camera"/></svg><span>camera</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-check"/></svg><span>check</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-check-circle"/></svg><span>check-circle</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-chevron-down"/></svg><span>chevron-down</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-chevron-right"/></svg><span>chevron-right</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-clock"/></svg><span>clock</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-coffee"/></svg><span>coffee</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-credit-card"/></svg><span>credit-card</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-download"/></svg><span>download</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-edit"/></svg><span>edit</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-external-link"/></svg><span>external-link</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-eye"/></svg><span>eye</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-facebook"/></svg><span>facebook</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-file-text"/></svg><span>file-text</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-gift"/></svg><span>gift</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-globe"/></svg><span>globe</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-grid"/></svg><span>grid</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-heart"/></svg><span>heart</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-home"/></svg><span>home</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-image"/></svg><span>image</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-instagram"/></svg><span>instagram</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-link"/></svg><span>link</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-linkedin"/></svg><span>linkedin</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-lock"/></svg><span>lock</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-mail"/></svg><span>mail</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-map-pin"/></svg><span>map-pin</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-menu"/></svg><span>menu</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-message"/></svg><span>message</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-minus"/></svg><span>minus</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-moon"/></svg><span>moon</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-phone"/></svg><span>phone</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-play"/></svg><span>play</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-plus"/></svg><span>plus</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-search"/></svg><span>search</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-send"/></svg><span>send</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-settings"/></svg><span>settings</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-shield"/></svg><span>shield</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-shopping-bag"/></svg><span>shopping-bag</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-shopping-cart"/></svg><span>shopping-cart</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-smartphone"/></svg><span>smartphone</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-star"/></svg><span>star</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-sun"/></svg><span>sun</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-tag"/></svg><span>tag</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-target"/></svg><span>target</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-trash"/></svg><span>trash</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-trending-up"/></svg><span>trending-up</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-twitter-x"/></svg><span>twitter-x</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-upload"/></svg><span>upload</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-user"/></svg><span>user</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-users"/></svg><span>users</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-x"/></svg><span>x</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-youtube"/></svg><span>youtube</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-zap"/></svg><span>zap</span></div> -->
+<section class="ui-section" id="icons">
+  <div class="ui-container">
+    <div class="ui-center"><span class="ui-eyebrow">Icon set</span><h2>61 matching SVG line icons</h2>
+    <p class="ui-lead">One consistent style: 24×24 grid, 2px stroke, round caps. Use them inline, as files, or via the included sprite.</p></div>
+    <div class="demo-icons" style="margin-top:40px">
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-arrow-right"/></svg><span>arrow-right</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-arrow-up-right"/></svg><span>arrow-up-right</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-award"/></svg><span>award</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-bar-chart"/></svg><span>bar-chart</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-bell"/></svg><span>bell</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-bookmark"/></svg><span>bookmark</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-briefcase"/></svg><span>briefcase</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-calendar"/></svg><span>calendar</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-camera"/></svg><span>camera</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-check"/></svg><span>check</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-check-circle"/></svg><span>check-circle</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-chevron-down"/></svg><span>chevron-down</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-chevron-right"/></svg><span>chevron-right</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-clock"/></svg><span>clock</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-coffee"/></svg><span>coffee</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-credit-card"/></svg><span>credit-card</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-download"/></svg><span>download</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-edit"/></svg><span>edit</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-external-link"/></svg><span>external-link</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-eye"/></svg><span>eye</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-facebook"/></svg><span>facebook</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-file-text"/></svg><span>file-text</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-gift"/></svg><span>gift</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-globe"/></svg><span>globe</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-grid"/></svg><span>grid</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-heart"/></svg><span>heart</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-home"/></svg><span>home</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-image"/></svg><span>image</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-instagram"/></svg><span>instagram</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-link"/></svg><span>link</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-linkedin"/></svg><span>linkedin</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-lock"/></svg><span>lock</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-mail"/></svg><span>mail</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-map-pin"/></svg><span>map-pin</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-menu"/></svg><span>menu</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-message"/></svg><span>message</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-minus"/></svg><span>minus</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-moon"/></svg><span>moon</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-phone"/></svg><span>phone</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-play"/></svg><span>play</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-plus"/></svg><span>plus</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-search"/></svg><span>search</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-send"/></svg><span>send</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-settings"/></svg><span>settings</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-shield"/></svg><span>shield</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-shopping-bag"/></svg><span>shopping-bag</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-shopping-cart"/></svg><span>shopping-cart</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-smartphone"/></svg><span>smartphone</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-star"/></svg><span>star</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-sun"/></svg><span>sun</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-tag"/></svg><span>tag</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-target"/></svg><span>target</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-trash"/></svg><span>trash</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-trending-up"/></svg><span>trending-up</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-twitter-x"/></svg><span>twitter-x</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-upload"/></svg><span>upload</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-user"/></svg><span>user</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-users"/></svg><span>users</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-x"/></svg><span>x</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-youtube"/></svg><span>youtube</span></div>
+      <div class="demo-icon"><svg><use href="icons/sprite.svg#icon-zap"/></svg><span>zap</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="ui-section ui-section--soft" id="faq">
+  <div class="ui-container" style="max-width:820px">
+    <div class="ui-center"><span class="ui-eyebrow">FAQ accordion</span><h2>Questions, answered</h2></div>
+    <div class="ui-acc" data-ui-acc-single style="margin-top:36px">
+      <div class="ui-acc__item"><button class="ui-acc__btn">Do I need a framework to use this kit?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="5 9 12 16 19 9"/></svg></button><div class="ui-acc__panel"><div class="ui-acc__panel-in">No. The kit is plain HTML, CSS and a little vanilla JavaScript. It works in any project — static sites, WordPress, Laravel, React (as markup reference) and more.</div></div></div>
+      <div class="ui-acc__item"><button class="ui-acc__btn">How do I change the colors?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="5 9 12 16 19 9"/></svg></button><div class="ui-acc__panel"><div class="ui-acc__panel-in">Edit the CSS variables at the top of <code>aeun-ui.css</code> — primary color, ink, borders, radius and shadows are all tokens.</div></div></div>
+      <div class="ui-acc__item"><button class="ui-acc__btn">Can I use it in client projects?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="5 9 12 16 19 9"/></svg></button><div class="ui-acc__panel"><div class="ui-acc__panel-in">Yes — the included license covers unlimited personal and commercial projects. You may not resell or redistribute the kit itself. See LICENSE-NOTE.md.</div></div></div>
+      <div class="ui-acc__item"><button class="ui-acc__btn">Are the components responsive?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polyline points="5 9 12 16 19 9"/></svg></button><div class="ui-acc__panel"><div class="ui-acc__panel-in">Every component is responsive by default, with breakpoints at 900px, 820px and 600px, and a collapsible mobile navigation.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA + FOOTER -->
+<section class="ui-section" id="cta"><div class="ui-container">
+  <div class="ui-cta"><h2>Start building today</h2><p style="max-width:520px;margin:0 auto 26px">Download the kit, drop the CSS into your project, and paste the components you need.</p>
+  <a class="ui-btn ui-btn--primary ui-btn--lg" href="#">Get AEUN UI</a></div>
+</div></section>
+
+<footer class="ui-footer"><div class="ui-container">
+  <div class="ui-footer__grid">
+    <div><a class="ui-logo" href="#">AEUN<span>UI</span></a><p style="margin-top:14px;font-size:.94rem">A clean component &amp; icon kit for modern websites. Built by AEUN.</p></div>
+    <div><h4>Product</h4><ul><li><a href="#components">Components</a></li><li><a href="#icons">Icons</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div><h4>Support</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#">Documentation</a></li><li><a href="#">License</a></li></ul></div>
+  </div>
+  <div class="ui-footer__bottom"><span>© 2026 AEUN. All rights reserved.</span><span>Privacy · Terms</span></div>
+</div></footer>
+
+<!-- MODAL -->
+<div class="ui-modal" id="demoModal" role="dialog" aria-modal="true">
+  <div class="ui-modal__backdrop"></div>
+  <div class="ui-modal__box">
+    <button class="ui-modal__close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <h3>Hello from the modal</h3>
+    <p>Modals close on backdrop click, the × button, or the Escape key. Focus-friendly and dependency-free.</p>
+    <button class="ui-btn ui-btn--primary" onclick="uiCloseModal(document.getElementById('demoModal'))">Got it</button>
+  </div>
+</div>
+
+<script src="js/aeun-ui.js"></script>
+</body>
+</html>

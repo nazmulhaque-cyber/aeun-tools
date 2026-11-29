@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Carter — Freelance Web Designer & Developer</title>
+<meta name="description" content="Portfolio of Alex Carter, freelance web designer & developer. Projects, services, testimonials and contact.">
+<style>
+:root{--ink:#111827;--body:#4b5563;--accent:#f59e0b;--soft:#fffbeb;--line:#e5e7eb;--max:1080px}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--body);line-height:1.65}
+h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.02em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+a{text-decoration:none;color:inherit}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:600;padding:13px 28px;border-radius:10px}
+.btn:hover{background:#000}
+.btn.amber{background:var(--accent);color:#1c1206}
+.btn.amber:hover{background:#d97706;color:#fff}
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:40}
+.nav{display:flex;justify-content:space-between;align-items:center;height:66px}
+.logo{font-weight:800;font-size:1.25rem;color:var(--ink)}
+.logo i{color:var(--accent);font-style:normal}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{font-weight:500}
+nav a:hover{color:var(--accent)}
+.hero{padding:88px 0 70px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.photo{aspect-ratio:1;border-radius:22px;background:linear-gradient(135deg,#fde68a,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:4.5rem}
+.avail{display:inline-flex;gap:8px;align-items:center;background:#ecfdf5;color:#047857;font-weight:600;font-size:.86rem;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:#10b981}
+section{padding:72px 0}
+.alt{background:#fbfbfc;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);margin-bottom:8px}
+.grid{display:grid;gap:22px;margin-top:38px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.proj{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.proj .ph{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.proj .b{padding:18px 20px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.tags span{background:var(--soft);color:#92400e;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.svc{border:1px solid var(--line);border-radius:14px;padding:26px;background:#fff}
+.svc .price{color:var(--accent);font-weight:800;font-size:1.15rem;margin-top:8px}
+.skill{margin-bottom:16px}
+.skill .row{display:flex;justify-content:space-between;font-weight:600;color:var(--ink);font-size:.94rem;margin-bottom:6px}
+.bar{height:9px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.quote{font-size:1.06rem;color:var(--ink)}
+footer{background:var(--ink);color:#9ca3af;padding:50px 0 0;margin-top:0}
+footer a:hover{color:#fff}
+.fbot{border-top:1px solid #1f2937;margin-top:36px;padding:18px 0;font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.hero,.g3,.g2{grid-template-columns:1fr}nav ul{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">alex<i>carter</i></a>
+  <nav><ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  <a class="btn amber" href="#contact">Hire me</a>
+</div></header>
+
+<div class="wrap hero">
+  <div>
+    <span class="avail">Available for new projects</span>
+    <h1>Hi, I'm Alex — I build websites that <em>grow businesses</em></h1>
+    <p style="font-size:1.12rem">Freelance web designer &amp; developer with 7 years of experience. I help small businesses and startups launch fast, beautiful websites that turn visitors into customers.</p>
+    <p style="margin-top:26px"><a class="btn" href="#work">See my work</a> <a class="btn" style="background:#fff;border:1.5px solid var(--line);color:var(--ink)" href="#contact">Get a quote</a></p>
+    <p style="margin-top:22px;font-size:.93rem">★★★★★ Rated 5.0 from 60+ clients · 90+ projects delivered</p>
+  </div>
+  <div class="photo">👋</div>
+</div>
+
+<section class="alt" id="work"><div class="wrap">
+  <h2>Recent projects</h2><p>Real results for real clients.</p>
+  <div class="grid g3">
+    <div class="proj"><div class="ph" style="background:linear-gradient(135deg,#0ea5e9,#2563eb)">Bloom Bakery</div><div class="b"><h3>Bakery online ordering</h3><p>Online orders up 3× in the first quarter after launch.</p><div class="tags"><span>Web design</span><span>E-commerce</span></div></div></div>
+    <div class="proj"><div class="ph" style="background:linear-gradient(135deg,#10b981,#047857)">PeakFit Coaching</div><div class="b"><h3>Coach booking site</h3><p>Booking system that fills classes while the coach sleeps.</p><div class="tags"><span>Development</span><span>Booking</span></div></div></div>
+    <div class="proj"><div class="ph" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">LawBridge</div><div class="b"><h3>Law firm website</h3><p>Consultation requests doubled with a clearer, faster site.</p><div class="tags"><span>Web design</span><span>SEO</span></div></div></div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2>Services &amp; pricing</h2><p>Clear packages, no surprises.</p>
+  <div class="grid g3">
+    <div class="svc"><h3>Landing page</h3><p>One high-converting page for a product, event or campaign.</p><p class="price">from $490</p></div>
+    <div class="svc"><h3>Business website</h3><p>A complete 5–8 page website: design, build, basic SEO setup.</p><p class="price">from $1,450</p></div>
+    <div class="svc"><h3>Online store</h3><p>Product catalog, payments and order emails — ready to sell.</p><p class="price">from $2,400</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="about"><div class="wrap grid g2" style="align-items:start">
+  <div><h2>About me</h2>
+    <p>I'm a one-person studio: you talk to me, I design and build your site — no hand-offs, no account managers. Before freelancing I spent four years at a digital agency; since then I've shipped 90+ sites for clients in 11 countries.</p>
+    <p style="margin-top:12px">My rule is simple: a website should pay for itself. Every design decision I make is tied to calls, bookings or sales.</p></div>
+  <div>
+    <div class="skill"><div class="row"><span>Web design (UI/UX)</span><span>95%</span></div><div class="bar"><i style="width:95%"></i></div></div>
+    <div class="skill"><div class="row"><span>HTML / CSS / JavaScript</span><span>92%</span></div><div class="bar"><i style="width:92%"></i></div></div>
+    <div class="skill"><div class="row"><span>WordPress &amp; e-commerce</span><span>88%</span></div><div class="bar"><i style="width:88%"></i></div></div>
+    <div class="skill"><div class="row"><span>SEO fundamentals</span><span>85%</span></div><div class="bar"><i style="width:85%"></i></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Client words</h2>
+  <div class="grid g2">
+    <div class="svc"><p class="quote">"Alex rebuilt our bakery site and online orders tripled. Communication was clear from day one — and the site was live in two weeks."</p><p style="margin-top:12px"><b style="color:var(--ink)">Hannah M.</b> · Bloom Bakery</p></div>
+    <div class="svc"><p class="quote">"Worth every cent. My classes are fully booked and I haven't touched a spreadsheet in months."</p><p style="margin-top:12px"><b style="color:var(--ink)">Jordan P.</b> · PeakFit Coaching</p></div>
+  </div>
+  <div id="contact" style="text-align:center;margin-top:56px">
+    <h2>Let's build yours next</h2>
+    <p style="max-width:480px;margin:8px auto 24px">Tell me about your project — I reply within one business day with a fixed quote and timeline.</p>
+    <a class="btn amber" href="mailto:hello@example.com" style="font-size:1.05rem;padding:15px 36px">hello@example.com</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px">
+    <a class="logo" href="#" style="color:#fff">alex<i>carter</i></a>
+    <p>LinkedIn · Instagram · GitHub · Dribbble</p>
+  </div>
+  <div class="fbot"><span>© 2026 Alex Carter. All rights reserved.</span><span>Portfolio template — make it yours.</span></div>
+</div></footer>
+</body>
+</html>

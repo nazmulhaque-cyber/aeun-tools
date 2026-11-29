@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowDesk — Project management that feels effortless</title>
+<meta name="description" content="FlowDesk helps small teams plan, track and ship work in one calm workspace. Start free.">
+<style>
+:root{--ink:#0b1526;--body:#4a5a75;--accent:#2f6bff;--accent-d:#1f53d8;--soft:#eef4ff;--line:#dde5f2;--max:1120px}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--body);line-height:1.65}
+h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.02em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+a{text-decoration:none;color:inherit}
+.btn{display:inline-block;background:var(--accent);color:#fff;font-weight:600;padding:13px 28px;border-radius:10px;box-shadow:0 8px 20px rgba(47,107,255,.28)}
+.btn:hover{background:var(--accent-d)}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);box-shadow:none}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+.nav{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-weight:800;font-size:1.3rem;color:var(--ink)}
+.logo i{color:var(--accent);font-style:normal}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{font-weight:500}
+nav a:hover{color:var(--accent)}
+.hero{padding:92px 0 70px;text-align:center;background:linear-gradient(180deg,var(--soft),#fff 80%)}
+.hero h1{font-size:clamp(2.3rem,5.5vw,3.7rem);max-width:780px;margin:0 auto 18px}
+.hero p{font-size:1.14rem;max-width:580px;margin:0 auto 28px}
+.tag{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--accent);font-weight:700;font-size:.8rem;padding:6px 14px;border-radius:999px;margin-bottom:20px}
+.mock{max-width:880px;margin:48px auto 0;border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 70px rgba(11,21,38,.14);overflow:hidden;background:#fff;text-align:left}
+.mock .bar{background:#f4f7fd;padding:10px 16px;display:flex;gap:7px;border-bottom:1px solid var(--line)}
+.mock .bar i{width:11px;height:11px;border-radius:50%;background:#cbd5e1}
+.mock .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px}
+.col{background:#f8fafc;border-radius:10px;padding:12px}
+.col h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--body);margin-bottom:10px}
+.task{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.85rem;color:var(--ink);margin-bottom:9px}
+.task small{display:block;color:var(--body);margin-top:3px}
+.logos{text-align:center;padding:34px 0 6px;color:#8496b3;font-weight:700;letter-spacing:.06em}
+section{padding:78px 0}
+.center{text-align:center}
+.center .lead{max-width:580px;margin:10px auto 0}
+h2{font-size:clamp(1.7rem,3.5vw,2.35rem)}
+.grid{display:grid;gap:22px;margin-top:42px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.feat{border:1px solid var(--line);border-radius:16px;padding:27px;background:#fff}
+.feat .ic{width:48px;height:48px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:1.35rem;margin-bottom:14px}
+.price{border:1px solid var(--line);border-radius:18px;padding:32px;background:#fff;display:flex;flex-direction:column}
+.price.hot{border:2px solid var(--accent);box-shadow:0 20px 50px rgba(47,107,255,.15);position:relative}
+.price .amt{font-size:2.6rem;font-weight:800;color:var(--ink)}
+.price ul{list-style:none;padding:0;margin:18px 0 24px;flex:1}
+.price li{padding:6px 0}
+.price li::before{content:"✓ ";color:#16a34a;font-weight:700}
+.faq{max-width:760px;margin:38px auto 0}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-bottom:12px;background:#fff}
+.faq summary{font-weight:600;color:var(--ink);cursor:pointer}
+.faq p{margin-top:9px}
+.cta{background:var(--ink);border-radius:20px;padding:54px 30px;text-align:center;color:#b9c6dd}
+.cta h2{color:#fff;margin-bottom:10px}
+footer{background:#081020;color:#8496b3;padding:54px 0 0;margin-top:78px}
+footer h4{color:#fff;margin-bottom:13px}
+footer ul{list-style:none;padding:0;display:grid;gap:9px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}
+.fbot{border-top:1px solid #16233c;margin-top:42px;padding:19px 0;font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.g3,.fgrid,.mock .cols{grid-template-columns:1fr}nav ul{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">Flow<i>Desk</i></a>
+  <nav><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+  <div><a href="#" style="font-weight:600;margin-right:16px">Log in</a><a class="btn" href="#cta" style="padding:10px 22px">Start free</a></div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="tag">✦ New: Automations 2.0 is live</span>
+  <h1>Project management that feels effortless</h1>
+  <p>FlowDesk gives small teams one calm place to plan work, track progress and hit deadlines — without the enterprise bloat.</p>
+  <a class="btn" href="#cta">Start free — no card needed</a> <a class="btn ghost" href="#features">See how it works</a>
+  <div class="mock"><div class="bar"><i></i><i></i><i></i></div>
+    <div class="cols">
+      <div class="col"><h4>To do</h4><div class="task">Design landing page<small>Design · Due Fri</small></div><div class="task">Write launch email<small>Marketing</small></div><div class="task">Book user interviews<small>Research</small></div></div>
+      <div class="col"><h4>In progress</h4><div class="task">Build billing flow<small>Engineering · 70%</small></div><div class="task">Onboarding checklist<small>Product</small></div></div>
+      <div class="col"><h4>Done</h4><div class="task">Pricing page v2<small>Shipped Tuesday</small></div><div class="task">Q3 roadmap<small>Approved</small></div></div>
+    </div>
+  </div>
+  <p class="logos">TRUSTED BY TEAMS AT &nbsp; NORTHWIND · TASTE CO. · MEDIBOOK · PEAKFIT · LAWBRIDGE</p>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="center"><h2>Everything your team needs, nothing it doesn't</h2><p class="lead">Boards, timelines, docs and reports — connected, fast, and genuinely pleasant to use.</p></div>
+  <div class="grid g3">
+    <div class="feat"><div class="ic">🗂️</div><h3>Boards &amp; timelines</h3><p>Drag-and-drop boards plus a timeline view for deadlines. Switch views without losing context.</p></div>
+    <div class="feat"><div class="ic">⚡</div><h3>Automations</h3><p>Auto-assign, auto-remind, auto-move. Set a rule once and FlowDesk quietly does the busywork.</p></div>
+    <div class="feat"><div class="ic">💬</div><h3>Comments in context</h3><p>Discuss work on the task itself — no more hunting through chat threads and inboxes.</p></div>
+    <div class="feat"><div class="ic">📊</div><h3>Live reports</h3><p>Workload, progress and bottlenecks at a glance. Export anything to CSV in one click.</p></div>
+    <div class="feat"><div class="ic">🔗</div><h3>40+ integrations</h3><p>Slack, Google Drive, GitHub, Zoom and more — connected in minutes, not sprint tickets.</p></div>
+    <div class="feat"><div class="ic">🔒</div><h3>Private by default</h3><p>Granular permissions, SSO and daily backups. Your team's work stays your team's work.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing" style="background:#fbfcfe;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="center"><h2>Pricing that scales with you</h2><p class="lead">Start free. Upgrade when your team grows.</p></div>
+  <div class="grid g3" style="align-items:start">
+    <div class="price"><h3>Free</h3><div class="amt">$0</div><p>For personal projects.</p><ul><li>3 projects</li><li>Up to 5 members</li><li>Boards &amp; lists</li><li>Community support</li></ul><a class="btn ghost" href="#cta" style="text-align:center">Start free</a></div>
+    <div class="price hot"><span class="tag" style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;border:0">MOST POPULAR</span><h3>Team</h3><div class="amt">$9<small style="font-size:1rem;color:var(--body)"> /user/mo</small></div><p>For growing teams.</p><ul><li>Unlimited projects</li><li>Unlimited members</li><li>Automations &amp; reports</li><li>Integrations</li><li>Priority support</li></ul><a class="btn" href="#cta" style="text-align:center">Start 14-day trial</a></div>
+    <div class="price"><h3>Business</h3><div class="amt">$19<small style="font-size:1rem;color:var(--body)"> /user/mo</small></div><p>For companies at scale.</p><ul><li>Everything in Team</li><li>SSO &amp; advanced security</li><li>Custom permissions</li><li>Dedicated manager</li></ul><a class="btn ghost" href="#cta" style="text-align:center">Talk to sales</a></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="center"><h2>Frequently asked questions</h2></div>
+  <div class="faq">
+    <details><summary>Is the Free plan really free?</summary><p>Yes — free forever for up to 5 members, no credit card required. Upgrade only if you need unlimited projects or automations.</p></details>
+    <details><summary>Can I import from Trello or Asana?</summary><p>One-click importers bring your boards, tasks and attachments across in minutes, with your history intact.</p></details>
+    <details><summary>What payment methods do you accept?</summary><p>All major cards, plus invoicing on annual Business plans.</p></details>
+    <details><summary>Can I cancel anytime?</summary><p>Anytime, in two clicks, and you can export all of your data before you go. No lock-in, ever.</p></details>
+  </div>
+  <div class="cta" id="cta" style="margin-top:54px"><h2>Your team's calmest workspace awaits</h2><p>Set up in under two minutes. Free for small teams.</p><br><a class="btn" href="#" style="background:#fff;color:var(--ink);box-shadow:none">Create your workspace</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#" style="color:#fff">Flow<i>Desk</i></a><p style="margin-top:12px">A SaaS landing page template — replace the product, features and pricing with your own.</p></div>
+    <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul></div>
+    <div><h4>Support</h4><ul><li><a href="#">Help center</a></li><li><a href="#">Contact</a></li><li><a href="#">Status</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 FlowDesk. All rights reserved.</span><span>Privacy · Terms · Security</span></div>
+</div></footer>
+</body>
+</html>

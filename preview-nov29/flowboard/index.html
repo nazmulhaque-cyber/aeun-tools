@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowBoard — Kanban Project &amp; Task Board</title>
+<meta name="description" content="FlowBoard is a free, dependency-free Kanban board that runs entirely in your browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand"><span class="logo">▦</span><div><h1>FlowBoard</h1><p>Kanban Project &amp; Task Board</p></div></div>
+  <div class="board-controls">
+    <label class="sr" for="boardSelect">Board</label>
+    <select id="boardSelect"></select>
+    <button id="newBoard">+ New board</button>
+    <button id="renameBoard">Rename</button>
+    <button id="deleteBoard" class="danger">Delete</button>
+  </div>
+</header>
+
+<section class="toolbar">
+  <div class="progress-wrap">
+    <div class="progress-bar"><div id="progressFill"></div></div>
+    <span id="progressText">Loading…</span>
+  </div>
+  <div class="filters">
+    <input id="search" type="search" placeholder="Search cards, descriptions, labels…" aria-label="Search cards">
+    <select id="priorityFilter" aria-label="Filter by priority">
+      <option value="">All priorities</option><option>Low</option><option>Med</option><option>High</option>
+    </select>
+  </div>
+  <div class="io-controls">
+    <button id="addColumn">+ Column</button>
+    <button id="exportBtn">Export JSON</button>
+    <button id="importBtn">Import JSON</button>
+    <input id="importFile" type="file" accept="application/json,.json" hidden>
+    <button id="resetDemo" class="danger">Reset demo data</button>
+  </div>
+</section>
+
+<main>
+  <div id="emptyState" class="empty" style="display:none">
+    <h2>No boards yet</h2><p>Create your first board with “+ New board” above.</p>
+  </div>
+  <div id="board" class="board"></div>
+</main>
+
+<footer class="app-footer">FlowBoard v1.0.0 · Your data never leaves this browser — it is saved in localStorage. Drag cards between columns, or use the ← → buttons.</footer>
+
+<div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <form id="cardForm" class="modal">
+    <div class="modal-head"><h2 id="modalTitle">New card</h2><button type="button" id="modalClose" class="icon" aria-label="Close">×</button></div>
+    <label>Title <input id="fTitle" required maxlength="200" placeholder="What needs doing?"></label>
+    <label>Description <textarea id="fDesc" rows="3" placeholder="Details, links, notes…"></textarea></label>
+    <div class="row">
+      <label>Due date <input id="fDue" type="date"></label>
+      <label>Priority <select id="fPriority"><option>Low</option><option selected>Med</option><option>High</option></select></label>
+    </div>
+    <label>Labels <input id="fLabels" placeholder="design, dev, research (comma separated)"></label>
+    <div class="modal-actions"><button type="button" id="modalCancel">Cancel</button><button type="submit" class="primary">Save card</button></div>
+  </form>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
