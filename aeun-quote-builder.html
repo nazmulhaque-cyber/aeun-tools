@@ -22,7 +22,7 @@
         --shadow:0 1px 2px rgba(15,23,42,.04),0 6px 20px -6px rgba(15,23,42,.10);
         --shadow-lg:0 20px 44px -12px rgba(15,23,42,.28);
       }
-      *{box-sizing:border-box}
+      html[data-theme="night"]{--bg:#0B1F3A;--card:#0E2A4F;--ink:#F1F5F9;--ink-2:#D7E1EE;--muted:#94A7BD;--faint:#7C93B0;--line:#1E3A5C;--grey-bg:#123058;--blue:#1D6FF2;--blue-bg:#12294D;--green:#4ADE80;--green-bg:#0F2A1E;--red:#F87171;--red-bg:#2A1218;--amber:#FBBF24;--amber-bg:#2A1E0A;--teal:#2DD4BF;--teal-bg:#0B2226;color-scheme:dark;}html[data-theme="night"] .topbar{background:rgba(11,31,58,.95);}html[data-theme="night"] .btn:not(.primary):not(.dark):not(.danger){background:var(--card);color:var(--ink);}html[data-theme="night"] .btn:not(.primary):not(.dark):not(.danger):hover{background:#123058;border-color:#2A4A73;}html[data-theme="night"] .btn.danger{color:#F87171;border-color:#7F1D1D;}html[data-theme="night"] .btn.danger:hover{background:#2A1218;}html[data-theme="night"] .chip:not(.active){background:var(--card);}html[data-theme="night"] .seg{background:var(--card);}html[data-theme="night"] .seg button{background:var(--card);}html[data-theme="night"] .modal{background:var(--card);}html[data-theme="night"] input,html[data-theme="night"] select,html[data-theme="night"] textarea{background:#0B1F3A;color:var(--ink);}html[data-theme="night"] .icon-btn:hover{background:#123058;}html[data-theme="night"] table.tbl tbody tr:hover{background:#123058;}html[data-theme="night"] .lib-item:hover{background:#123058;}html[data-theme="night"] .b-draft{color:#CBD5E1;}html[data-theme="day"]{--bg:#F1F5F9;--card:#FFFFFF;--ink:#0F172A;--ink-2:#334155;--muted:#64748B;--faint:#94A3B8;--line:#E2E8F0;--grey-bg:#E2E8F0;--blue:#1D4ED8;--blue-bg:#DBEAFE;--green:#15803D;--green-bg:#DCFCE7;--red:#B91C1C;--red-bg:#FEE2E2;--amber:#B45309;--amber-bg:#FEF3C7;--teal:#0F766E;--teal-bg:#CCFBF1;color-scheme:light;}*{box-sizing:border-box}
       html{-webkit-text-size-adjust:100%}
       body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
       button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
@@ -264,7 +264,7 @@
       <main>
         <div class="topbar">
           <h1 id="pageTitle">Dashboard</h1>
-          <div class="spacer"></div>
+          <div class="spacer"></div><button class="btn sm" id="themeToggle" type="button" aria-pressed="false">🌙 Night mode</button>
           <button class="btn sm" id="btnNewQuoteTop"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New Quote</button>
           <button class="btn sm dark" id="btnDownloadApp"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Download this app</button>
         </div>
@@ -677,7 +677,7 @@
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
       toast('App file downloaded — save it anywhere and open it in a browser.');
     }
-    $('btnDownloadApp').addEventListener('click', downloadApp);
+    $('btnDownloadApp').addEventListener('click', downloadApp);/* AEUN night mode */ var LS_THEME="aeun_quote_theme_v1"; var aeunTheme="day"; try{ if(localStorage.getItem(LS_THEME)==="night") aeunTheme="night";}catch(e){} function themeLabel(){ return aeunTheme==="night"?"☀️ Day mode":"🌙 Night mode";} function syncThemeBtn(){ var b=$("themeToggle"); if(b){ b.textContent=themeLabel(); b.setAttribute("aria-pressed", aeunTheme==="night"?"true":"false");}} function applyTheme(){ document.documentElement.setAttribute("data-theme", aeunTheme); syncThemeBtn();} function toggleTheme(){ aeunTheme=(aeunTheme==="night")?"day":"night"; try{ localStorage.setItem(LS_THEME, aeunTheme);}catch(e){} applyTheme();} (function(){ if(window.__aeunThemeInit){ applyTheme(); return;} window.__aeunThemeInit=true; var t=$("themeToggle"); if(t) t.addEventListener("click", toggleTheme); applyTheme();})();
 
     /* ================= DASHBOARD ================= */
     function emptyHTML(icon, title, text, btnLabel, btnId) {
