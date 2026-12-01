@@ -88,6 +88,14 @@
   .sw-light{background:#E8EEF5}.sw-light::after{background:#fff !important;box-shadow:0 1px 4px rgba(11,31,58,.18)}
   .sw-light::before{content:"";position:absolute;top:9%;left:30%;right:30%;height:13%;background:#00C2A8;border-radius:99px}
   .sw-amber{background:#1D6FF2}.sw-amber::before{content:"";position:absolute;top:9%;left:30%;right:30%;height:13%;background:#0B1F3A;border-radius:99px}
+  .sw-sale{background:#B91C1C}.sw-sale::before{content:"";position:absolute;top:9%;left:30%;right:30%;height:13%;background:#F59E0B;border-radius:99px}
+  .sw-arrival{background:#D9F2E4}.sw-arrival::before{content:"";position:absolute;top:9%;left:30%;right:30%;height:13%;background:#059669;border-radius:99px}.sw-arrival::after{background:#fff !important;box-shadow:0 1px 4px rgba(11,31,58,.18)}
+  .sw-eid{background:#14532D}.sw-eid::before{content:"";position:absolute;top:9%;left:30%;right:30%;height:13%;background:#EAB308;border-radius:99px}
+  .sw-opening{background:#FDEBD7}.sw-opening::before{content:"";position:absolute;top:9%;left:30%;right:30%;height:13%;background:#EA580C;border-radius:99px}.sw-opening::after{background:#fff !important;box-shadow:0 1px 4px rgba(11,31,58,.18)}
+  .sw-delivery{background:#0369A1}.sw-delivery::before{content:"";position:absolute;top:9%;left:30%;right:30%;height:13%;background:#38BDF8;border-radius:99px}
+  .sw-discount{background:#F59E0B}.sw-discount::before{content:"";position:absolute;top:9%;left:30%;right:30%;height:13%;background:#B91C1C;border-radius:99px}
+  .sw-testimonial{background:#E7E2FB}.sw-testimonial::before{content:"";position:absolute;top:9%;left:30%;right:30%;height:13%;background:#7C3AED;border-radius:99px}.sw-testimonial::after{background:#fff !important;box-shadow:0 1px 4px rgba(11,31,58,.18)}
+  .sw-hiring{background:#1E3A8A}.sw-hiring::before{content:"";position:absolute;top:9%;left:30%;right:30%;height:13%;background:#FACC15;border-radius:99px}
   .tpl span{font-size:.88rem;font-weight:600;display:block;line-height:1.3}
 
   /* ---------- Photo ---------- */
@@ -270,6 +278,30 @@ canvas#poster{ border-radius:12px; }
           <div class="tpl" data-template="amber" role="radio" aria-checked="false" tabindex="0">
             <div class="swatch sw-amber"></div><span data-i18n="tplAmber">হলুদ অফার</span>
           </div>
+          <div class="tpl" data-template="sale" role="radio" aria-checked="false" tabindex="0">
+            <div class="swatch sw-sale"></div><span data-i18n="tplSale">সেল অফার</span>
+          </div>
+          <div class="tpl" data-template="arrival" role="radio" aria-checked="false" tabindex="0">
+            <div class="swatch sw-arrival"></div><span data-i18n="tplArrival">নতুন পণ্য</span>
+          </div>
+          <div class="tpl" data-template="eid" role="radio" aria-checked="false" tabindex="0">
+            <div class="swatch sw-eid"></div><span data-i18n="tplEid">ঈদ অফার</span>
+          </div>
+          <div class="tpl" data-template="opening" role="radio" aria-checked="false" tabindex="0">
+            <div class="swatch sw-opening"></div><span data-i18n="tplOpening">দোকান উদ্বোধন</span>
+          </div>
+          <div class="tpl" data-template="delivery" role="radio" aria-checked="false" tabindex="0">
+            <div class="swatch sw-delivery"></div><span data-i18n="tplDelivery">ডেলিভারি তথ্য</span>
+          </div>
+          <div class="tpl" data-template="discount" role="radio" aria-checked="false" tabindex="0">
+            <div class="swatch sw-discount"></div><span data-i18n="tplDiscount">ডিসকাউন্ট %</span>
+          </div>
+          <div class="tpl" data-template="testimonial" role="radio" aria-checked="false" tabindex="0">
+            <div class="swatch sw-testimonial"></div><span data-i18n="tplTestimonial">ক্রেতার মতামত</span>
+          </div>
+          <div class="tpl" data-template="hiring" role="radio" aria-checked="false" tabindex="0">
+            <div class="swatch sw-hiring"></div><span data-i18n="tplHiring">নিয়োগ বিজ্ঞপ্তি</span>
+          </div>
         </div>
       </div>
 
@@ -381,7 +413,7 @@ canvas#poster{ border-radius:12px; }
   var LANG_KEY = "aeun_poster_lang_v1";
   var lang = "bn";
   try{ if(localStorage.getItem(LANG_KEY) === "en") lang = "en"; }catch(e){}
-  var T = {"bn": {"docTitle": "Poster Maker by AEUN", "navAllTools": "← সব টুল", "introStrong": "ফেসবুক পেজের জন্য প্রফেশনাল পোস্টার", "introText": " — পণ্যের ছবি দিন, লেখা আর দাম লিখুন, পছন্দের ডিজাইন বেছে নিয়ে এক চাপে PNG ডাউনলোড করুন। কোনো ডিজাইন জানা লাগবে না।", "dlPageBtn": "📥 ডাউনলোড করুন", "pillFree": "✓ সম্পূর্ণ ফ্রি", "pillOffline": "✓ অফলাইনেও চলে", "pillPrivate": "✓ ডেটা আপনার ফোনেই থাকে", "step1": "১", "step2": "২", "step3": "৩", "step4": "৪", "sec1Title": "ডিজাইন বেছে নিন", "sec1Sub": "তিনটি তৈরি ডিজাইন — যেটা পছন্দ, সেটায় চাপ দিন।", "tplAria": "পোস্টারের ডিজাইন", "tplNavy": "নেভি সেল", "tplLight": "হালকা ক্লিন", "tplAmber": "হলুদ অফার", "sec2Title": "পণ্যের ছবি", "sec2Sub": "ফোন থেকে পণ্যের একটা পরিষ্কার ছবি দিন। ছবি নিজে নিজেই পোস্টারের মাপে বসে যাবে।", "photoNone": "এখনো কোনো ছবি দেওয়া হয়নি", "photoAdded": "ছবি যোগ হয়েছে ✓ এবার লেখা লিখুন", "photoChoose": "ছবি বেছে নিন", "photoRemove": "ছবি সরান", "sec3Title": "লেখা ও দাম", "sec3Sub": "লিখলেই পাশের পোস্টারে সাথে সাথে দেখা যাবে।", "headlineLbl": "বড় হেডলাইন", "headlinePh": "যেমন: ঈদ স্পেশাল অফার!", "headlineSizeLbl": "হেডলাইনের সাইজ", "productLbl": "পণ্যের নাম", "productPh": "যেমন: প্রিমিয়াম কটন পাঞ্জাবি", "priceLbl": "দাম (টাকা)", "pricePh": "যেমন: ৯৯০", "oldPriceLbl": "আগের দাম (থাকলে)", "oldPricePh": "যেমন: ১,৪৫০", "offerLbl": "অফারের ব্যাজ লেখা", "offerPh": "যেমন: ৩০% ছাড়  •  ফ্রি ডেলিভারি", "offerHint": "এই লেখাটা পোস্টারের উপরে রঙিন ব্যাজে বড় করে দেখাবে।", "sec4Title": "দোকানের তথ্য", "sec4Sub": "একবার লিখলেই মনে থাকবে — পরের পোস্টারেও নিজে নিজে আসবে। পোস্টারের নিচে দেখাবে, যাতে ক্রেতা সহজে যোগাযোগ করতে পারে।", "shopLbl": "দোকান / পেজের নাম", "shopPh": "যেমন: রুমানা ফ্যাশন হাউস", "phoneLbl": "ফোন / WhatsApp নম্বর", "phonePh": "যেমন: 01XXXXXXXXX", "previewTitle": "লাইভ প্রিভিউ", "previewSub": "ঠিক যেমন দেখছেন, ডাউনলোডেও হুবহু এমনই PNG ছবি পাবেন।", "canvasAria": "পোস্টারের প্রিভিউ", "downloadPngBtn": "পোস্টার ডাউনলোড করুন (PNG)", "previewMeta": "সাইজ: 1080 × 1080 পিক্সেল — ফেসবুক পোস্টের জন্য একদম ঠিক মাপ", "clearBtn": "সব লেখা মুছে নতুন করে শুরু করুন", "footPrivacy": "আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।", "canvasHeadlinePh": "এখানে আপনার হেডলাইন", "canvasImgLine1": "পণ্যের ছবি এখানে আসবে", "canvasImgLine2": "বামে / উপরে “ছবি বেছে নিন” চাপুন", "canvasCallPrefix": "অর্ডার করতে কল করুন: ", "canvasFootFallback": "দোকানের নাম ও ফোন নম্বর এখানে আসবে", "toastCleared": "সব মুছে ফেলা হয়েছে — নতুন পোস্টার শুরু করুন", "toastExportFail": "দুঃখিত, ছবি তৈরি হয়নি — আবার চেষ্টা করুন", "toastDownloading": "পোস্টার ডাউনলোড হচ্ছে ✓", "toastPageDownloading": "অ্যাপের ফাইল ডাউনলোড হচ্ছে ✓"}, "en": {"docTitle": "Poster Maker by AEUN — Create Product Posters", "navAllTools": "← All Tools", "introStrong": "Professional posters for your Facebook Page", "introText": " — Add a product photo, write your text and price, pick a design you like, and download the PNG in one tap. No design skills needed.", "dlPageBtn": "📥 Download", "pillFree": "✓ Completely free", "pillOffline": "✓ Works offline", "pillPrivate": "✓ Your data stays on your phone", "step1": "1", "step2": "2", "step3": "3", "step4": "4", "sec1Title": "Choose a Design", "sec1Sub": "Three ready-made designs — just tap the one you like.", "tplAria": "Poster design", "tplNavy": "Navy Sale", "tplLight": "Light & Clean", "tplAmber": "Yellow Offer", "sec2Title": "Product Photo", "sec2Sub": "Add a clear photo of your product from your phone. It will automatically fit the poster size.", "photoNone": "No photo added yet", "photoAdded": "Photo added ✓ Now add your text", "photoChoose": "Choose Photo", "photoRemove": "Remove Photo", "sec3Title": "Text & Price", "sec3Sub": "Everything you type appears on the poster right away.", "headlineLbl": "Main headline", "headlinePh": "e.g. Eid Special Offer!", "headlineSizeLbl": "Headline size", "productLbl": "Product name", "productPh": "e.g. Premium Cotton Panjabi", "priceLbl": "Price (৳)", "pricePh": "e.g. 990", "oldPriceLbl": "Old price (if any)", "oldPricePh": "e.g. 1,450", "offerLbl": "Offer badge text", "offerPh": "e.g. 30% OFF  •  Free Delivery", "offerHint": "This text appears big, in a colourful badge at the top of the poster.", "sec4Title": "Shop Details", "sec4Sub": "Write it once and it's remembered — it will appear automatically on your next posters too. It shows at the bottom of the poster so customers can contact you easily.", "shopLbl": "Shop / Page name", "shopPh": "e.g. Rumana Fashion House", "phoneLbl": "Phone / WhatsApp number", "phonePh": "e.g. 01XXXXXXXXX", "previewTitle": "Live Preview", "previewSub": "What you see is exactly what you'll get in the downloaded PNG.", "canvasAria": "Poster preview", "downloadPngBtn": "Download Poster (PNG)", "previewMeta": "Size: 1080 × 1080 pixels — the perfect size for a Facebook post", "clearBtn": "Clear everything and start a new poster", "footPrivacy": "All your data stays on this phone — it is never sent anywhere.", "canvasHeadlinePh": "Your headline goes here", "canvasImgLine1": "Your product photo will appear here", "canvasImgLine2": "Tap “Choose Photo” on the left / above", "canvasCallPrefix": "Call to order: ", "canvasFootFallback": "Your shop name & phone number will appear here", "toastCleared": "Everything cleared — start your new poster", "toastExportFail": "Sorry, the image couldn't be created — please try again", "toastDownloading": "Your poster is downloading ✓", "toastPageDownloading": "The app file is downloading ✓"}};
+  var T = {"bn": {"docTitle": "Poster Maker by AEUN", "navAllTools": "← সব টুল", "introStrong": "ফেসবুক পেজের জন্য প্রফেশনাল পোস্টার", "introText": " — পণ্যের ছবি দিন, লেখা আর দাম লিখুন, পছন্দের ডিজাইন বেছে নিয়ে এক চাপে PNG ডাউনলোড করুন। কোনো ডিজাইন জানা লাগবে না।", "dlPageBtn": "📥 ডাউনলোড করুন", "pillFree": "✓ সম্পূর্ণ ফ্রি", "pillOffline": "✓ অফলাইনেও চলে", "pillPrivate": "✓ ডেটা আপনার ফোনেই থাকে", "step1": "১", "step2": "২", "step3": "৩", "step4": "৪", "sec1Title": "ডিজাইন বেছে নিন", "sec1Sub": "এগারোটি তৈরি ডিজাইন — যেটা পছন্দ, সেটায় চাপ দিন। নতুন ডিজাইনগুলোতে চাপ দিলে মানানসই লেখা নিজে নিজে বসে যাবে, পরে বদলাতেও পারবেন।", "tplAria": "পোস্টারের ডিজাইন", "tplNavy": "নেভি সেল", "tplLight": "হালকা ক্লিন", "tplAmber": "হলুদ অফার", "tplSale": "সেল অফার", "tplArrival": "নতুন পণ্য", "tplEid": "ঈদ অফার", "tplOpening": "দোকান উদ্বোধন", "tplDelivery": "ডেলিভারি তথ্য", "tplDiscount": "ডিসকাউন্ট %", "tplTestimonial": "ক্রেতার মতামত", "tplHiring": "নিয়োগ বিজ্ঞপ্তি", "sec2Title": "পণ্যের ছবি", "sec2Sub": "ফোন থেকে পণ্যের একটা পরিষ্কার ছবি দিন। ছবি নিজে নিজেই পোস্টারের মাপে বসে যাবে।", "photoNone": "এখনো কোনো ছবি দেওয়া হয়নি", "photoAdded": "ছবি যোগ হয়েছে ✓ এবার লেখা লিখুন", "photoChoose": "ছবি বেছে নিন", "photoRemove": "ছবি সরান", "sec3Title": "লেখা ও দাম", "sec3Sub": "লিখলেই পাশের পোস্টারে সাথে সাথে দেখা যাবে।", "headlineLbl": "বড় হেডলাইন", "headlinePh": "যেমন: ঈদ স্পেশাল অফার!", "headlineSizeLbl": "হেডলাইনের সাইজ", "productLbl": "পণ্যের নাম", "productPh": "যেমন: প্রিমিয়াম কটন পাঞ্জাবি", "priceLbl": "দাম (টাকা)", "pricePh": "যেমন: ৯৯০", "oldPriceLbl": "আগের দাম (থাকলে)", "oldPricePh": "যেমন: ১,৪৫০", "offerLbl": "অফারের ব্যাজ লেখা", "offerPh": "যেমন: ৩০% ছাড়  •  ফ্রি ডেলিভারি", "offerHint": "এই লেখাটা পোস্টারের উপরে রঙিন ব্যাজে বড় করে দেখাবে।", "sec4Title": "দোকানের তথ্য", "sec4Sub": "একবার লিখলেই মনে থাকবে — পরের পোস্টারেও নিজে নিজে আসবে। পোস্টারের নিচে দেখাবে, যাতে ক্রেতা সহজে যোগাযোগ করতে পারে।", "shopLbl": "দোকান / পেজের নাম", "shopPh": "যেমন: রুমানা ফ্যাশন হাউস", "phoneLbl": "ফোন / WhatsApp নম্বর", "phonePh": "যেমন: 01XXXXXXXXX", "previewTitle": "লাইভ প্রিভিউ", "previewSub": "ঠিক যেমন দেখছেন, ডাউনলোডেও হুবহু এমনই PNG ছবি পাবেন।", "canvasAria": "পোস্টারের প্রিভিউ", "downloadPngBtn": "পোস্টার ডাউনলোড করুন (PNG)", "previewMeta": "সাইজ: 1080 × 1080 পিক্সেল — ফেসবুক পোস্টের জন্য একদম ঠিক মাপ", "clearBtn": "সব লেখা মুছে নতুন করে শুরু করুন", "footPrivacy": "আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।", "canvasHeadlinePh": "এখানে আপনার হেডলাইন", "canvasImgLine1": "পণ্যের ছবি এখানে আসবে", "canvasImgLine2": "বামে / উপরে “ছবি বেছে নিন” চাপুন", "canvasCallPrefix": "অর্ডার করতে কল করুন: ", "canvasFootFallback": "দোকানের নাম ও ফোন নম্বর এখানে আসবে", "toastCleared": "সব মুছে ফেলা হয়েছে — নতুন পোস্টার শুরু করুন", "toastExportFail": "দুঃখিত, ছবি তৈরি হয়নি — আবার চেষ্টা করুন", "toastDownloading": "পোস্টার ডাউনলোড হচ্ছে ✓", "toastPageDownloading": "অ্যাপের ফাইল ডাউনলোড হচ্ছে ✓"}, "en": {"docTitle": "Poster Maker by AEUN — Create Product Posters", "navAllTools": "← All Tools", "introStrong": "Professional posters for your Facebook Page", "introText": " — Add a product photo, write your text and price, pick a design you like, and download the PNG in one tap. No design skills needed.", "dlPageBtn": "📥 Download", "pillFree": "✓ Completely free", "pillOffline": "✓ Works offline", "pillPrivate": "✓ Your data stays on your phone", "step1": "1", "step2": "2", "step3": "3", "step4": "4", "sec1Title": "Choose a Design", "sec1Sub": "Eleven ready-made designs — just tap the one you like. The new designs also fill in matching starter text, which you can edit afterwards.", "tplAria": "Poster design", "tplNavy": "Navy Sale", "tplLight": "Light & Clean", "tplAmber": "Yellow Offer", "tplSale": "Sale Offer", "tplArrival": "New Arrival", "tplEid": "Eid Offer", "tplOpening": "Shop Opening", "tplDelivery": "Delivery Info", "tplDiscount": "Discount %", "tplTestimonial": "Testimonial", "tplHiring": "Hiring", "sec2Title": "Product Photo", "sec2Sub": "Add a clear photo of your product from your phone. It will automatically fit the poster size.", "photoNone": "No photo added yet", "photoAdded": "Photo added ✓ Now add your text", "photoChoose": "Choose Photo", "photoRemove": "Remove Photo", "sec3Title": "Text & Price", "sec3Sub": "Everything you type appears on the poster right away.", "headlineLbl": "Main headline", "headlinePh": "e.g. Eid Special Offer!", "headlineSizeLbl": "Headline size", "productLbl": "Product name", "productPh": "e.g. Premium Cotton Panjabi", "priceLbl": "Price (৳)", "pricePh": "e.g. 990", "oldPriceLbl": "Old price (if any)", "oldPricePh": "e.g. 1,450", "offerLbl": "Offer badge text", "offerPh": "e.g. 30% OFF  •  Free Delivery", "offerHint": "This text appears big, in a colourful badge at the top of the poster.", "sec4Title": "Shop Details", "sec4Sub": "Write it once and it's remembered — it will appear automatically on your next posters too. It shows at the bottom of the poster so customers can contact you easily.", "shopLbl": "Shop / Page name", "shopPh": "e.g. Rumana Fashion House", "phoneLbl": "Phone / WhatsApp number", "phonePh": "e.g. 01XXXXXXXXX", "previewTitle": "Live Preview", "previewSub": "What you see is exactly what you'll get in the downloaded PNG.", "canvasAria": "Poster preview", "downloadPngBtn": "Download Poster (PNG)", "previewMeta": "Size: 1080 × 1080 pixels — the perfect size for a Facebook post", "clearBtn": "Clear everything and start a new poster", "footPrivacy": "All your data stays on this phone — it is never sent anywhere.", "canvasHeadlinePh": "Your headline goes here", "canvasImgLine1": "Your product photo will appear here", "canvasImgLine2": "Tap “Choose Photo” on the left / above", "canvasCallPrefix": "Call to order: ", "canvasFootFallback": "Your shop name & phone number will appear here", "toastCleared": "Everything cleared — start your new poster", "toastExportFail": "Sorry, the image couldn't be created — please try again", "toastDownloading": "Your poster is downloading ✓", "toastPageDownloading": "The app file is downloading ✓"}};
   function t(key){ var d = T[lang] || T.bn; return (key in d) ? d[key] : (T.bn[key] || key); }
   function toBn(str){
     if(lang === "en") return String(str);
@@ -393,7 +425,7 @@ canvas#poster{ border-radius:12px; }
     els.shopName.value = localStorage.getItem("aeun_poster_shop") || "";
     els.phone.value = localStorage.getItem("aeun_poster_phone") || "";
     var savedTpl = localStorage.getItem("aeun_poster_template");
-    if (savedTpl === "navy" || savedTpl === "light" || savedTpl === "amber") state.template = savedTpl;
+    if (["navy","light","amber","sale","arrival","eid","opening","delivery","discount","testimonial","hiring"].indexOf(savedTpl) >= 0) state.template = savedTpl;
   } catch(e){}
 
   function saveShop(){
@@ -403,6 +435,26 @@ canvas#poster{ border-radius:12px; }
       localStorage.setItem("aeun_poster_template", state.template);
     } catch(e){}
   }
+
+  /* ---------- Business templates: starter text (fully editable afterwards) ---------- */
+  var TPL_DEFAULTS = {
+    sale:       { bn:{ headline:"বিশাল সেল চলছে!", product:"সব পণ্যে দারুণ অফার", offer:"সীমিত সময়ের অফার", price:"৯৯০", oldPrice:"১,৪৫০" },
+                  en:{ headline:"Big Sale Is On!", product:"Great offers on everything", offer:"Limited-time offer", price:"990", oldPrice:"1,450" } },
+    arrival:    { bn:{ headline:"নতুন কালেকশন এসেছে!", product:"একদম নতুন ডিজাইন", offer:"নতুন এসেছে", price:"১,২৫০", oldPrice:"" },
+                  en:{ headline:"New Collection Has Arrived!", product:"Brand-new designs", offer:"Just Arrived", price:"1,250", oldPrice:"" } },
+    eid:        { bn:{ headline:"ঈদ স্পেশাল অফার!", product:"ঈদের বিশেষ কালেকশন", offer:"ঈদ মোবারক 🌙", price:"১,৪৯০", oldPrice:"১,৯৯০" },
+                  en:{ headline:"Eid Special Offer!", product:"Special Eid collection", offer:"Eid Mubarak 🌙", price:"1,490", oldPrice:"1,990" } },
+    opening:    { bn:{ headline:"আমাদের দোকান এখন খোলা!", product:"সবাইকে স্বাগতম", offer:"গ্র্যান্ড ওপেনিং 🎉", price:"", oldPrice:"" },
+                  en:{ headline:"Our Shop Is Now Open!", product:"Everyone is welcome", offer:"Grand Opening 🎉", price:"", oldPrice:"" } },
+    delivery:   { bn:{ headline:"সারাদেশে হোম ডেলিভারি", product:"অর্ডার করলেই ঘরে পৌঁছে যাবে", offer:"🚚 হোম ডেলিভারি", price:"", oldPrice:"" },
+                  en:{ headline:"Home Delivery Nationwide", product:"Order today, delivered to your door", offer:"🚚 Home Delivery", price:"", oldPrice:"" } },
+    discount:   { bn:{ headline:"৫০% ছাড়!", product:"নির্বাচিত সব পণ্যে", offer:"ধামাকা অফার", price:"", oldPrice:"" },
+                  en:{ headline:"50% OFF!", product:"On all selected items", offer:"Mega Offer", price:"", oldPrice:"" } },
+    testimonial:{ bn:{ headline:"“খুবই ভালো মানের পণ্য, ধন্যবাদ!”", product:"— সন্তুষ্ট ক্রেতা, ঢাকা", offer:"⭐ ক্রেতার মতামত", price:"", oldPrice:"" },
+                  en:{ headline:"“Really great quality — thank you!”", product:"— Happy customer, Dhaka", offer:"⭐ Customer Review", price:"", oldPrice:"" } },
+    hiring:     { bn:{ headline:"নিয়োগ চলছে!", product:"সেলসম্যান / ডেলিভারি ম্যান আবশ্যক", offer:"📢 চাকরির বিজ্ঞপ্তি", price:"", oldPrice:"" },
+                  en:{ headline:"We Are Hiring!", product:"Salesman / delivery staff needed", offer:"📢 Job Vacancy", price:"", oldPrice:"" } }
+  };
 
   /* ---------- Templates UI ---------- */
   var tplEls = document.querySelectorAll(".tpl");
@@ -416,6 +468,12 @@ canvas#poster{ border-radius:12px; }
   tplEls.forEach(function(t){
     function pick(){
       state.template = t.getAttribute("data-template");
+      var d = TPL_DEFAULTS[state.template];
+      if (d){
+        var L = d[lang] || d.bn;
+        els.headline.value = L.headline; els.productName.value = L.product;
+        els.offer.value = L.offer; els.price.value = L.price; els.oldPrice.value = L.oldPrice;
+      }
       syncTplUI(); saveShop(); draw();
     }
     t.addEventListener("click", pick);
@@ -496,7 +554,39 @@ canvas#poster{ border-radius:12px; }
     amber: { bg:"#1D6FF2", head:"#0B1F3A", name:"#0B1F3A", sub:"#5C4300",
              badgeBg:"#0B1F3A", badgeTx:"#1D6FF2", price:"#0B1F3A", old:"#7A5B00",
              imgBg:"#FFC44D", imgLine:"#0B1F3A", imgTx:"#5C4300",
-             foot:"#0B1F3A", footSub:"#4A3600", credit:"rgba(11,31,58,.5)", deco:"rgba(11,31,58,.08)" }
+             foot:"#0B1F3A", footSub:"#4A3600", credit:"rgba(11,31,58,.5)", deco:"rgba(11,31,58,.08)" },
+    sale:  { bg:"#B91C1C", head:"#FFFFFF", name:"#FFFFFF", sub:"#FECACA",
+             badgeBg:"#F59E0B", badgeTx:"#451A03", price:"#FBBF24", old:"#FCA5A5",
+             imgBg:"#991B1B", imgLine:"#DC2626", imgTx:"#FECACA",
+             foot:"#FFFFFF", footSub:"#FECACA", credit:"rgba(255,255,255,.45)", deco:"rgba(245,158,11,.18)" },
+    arrival:{ bg:"#ECFDF5", head:"#065F46", name:"#065F46", sub:"#5F7A6E",
+             badgeBg:"#059669", badgeTx:"#FFFFFF", price:"#047857", old:"#8AA79B",
+             imgBg:"#FFFFFF", imgLine:"#A7D8C5", imgTx:"#6B9684",
+             foot:"#065F46", footSub:"#5F7A6E", credit:"rgba(6,95,70,.4)", deco:"rgba(5,150,105,.10)" },
+    eid:   { bg:"#14532D", head:"#FFFFFF", name:"#FFFFFF", sub:"#BBF7D0",
+             badgeBg:"#EAB308", badgeTx:"#422006", price:"#FDE047", old:"#A7C4AE",
+             imgBg:"#1B6B3C", imgLine:"#2F8F57", imgTx:"#BBF7D0",
+             foot:"#FFFFFF", footSub:"#D1FAE5", credit:"rgba(255,255,255,.45)", deco:"rgba(234,179,8,.16)" },
+    opening:{ bg:"#FFF7ED", head:"#9A3412", name:"#9A3412", sub:"#8A6D5C",
+             badgeBg:"#EA580C", badgeTx:"#FFFFFF", price:"#C2410C", old:"#B09A8C",
+             imgBg:"#FFFFFF", imgLine:"#F3C9A8", imgTx:"#A98A76",
+             foot:"#9A3412", footSub:"#8A6D5C", credit:"rgba(154,52,18,.4)", deco:"rgba(234,88,12,.10)" },
+    delivery:{ bg:"#0369A1", head:"#FFFFFF", name:"#FFFFFF", sub:"#BAE6FD",
+             badgeBg:"#38BDF8", badgeTx:"#082F49", price:"#7DD3FC", old:"#9CC3D9",
+             imgBg:"#075985", imgLine:"#0284C7", imgTx:"#BAE6FD",
+             foot:"#FFFFFF", footSub:"#E0F2FE", credit:"rgba(255,255,255,.45)", deco:"rgba(56,189,248,.16)" },
+    discount:{ bg:"#F59E0B", head:"#451A03", name:"#451A03", sub:"#7A4A00",
+             badgeBg:"#B91C1C", badgeTx:"#FFFFFF", price:"#B91C1C", old:"#8A5A00",
+             imgBg:"#FBBF24", imgLine:"#B45309", imgTx:"#7A4A00",
+             foot:"#451A03", footSub:"#6B4200", credit:"rgba(69,26,3,.45)", deco:"rgba(185,28,28,.10)" },
+    testimonial:{ bg:"#F5F3FF", head:"#4C1D95", name:"#4C1D95", sub:"#7A6E96",
+             badgeBg:"#7C3AED", badgeTx:"#FFFFFF", price:"#6D28D9", old:"#A79CC0",
+             imgBg:"#FFFFFF", imgLine:"#D6C9F5", imgTx:"#9787B8",
+             foot:"#4C1D95", footSub:"#7A6E96", credit:"rgba(76,29,149,.4)", deco:"rgba(124,58,237,.10)" },
+    hiring:{ bg:"#1E3A8A", head:"#FFFFFF", name:"#FFFFFF", sub:"#BFDBFE",
+             badgeBg:"#FACC15", badgeTx:"#422006", price:"#93C5FD", old:"#9DB8DD",
+             imgBg:"#24479E", imgLine:"#2F5BC0", imgTx:"#BFDBFE",
+             foot:"#FFFFFF", footSub:"#DBEAFE", credit:"rgba(255,255,255,.45)", deco:"rgba(250,204,21,.14)" }
   };
 
   function draw(){

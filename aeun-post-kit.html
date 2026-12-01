@@ -401,6 +401,18 @@ section.card{ border-radius:20px; padding:20px; }
 .lang-btn{border:none;background:transparent;color:var(--muted);font-family:inherit;font-weight:700;font-size:.85rem;padding:6px 16px;border-radius:99px;cursor:pointer;min-height:34px}
 .lang-btn.active{background:#1D6FF2;color:#fff;box-shadow:0 3px 8px rgba(29,111,242,.35)}
 </style>
+
+<style id="aeun-tpl-lib-css">
+.tpl-cats{ display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 14px; }
+#tplList .post-card{ margin-bottom:12px; cursor:pointer; }
+#tplList .post-text{ white-space:pre-wrap; }
+.tpl-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.tpl-actions .btn-ghost{ flex:1; }
+.tpl-actions .btn-copy{ flex:1; }
+#tplEditor{ min-height:120px; width:100%; margin-top:4px; }
+#btnTplCopy{ width:100%; margin-top:10px; }
+.tpl-badge{ background:#e3edff; color:#1450b4; }
+</style>
 </head>
 <body>
 <nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html" data-i18n="navAllTools">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
@@ -494,6 +506,18 @@ section.card{ border-radius:20px; padding:20px; }
     <div id="replyArea"></div>
   </section>
 
+
+  <!-- ======= 4. Caption template library ======= -->
+  <section class="card" aria-labelledby="h-tpllib">
+    <div class="sec-head"><span class="sec-num">৪</span><h2 id="h-tpllib" data-i18n="hTplLib">ক্যাপশন টেমপ্লেট লাইব্রেরি</h2></div>
+    <p class="sec-sub" data-i18n="secSubTplLib">তৈরি ক্যাপশন — পছন্দেরটায় চাপ দিলেই নিচের এডিটর বাক্সে চলে আসবে। উপরে পণ্যের তথ্য দিলে {product}, {price}, {shop} জাতীয় জায়গাগুলো নিজে নিজে পূরণ হয়ে যাবে।</p>
+    <div class="tpl-cats" id="tplCats"></div>
+    <div id="tplList"></div>
+    <label class="f-label" for="tplEditor" data-i18n="lblTplEditor">আপনার ক্যাপশন (এডিট করুন)</label>
+    <textarea id="tplEditor" data-i18n-ph="phTplEditor" placeholder="লাইব্রেরি থেকে একটা টেমপ্লেট বেছে নিন — এখানে এডিট করে কপি করুন"></textarea>
+    <button type="button" class="btn-copy" id="btnTplCopy" data-i18n="btnTplCopy">📋 ক্যাপশন কপি করুন</button>
+  </section>
+
   <footer><span data-i18n="footerMade">তৈরি করেছে</span> <strong>AEUN</strong> — AI Engineering &amp; Utility Network</footer>
 </div>
 
@@ -562,7 +586,14 @@ section.card{ border-radius:20px; padding:20px; }
       productPh: "[পণ্যের নাম]", pricePh: "[দাম]", offerPre: "🎁 অফার: ",
       offerBit: "এখন চলছে বিশেষ অফার — {offer}। ",
       deliveryDefault: "সারা দেশে হোম ডেলিভারি দেওয়া হয়",
-      shopPh: "[দোকানের নাম]", phoneLinePre: " অথবা কল করুন: "
+      shopPh: "[দোকানের নাম]", phoneLinePre: " অথবা কল করুন: ",
+      hTplLib: "ক্যাপশন টেমপ্লেট লাইব্রেরি",
+      secSubTplLib: "তৈরি ক্যাপশন — পছন্দেরটায় চাপ দিলেই নিচের এডিটর বাক্সে চলে আসবে। উপরে পণ্যের তথ্য দিলে {product}, {price}, {shop} জাতীয় জায়গাগুলো নিজে নিজে পূরণ হয়ে যাবে।",
+      tplCatOffer: "অফার", tplCatProduct: "নতুন পণ্য", tplCatFestival: "উৎসব", tplCatTestimonial: "ক্রেতার মতামত", tplCatTips: "টিপস",
+      lblTplEditor: "আপনার ক্যাপশন (এডিট করুন)", phTplEditor: "লাইব্রেরি থেকে একটা টেমপ্লেট বেছে নিন — এখানে এডিট করে কপি করুন",
+      btnTplUse: "✏️ এডিটরে নিন", btnTplCopy: "📋 ক্যাপশন কপি করুন",
+      toastTplLoaded: "টেমপ্লেট এডিটরে এসেছে ✓ পছন্দমতো বদলে কপি করুন",
+      toastTplEmpty: "আগে লাইব্রেরি থেকে একটা টেমপ্লেট বেছে নিন"
     },
     en: {
       navAllTools: "← All Tools", docTitle: "Post Kit by AEUN — Caption & Reply Maker",
@@ -601,7 +632,14 @@ section.card{ border-radius:20px; padding:20px; }
       productPh: "[Product name]", pricePh: "[price]", offerPre: "🎁 Offer: ",
       offerBit: "A special offer is on — {offer}. ",
       deliveryDefault: "Home delivery available across the country",
-      shopPh: "[Shop name]", phoneLinePre: " or call: "
+      shopPh: "[Shop name]", phoneLinePre: " or call: ",
+      hTplLib: "Caption Template Library",
+      secSubTplLib: "Ready-made captions — tap one you like and it loads into the editor box below. If you filled in the product info above, placeholders like {product}, {price} and {shop} are filled in automatically.",
+      tplCatOffer: "Offer", tplCatProduct: "New Product", tplCatFestival: "Festival", tplCatTestimonial: "Testimonial", tplCatTips: "Tips",
+      lblTplEditor: "Your caption (edit it here)", phTplEditor: "Pick a template from the library — edit it here, then copy",
+      btnTplUse: "✏️ Use in editor", btnTplCopy: "📋 Copy caption",
+      toastTplLoaded: "Template loaded in the editor ✓ Edit it, then copy",
+      toastTplEmpty: "Pick a template from the library first"
     }
   };
   function t(k){ return (T[lang] && T[lang][k]) || T.bn[k] || k; }
@@ -664,6 +702,7 @@ section.card{ border-radius:20px; padding:20px; }
     }
     if(pkInit){
       renderReplies();
+      renderTplLib();
       if(els.regenRow.classList.contains("show")) renderCaptions();
     }
   }
@@ -1348,12 +1387,144 @@ section.card{ border-radius:20px; padding:20px; }
     showToast(t("toastDlStarted"));
   });
 
+
+  /* ================= Caption template library ================= */
+  var TPL_CATS = [
+    { id: "offer",       key: "tplCatOffer" },
+    { id: "product",     key: "tplCatProduct" },
+    { id: "festival",    key: "tplCatFestival" },
+    { id: "testimonial", key: "tplCatTestimonial" },
+    { id: "tips",        key: "tplCatTips" }
+  ];
+  var TPL_LIB = {
+    bn: {
+      offer: [
+        "🎉 বিশেষ অফার! 🎉\n\n{product} এখন মাত্র {price} টাকায়!\n{offer}\n\n✅ অরিজিনাল ও মানসম্মত পণ্য\n✅ সারা দেশে হোম ডেলিভারি\n✅ ক্যাশ অন ডেলিভারি সুবিধা\n\nঅর্ডার করতে ইনবক্স করুন অথবা কল করুন: {phone}\n— {shop}",
+        "💥 ধামাকা অফার! 💥\n\n{product} কিনলেই পাচ্ছেন দারুণ ছাড়!\nদাম: মাত্র {price} টাকা\n{offer}\n\nস্টক সীমিত — শেষ হওয়ার আগেই অর্ডার করুন!\n📩 অর্ডার করতে মেসেজ করুন\n— {shop}",
+        "🛍️ সেল চলছে! 🛍️\n\nআপনাদের পছন্দের {product} এখন অফার প্রাইসে!\n💰 দাম: {price} টাকা\n🚚 ডেলিভারি: {delivery}\n\nদেরি না করে এখনই অর্ডার করুন 👇\nকল করুন: {phone}\n— {shop}"
+      ],
+      product: [
+        "✨ নতুন এসেছে! ✨\n\n{shop}-এ এসে গেছে নতুন {product}!\n{details}\n\n💰 দাম: মাত্র {price} টাকা\n🚚 {delivery}\n\nসবার আগে পেতে এখনই অর্ডার করুন!\n📩 ইনবক্স করুন অথবা কল করুন: {phone}",
+        "🌟 নতুন কালেকশন! 🌟\n\nঅনেক অপেক্ষার পর আমাদের নতুন পণ্য {product} এখন স্টকে!\nদাম: {price} টাকা\n\nছবিতে যেমন, বাস্তবেও ঠিক তেমনই সুন্দর 😍\nঅর্ডার করতে মেসেজ করুন 👇\n— {shop}",
+        "📢 নতুন পণ্যের খবর!\n\nআপনাদের চাহিদার কথা ভেবেই নিয়ে এলাম {product}।\n{details}\n\nদাম: {price} টাকা\nঅর্ডার করতে ইনবক্স করুন — {shop}"
+      ],
+      festival: [
+        "🌙 ঈদ মোবারক! 🌙\n\nঈদের আনন্দ হোক আরও রঙিন — {shop}-এর পক্ষ থেকে সবাইকে ঈদের শুভেচ্ছা!\n\nঈদ উপলক্ষে {product} পাচ্ছেন মাত্র {price} টাকায়!\n{offer}\n\nঈদের আগে ডেলিভারি পেতে আজই অর্ডার করুন!",
+        "🎉 উৎসবের অফার! 🎉\n\nউৎসব মানেই নতুন সাজ, নতুন আনন্দ!\n{product} — এখন উৎসবের বিশেষ দামে: {price} টাকা\n{offer}\n\n🚚 {delivery}\nঅর্ডার করতে ইনবক্স করুন — {shop}",
+        "🎁 শুভেচ্ছা ও উপহার!\n\nউৎসবের এই খুশির সময়ে প্রিয়জনকে উপহার দিন {product} 🎁\nদাম: মাত্র {price} টাকা\n\nঅর্ডার করতে কল করুন: {phone}\n— {shop}-এর পক্ষ থেকে সবাইকে উৎসবের শুভেচ্ছা!"
+      ],
+      testimonial: [
+        "💬 আমাদের ক্রেতা বলছেন…\n\n“{product} কিনে আমি খুবই খুশি! মান একদম ছবির মতোই, আর ডেলিভারিও পেয়েছি খুব তাড়াতাড়ি।” — একজন সন্তুষ্ট ক্রেতা ⭐⭐⭐⭐⭐\n\nআপনিও নিশ্চিন্তে অর্ডার করুন!\nদাম: {price} টাকা\n— {shop}",
+        "⭐ ক্রেতার ভালোবাসা ⭐\n\nআলহামদুলিল্লাহ, আমাদের {product} পেয়ে ক্রেতারা খুব খুশি!\nপ্রতিদিনই আসছে এমন সুন্দর সুন্দর রিভিউ 😍\n\nআপনার অভিজ্ঞতাও শেয়ার করুন কমেন্টে 👇\nঅর্ডার করতে ইনবক্স করুন — {shop}",
+        "❤️ ধন্যবাদ আমাদের ক্রেতাদের!\n\n“দাম অনুযায়ী মান সত্যিই অসাধারণ। আবারও কিনব ইনশাআল্লাহ।” — {product}-এর একজন ক্রেতা\n\nবিশ্বাস আর মানের নাম — {shop}\nঅর্ডার করতে কল করুন: {phone}"
+      ],
+      tips: [
+        "💡 আজকের টিপস!\n\n{product} বেশিদিন ভালো রাখতে চান? তাহলে এই ছোট্ট টিপসগুলো মেনে চলুন 👇\n✅ পরিষ্কার ও শুকনো জায়গায় রাখুন\n✅ নিয়মিত যত্ন নিন\n✅ ব্যবহারের নিয়ম মেনে চলুন\n\nআরও এমন টিপস পেতে আমাদের পেজে লাইক দিয়ে রাখুন!\n— {shop}",
+        "🤔 জানেন কি?\n\n{product} কেনার আগে এই ৩টি বিষয় অবশ্যই দেখে নিন:\n১. মান ও উপাদান\n২. সাইজ ও রং\n৩. বিক্রেতার রিভিউ\n\nআমাদের কাছে পাবেন মানের পূর্ণ নিশ্চয়তা ✅\nদাম: {price} টাকা\n— {shop}",
+        "📌 কাজের টিপস!\n\n{product} ব্যবহারে পাবেন সেরা ফলাফল — শুধু মেনে চলুন সঠিক নিয়মটা!\nবিস্তারিত জানতে ইনবক্স করুন, আমরা সানন্দে বুঝিয়ে দেবো 😊\n\n📞 {phone}\n— {shop}"
+      ]
+    },
+    en: {
+      offer: [
+        "🎉 SPECIAL OFFER! 🎉\n\nGet {product} for only Tk {price}!\n{offer}\n\n✅ Genuine, quality product\n✅ Home delivery across the country\n✅ Cash on delivery available\n\nInbox us to order or call: {phone}\n— {shop}",
+        "💥 MEGA DEAL! 💥\n\nAmazing discount on {product}!\nPrice: only Tk {price}\n{offer}\n\nLimited stock — order before it runs out!\n📩 Message us to order\n— {shop}",
+        "🛍️ SALE IS ON! 🛍️\n\nYour favourite {product} is now at an offer price!\n💰 Price: Tk {price}\n🚚 Delivery: {delivery}\n\nOrder yours today 👇\nCall: {phone}\n— {shop}"
+      ],
+      product: [
+        "✨ JUST ARRIVED! ✨\n\nNew {product} has just landed at {shop}!\n{details}\n\n💰 Price: only Tk {price}\n🚚 {delivery}\n\nBe the first to get yours — order now!\n📩 Inbox us or call: {phone}",
+        "🌟 NEW COLLECTION! 🌟\n\nThe wait is over — our brand-new {product} is now in stock!\nPrice: Tk {price}\n\nJust as beautiful in real life as in the photo 😍\nMessage us to order 👇\n— {shop}",
+        "📢 NEW PRODUCT ALERT!\n\nYou asked, we listened — {product} is here!\n{details}\n\nPrice: Tk {price}\nInbox us to order — {shop}"
+      ],
+      festival: [
+        "🌙 EID MUBARAK! 🌙\n\nWarm Eid greetings from everyone at {shop}!\n\nCelebrate with {product} — now only Tk {price}!\n{offer}\n\nOrder today to get delivery before Eid!",
+        "🎉 FESTIVE OFFER! 🎉\n\nFestivals mean new looks and new joy!\n{product} — now at a special festive price: Tk {price}\n{offer}\n\n🚚 {delivery}\nInbox us to order — {shop}",
+        "🎁 GREETINGS & GIFTS!\n\nThis festive season, gift your loved ones {product} 🎁\nPrice: only Tk {price}\n\nCall to order: {phone}\n— Festive wishes from {shop}!"
+      ],
+      testimonial: [
+        "💬 WHAT OUR CUSTOMERS SAY…\n\n“I'm so happy with my {product}! The quality is exactly like the photo, and delivery was super fast.” — A happy customer ⭐⭐⭐⭐⭐\n\nOrder with confidence!\nPrice: Tk {price}\n— {shop}",
+        "⭐ CUSTOMER LOVE ⭐\n\nOur customers are loving their {product}!\nBeautiful reviews like these arrive every day 😍\n\nShare your experience in the comments 👇\nInbox us to order — {shop}",
+        "❤️ THANK YOU, DEAR CUSTOMERS!\n\n“Truly amazing quality for the price. Will definitely buy again.” — A {product} customer\n\nThe name you can trust — {shop}\nCall to order: {phone}"
+      ],
+      tips: [
+        "💡 TIP OF THE DAY!\n\nWant your {product} to last longer? Follow these simple tips 👇\n✅ Keep it in a clean, dry place\n✅ Take regular care of it\n✅ Always follow the usage guide\n\nFollow our page for more tips like this!\n— {shop}",
+        "🤔 DID YOU KNOW?\n\nBefore buying {product}, always check these 3 things:\n1. Quality and material\n2. Size and colour\n3. Seller reviews\n\nWith us, quality is always guaranteed ✅\nPrice: Tk {price}\n— {shop}",
+        "📌 HANDY TIP!\n\nGet the best results from your {product} — just use it the right way!\nInbox us and we'll happily explain everything 😊\n\n📞 {phone}\n— {shop}"
+      ]
+    }
+  };
+  var tplCat = "offer";
+
+  function fillTpl(text){
+    var c = ctx();
+    var map = {
+      product: c.product,
+      price: c.price,
+      shop: c.shop,
+      delivery: c.delivery,
+      phone: c.phone ? toBn(c.phone) : "{phone}",
+      offer: c.offer ? c.offer : "{offer}",
+      details: c.details ? c.details : "{details}"
+    };
+    return String(text).replace(/\{(product|price|shop|delivery|phone|offer|details)\}/g, function(m, k){ return map[k]; });
+  }
+
+  function loadTpl(text){
+    var ed = $("tplEditor");
+    if(ed){ ed.value = fillTpl(text); ed.focus(); }
+    showToast(t("toastTplLoaded"));
+  }
+
+  function renderTplLib(){
+    var catBox = $("tplCats"), list = $("tplList");
+    if(!catBox || !list) return;
+    var ch = "";
+    TPL_CATS.forEach(function(cat){
+      ch += '<button type="button" class="chip' + (tplCat === cat.id ? " selected" : "") + '" data-tplcat="' + cat.id + '">' + t(cat.key) + '</button>';
+    });
+    catBox.innerHTML = ch;
+    var items = (TPL_LIB[lang] && TPL_LIB[lang][tplCat]) || TPL_LIB.bn[tplCat] || [];
+    var catName = "";
+    TPL_CATS.forEach(function(cat){ if(cat.id === tplCat) catName = t(cat.key); });
+    var html = "";
+    items.forEach(function(txt){
+      html += '<div class="post-card tpl-card">'
+        + '<div class="post-top"><span class="badge tpl-badge">' + catName + '</span></div>'
+        + '<div class="post-text"></div>'
+        + '<div class="tpl-actions"><button type="button" class="btn-ghost tpl-use">' + t("btnTplUse") + '</button>'
+        + copyBtnHTML()
+        + '</div></div>';
+    });
+    list.innerHTML = html;
+    var cards = list.querySelectorAll(".tpl-card");
+    items.forEach(function(txt, i){
+      var card = cards[i]; if(!card) return;
+      card.querySelector(".post-text").textContent = txt;
+      card.querySelector(".tpl-use").addEventListener("click", function(ev){ ev.stopPropagation(); loadTpl(txt); });
+      wireCopy(card.querySelector(".btn-copy"), fillTpl(txt));
+      card.addEventListener("click", function(){ loadTpl(txt); });
+    });
+  }
+
+  $("tplCats").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-tplcat]") : null;
+    if(!btn) return;
+    tplCat = btn.getAttribute("data-tplcat");
+    renderTplLib();
+  });
+  $("btnTplCopy").addEventListener("click", function(){
+    var ed = $("tplEditor");
+    var val = ed ? ed.value.trim() : "";
+    if(!val){ showToast(t("toastTplEmpty")); return; }
+    copyText(ed.value, this);
+  });
+
   /* ---------- Init ---------- */
   applyLang(lang, true);
   $("langBn").addEventListener("click", function(){ applyLang("bn"); });
   $("langEn").addEventListener("click", function(){ applyLang("en"); });
   load();
   renderReplies();
+  renderTplLib();
   if(trim(els.product.value) || trim(els.shop.value)){
     renderCaptions();
   }

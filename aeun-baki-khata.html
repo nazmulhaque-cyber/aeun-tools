@@ -474,15 +474,24 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
     return d;
   }
   function openWhatsApp(c){
-    var num = waNumber(c.phone);
-    if(!num){ toast(t("toastNoPhone")); return; }
     var due = custDue(c);
     var shop = state.shopName ? state.shopName : t("waShopFallback");
     var msg;
     if(due > 0){
       msg = tf("waDueMsg", { name: c.name, shop: shop, due: money(due) });
+      var last = lastActivity(c);
+      if(last){
+        msg += "\n" + t("metaLastPre") + (last.type === "pay" ? t("metaPay") : t("metaDue")) + money(last.amount) + " \u2022 " + fmtDate(last.date) + (last.note ? " (" + last.note + ")" : "");
+      }
     } else {
       msg = tf("waSettledMsg", { name: c.name, shop: shop });
+    }
+    var num = waNumber(c.phone);
+    if(!num){
+      /* No phone saved for this customer: open the WhatsApp share sheet with the
+         message pre-filled so the user can pick the contact themselves. */
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+      return;
     }
     window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(msg), "_blank");
   }

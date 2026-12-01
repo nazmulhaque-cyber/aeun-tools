@@ -738,6 +738,15 @@ header.topbar{
         var shop = loadJSON(LS_SHOP, { name:"", whatsapp:"", bkash:"", chargeInside:"", chargeOutside:"" });
         var orders = loadJSON(LS_ORDERS, []);
         if (!Array.isArray(orders)) orders = [];
+        /* Upgrade: orders saved before statuses existed (or with old labels) default to "new".
+           In-memory only here — the stored data is rewritten in the same shape on the next normal save. */
+        var STATUS_IDS = STATUSES.map(function(st){ return st.id; });
+        orders.forEach(function(o){
+          if (!o || typeof o !== "object") return;
+          if (o.status === "delivered") o.status = "done";
+          if (o.status === "pending") o.status = "new";
+          if (STATUS_IDS.indexOf(o.status) === -1) o.status = "new";
+        });
         var templates = loadJSON(LS_TPL, null);
         if (!templates || typeof templates !== "object") templates = JSON.parse(JSON.stringify(DEFAULT_TPL));
         var counter = parseInt(localStorage.getItem(LS_COUNTER) || "0", 10) || 0;
