@@ -280,6 +280,33 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
   .tb-pills span{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#E7F0FE; }
 }
 </style>
+<style id="aeun-newscard">
+/* ===== News Card (নিউজ কার্ড) — added feature, follows the tool's design language ===== */
+.nc-card{ margin-top:18px; }
+.nc-gallery{ display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:10px; }
+.nc-tpl{
+  border:2px solid var(--line); border-radius:12px; padding:6px; background:var(--surface);
+  cursor:pointer; text-align:center; min-height:44px;
+}
+.nc-tpl canvas{ width:100%; height:auto; display:block; border-radius:7px; background:#EAF0F8; }
+.nc-tpl span{ display:block; font-size:.84rem; font-weight:600; color:var(--heading); margin-top:6px; }
+.nc-tpl:hover{ border-color:var(--blue); }
+.nc-tpl[aria-pressed="true"]{ border-color:var(--blue); box-shadow:0 0 0 2px var(--surface), 0 0 0 4.5px var(--blue); }
+.field textarea{
+  width:100%; border:1.5px solid var(--line); border-radius:14px; padding:10px 12px;
+  background:var(--surface); color:var(--text); font-family:inherit; font-size:1rem; resize:vertical;
+}
+.field textarea:focus{ outline:2px solid var(--blue); outline-offset:1px; border-color:var(--blue); }
+.nc-color{
+  width:100%; height:48px; border:1.5px solid var(--line); border-radius:12px;
+  background:var(--surface); padding:4px; cursor:pointer;
+}
+canvas#ncPreview{ max-width:100%; height:auto; border-radius:6px; display:block; margin:0 auto; }
+.nc-exports{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:14px; }
+@media (max-width:520px){ .nc-exports{ grid-template-columns:1fr; } }
+.nc-logo-btns{ display:flex; gap:10px; flex-wrap:wrap; }
+.nc-logo-btns .btn{ flex:1; min-width:120px; }
+</style>
 </head>
 <body>
 <nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html" data-i18n="allTools">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
@@ -446,6 +473,71 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
     </div>
   </div>
 
+  <!-- ===== News Card (নিউজ কার্ড) ===== -->
+  <section class="card nc-card" aria-label="নিউজ কার্ড" data-i18n-aria="ncAria">
+    <h2><span class="stepnum">৬</span> <span data-i18n="ncTitle">নিউজ কার্ড বানান</span></h2>
+    <p class="sub" data-i18n="ncSub">খবরের পোস্টের জন্য সুন্দর ফটোকার্ড বানান — টেমপ্লেট বেছে শিরোনাম লিখলেই তৈরি। ধাপ ১-এর ছবিটাই কার্ডে বসবে।</p>
+
+    <div class="field">
+      <label class="lbl" data-i18n="ncPhotoLabel">কার্ডের ছবি</label>
+      <button class="btn btn-soft" id="ncPhotoBtn" type="button" data-i18n="ncPhotoBtn">🖼️ ছবি দিন / বদলান</button>
+    </div>
+
+    <div class="field">
+      <label class="lbl" data-i18n="ncTplLabel">টেমপ্লেট বেছে নিন</label>
+      <div class="nc-gallery" id="ncGallery"></div>
+    </div>
+
+    <div class="field">
+      <label class="lbl" for="ncHeadline" data-i18n="ncHeadlineLabel">শিরোনাম</label>
+      <textarea id="ncHeadline" rows="2" placeholder="যেমন: বড় জয়ে সিরিজ নিশ্চিত করল বাংলাদেশ" data-i18n-ph="ncHeadlinePh"></textarea>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label class="lbl" for="ncKicker" data-i18n="ncKickerLabel">ছোট শিরোনাম / কিকার (ঐচ্ছিক)</label>
+        <input type="text" id="ncKicker" placeholder="যেমন: খেলা" data-i18n-ph="ncKickerPh" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label class="lbl" for="ncBrand" data-i18n="ncBrandLabel">ব্র্যান্ড / পেজের নাম</label>
+        <input type="text" id="ncBrand" placeholder="যেমন: AEUN News" data-i18n-ph="ncBrandPh" autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label class="lbl" data-i18n="ncLogoLabel">নিজের লোগো (ঐচ্ছিক)</label>
+        <div class="nc-logo-btns">
+          <button class="btn btn-soft" id="ncLogoBtn" type="button" data-i18n="ncLogoBtn">🖼️ লোগো দিন</button>
+          <button class="btn btn-soft" id="ncLogoRemove" type="button" disabled data-i18n="ncLogoRemove">✕ লোগো সরান</button>
+        </div>
+        <input type="file" id="ncLogoInput" accept="image/*" hidden />
+      </div>
+      <div class="field">
+        <label class="lbl" for="ncColor" data-i18n="ncColorLabel">ব্র্যান্ডের রঙ</label>
+        <input type="color" id="ncColor" class="nc-color" value="#1D6FF2" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="lbl" data-i18n="ncSizeLabel">কার্ডের সাইজ</label>
+      <div class="seg" id="ncSizeSeg" role="group" aria-label="কার্ডের সাইজ" data-i18n-aria="ncSizeLabel">
+        <button type="button" data-size="wide" aria-pressed="true" data-i18n="ncSizeWide">ওয়াইড ১২০০×৬৩০</button>
+        <button type="button" data-size="square" aria-pressed="false" data-i18n="ncSizeSquare">বর্গ ১০৮০×১০৮০</button>
+      </div>
+    </div>
+
+    <div class="canvasbox">
+      <canvas id="ncPreview" width="1200" height="630"></canvas>
+    </div>
+
+    <div class="nc-exports">
+      <button class="btn btn-blue" id="ncExpPng" type="button" data-i18n="ncExpPng">⬇️ PNG ডাউনলোড</button>
+      <button class="btn btn-blue" id="ncExpJpg" type="button" data-i18n="ncExpJpg">⬇️ JPG ডাউনলোড</button>
+      <button class="btn btn-blue" id="ncExpWebp" type="button" data-i18n="ncExpWebp">⬇️ WebP ডাউনলোড</button>
+    </div>
+  </section>
+
   <footer>
     <p><b>Photo Kit by AEUN</b><span data-i18n="footerDesc"> — AEUN (AI Engineering &amp; Utility Network)-এর ছোট বিক্রেতাদের জন্য তৈরি টুল।</span><br /><span data-i18n="footerPrivacy">আপনার ছবি ও তথ্য শুধু এই ডিভাইসেই থাকে।</span></p>
   </footer>
@@ -553,7 +645,48 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
       toastOpenFail: "ছবিটা খোলা যায়নি — অন্য ছবি দিয়ে চেষ্টা করুন।",
       toastExportFail: "ছবি তৈরি করা যায়নি — আবার চেষ্টা করুন।",
       toastExportOk: "ছবি ডাউনলোড হচ্ছে ✓ গ্যালারিতে দেখুন।",
-      toastSelfOk: "টুলটা ডাউনলোড হচ্ছে ✓ ফাইলটা ফোনে রেখে যেকোনো সময় খুলুন।"
+      toastSelfOk: "টুলটা ডাউনলোড হচ্ছে ✓ ফাইলটা ফোনে রেখে যেকোনো সময় খুলুন।",
+      ncAria: "নিউজ কার্ড",
+      ncTitle: "নিউজ কার্ড বানান",
+      ncSub: "খবরের পোস্টের জন্য সুন্দর ফটোকার্ড বানান — টেমপ্লেট বেছে শিরোনাম লিখলেই তৈরি। ধাপ ১-এর ছবিটাই কার্ডে বসবে।",
+      ncPhotoLabel: "কার্ডের ছবি",
+      ncPhotoBtn: "🖼️ ছবি দিন / বদলান",
+      ncTplLabel: "টেমপ্লেট বেছে নিন",
+      ncHeadlineLabel: "শিরোনাম",
+      ncHeadlinePh: "যেমন: বড় জয়ে সিরিজ নিশ্চিত করল বাংলাদেশ",
+      ncKickerLabel: "ছোট শিরোনাম / কিকার (ঐচ্ছিক)",
+      ncKickerPh: "যেমন: খেলা",
+      ncBrandLabel: "ব্র্যান্ড / পেজের নাম",
+      ncBrandPh: "যেমন: AEUN News",
+      ncLogoLabel: "নিজের লোগো (ঐচ্ছিক)",
+      ncLogoBtn: "🖼️ লোগো দিন",
+      ncLogoRemove: "✕ লোগো সরান",
+      ncColorLabel: "ব্র্যান্ডের রঙ",
+      ncSizeLabel: "কার্ডের সাইজ",
+      ncSizeWide: "ওয়াইড ১২০০×৬৩০",
+      ncSizeSquare: "বর্গ ১০৮০×১০৮০",
+      ncExpPng: "⬇️ PNG ডাউনলোড",
+      ncExpJpg: "⬇️ JPG ডাউনলোড",
+      ncExpWebp: "⬇️ WebP ডাউনলোড",
+      ncSampleHeadline: "বড় জয়ে সিরিজ নিশ্চিত করল বাংলাদেশ",
+      ncSampleKicker: "খেলা",
+      ncBreaking: "ব্রেকিং",
+      ncToastLogo: "লোগো বসানো হয়েছে ✓",
+      ncToastExportOk: "নিউজ কার্ড ডাউনলোড হচ্ছে ✓",
+      tplBottomBand: "নিচের ব্যান্ড",
+      tplTopBand: "উপরের ব্যান্ড",
+      tplSidePanel: "পাশের প্যানেল",
+      tplGradient: "গ্র্যাডিয়েন্ট শেড",
+      tplBreaking: "ব্রেকিং নিউজ",
+      tplMinimal: "মিনিমাল সাদা",
+      tplQuote: "উদ্ধৃতি স্টাইল",
+      tplFrame: "ফ্রেম কার্ড",
+      tplCenterCard: "মাঝের কার্ড",
+      tplTicker: "টিকার স্ট্রিপ",
+      tplMagazine: "ম্যাগাজিন",
+      tplDarkOverlay: "ডার্ক ওভারলে",
+      tplRibbon: "কোণার রিবন",
+      tplTwoTone: "দুই রঙের ব্লক"
     },
     en: {
       docTitle: "Photo Kit by AEUN — Get product photos post-ready",
@@ -647,7 +780,48 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
       toastOpenFail: "Couldn't open that photo — please try another one.",
       toastExportFail: "Couldn't create the photo — please try again.",
       toastExportOk: "Downloading ✓ Find it in your gallery.",
-      toastSelfOk: "Downloading the tool ✓ Keep the file on your phone and open it any time."
+      toastSelfOk: "Downloading the tool ✓ Keep the file on your phone and open it any time.",
+      ncAria: "News card",
+      ncTitle: "Make a news card",
+      ncSub: "Create a beautiful photo card for news posts — pick a template, write the headline, done. The photo from step 1 is used on the card.",
+      ncPhotoLabel: "Card photo",
+      ncPhotoBtn: "🖼️ Add / change photo",
+      ncTplLabel: "Choose a template",
+      ncHeadlineLabel: "Headline",
+      ncHeadlinePh: "e.g. Bangladesh seal the series with a big win",
+      ncKickerLabel: "Kicker / small headline (optional)",
+      ncKickerPh: "e.g. Sports",
+      ncBrandLabel: "Brand / page name",
+      ncBrandPh: "e.g. AEUN News",
+      ncLogoLabel: "Your own logo (optional)",
+      ncLogoBtn: "🖼️ Add logo",
+      ncLogoRemove: "✕ Remove logo",
+      ncColorLabel: "Brand colour",
+      ncSizeLabel: "Card size",
+      ncSizeWide: "Wide 1200×630",
+      ncSizeSquare: "Square 1080×1080",
+      ncExpPng: "⬇️ Download PNG",
+      ncExpJpg: "⬇️ Download JPG",
+      ncExpWebp: "⬇️ Download WebP",
+      ncSampleHeadline: "Bangladesh seal the series with a big win",
+      ncSampleKicker: "Sports",
+      ncBreaking: "BREAKING",
+      ncToastLogo: "Logo added ✓",
+      ncToastExportOk: "Downloading your news card ✓",
+      tplBottomBand: "Bottom band",
+      tplTopBand: "Top band",
+      tplSidePanel: "Side panel",
+      tplGradient: "Gradient shade",
+      tplBreaking: "Breaking news",
+      tplMinimal: "Minimal white",
+      tplQuote: "Quote style",
+      tplFrame: "Frame card",
+      tplCenterCard: "Centre card",
+      tplTicker: "Ticker strip",
+      tplMagazine: "Magazine",
+      tplDarkOverlay: "Dark overlay",
+      tplRibbon: "Corner ribbon",
+      tplTwoTone: "Two-tone block"
     }
   };
   var lang = "bn";
@@ -765,6 +939,7 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
       btnRemove.disabled = false;
       btnExport.disabled = false;
       draw();
+      ncPhotoChanged();
       toast(t("toastLoaded"));
     };
     im.onerror = function(){
@@ -782,6 +957,7 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
     emptyNote.style.display = "block";
     fileMeta.classList.remove("show");
     btnChange.disabled = true; btnRemove.disabled = true; btnExport.disabled = true;
+    ncPhotoChanged();
   });
 
   ["dragenter","dragover"].forEach(function(ev){
@@ -1035,6 +1211,634 @@ input[type="text"], input[type="tel"], input[type="number"], input[type="date"],
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
     toast(t("toastSelfOk"));
   });
+
+
+  /* ================= News Card (নিউজ কার্ড) ================= */
+  var NC_FONT = "'Bornomala','Hind Siliguri',sans-serif";
+  var NC_NAVY = "#0B1F3A";
+  var ncState = { tpl: "bottom-band", size: "wide", color: "#1D6FF2", logo: null };
+  var ncSavedBrand = "";
+  try {
+    var ncs = JSON.parse(localStorage.getItem("aeun_photo_kit_nc_v1") || "null");
+    if (ncs){
+      if (ncs.tpl) ncState.tpl = String(ncs.tpl);
+      if (ncs.color) ncState.color = String(ncs.color);
+      if (ncs.size) ncState.size = String(ncs.size);
+      if (ncs.brand) ncSavedBrand = String(ncs.brand);
+    }
+  } catch(e){}
+  function ncSave(){
+    try {
+      localStorage.setItem("aeun_photo_kit_nc_v1", JSON.stringify({
+        tpl: ncState.tpl, color: ncState.color, size: ncState.size,
+        brand: $("ncBrand").value
+      }));
+    } catch(e){}
+  }
+
+  var ncCanvas = $("ncPreview"), ncCtx = ncCanvas.getContext("2d");
+
+  /* Demo artwork shown until a photo is chosen in step 1 */
+  var ncDemo = (function(){
+    var cv = document.createElement("canvas"); cv.width = 1200; cv.height = 630;
+    var c = cv.getContext("2d");
+    var g = c.createLinearGradient(0, 0, 1200, 630);
+    g.addColorStop(0, "#14386B"); g.addColorStop(.55, "#1D6FF2"); g.addColorStop(1, "#0B1F3A");
+    c.fillStyle = g; c.fillRect(0, 0, 1200, 630);
+    c.fillStyle = "rgba(255,255,255,.10)";
+    [[950,110,150],[180,470,110],[1080,430,70],[90,120,60]].forEach(function(o){
+      c.beginPath(); c.arc(o[0], o[1], o[2], 0, 7); c.fill();
+    });
+    c.fillStyle = "rgba(255,255,255,.85)";
+    c.beginPath(); c.arc(1010, 120, 44, 0, 7); c.fill();
+    c.fillStyle = "rgba(6,17,32,.35)";
+    c.beginPath();
+    c.moveTo(0, 630); c.lineTo(0, 470); c.lineTo(260, 360); c.lineTo(520, 480);
+    c.lineTo(760, 380); c.lineTo(1010, 500); c.lineTo(1200, 420); c.lineTo(1200, 630);
+    c.closePath(); c.fill();
+    return cv;
+  })();
+
+  function ncImgW(im){ return im.naturalWidth || im.width; }
+  function ncImgH(im){ return im.naturalHeight || im.height; }
+  function ncCover(c, im, x, y, w, h){
+    var iw = ncImgW(im), ih = ncImgH(im); if (!iw || !ih) return;
+    var s = Math.max(w / iw, h / ih), dw = iw * s, dh = ih * s;
+    c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+    c.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    c.restore();
+  }
+  function ncContain(c, im, x, y, w, h){
+    var iw = ncImgW(im), ih = ncImgH(im); if (!iw || !ih) return;
+    var s = Math.min(w / iw, h / ih), dw = iw * s, dh = ih * s;
+    c.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  }
+  function ncLines(c, text, maxW){
+    var words = String(text).split(/\s+/).filter(Boolean), lines = [], cur = "";
+    for (var i = 0; i < words.length; i++){
+      var test = cur ? cur + " " + words[i] : words[i];
+      if (c.measureText(test).width <= maxW || !cur) cur = test;
+      else { lines.push(cur); cur = words[i]; }
+    }
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [""];
+  }
+  function ncFit(c, text, maxW, maxLines, startPx, minPx, maxH, lhMul){
+    var px = startPx, lines = null;
+    while (px > minPx){
+      c.font = "700 " + px + "px " + NC_FONT;
+      lines = ncLines(c, text, maxW);
+      var blockH = px * 0.92 + (lines.length - 1) * px * (lhMul || 1.28) + px * 0.30;
+      if (lines.length <= maxLines && (!maxH || blockH <= maxH)) return { px: px, lines: lines };
+      px -= Math.max(2, Math.round(px * 0.07));
+    }
+    c.font = "700 " + minPx + "px " + NC_FONT;
+    lines = ncLines(c, text, maxW);
+    if (lines.length > maxLines){
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      while (last.length > 1 && c.measureText(last + "…").width > maxW) last = last.slice(0, -1);
+      lines[maxLines - 1] = last + "…";
+    }
+    return { px: minPx, lines: lines };
+  }
+  function ncDrawLines(c, lines, x, firstBaseline, lh, align){
+    c.textAlign = align || "left";
+    for (var i = 0; i < lines.length; i++) c.fillText(lines[i], x, firstBaseline + i * lh);
+  }
+  /* Small pill chip with bold text; returns {w,h} */
+  function ncChip(c, x, y, text, bg, fg, px){
+    c.save();
+    c.font = "700 " + px + "px " + NC_FONT;
+    var w = c.measureText(text).width + px * 1.6, h = px * 1.8;
+    roundRect(c, x, y, w, h, h / 2);
+    c.fillStyle = bg; c.fill();
+    c.fillStyle = fg; c.textAlign = "left"; c.textBaseline = "middle";
+    c.fillText(text, x + px * 0.8, y + h / 2 + px * 0.05);
+    c.restore();
+    return { w: w, h: h };
+  }
+  /* Logo box (uploaded logo, or brand-colour box with the brand initial) + brand name.
+     align: "left" | "center" | "right" — x is the anchor for that alignment. Returns total width. */
+  function ncBrand(c, x, y, s, textColor, align, S){
+    var name = S.brand || "";
+    c.save();
+    c.font = "700 " + Math.round(s * 0.54) + "px " + NC_FONT;
+    var tw = name ? c.measureText(name).width : 0;
+    var gap = name ? s * 0.35 : 0;
+    var total = s + gap + tw;
+    var sx = align === "center" ? x - total / 2 : (align === "right" ? x - total : x);
+    roundRect(c, sx, y, s, s, s * 0.24);
+    if (S.logo){
+      c.fillStyle = "#FFFFFF"; c.fill();
+      c.save();
+      roundRect(c, sx, y, s, s, s * 0.24); c.clip();
+      ncContain(c, S.logo, sx + s * 0.07, y + s * 0.07, s * 0.86, s * 0.86);
+      c.restore();
+    } else {
+      c.fillStyle = S.color; c.fill();
+      c.fillStyle = "#FFFFFF";
+      c.font = "700 " + Math.round(s * 0.6) + "px " + NC_FONT;
+      c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText((name || "A").charAt(0).toUpperCase(), sx + s / 2, y + s / 2 + s * 0.03);
+    }
+    if (name){
+      c.font = "700 " + Math.round(s * 0.54) + "px " + NC_FONT;
+      c.fillStyle = textColor; c.textAlign = "left"; c.textBaseline = "middle";
+      c.fillText(name, sx + s + gap, y + s / 2 + s * 0.02);
+    }
+    c.restore();
+    return total;
+  }
+  /* Brand row on a white pill — readable on top of any photo */
+  function ncBrandPill(c, x, y, s, S){
+    var name = S.brand || "";
+    c.save();
+    c.font = "700 " + Math.round(s * 0.54) + "px " + NC_FONT;
+    var tw = name ? c.measureText(name).width : 0;
+    var total = s + (name ? s * 0.35 + tw : 0);
+    var px2 = s * 0.32;
+    roundRect(c, x - px2, y - px2, total + px2 * 2, s + px2 * 2, (s + px2 * 2) / 2);
+    c.fillStyle = "rgba(255,255,255,.94)"; c.fill();
+    c.restore();
+    ncBrand(c, x, y, s, NC_NAVY, "left", S);
+  }
+
+  /* Brand pill anchored by its RIGHT edge */
+  function ncBrandPillRight(c, rightX, y, s, S){
+    var name = S.brand || "";
+    c.save();
+    c.font = "700 " + Math.round(s * 0.54) + "px " + NC_FONT;
+    var tw = name ? c.measureText(name).width : 0;
+    c.restore();
+    var total = s + (name ? s * 0.35 + tw : 0);
+    ncBrandPill(c, rightX - total, y, s, S);
+  }
+
+  function ncCurrent(forThumb){
+    return {
+      photo: img || ncDemo,
+      headline: $("ncHeadline").value.trim() || t("ncSampleHeadline"),
+      kicker: $("ncKicker").value.trim() || (forThumb ? t("ncSampleKicker") : ""),
+      brand: $("ncBrand").value.trim() || "AEUN",
+      color: ncState.color,
+      logo: ncState.logo
+    };
+  }
+
+  /* ---------- Templates (layout + colour scheme differ per template) ---------- */
+  var NC_TPLS = [
+    { id: "bottom-band", name: "tplBottomBand", draw: function(c, W, H, S){
+      var pad = W * 0.045;
+      ncCover(c, S.photo, 0, 0, W, H);
+      ncBrandPill(c, pad, pad * 0.8, H * 0.085, S);
+      var bh = H * (H > W ? 0.26 : (S.kicker ? 0.34 : 0.28)), by = H - bh;
+      c.fillStyle = S.color; c.fillRect(0, by, W, bh);
+      var y = by + bh * 0.13;
+      if (S.kicker){
+        c.fillStyle = "rgba(255,255,255,.85)";
+        c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
+        c.textAlign = "left"; c.textBaseline = "alphabetic";
+        c.fillText(S.kicker, pad, y + H * 0.034);
+        y += bh * 0.24;
+      }
+      var fit = ncFit(c, S.headline, W - pad * 2, 2, H * 0.10, H * 0.042, (H - H * 0.025) - y, 1.28);
+      c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, pad, y + fit.px * 0.92, fit.px * 1.28, "left");
+    }},
+    { id: "top-band", name: "tplTopBand", draw: function(c, W, H, S){
+      var pad = W * 0.045;
+      var bh = H * (H > W ? 0.24 : (S.kicker ? 0.34 : 0.28));
+      ncCover(c, S.photo, 0, bh, W, H - bh);
+      c.fillStyle = S.color; c.fillRect(0, 0, W, bh);
+      var y = bh * 0.14;
+      if (S.kicker){
+        c.fillStyle = "rgba(255,255,255,.85)";
+        c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
+        c.textAlign = "left"; c.textBaseline = "alphabetic";
+        c.fillText(S.kicker, pad, y + H * 0.034);
+        y += bh * 0.24;
+      }
+      var fit = ncFit(c, S.headline, W - pad * 2, 2, H * 0.10, H * 0.042, (bh - H * 0.025) - y, 1.28);
+      c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, pad, y + fit.px * 0.92, fit.px * 1.28, "left");
+      ncBrandPill(c, pad, H - H * 0.085 - pad * 0.7, H * 0.085, S);
+    }},
+    { id: "side-panel", name: "tplSidePanel", draw: function(c, W, H, S){
+      var pw = W * (H > W ? 0.44 : 0.38);
+      c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, W, H);
+      ncCover(c, S.photo, pw, 0, W - pw, H);
+      c.fillStyle = NC_NAVY; c.fillRect(0, 0, pw, H);
+      c.fillStyle = S.color; c.fillRect(pw - W * 0.007, 0, W * 0.007, H);
+      var pp = pw * 0.13, maxW = pw - pp * 2, y = H * 0.09;
+      if (S.kicker){
+        var r = ncChip(c, pp, y, S.kicker, S.color, "#FFFFFF", Math.round(H * 0.034));
+        y += r.h + H * 0.05;
+      }
+      var fit = ncFit(c, S.headline, maxW, 5, H * 0.088, H * 0.04, (H - H * 0.085 - H * 0.075 - H * 0.02) - y, 1.3);
+      c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, pp, y + fit.px * 0.92, fit.px * 1.3, "left");
+      ncBrand(c, pp, H - H * 0.085 - H * 0.075, H * 0.075, "#FFFFFF", "left", S);
+    }},
+    { id: "gradient-bottom", name: "tplGradient", draw: function(c, W, H, S){
+      var pad = W * 0.045;
+      ncCover(c, S.photo, 0, 0, W, H);
+      var g = c.createLinearGradient(0, H * 0.34, 0, H);
+      g.addColorStop(0, "rgba(4,12,24,0)"); g.addColorStop(1, "rgba(4,12,24,.90)");
+      c.fillStyle = g; c.fillRect(0, H * 0.34, W, H * 0.66);
+      ncBrandPill(c, pad, pad * 0.8, H * 0.085, S);
+      var fit = ncFit(c, S.headline, W - pad * 2, 3, H * 0.108, H * 0.042);
+      var lh = fit.px * 1.27, blockH = fit.lines.length * lh;
+      var topY = H - H * 0.055 - blockH;
+      if (S.kicker){
+        ncChip(c, pad, topY - H * 0.045 - Math.round(H * 0.034) * 1.8, S.kicker, S.color, "#FFFFFF", Math.round(H * 0.034));
+      }
+      c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, pad, topY + fit.px * 0.92, lh, "left");
+    }},
+    { id: "breaking", name: "tplBreaking", draw: function(c, W, H, S){
+      var pad = W * 0.045;
+      ncCover(c, S.photo, 0, 0, W, H);
+      /* red tag, square corners */
+      var tpx = Math.round(H * 0.046);
+      c.font = "700 " + tpx + "px " + NC_FONT;
+      var twd = c.measureText(t("ncBreaking")).width + tpx * 1.7, th = tpx * 1.95;
+      c.fillStyle = "#DC2626"; c.fillRect(pad * 0.85, pad * 0.85, twd, th);
+      c.fillStyle = "#FFFFFF"; c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText(t("ncBreaking"), pad * 0.85 + twd / 2, pad * 0.85 + th / 2 + tpx * 0.05);
+      ncBrandPillRight(c, W - pad, pad * 0.8, H * 0.085, S);
+      var bh = H * (H > W ? 0.26 : (S.kicker ? 0.34 : 0.28)), by = H - bh;
+      c.fillStyle = "#FFFFFF"; c.fillRect(0, by, W, bh);
+      c.fillStyle = "#DC2626"; c.fillRect(0, by, W * 0.012, bh);
+      var y = by + bh * 0.13, tx = pad + W * 0.012;
+      if (S.kicker){
+        c.fillStyle = "#DC2626";
+        c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
+        c.textAlign = "left"; c.textBaseline = "alphabetic";
+        c.fillText(S.kicker, tx, y + H * 0.034);
+        y += bh * 0.24;
+      }
+      var fit = ncFit(c, S.headline, W - tx - pad, 2, H * 0.098, H * 0.042, (H - H * 0.025) - y, 1.28);
+      c.fillStyle = NC_NAVY; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, tx, y + fit.px * 0.92, fit.px * 1.28, "left");
+    }},
+    { id: "minimal-white", name: "tplMinimal", draw: function(c, W, H, S){
+      var pad = W * 0.045;
+      c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, W, H);
+      var ph = H * (H > W ? 0.52 : 0.58);
+      ncCover(c, S.photo, 0, 0, W, ph);
+      c.fillStyle = S.color; c.fillRect(0, ph, W, H * 0.012);
+      var y = ph + H * 0.075;
+      if (S.kicker){
+        c.fillStyle = S.color;
+        c.font = "700 " + Math.round(H * 0.036) + "px " + NC_FONT;
+        c.textAlign = "left"; c.textBaseline = "alphabetic";
+        c.fillText(S.kicker, pad, y + H * 0.036);
+        y += H * 0.062;
+      }
+      var fit = ncFit(c, S.headline, W - pad * 2, 3, H * 0.092, H * 0.042, (H - H * 0.05 - H * 0.07 - H * 0.02) - y, 1.28);
+      c.fillStyle = NC_NAVY; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, pad, y + fit.px * 0.92, fit.px * 1.28, "left");
+      ncBrand(c, pad, H - H * 0.05 - H * 0.07, H * 0.07, NC_NAVY, "left", S);
+    }},
+    { id: "quote", name: "tplQuote", draw: function(c, W, H, S){
+      var pad = W * 0.055;
+      ncCover(c, S.photo, 0, 0, W, H);
+      c.fillStyle = "rgba(8,20,38,.82)"; c.fillRect(0, 0, W, H);
+      c.fillStyle = S.color;
+      c.font = "700 " + Math.round(H * 0.30) + "px " + NC_FONT;
+      c.textAlign = "left"; c.textBaseline = "alphabetic";
+      c.fillText("“", pad, H * 0.34);
+      var y = H * 0.40;
+      if (S.kicker){
+        var r = ncChip(c, pad, y, S.kicker, S.color, "#FFFFFF", Math.round(H * 0.033));
+        y += r.h + H * 0.045;
+      }
+      var fit = ncFit(c, S.headline, W * 0.84, 4, H * 0.092, H * 0.042, (H - H * 0.055 - H * 0.07 - H * 0.02) - y, 1.32);
+      c.fillStyle = "#FFFFFF";
+      ncDrawLines(c, fit.lines, pad, y + fit.px * 0.92, fit.px * 1.32, "left");
+      ncBrand(c, pad, H - H * 0.055 - H * 0.07, H * 0.07, "#FFFFFF", "left", S);
+    }},
+    { id: "frame", name: "tplFrame", draw: function(c, W, H, S){
+      c.fillStyle = S.color; c.fillRect(0, 0, W, H);
+      var m = W * 0.035, ip = W * 0.028;
+      c.fillStyle = "#FFFFFF"; c.fillRect(m, m, W - m * 2, H - m * 2);
+      var ix = m + ip, iw = W - (m + ip) * 2;
+      var ph = H * (H > W ? 0.52 : 0.54);
+      ncCover(c, S.photo, ix, m + ip, iw, ph);
+      var y = m + ip + ph + H * 0.045;
+      if (S.kicker){
+        c.fillStyle = S.color;
+        c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
+        c.textAlign = "left"; c.textBaseline = "alphabetic";
+        c.fillText(S.kicker, ix, y + H * 0.034);
+        y += H * 0.058;
+      }
+      var fit = ncFit(c, S.headline, iw, 2, H * 0.082, H * 0.04, (H - m - ip - H * 0.062 - H * 0.015) - y, 1.27);
+      c.fillStyle = NC_NAVY; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, ix, y + fit.px * 0.92, fit.px * 1.27, "left");
+      ncBrand(c, ix, H - m - ip - H * 0.062, H * 0.062, NC_NAVY, "left", S);
+    }},
+    { id: "center-card", name: "tplCenterCard", draw: function(c, W, H, S){
+      ncCover(c, S.photo, 0, 0, W, H);
+      c.fillStyle = "rgba(6,15,28,.45)"; c.fillRect(0, 0, W, H);
+      var cw = W * 0.80, cpad = W * 0.045, cpadY = H * 0.05;
+      var fit = ncFit(c, S.headline, cw - cpad * 2, 3, H * 0.092, H * 0.042);
+      var lh = fit.px * 1.28, blockH = fit.lines.length * lh;
+      var kh = S.kicker ? H * 0.062 : 0, bs = H * 0.07;
+      var cardH = cpadY * 2 + kh + blockH + H * 0.028 + bs;
+      var cx = (W - cw) / 2, cy = (H - cardH) / 2;
+      c.save();
+      roundRect(c, cx, cy, cw, cardH, 20);
+      c.fillStyle = "#FFFFFF"; c.fill();
+      c.restore();
+      var y = cy + cpadY;
+      if (S.kicker){
+        c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
+        var kw = c.measureText(S.kicker).width + Math.round(H * 0.034) * 1.6;
+        ncChip(c, W / 2 - kw / 2, y, S.kicker, S.color, "#FFFFFF", Math.round(H * 0.034));
+        y += kh;
+      }
+      c.fillStyle = NC_NAVY; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, W / 2, y + fit.px * 0.92, lh, "center");
+      ncBrand(c, W / 2, cy + cardH - cpadY - bs, bs, NC_NAVY, "center", S);
+    }},
+    { id: "ticker", name: "tplTicker", draw: function(c, W, H, S){
+      var pad = W * 0.045;
+      ncCover(c, S.photo, 0, 0, W, H);
+      var sh = H * 0.115, sy = H - sh;
+      var fit = ncFit(c, S.headline, W * 0.86, 2, H * 0.088, H * 0.04);
+      var lh = fit.px * 1.26, vpad = H * 0.028;
+      var boxH = fit.lines.length * lh + vpad * 2, boxY = sy - boxH - H * 0.032;
+      c.save();
+      roundRect(c, pad, boxY, Math.min(W - pad * 2, W * 0.92), boxH, 14);
+      c.fillStyle = "rgba(6,15,28,.80)"; c.fill();
+      c.restore();
+      c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, pad + W * 0.03, boxY + vpad + fit.px * 0.9, lh, "left");
+      c.fillStyle = S.color; c.fillRect(0, sy, W, sh);
+      ncBrand(c, pad, sy + (sh - sh * 0.6) / 2, sh * 0.6, "#FFFFFF", "left", S);
+      if (S.kicker){
+        c.fillStyle = "#FFFFFF";
+        c.font = "700 " + Math.round(sh * 0.34) + "px " + NC_FONT;
+        c.textAlign = "right"; c.textBaseline = "middle";
+        c.fillText(S.kicker, W - pad, sy + sh / 2);
+      }
+    }},
+    { id: "magazine", name: "tplMagazine", draw: function(c, W, H, S){
+      c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, W, H);
+      var pad = W * 0.045;
+      if (W >= H){
+        var pw = W * 0.52;
+        ncCover(c, S.photo, 0, 0, pw, H);
+        c.fillStyle = S.color; c.fillRect(pw, 0, W * 0.008, H);
+        var tx = pw + W * 0.045, maxW = W - tx - W * 0.04, y = H * 0.14;
+        if (S.kicker){
+          c.fillStyle = S.color;
+          c.font = "700 " + Math.round(H * 0.04) + "px " + NC_FONT;
+          c.textAlign = "left"; c.textBaseline = "alphabetic";
+          c.fillText(S.kicker, tx, y + H * 0.04);
+          y += H * 0.085;
+        }
+        var fit = ncFit(c, S.headline, maxW, 4, H * 0.10, H * 0.042, (H - H * 0.08 - H * 0.07 - H * 0.02) - y, 1.3);
+        c.fillStyle = NC_NAVY; c.textBaseline = "alphabetic";
+        ncDrawLines(c, fit.lines, tx, y + fit.px * 0.92, fit.px * 1.3, "left");
+        ncBrand(c, tx, H - H * 0.08 - H * 0.07, H * 0.07, NC_NAVY, "left", S);
+      } else {
+        var ph = H * 0.5;
+        ncCover(c, S.photo, 0, 0, W, ph);
+        c.fillStyle = S.color; c.fillRect(0, ph, W, H * 0.01);
+        var y2 = ph + H * 0.055;
+        if (S.kicker){
+          c.fillStyle = S.color;
+          c.font = "700 " + Math.round(H * 0.032) + "px " + NC_FONT;
+          c.textAlign = "left"; c.textBaseline = "alphabetic";
+          c.fillText(S.kicker, pad, y2 + H * 0.032);
+          y2 += H * 0.05;
+        }
+        var fit2 = ncFit(c, S.headline, W - pad * 2, 4, H * 0.075, H * 0.038, (H - H * 0.045 - H * 0.06 - H * 0.015) - y2, 1.3);
+        c.fillStyle = NC_NAVY; c.textBaseline = "alphabetic";
+        ncDrawLines(c, fit2.lines, pad, y2 + fit2.px * 0.92, fit2.px * 1.3, "left");
+        ncBrand(c, pad, H - H * 0.045 - H * 0.06, H * 0.06, NC_NAVY, "left", S);
+      }
+    }},
+    { id: "dark-overlay", name: "tplDarkOverlay", draw: function(c, W, H, S){
+      ncCover(c, S.photo, 0, 0, W, H);
+      c.fillStyle = "rgba(6,15,28,.62)"; c.fillRect(0, 0, W, H);
+      var y = H * 0.20;
+      if (S.kicker){
+        c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
+        var kw = c.measureText(S.kicker).width + Math.round(H * 0.034) * 1.6;
+        ncChip(c, W / 2 - kw / 2, y, S.kicker, S.color, "#FFFFFF", Math.round(H * 0.034));
+        y += H * 0.085;
+      }
+      var fit = ncFit(c, S.headline, W * 0.84, 4, H * 0.108, H * 0.042, (H * 0.855 - H * 0.02) - y, 1.3);
+      c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, W / 2, y + fit.px * 0.92, fit.px * 1.3, "center");
+      ncBrand(c, W / 2, H * 0.855, H * 0.07, "#FFFFFF", "center", S);
+    }},
+    { id: "ribbon", name: "tplRibbon", draw: function(c, W, H, S){
+      var pad = W * 0.045;
+      ncCover(c, S.photo, 0, 0, W, H);
+      /* diagonal corner ribbon */
+      c.save();
+      c.translate(0, 0); c.rotate(-Math.PI / 4);
+      var rh = H * 0.078, rd = H * 0.185;
+      c.fillStyle = S.color;
+      c.fillRect(-W * 0.30, rd - rh / 2, W * 0.60, rh);
+      c.fillStyle = "#FFFFFF";
+      c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
+      c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText(S.kicker || S.brand, 0, rd + H * 0.003);
+      c.restore();
+      ncBrandPillRight(c, W - pad, pad * 0.8, H * 0.085, S);
+      /* headline box bottom-left */
+      var fit = ncFit(c, S.headline, W * 0.84, 2, H * 0.088, H * 0.04);
+      var lh = fit.px * 1.26, vpad = H * 0.028;
+      var boxH = fit.lines.length * lh + vpad * 2, boxY = H - boxH - H * 0.04;
+      c.save();
+      roundRect(c, pad, boxY, Math.min(W - pad * 2, W * 0.90), boxH, 14);
+      c.fillStyle = "rgba(6,15,28,.78)"; c.fill();
+      c.restore();
+      c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, pad + W * 0.03, boxY + vpad + fit.px * 0.9, lh, "left");
+    }},
+    { id: "two-tone", name: "tplTwoTone", draw: function(c, W, H, S){
+      var ph = H * (H > W ? 0.52 : 0.60), bh = H - ph;
+      ncCover(c, S.photo, 0, 0, W, ph);
+      var lw = W * (H > W ? 0.34 : 0.30);
+      c.fillStyle = S.color; c.fillRect(0, ph, lw, bh);
+      c.fillStyle = "#FFFFFF"; c.fillRect(lw, ph, W - lw, bh);
+      /* brand block: logo box centred in the colour block, name under it */
+      var bs = bh * 0.34, bx = (lw - bs) / 2, byy = ph + bh * 0.14;
+      roundRect(c, bx, byy, bs, bs, bs * 0.24);
+      if (S.logo){
+        c.fillStyle = "#FFFFFF"; c.fill();
+        c.save(); roundRect(c, bx, byy, bs, bs, bs * 0.24); c.clip();
+        ncContain(c, S.logo, bx + bs * 0.07, byy + bs * 0.07, bs * 0.86, bs * 0.86);
+        c.restore();
+      } else {
+        c.fillStyle = "rgba(255,255,255,.22)"; c.fill();
+        c.fillStyle = "#FFFFFF";
+        c.font = "700 " + Math.round(bs * 0.6) + "px " + NC_FONT;
+        c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillText((S.brand || "A").charAt(0).toUpperCase(), lw / 2, byy + bs / 2 + bs * 0.03);
+      }
+      if (S.brand){
+        c.fillStyle = "#FFFFFF";
+        c.font = "700 " + Math.round(bh * 0.115) + "px " + NC_FONT;
+        c.textAlign = "center"; c.textBaseline = "alphabetic";
+        var bl = ncLines(c, S.brand, lw * 0.88);
+        ncDrawLines(c, bl.slice(0, 2), lw / 2, byy + bs + bh * 0.20, bh * 0.15, "center");
+      }
+      var tx = lw + W * 0.04, maxW = W - tx - W * 0.04, y = ph + bh * 0.16;
+      if (S.kicker){
+        c.fillStyle = S.color;
+        c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
+        c.textAlign = "left"; c.textBaseline = "alphabetic";
+        c.fillText(S.kicker, tx, y + H * 0.034);
+        y += bh * 0.20;
+      }
+      var fit = ncFit(c, S.headline, maxW, 3, H * 0.085, H * 0.04, (ph + bh - bh * 0.05) - y, 1.28);
+      c.fillStyle = NC_NAVY; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, tx, y + fit.px * 0.92, fit.px * 1.28, "left");
+    }}
+  ];
+
+  /* ---------- Rendering ---------- */
+  function ncDraw(c, W, H, S){
+    c.save();
+    c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, W, H);
+    var tp = NC_TPLS[0];
+    NC_TPLS.forEach(function(x){ if (x.id === ncState.tpl) tp = x; });
+    tp.draw(c, W, H, S);
+    c.restore();
+  }
+  function ncRender(){
+    var wh = ncState.size === "square" ? [1080, 1080] : [1200, 630];
+    if (ncCanvas.width !== wh[0] || ncCanvas.height !== wh[1]){
+      ncCanvas.width = wh[0]; ncCanvas.height = wh[1];
+    }
+    ncDraw(ncCtx, wh[0], wh[1], ncCurrent(false));
+  }
+  var ncThumbTimer = null;
+  function ncRenderThumbs(){
+    clearTimeout(ncThumbTimer);
+    ncThumbTimer = setTimeout(function(){
+      var S = ncCurrent(true);
+      document.querySelectorAll(".nc-tpl canvas").forEach(function(cv){
+        var id = cv.getAttribute("data-tpl");
+        var cc = cv.getContext("2d");
+        cc.save();
+        cc.fillStyle = "#FFFFFF"; cc.fillRect(0, 0, cv.width, cv.height);
+        NC_TPLS.forEach(function(x){ if (x.id === id) x.draw(cc, cv.width, cv.height, S); });
+        cc.restore();
+      });
+    }, 120);
+  }
+  function ncRenderAll(){ ncRender(); ncRenderThumbs(); }
+  function ncPhotoChanged(){ ncRenderAll(); }
+
+  /* ---------- Template gallery ---------- */
+  var ncGallery = $("ncGallery");
+  NC_TPLS.forEach(function(x){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "nc-tpl";
+    b.setAttribute("data-tpl", x.id);
+    b.setAttribute("aria-pressed", x.id === ncState.tpl ? "true" : "false");
+    var cv = document.createElement("canvas");
+    cv.width = 252; cv.height = 133;
+    cv.setAttribute("data-tpl", x.id);
+    var sp = document.createElement("span");
+    sp.setAttribute("data-i18n", x.name);
+    sp.textContent = t(x.name);
+    b.appendChild(cv); b.appendChild(sp);
+    b.addEventListener("click", function(){
+      ncState.tpl = x.id;
+      ncGallery.querySelectorAll(".nc-tpl").forEach(function(y){
+        y.setAttribute("aria-pressed", y.getAttribute("data-tpl") === x.id ? "true" : "false");
+      });
+      ncSave(); ncRender();
+    });
+    ncGallery.appendChild(b);
+  });
+
+  /* ---------- Controls ---------- */
+  if (ncSavedBrand) $("ncBrand").value = ncSavedBrand;
+  $("ncColor").value = ncState.color;
+  $("ncSizeSeg").querySelectorAll("button").forEach(function(x){
+    x.setAttribute("aria-pressed", x.getAttribute("data-size") === ncState.size ? "true" : "false");
+  });
+  ["ncHeadline", "ncKicker", "ncBrand"].forEach(function(id){
+    $(id).addEventListener("input", function(){ ncSave(); ncRenderAll(); });
+  });
+  $("ncColor").addEventListener("input", function(){
+    ncState.color = $("ncColor").value;
+    ncSave(); ncRenderAll();
+  });
+  $("ncSizeSeg").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    this.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+    b.setAttribute("aria-pressed", "true");
+    ncState.size = b.getAttribute("data-size");
+    ncSave(); ncRender();
+  });
+  $("ncPhotoBtn").addEventListener("click", function(){ fileInput.click(); });
+
+  /* Logo upload */
+  var ncLogoInput = $("ncLogoInput");
+  $("ncLogoBtn").addEventListener("click", function(){ ncLogoInput.click(); });
+  ncLogoInput.addEventListener("change", function(){
+    var f = ncLogoInput.files[0];
+    ncLogoInput.value = "";
+    if (!f) return;
+    if (f.type && f.type.indexOf("image/") !== 0){ toast(t("toastNotImage")); return; }
+    var url = URL.createObjectURL(f);
+    var im = new Image();
+    im.onload = function(){
+      ncState.logo = im;
+      $("ncLogoRemove").disabled = false;
+      ncRenderAll();
+      toast(t("ncToastLogo"));
+    };
+    im.onerror = function(){ URL.revokeObjectURL(url); toast(t("toastOpenFail")); };
+    im.src = url;
+  });
+  $("ncLogoRemove").addEventListener("click", function(){
+    ncState.logo = null;
+    this.disabled = true;
+    ncRenderAll();
+  });
+
+  /* Language toggle also refreshes the card (labels are handled by applyLang) */
+  document.querySelectorAll(".lang-btn").forEach(function(b){
+    b.addEventListener("click", function(){ setTimeout(ncRenderAll, 0); });
+  });
+
+  /* ---------- Export: PNG / JPG / WebP ---------- */
+  function ncExport(mime, ext){
+    var wh = ncState.size === "square" ? [1080, 1080] : [1200, 630];
+    var off = document.createElement("canvas");
+    off.width = wh[0]; off.height = wh[1];
+    ncDraw(off.getContext("2d"), wh[0], wh[1], ncCurrent(false));
+    off.toBlob(function(blob){
+      if (!blob){ toast(t("toastExportFail")); return; }
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "news-card." + ext;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      toast(t("ncToastExportOk"));
+    }, mime, 0.92);
+  }
+  $("ncExpPng").addEventListener("click", function(){ ncExport("image/png", "png"); });
+  $("ncExpJpg").addEventListener("click", function(){ ncExport("image/jpeg", "jpg"); });
+  $("ncExpWebp").addEventListener("click", function(){ ncExport("image/webp", "webp"); });
+
+  ncRenderAll();
 
   // Initialise slider labels + language
   applyLang();
