@@ -18,7 +18,7 @@
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0A1628; --card:#122540; --ink:#F1F5F9; --body:#CBD5E1; --muted:#94A3B8; --line:#243B5E; --input:#0F2138; --soft:#16293F; }
 }
-*{box-sizing:border-box}
+html[data-theme="night"]{--bg:#0B1F3A;--card:#0E2A4F;--ink:#F1F5F9;--body:#D7E1EE;--muted:#94A7BD;--line:#1E3A5C;--input:#0B1F3A;--soft:#123058;--danger:#F87171;color-scheme:dark;}html[data-theme="night"] header.topbar{background:linear-gradient(180deg,#14273F 0%,#0E2038 100%) !important;}html[data-theme="night"] .topbar h1{color:#fff;}html[data-theme="night"] .topbar p{color:#B9CBE2;}html[data-theme="night"] .logo-badge{background:#1D6FF2;color:#fff;}html[data-theme="night"] .tb-pills span{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.20);color:#E7F0FE;}html[data-theme="night"] input[type="text"],html[data-theme="night"] input[type="email"],html[data-theme="night"] input[type="tel"],html[data-theme="night"] input[type="date"],html[data-theme="night"] textarea,html[data-theme="night"] select{background:var(--input);color:var(--body);border-color:var(--line);}html[data-theme="night"] .remove-btn{background:#2A1218;}html[data-theme="night"] .aeun-foot{color:#94A7BD;}html[data-theme="day"]{--bg:#F4F7FB;--card:#ffffff;--ink:#0B1F3A;--body:#334155;--muted:#64748B;--line:#E2E8F0;--input:#ffffff;--soft:#EEF4FF;--danger:#DC2626;color-scheme:light;}html[data-theme="day"] header.topbar{background:linear-gradient(180deg,#FFFFFF 0%,#F5F9FF 100%) !important;}html[data-theme="day"] .topbar h1{color:var(--ink);}html[data-theme="day"] .topbar p{color:var(--muted);}html[data-theme="day"] .logo-badge{background:#0B1F3A;color:#fff;}html[data-theme="day"] .tb-pills span{background:#EAF1FA;border-color:#BFD7F8;color:#0B1F3A;}html[data-theme="day"] input[type="text"],html[data-theme="day"] input[type="email"],html[data-theme="day"] input[type="tel"],html[data-theme="day"] input[type="date"],html[data-theme="day"] textarea,html[data-theme="day"] select{background:var(--input);color:var(--body);border-color:var(--line);}html[data-theme="day"] .remove-btn{background:#FEF2F2;}html[data-theme="day"] .aeun-foot{color:#64748B;}*{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:'Bornomala','Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--body);line-height:1.55}
 button,[role="button"],select,input,textarea{font-family:inherit}
@@ -322,7 +322,7 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="date"], 
       <button class="btn btn-teal" id="btnPrintTop" type="button" data-i18n="btnPrint">🖨️ প্রিন্ট / PDF ডাউনলোড</button>
     </div>
   <div class="tb-pills"><span data-i18n="pillFree">✓ সম্পূর্ণ ফ্রি</span><span data-i18n="pillOffline">✓ অফলাইনেও চলে</span><span data-i18n="pillPrivate">✓ ডেটা আপনার ফোনেই থাকে</span></div>
-<div class="lang-row"><div class="lang-toggle"><button type="button" id="langBn" class="lang-btn active" aria-pressed="true">বাংলা</button><button type="button" id="langEn" class="lang-btn" aria-pressed="false">EN</button></div></div>
+<div class="lang-row"><div class="lang-toggle"><button type="button" id="langBn" class="lang-btn active" aria-pressed="true">বাংলা</button><button type="button" id="langEn" class="lang-btn" aria-pressed="false">EN</button><button type="button" id="themeToggle" class="lang-btn" aria-pressed="false">🌙 রাতের মোড</button></div></div>
 </div>
 </header>
 
@@ -497,7 +497,7 @@ function applyLang(l, skipStore){
   renderEduInputs(); renderExpInputs(); renderCV();
 }
 $("langBn").addEventListener("click", function(){ if(lang !== "bn") applyLang("bn"); });
-$("langEn").addEventListener("click", function(){ if(lang !== "en") applyLang("en"); });
+$("langEn").addEventListener("click", function(){ if(lang !== "en") applyLang("en"); });/* AEUN night mode */ var LS_THEME="aeun_cv_theme_v1"; var aeunTheme="day"; try{ if(localStorage.getItem(LS_THEME)==="night") aeunTheme="night";}catch(e){} function themeLabel(){ if(lang==="en") return aeunTheme==="night"?"☀️ Day mode":"🌙 Night mode"; return aeunTheme==="night"?"☀️ দিনের মোড":"🌙 রাতের মোড";} function syncThemeBtn(){ var b=$("themeToggle"); if(b){ b.textContent=themeLabel(); b.setAttribute("aria-pressed", aeunTheme==="night"?"true":"false");}} function applyTheme(){ document.documentElement.setAttribute("data-theme", aeunTheme); syncThemeBtn();} function toggleTheme(){ aeunTheme=(aeunTheme==="night")?"day":"night"; try{ localStorage.setItem(LS_THEME, aeunTheme);}catch(e){} applyTheme();} (function(){ if(window.__aeunThemeInit){ applyTheme(); return;} window.__aeunThemeInit=true; var t=$("themeToggle"); if(t) t.addEventListener("click", toggleTheme); ["langBn","langEn"].forEach(function(id){ var b=$(id); if(b) b.addEventListener("click", function(){ setTimeout(syncThemeBtn, 0);});}); applyTheme();})();
 
 
 var state = {
