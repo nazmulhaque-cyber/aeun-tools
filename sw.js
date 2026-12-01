@@ -1,5 +1,5 @@
 // AEUN Tools — shared service worker (cache: aeun-tools-v7)
-var CACHE = 'aeun-tools-v9';
+var CACHE = 'aeun-tools-v10';
 var CORE = [
   './', 'index.html', 'core.js',
   'aeun-memo-maker-download.html','aeun-profit-calculator.html','aeun-post-kit.html',
