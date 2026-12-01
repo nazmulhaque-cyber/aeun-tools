@@ -670,23 +670,22 @@ canvas#ncPreview{ max-width:100%; height:auto; border-radius:6px; display:block;
       ncExpWebp: "⬇️ WebP ডাউনলোড",
       ncSampleHeadline: "বড় জয়ে সিরিজ নিশ্চিত করল বাংলাদেশ",
       ncSampleKicker: "খেলা",
-      ncBreaking: "ব্রেকিং",
+      ncBreaking: "ব্রেকিং নিউজ",
       ncToastLogo: "লোগো বসানো হয়েছে ✓",
       ncToastExportOk: "নিউজ কার্ড ডাউনলোড হচ্ছে ✓",
-      tplBottomBand: "নিচের ব্যান্ড",
-      tplTopBand: "উপরের ব্যান্ড",
-      tplSidePanel: "পাশের প্যানেল",
-      tplGradient: "গ্র্যাডিয়েন্ট শেড",
+      tplMasthead: "মাস্টহেড ক্লাসিক",
+      tplLowerThird: "টিভি লোয়ার থার্ড",
       tplBreaking: "ব্রেকিং নিউজ",
-      tplMinimal: "মিনিমাল সাদা",
-      tplQuote: "উদ্ধৃতি স্টাইল",
-      tplFrame: "ফ্রেম কার্ড",
-      tplCenterCard: "মাঝের কার্ড",
-      tplTicker: "টিকার স্ট্রিপ",
-      tplMagazine: "ম্যাগাজিন",
-      tplDarkOverlay: "ডার্ক ওভারলে",
-      tplRibbon: "কোণার রিবন",
-      tplTwoTone: "দুই রঙের ব্লক"
+      tplBottomBar: "কালো বটম বার",
+      tplCleanWhite: "ক্লিন হোয়াইট",
+      tplCrimson: "ক্রিমসন ফ্রেম",
+      tplQuote: "উদ্ধৃতি কার্ড",
+      tplSidePanel: "পাশের প্যানেল",
+      tplTopBand: "উপরের ব্যান্ড",
+      tplSpotlight: "স্পটলাইট ব্ল্যাক",
+      tplEditorial: "এডিটোরিয়াল",
+      tplTicker: "টিভি টিকার",
+      ncLatest: "সর্বশেষ"
     },
     en: {
       docTitle: "Photo Kit by AEUN — Get product photos post-ready",
@@ -805,23 +804,22 @@ canvas#ncPreview{ max-width:100%; height:auto; border-radius:6px; display:block;
       ncExpWebp: "⬇️ Download WebP",
       ncSampleHeadline: "Bangladesh seal the series with a big win",
       ncSampleKicker: "Sports",
-      ncBreaking: "BREAKING",
+      ncBreaking: "BREAKING NEWS",
       ncToastLogo: "Logo added ✓",
       ncToastExportOk: "Downloading your news card ✓",
-      tplBottomBand: "Bottom band",
-      tplTopBand: "Top band",
-      tplSidePanel: "Side panel",
-      tplGradient: "Gradient shade",
-      tplBreaking: "Breaking news",
-      tplMinimal: "Minimal white",
-      tplQuote: "Quote style",
-      tplFrame: "Frame card",
-      tplCenterCard: "Centre card",
-      tplTicker: "Ticker strip",
-      tplMagazine: "Magazine",
-      tplDarkOverlay: "Dark overlay",
-      tplRibbon: "Corner ribbon",
-      tplTwoTone: "Two-tone block"
+      tplMasthead: "Masthead Classic",
+      tplLowerThird: "TV Lower Third",
+      tplBreaking: "Breaking News",
+      tplBottomBar: "Dark Bottom Bar",
+      tplCleanWhite: "Clean White",
+      tplCrimson: "Crimson Frame",
+      tplQuote: "Quote Card",
+      tplSidePanel: "Side Panel",
+      tplTopBand: "Top Band",
+      tplSpotlight: "Spotlight Black",
+      tplEditorial: "Editorial",
+      tplTicker: "TV Ticker",
+      ncLatest: "LATEST"
     }
   };
   var lang = "bn";
@@ -1216,7 +1214,7 @@ canvas#ncPreview{ max-width:100%; height:auto; border-radius:6px; display:block;
   /* ================= News Card (নিউজ কার্ড) ================= */
   var NC_FONT = "'Bornomala','Hind Siliguri',sans-serif";
   var NC_NAVY = "#0B1F3A";
-  var ncState = { tpl: "bottom-band", size: "wide", color: "#1D6FF2", logo: null };
+  var ncState = { tpl: "masthead", size: "wide", color: "#1D6FF2", logo: null };
   var ncSavedBrand = "";
   try {
     var ncs = JSON.parse(localStorage.getItem("aeun_photo_kit_nc_v1") || "null");
@@ -1337,6 +1335,7 @@ canvas#ncPreview{ max-width:100%; height:auto; border-radius:6px; display:block;
       c.restore();
     } else {
       c.fillStyle = S.color; c.fill();
+      c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = Math.max(2, s * 0.045); c.stroke();
       c.fillStyle = "#FFFFFF";
       c.font = "700 " + Math.round(s * 0.6) + "px " + NC_FONT;
       c.textAlign = "center"; c.textBaseline = "middle";
@@ -1386,324 +1385,325 @@ canvas#ncPreview{ max-width:100%; height:auto; border-radius:6px; display:block;
     };
   }
 
-  /* ---------- Templates (layout + colour scheme differ per template) ---------- */
+  var NC_RED = "#D92323", NC_CRIMSON = "#9E1B32", NC_INK = "#12151A";
+
+  /* Square-corner label block — the way real portal/TV cards tag a story (no pills) */
+  function ncBlock(c, x, y, text, bg, fg, px){
+    c.save();
+    c.font = "700 " + px + "px " + NC_FONT;
+    var w = c.measureText(text).width + px * 1.5, h = px * 1.9;
+    c.fillStyle = bg; c.fillRect(x, y, w, h);
+    c.fillStyle = fg; c.textAlign = "left"; c.textBaseline = "middle";
+    c.fillText(text, x + px * 0.75, y + h / 2 + px * 0.05);
+    c.restore();
+    return { w: w, h: h };
+  }
+  /* Today's date, in the current UI language (Bengali digits in bn mode) */
+  function ncDate(){
+    var d = new Date();
+    var mo = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    if (lang === "bn"){
+      var bm = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+      return digits(d.getDate()) + " " + bm[d.getMonth()] + " " + digits(d.getFullYear());
+    }
+    return mo[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+  }
+
+  /* ---------- Templates v2 — portal-standard layouts (see RESEARCH-v2.md) ---------- */
   var NC_TPLS = [
-    { id: "bottom-band", name: "tplBottomBand", draw: function(c, W, H, S){
+    { id: "masthead", name: "tplMasthead", draw: function(c, W, H, S){
       var pad = W * 0.045;
-      ncCover(c, S.photo, 0, 0, W, H);
-      ncBrandPill(c, pad, pad * 0.8, H * 0.085, S);
-      var bh = H * (H > W ? 0.26 : (S.kicker ? 0.34 : 0.28)), by = H - bh;
-      c.fillStyle = S.color; c.fillRect(0, by, W, bh);
-      var y = by + bh * 0.13;
-      if (S.kicker){
-        c.fillStyle = "rgba(255,255,255,.85)";
-        c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
-        c.textAlign = "left"; c.textBaseline = "alphabetic";
-        c.fillText(S.kicker, pad, y + H * 0.034);
-        y += bh * 0.24;
-      }
-      var fit = ncFit(c, S.headline, W - pad * 2, 2, H * 0.10, H * 0.042, (H - H * 0.025) - y, 1.28);
-      c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
-      ncDrawLines(c, fit.lines, pad, y + fit.px * 0.92, fit.px * 1.28, "left");
-    }},
-    { id: "top-band", name: "tplTopBand", draw: function(c, W, H, S){
-      var pad = W * 0.045;
-      var bh = H * (H > W ? 0.24 : (S.kicker ? 0.34 : 0.28));
-      ncCover(c, S.photo, 0, bh, W, H - bh);
-      c.fillStyle = S.color; c.fillRect(0, 0, W, bh);
-      var y = bh * 0.14;
-      if (S.kicker){
-        c.fillStyle = "rgba(255,255,255,.85)";
-        c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
-        c.textAlign = "left"; c.textBaseline = "alphabetic";
-        c.fillText(S.kicker, pad, y + H * 0.034);
-        y += bh * 0.24;
-      }
-      var fit = ncFit(c, S.headline, W - pad * 2, 2, H * 0.10, H * 0.042, (bh - H * 0.025) - y, 1.28);
-      c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
-      ncDrawLines(c, fit.lines, pad, y + fit.px * 0.92, fit.px * 1.28, "left");
-      ncBrandPill(c, pad, H - H * 0.085 - pad * 0.7, H * 0.085, S);
-    }},
-    { id: "side-panel", name: "tplSidePanel", draw: function(c, W, H, S){
-      var pw = W * (H > W ? 0.44 : 0.38);
       c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, W, H);
-      ncCover(c, S.photo, pw, 0, W - pw, H);
-      c.fillStyle = NC_NAVY; c.fillRect(0, 0, pw, H);
-      c.fillStyle = S.color; c.fillRect(pw - W * 0.007, 0, W * 0.007, H);
-      var pp = pw * 0.13, maxW = pw - pp * 2, y = H * 0.09;
+      var bs = H * 0.082, by = H * 0.036;
+      ncBrand(c, pad, by, bs, NC_INK, "left", S);
+      c.fillStyle = "#5A6472";
+      c.font = "400 " + Math.round(H * 0.030) + "px " + NC_FONT;
+      c.textAlign = "right"; c.textBaseline = "middle";
+      c.fillText(ncDate(), W - pad, by + bs / 2);
+      var ry = by + bs + H * 0.026;
+      c.fillStyle = S.color; c.fillRect(pad, ry, W - pad * 2, Math.max(3, H * 0.007));
+      var py = ry + H * 0.020, ph = H * (H > W ? 0.42 : 0.44);
+      ncCover(c, S.photo, pad, py, W - pad * 2, ph);
+      var y = py + ph + H * 0.042;
       if (S.kicker){
-        var r = ncChip(c, pp, y, S.kicker, S.color, "#FFFFFF", Math.round(H * 0.034));
-        y += r.h + H * 0.05;
+        c.fillStyle = S.color;
+        c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
+        c.textAlign = "left"; c.textBaseline = "alphabetic";
+        c.fillText(S.kicker, pad, y + H * 0.034);
+        y += H * 0.056;
       }
-      var fit = ncFit(c, S.headline, maxW, 5, H * 0.088, H * 0.04, (H - H * 0.085 - H * 0.075 - H * 0.02) - y, 1.3);
-      c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
-      ncDrawLines(c, fit.lines, pp, y + fit.px * 0.92, fit.px * 1.3, "left");
-      ncBrand(c, pp, H - H * 0.085 - H * 0.075, H * 0.075, "#FFFFFF", "left", S);
+      var fit = ncFit(c, S.headline, W - pad * 2, 3, H * 0.098, H * 0.044, (H - H * 0.030) - y, 1.22);
+      c.fillStyle = NC_INK; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, pad, y + fit.px * 0.92, fit.px * 1.22, "left");
     }},
-    { id: "gradient-bottom", name: "tplGradient", draw: function(c, W, H, S){
+    { id: "lower-third", name: "tplLowerThird", draw: function(c, W, H, S){
       var pad = W * 0.045;
       ncCover(c, S.photo, 0, 0, W, H);
-      var g = c.createLinearGradient(0, H * 0.34, 0, H);
-      g.addColorStop(0, "rgba(4,12,24,0)"); g.addColorStop(1, "rgba(4,12,24,.90)");
-      c.fillStyle = g; c.fillRect(0, H * 0.34, W, H * 0.66);
-      ncBrandPill(c, pad, pad * 0.8, H * 0.085, S);
-      var fit = ncFit(c, S.headline, W - pad * 2, 3, H * 0.108, H * 0.042);
-      var lh = fit.px * 1.27, blockH = fit.lines.length * lh;
-      var topY = H - H * 0.055 - blockH;
+      var barH = H * 0.066, barY = H - barH;
+      var fit = ncFit(c, S.headline, W - pad * 2, 2, H * 0.102, H * 0.046, null, 1.22);
+      var lh = fit.px * 1.22;
+      var kickH = S.kicker ? H * 0.050 : 0, topPad = H * 0.036;
+      var bandH = topPad + kickH + fit.px * 0.92 + (fit.lines.length - 1) * lh + fit.px * 0.30 + H * 0.020;
+      var bandY = barY - bandH;
+      c.fillStyle = S.color; c.fillRect(0, bandY, W, bandH);
+      var y = bandY + topPad;
       if (S.kicker){
-        ncChip(c, pad, topY - H * 0.045 - Math.round(H * 0.034) * 1.8, S.kicker, S.color, "#FFFFFF", Math.round(H * 0.034));
+        c.fillStyle = "rgba(255,255,255,.88)";
+        c.font = "700 " + Math.round(H * 0.032) + "px " + NC_FONT;
+        c.textAlign = "left"; c.textBaseline = "alphabetic";
+        c.fillText(S.kicker, pad, y + H * 0.032);
+        y += kickH;
       }
       c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
-      ncDrawLines(c, fit.lines, pad, topY + fit.px * 0.92, lh, "left");
+      c.font = "700 " + fit.px + "px " + NC_FONT;
+      ncDrawLines(c, fit.lines, pad, y + fit.px * 0.92, lh, "left");
+      c.fillStyle = "#0C0F14"; c.fillRect(0, barY, W, barH);
+      ncBrand(c, pad, barY + (barH - barH * 0.60) / 2, barH * 0.60, "#FFFFFF", "left", S);
+      c.fillStyle = "rgba(255,255,255,.75)";
+      c.font = "400 " + Math.round(barH * 0.34) + "px " + NC_FONT;
+      c.textAlign = "right"; c.textBaseline = "middle";
+      c.fillText(ncDate(), W - pad, barY + barH / 2);
     }},
     { id: "breaking", name: "tplBreaking", draw: function(c, W, H, S){
       var pad = W * 0.045;
       ncCover(c, S.photo, 0, 0, W, H);
-      /* red tag, square corners */
-      var tpx = Math.round(H * 0.046);
+      var tpx = Math.round(H * 0.044);
       c.font = "700 " + tpx + "px " + NC_FONT;
-      var twd = c.measureText(t("ncBreaking")).width + tpx * 1.7, th = tpx * 1.95;
-      c.fillStyle = "#DC2626"; c.fillRect(pad * 0.85, pad * 0.85, twd, th);
+      var label = t("ncBreaking");
+      var tw = c.measureText(label).width + tpx * 1.7, th = tpx * 1.95, slant = th * 0.38;
+      var tx0 = pad * 0.9, ty0 = pad * 0.75;
+      c.fillStyle = NC_RED;
+      c.beginPath();
+      c.moveTo(tx0, ty0); c.lineTo(tx0 + tw, ty0);
+      c.lineTo(tx0 + tw - slant, ty0 + th); c.lineTo(tx0, ty0 + th);
+      c.closePath(); c.fill();
       c.fillStyle = "#FFFFFF"; c.textAlign = "center"; c.textBaseline = "middle";
-      c.fillText(t("ncBreaking"), pad * 0.85 + twd / 2, pad * 0.85 + th / 2 + tpx * 0.05);
-      ncBrandPillRight(c, W - pad, pad * 0.8, H * 0.085, S);
-      var bh = H * (H > W ? 0.26 : (S.kicker ? 0.34 : 0.28)), by = H - bh;
-      c.fillStyle = "#FFFFFF"; c.fillRect(0, by, W, bh);
-      c.fillStyle = "#DC2626"; c.fillRect(0, by, W * 0.012, bh);
-      var y = by + bh * 0.13, tx = pad + W * 0.012;
+      c.fillText(label, tx0 + (tw - slant) / 2, ty0 + th / 2 + tpx * 0.05);
+      var sbh = th * 0.54;
+      c.fillStyle = "#0D0D0F"; c.fillRect(tx0, ty0 + th, tw - slant, sbh);
+      c.fillStyle = "#FFFFFF";
+      c.font = "700 " + Math.round(tpx * 0.55) + "px " + NC_FONT;
+      c.textAlign = "left"; c.textBaseline = "middle";
+      c.fillText(S.brand, tx0 + tpx * 0.55, ty0 + th + sbh / 2 + tpx * 0.03);
+      var fit = ncFit(c, S.headline, W - pad * 2 - W * 0.011, 2, H * 0.098, H * 0.044, null, 1.22);
+      var lh = fit.px * 1.22, kickH = S.kicker ? H * 0.050 : 0, topPad = H * 0.036;
+      var panelH = topPad + kickH + fit.px * 0.92 + (fit.lines.length - 1) * lh + fit.px * 0.30 + H * 0.020;
+      var panelY = H - panelH;
+      c.fillStyle = "#FFFFFF"; c.fillRect(0, panelY, W, panelH);
+      c.fillStyle = NC_RED; c.fillRect(0, panelY, W * 0.011, panelH);
+      var tx = pad + W * 0.011, y = panelY + topPad;
       if (S.kicker){
-        c.fillStyle = "#DC2626";
-        c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
+        c.fillStyle = NC_RED;
+        c.font = "700 " + Math.round(H * 0.032) + "px " + NC_FONT;
         c.textAlign = "left"; c.textBaseline = "alphabetic";
-        c.fillText(S.kicker, tx, y + H * 0.034);
-        y += bh * 0.24;
+        c.fillText(S.kicker, tx, y + H * 0.032);
+        y += kickH;
       }
-      var fit = ncFit(c, S.headline, W - tx - pad, 2, H * 0.098, H * 0.042, (H - H * 0.025) - y, 1.28);
-      c.fillStyle = NC_NAVY; c.textBaseline = "alphabetic";
-      ncDrawLines(c, fit.lines, tx, y + fit.px * 0.92, fit.px * 1.28, "left");
+      c.fillStyle = NC_INK; c.textBaseline = "alphabetic";
+      c.font = "700 " + fit.px + "px " + NC_FONT;
+      ncDrawLines(c, fit.lines, tx, y + fit.px * 0.92, lh, "left");
     }},
-    { id: "minimal-white", name: "tplMinimal", draw: function(c, W, H, S){
+    { id: "bottom-bar", name: "tplBottomBar", draw: function(c, W, H, S){
+      var pad = W * 0.045;
+      ncCover(c, S.photo, 0, 0, W, H);
+      ncBrandPillRight(c, W - pad, pad * 0.75, H * 0.082, S);
+      var fit = ncFit(c, S.headline, W - pad * 2, 2, H * 0.10, H * 0.046, null, 1.22);
+      var lh = fit.px * 1.22;
+      var chipH = S.kicker ? Math.round(H * 0.033) * 1.9 + H * 0.022 : 0, topPad = H * 0.034;
+      var barH = topPad + chipH + fit.px * 0.92 + (fit.lines.length - 1) * lh + fit.px * 0.30 + H * 0.022;
+      var barY = H - barH;
+      c.fillStyle = "#0B0E13"; c.fillRect(0, barY, W, barH);
+      c.fillStyle = S.color; c.fillRect(0, barY, W, Math.max(3, H * 0.008));
+      var y = barY + topPad;
+      if (S.kicker){
+        var r = ncBlock(c, pad, y, S.kicker, S.color, "#FFFFFF", Math.round(H * 0.033));
+        y += r.h + H * 0.022;
+      }
+      c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, pad, y + fit.px * 0.92, lh, "left");
+    }},
+    { id: "clean-white", name: "tplCleanWhite", draw: function(c, W, H, S){
       var pad = W * 0.045;
       c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, W, H);
-      var ph = H * (H > W ? 0.52 : 0.58);
-      ncCover(c, S.photo, 0, 0, W, ph);
-      c.fillStyle = S.color; c.fillRect(0, ph, W, H * 0.012);
-      var y = ph + H * 0.075;
+      var bs = H * 0.060, by = H * 0.038;
+      ncBrand(c, pad, by, bs, NC_INK, "left", S);
+      var ly = by + bs + H * 0.024;
+      c.fillStyle = "#E2E7EF"; c.fillRect(pad, ly, W - pad * 2, Math.max(2, H * 0.003));
+      var py = ly + H * 0.020, ph = H * (H > W ? 0.44 : 0.46);
+      ncCover(c, S.photo, pad, py, W - pad * 2, ph);
+      var y = py + ph + H * 0.038;
       if (S.kicker){
-        c.fillStyle = S.color;
-        c.font = "700 " + Math.round(H * 0.036) + "px " + NC_FONT;
-        c.textAlign = "left"; c.textBaseline = "alphabetic";
-        c.fillText(S.kicker, pad, y + H * 0.036);
-        y += H * 0.062;
+        var r = ncBlock(c, pad, y, S.kicker, S.color, "#FFFFFF", Math.round(H * 0.032));
+        y += r.h + H * 0.026;
       }
-      var fit = ncFit(c, S.headline, W - pad * 2, 3, H * 0.092, H * 0.042, (H - H * 0.05 - H * 0.07 - H * 0.02) - y, 1.28);
-      c.fillStyle = NC_NAVY; c.textBaseline = "alphabetic";
-      ncDrawLines(c, fit.lines, pad, y + fit.px * 0.92, fit.px * 1.28, "left");
-      ncBrand(c, pad, H - H * 0.05 - H * 0.07, H * 0.07, NC_NAVY, "left", S);
+      var fit = ncFit(c, S.headline, W - pad * 2, 3, H * 0.096, H * 0.044, (H - H * 0.028) - y, 1.22);
+      c.fillStyle = NC_INK; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, pad, y + fit.px * 0.92, fit.px * 1.22, "left");
+    }},
+    { id: "crimson", name: "tplCrimson", draw: function(c, W, H, S){
+      c.fillStyle = NC_CRIMSON; c.fillRect(0, 0, W, H);
+      var pad = W * 0.045;
+      var mx = W * 0.032, my = H * 0.042, stripH = H * 0.104;
+      var pw = W - mx * 2, ph2 = H - my - stripH;
+      c.fillStyle = "#FFFFFF"; c.fillRect(mx, my, pw, ph2);
+      var ip = W * 0.026;
+      var ix = mx + ip, iw = pw - ip * 2;
+      var imgH = ph2 * 0.52;
+      ncCover(c, S.photo, ix, my + ip, iw, imgH);
+      var y = my + ip + imgH + H * 0.036;
+      if (S.kicker){
+        c.fillStyle = NC_CRIMSON;
+        c.font = "700 " + Math.round(H * 0.032) + "px " + NC_FONT;
+        c.textAlign = "left"; c.textBaseline = "alphabetic";
+        c.fillText(S.kicker, ix, y + H * 0.032);
+        y += H * 0.052;
+      }
+      var fit = ncFit(c, S.headline, iw, 3, H * 0.088, H * 0.042, (my + ph2 - H * 0.022) - y, 1.22);
+      c.fillStyle = NC_INK; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, ix, y + fit.px * 0.92, fit.px * 1.22, "left");
+      ncBrand(c, pad, H - stripH + (stripH - H * 0.058) / 2, H * 0.058, "#FFFFFF", "left", S);
+      c.fillStyle = "rgba(255,255,255,.8)";
+      c.font = "400 " + Math.round(H * 0.028) + "px " + NC_FONT;
+      c.textAlign = "right"; c.textBaseline = "middle";
+      c.fillText(ncDate(), W - pad, H - stripH / 2);
     }},
     { id: "quote", name: "tplQuote", draw: function(c, W, H, S){
       var pad = W * 0.055;
       ncCover(c, S.photo, 0, 0, W, H);
-      c.fillStyle = "rgba(8,20,38,.82)"; c.fillRect(0, 0, W, H);
-      c.fillStyle = S.color;
-      c.font = "700 " + Math.round(H * 0.30) + "px " + NC_FONT;
+      c.fillStyle = "rgba(14,18,24,.88)"; c.fillRect(0, 0, W, H);
+      var tx = pad + W * 0.032;
+      c.fillStyle = S.color; c.fillRect(pad, H * 0.15, W * 0.008, H * 0.62);
+      c.font = "700 " + Math.round(H * 0.24) + "px " + NC_FONT;
       c.textAlign = "left"; c.textBaseline = "alphabetic";
-      c.fillText("“", pad, H * 0.34);
-      var y = H * 0.40;
+      c.fillText("“", tx, H * 0.315);
+      var y = H * 0.35;
       if (S.kicker){
-        var r = ncChip(c, pad, y, S.kicker, S.color, "#FFFFFF", Math.round(H * 0.033));
-        y += r.h + H * 0.045;
+        var r = ncBlock(c, tx, y, S.kicker, S.color, "#FFFFFF", Math.round(H * 0.032));
+        y += r.h + H * 0.04;
       }
-      var fit = ncFit(c, S.headline, W * 0.84, 4, H * 0.092, H * 0.042, (H - H * 0.055 - H * 0.07 - H * 0.02) - y, 1.32);
-      c.fillStyle = "#FFFFFF";
-      ncDrawLines(c, fit.lines, pad, y + fit.px * 0.92, fit.px * 1.32, "left");
-      ncBrand(c, pad, H - H * 0.055 - H * 0.07, H * 0.07, "#FFFFFF", "left", S);
+      var fit = ncFit(c, S.headline, W - tx - pad, 4, H * 0.094, H * 0.042, (H * 0.865) - y, 1.34);
+      c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, tx, y + fit.px * 0.92, fit.px * 1.34, "left");
+      c.fillStyle = "rgba(255,255,255,.28)"; c.fillRect(pad, H * 0.885, W - pad * 2, 2);
+      ncBrand(c, pad, H * 0.905, H * 0.056, "#FFFFFF", "left", S);
     }},
-    { id: "frame", name: "tplFrame", draw: function(c, W, H, S){
-      c.fillStyle = S.color; c.fillRect(0, 0, W, H);
-      var m = W * 0.035, ip = W * 0.028;
-      c.fillStyle = "#FFFFFF"; c.fillRect(m, m, W - m * 2, H - m * 2);
-      var ix = m + ip, iw = W - (m + ip) * 2;
-      var ph = H * (H > W ? 0.52 : 0.54);
-      ncCover(c, S.photo, ix, m + ip, iw, ph);
-      var y = m + ip + ph + H * 0.045;
+    { id: "side-panel", name: "tplSidePanel", draw: function(c, W, H, S){
+      if (W >= H){
+        var pw = W * 0.42, px0 = W - pw;
+        ncCover(c, S.photo, 0, 0, W - pw, H);
+        c.fillStyle = S.color; c.fillRect(px0, 0, pw, H);
+        var pp = pw * 0.11, maxW = pw - pp * 2, y = H * 0.09;
+        if (S.kicker){
+          var r = ncBlock(c, px0 + pp, y, S.kicker, "#FFFFFF", S.color, Math.round(H * 0.032));
+          y += r.h + H * 0.045;
+        }
+        var fit = ncFit(c, S.headline, maxW, 5, H * 0.088, H * 0.04, (H - H * 0.075 - H * 0.02) - y, 1.26);
+        c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
+        ncDrawLines(c, fit.lines, px0 + pp, y + fit.px * 0.92, fit.px * 1.26, "left");
+        ncBrand(c, px0 + pp, H - H * 0.075 - H * 0.068, H * 0.068, "#FFFFFF", "left", S);
+      } else {
+        var pad = W * 0.045, ph = H * 0.48;
+        ncCover(c, S.photo, 0, 0, W, ph);
+        c.fillStyle = S.color; c.fillRect(0, ph, W, H - ph);
+        var y2 = ph + H * 0.045;
+        if (S.kicker){
+          var r2 = ncBlock(c, pad, y2, S.kicker, "#FFFFFF", S.color, Math.round(H * 0.030));
+          y2 += r2.h + H * 0.035;
+        }
+        var fit2 = ncFit(c, S.headline, W - pad * 2, 4, H * 0.082, H * 0.04, (H - H * 0.07 - H * 0.02) - y2, 1.26);
+        c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
+        ncDrawLines(c, fit2.lines, pad, y2 + fit2.px * 0.92, fit2.px * 1.26, "left");
+        ncBrand(c, pad, H - H * 0.07 - H * 0.062, H * 0.062, "#FFFFFF", "left", S);
+      }
+    }},
+    { id: "top-band", name: "tplTopBand", draw: function(c, W, H, S){
+      var pad = W * 0.045;
+      c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, W, H);
+      var bh = H * 0.148;
+      c.fillStyle = S.color; c.fillRect(0, 0, W, bh);
+      ncBrand(c, pad, (bh - bh * 0.54) / 2, bh * 0.54, "#FFFFFF", "left", S);
+      c.fillStyle = "#FFFFFF";
+      c.font = "700 " + Math.round(H * 0.033) + "px " + NC_FONT;
+      c.textAlign = "right"; c.textBaseline = "middle";
+      c.fillText(S.kicker || ncDate(), W - pad, bh / 2);
+      var ph = H * (H > W ? 0.46 : 0.48);
+      ncCover(c, S.photo, 0, bh, W, ph);
+      var y = bh + ph + H * 0.048;
+      var fit = ncFit(c, S.headline, W - pad * 2, 3, H * 0.096, H * 0.044, (H - H * 0.028) - y, 1.22);
+      c.fillStyle = NC_INK; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, pad, y + fit.px * 0.92, fit.px * 1.22, "left");
+    }},
+    { id: "spotlight", name: "tplSpotlight", draw: function(c, W, H, S){
+      var pad = W * 0.055;
+      c.fillStyle = "#0A0A0B"; c.fillRect(0, 0, W, H);
+      var py = H * 0.052, ph = H * (H > W ? 0.50 : 0.47);
+      ncCover(c, S.photo, pad, py, W - pad * 2, ph);
+      c.strokeStyle = "rgba(255,255,255,.20)"; c.lineWidth = 2;
+      c.strokeRect(pad, py, W - pad * 2, ph);
+      var y = py + ph + H * 0.042;
+      if (S.kicker){
+        var r = ncBlock(c, pad, y, S.kicker, NC_RED, "#FFFFFF", Math.round(H * 0.032));
+        y += r.h + H * 0.026;
+      }
+      var fit = ncFit(c, S.headline, W - pad * 2, 3, H * 0.094, H * 0.044, (H - H * 0.105) - y, 1.24);
+      c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, pad, y + fit.px * 0.92, fit.px * 1.24, "left");
+      ncBrand(c, pad, H - H * 0.042 - H * 0.054, H * 0.054, "#FFFFFF", "left", S);
+    }},
+    { id: "editorial", name: "tplEditorial", draw: function(c, W, H, S){
+      var pad = W * 0.05;
+      c.fillStyle = "#F6F1E7"; c.fillRect(0, 0, W, H);
+      var bs = H * 0.072, by = H * 0.042;
+      ncBrand(c, W / 2, by, bs, NC_INK, "center", S);
+      c.fillStyle = "#6B6257";
+      c.font = "400 " + Math.round(H * 0.028) + "px " + NC_FONT;
+      c.textAlign = "center"; c.textBaseline = "alphabetic";
+      var dy = by + bs + H * 0.048;
+      c.fillText(ncDate(), W / 2, dy);
+      var ry = dy + H * 0.018;
+      c.fillStyle = NC_INK; c.fillRect(pad, ry, W - pad * 2, 3);
+      c.fillRect(pad, ry + 6, W - pad * 2, 1);
+      var py = ry + H * 0.028, ph = H * (H > W ? 0.40 : 0.42);
+      ncCover(c, S.photo, pad, py, W - pad * 2, ph);
+      c.strokeStyle = "#D8CFBC"; c.lineWidth = 2; c.strokeRect(pad, py, W - pad * 2, ph);
+      var y = py + ph + H * 0.040;
       if (S.kicker){
         c.fillStyle = S.color;
-        c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
-        c.textAlign = "left"; c.textBaseline = "alphabetic";
-        c.fillText(S.kicker, ix, y + H * 0.034);
-        y += H * 0.058;
+        c.font = "700 " + Math.round(H * 0.032) + "px " + NC_FONT;
+        c.textAlign = "center"; c.textBaseline = "alphabetic";
+        c.fillText(S.kicker, W / 2, y + H * 0.032);
+        y += H * 0.054;
       }
-      var fit = ncFit(c, S.headline, iw, 2, H * 0.082, H * 0.04, (H - m - ip - H * 0.062 - H * 0.015) - y, 1.27);
-      c.fillStyle = NC_NAVY; c.textBaseline = "alphabetic";
-      ncDrawLines(c, fit.lines, ix, y + fit.px * 0.92, fit.px * 1.27, "left");
-      ncBrand(c, ix, H - m - ip - H * 0.062, H * 0.062, NC_NAVY, "left", S);
-    }},
-    { id: "center-card", name: "tplCenterCard", draw: function(c, W, H, S){
-      ncCover(c, S.photo, 0, 0, W, H);
-      c.fillStyle = "rgba(6,15,28,.45)"; c.fillRect(0, 0, W, H);
-      var cw = W * 0.80, cpad = W * 0.045, cpadY = H * 0.05;
-      var fit = ncFit(c, S.headline, cw - cpad * 2, 3, H * 0.092, H * 0.042);
-      var lh = fit.px * 1.28, blockH = fit.lines.length * lh;
-      var kh = S.kicker ? H * 0.062 : 0, bs = H * 0.07;
-      var cardH = cpadY * 2 + kh + blockH + H * 0.028 + bs;
-      var cx = (W - cw) / 2, cy = (H - cardH) / 2;
-      c.save();
-      roundRect(c, cx, cy, cw, cardH, 20);
-      c.fillStyle = "#FFFFFF"; c.fill();
-      c.restore();
-      var y = cy + cpadY;
-      if (S.kicker){
-        c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
-        var kw = c.measureText(S.kicker).width + Math.round(H * 0.034) * 1.6;
-        ncChip(c, W / 2 - kw / 2, y, S.kicker, S.color, "#FFFFFF", Math.round(H * 0.034));
-        y += kh;
-      }
-      c.fillStyle = NC_NAVY; c.textBaseline = "alphabetic";
-      ncDrawLines(c, fit.lines, W / 2, y + fit.px * 0.92, lh, "center");
-      ncBrand(c, W / 2, cy + cardH - cpadY - bs, bs, NC_NAVY, "center", S);
+      var fit = ncFit(c, S.headline, W - pad * 2, 3, H * 0.092, H * 0.042, (H - H * 0.026) - y, 1.24);
+      c.fillStyle = NC_INK; c.textBaseline = "alphabetic";
+      ncDrawLines(c, fit.lines, W / 2, y + fit.px * 0.92, fit.px * 1.24, "center");
     }},
     { id: "ticker", name: "tplTicker", draw: function(c, W, H, S){
       var pad = W * 0.045;
-      ncCover(c, S.photo, 0, 0, W, H);
-      var sh = H * 0.115, sy = H - sh;
-      var fit = ncFit(c, S.headline, W * 0.86, 2, H * 0.088, H * 0.04);
-      var lh = fit.px * 1.26, vpad = H * 0.028;
-      var boxH = fit.lines.length * lh + vpad * 2, boxY = sy - boxH - H * 0.032;
-      c.save();
-      roundRect(c, pad, boxY, Math.min(W - pad * 2, W * 0.92), boxH, 14);
-      c.fillStyle = "rgba(6,15,28,.80)"; c.fill();
-      c.restore();
-      c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
-      ncDrawLines(c, fit.lines, pad + W * 0.03, boxY + vpad + fit.px * 0.9, lh, "left");
-      c.fillStyle = S.color; c.fillRect(0, sy, W, sh);
-      ncBrand(c, pad, sy + (sh - sh * 0.6) / 2, sh * 0.6, "#FFFFFF", "left", S);
-      if (S.kicker){
-        c.fillStyle = "#FFFFFF";
-        c.font = "700 " + Math.round(sh * 0.34) + "px " + NC_FONT;
-        c.textAlign = "right"; c.textBaseline = "middle";
-        c.fillText(S.kicker, W - pad, sy + sh / 2);
-      }
-    }},
-    { id: "magazine", name: "tplMagazine", draw: function(c, W, H, S){
-      c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, W, H);
-      var pad = W * 0.045;
-      if (W >= H){
-        var pw = W * 0.52;
-        ncCover(c, S.photo, 0, 0, pw, H);
-        c.fillStyle = S.color; c.fillRect(pw, 0, W * 0.008, H);
-        var tx = pw + W * 0.045, maxW = W - tx - W * 0.04, y = H * 0.14;
-        if (S.kicker){
-          c.fillStyle = S.color;
-          c.font = "700 " + Math.round(H * 0.04) + "px " + NC_FONT;
-          c.textAlign = "left"; c.textBaseline = "alphabetic";
-          c.fillText(S.kicker, tx, y + H * 0.04);
-          y += H * 0.085;
-        }
-        var fit = ncFit(c, S.headline, maxW, 4, H * 0.10, H * 0.042, (H - H * 0.08 - H * 0.07 - H * 0.02) - y, 1.3);
-        c.fillStyle = NC_NAVY; c.textBaseline = "alphabetic";
-        ncDrawLines(c, fit.lines, tx, y + fit.px * 0.92, fit.px * 1.3, "left");
-        ncBrand(c, tx, H - H * 0.08 - H * 0.07, H * 0.07, NC_NAVY, "left", S);
-      } else {
-        var ph = H * 0.5;
-        ncCover(c, S.photo, 0, 0, W, ph);
-        c.fillStyle = S.color; c.fillRect(0, ph, W, H * 0.01);
-        var y2 = ph + H * 0.055;
-        if (S.kicker){
-          c.fillStyle = S.color;
-          c.font = "700 " + Math.round(H * 0.032) + "px " + NC_FONT;
-          c.textAlign = "left"; c.textBaseline = "alphabetic";
-          c.fillText(S.kicker, pad, y2 + H * 0.032);
-          y2 += H * 0.05;
-        }
-        var fit2 = ncFit(c, S.headline, W - pad * 2, 4, H * 0.075, H * 0.038, (H - H * 0.045 - H * 0.06 - H * 0.015) - y2, 1.3);
-        c.fillStyle = NC_NAVY; c.textBaseline = "alphabetic";
-        ncDrawLines(c, fit2.lines, pad, y2 + fit2.px * 0.92, fit2.px * 1.3, "left");
-        ncBrand(c, pad, H - H * 0.045 - H * 0.06, H * 0.06, NC_NAVY, "left", S);
-      }
-    }},
-    { id: "dark-overlay", name: "tplDarkOverlay", draw: function(c, W, H, S){
-      ncCover(c, S.photo, 0, 0, W, H);
-      c.fillStyle = "rgba(6,15,28,.62)"; c.fillRect(0, 0, W, H);
-      var y = H * 0.20;
-      if (S.kicker){
-        c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
-        var kw = c.measureText(S.kicker).width + Math.round(H * 0.034) * 1.6;
-        ncChip(c, W / 2 - kw / 2, y, S.kicker, S.color, "#FFFFFF", Math.round(H * 0.034));
-        y += H * 0.085;
-      }
-      var fit = ncFit(c, S.headline, W * 0.84, 4, H * 0.108, H * 0.042, (H * 0.855 - H * 0.02) - y, 1.3);
-      c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
-      ncDrawLines(c, fit.lines, W / 2, y + fit.px * 0.92, fit.px * 1.3, "center");
-      ncBrand(c, W / 2, H * 0.855, H * 0.07, "#FFFFFF", "center", S);
-    }},
-    { id: "ribbon", name: "tplRibbon", draw: function(c, W, H, S){
-      var pad = W * 0.045;
-      ncCover(c, S.photo, 0, 0, W, H);
-      /* diagonal corner ribbon */
-      c.save();
-      c.translate(0, 0); c.rotate(-Math.PI / 4);
-      var rh = H * 0.078, rd = H * 0.185;
-      c.fillStyle = S.color;
-      c.fillRect(-W * 0.30, rd - rh / 2, W * 0.60, rh);
+      var h2 = H * 0.060;
+      var label = S.kicker || t("ncLatest");
+      var lpx = Math.round(H * 0.034);
+      c.font = "700 " + lpx + "px " + NC_FONT;
+      var blockW = c.measureText(label).width + lpx * 1.7;
+      var fit = ncFit(c, S.headline, W - blockW - pad * 1.6, 2, H * 0.054, H * 0.034, null, 1.2);
+      var lh = fit.px * 1.2;
+      var h1 = H * 0.026 + fit.px * 0.92 + (fit.lines.length - 1) * lh + fit.px * 0.30 + H * 0.018;
+      var y1 = H - h2 - h1;
+      ncCover(c, S.photo, 0, 0, W, y1);
+      c.fillStyle = "#0C0C0E"; c.fillRect(0, y1, W, h1);
+      c.fillStyle = NC_RED; c.fillRect(0, y1, blockW, h1);
       c.fillStyle = "#FFFFFF";
-      c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
+      c.font = "700 " + lpx + "px " + NC_FONT;
       c.textAlign = "center"; c.textBaseline = "middle";
-      c.fillText(S.kicker || S.brand, 0, rd + H * 0.003);
-      c.restore();
-      ncBrandPillRight(c, W - pad, pad * 0.8, H * 0.085, S);
-      /* headline box bottom-left */
-      var fit = ncFit(c, S.headline, W * 0.84, 2, H * 0.088, H * 0.04);
-      var lh = fit.px * 1.26, vpad = H * 0.028;
-      var boxH = fit.lines.length * lh + vpad * 2, boxY = H - boxH - H * 0.04;
-      c.save();
-      roundRect(c, pad, boxY, Math.min(W - pad * 2, W * 0.90), boxH, 14);
-      c.fillStyle = "rgba(6,15,28,.78)"; c.fill();
-      c.restore();
+      c.fillText(label, blockW / 2, y1 + h1 / 2 + lpx * 0.04);
       c.fillStyle = "#FFFFFF"; c.textBaseline = "alphabetic";
-      ncDrawLines(c, fit.lines, pad + W * 0.03, boxY + vpad + fit.px * 0.9, lh, "left");
-    }},
-    { id: "two-tone", name: "tplTwoTone", draw: function(c, W, H, S){
-      var ph = H * (H > W ? 0.52 : 0.60), bh = H - ph;
-      ncCover(c, S.photo, 0, 0, W, ph);
-      var lw = W * (H > W ? 0.34 : 0.30);
-      c.fillStyle = S.color; c.fillRect(0, ph, lw, bh);
-      c.fillStyle = "#FFFFFF"; c.fillRect(lw, ph, W - lw, bh);
-      /* brand block: logo box centred in the colour block, name under it */
-      var bs = bh * 0.34, bx = (lw - bs) / 2, byy = ph + bh * 0.14;
-      roundRect(c, bx, byy, bs, bs, bs * 0.24);
-      if (S.logo){
-        c.fillStyle = "#FFFFFF"; c.fill();
-        c.save(); roundRect(c, bx, byy, bs, bs, bs * 0.24); c.clip();
-        ncContain(c, S.logo, bx + bs * 0.07, byy + bs * 0.07, bs * 0.86, bs * 0.86);
-        c.restore();
-      } else {
-        c.fillStyle = "rgba(255,255,255,.22)"; c.fill();
-        c.fillStyle = "#FFFFFF";
-        c.font = "700 " + Math.round(bs * 0.6) + "px " + NC_FONT;
-        c.textAlign = "center"; c.textBaseline = "middle";
-        c.fillText((S.brand || "A").charAt(0).toUpperCase(), lw / 2, byy + bs / 2 + bs * 0.03);
-      }
-      if (S.brand){
-        c.fillStyle = "#FFFFFF";
-        c.font = "700 " + Math.round(bh * 0.115) + "px " + NC_FONT;
-        c.textAlign = "center"; c.textBaseline = "alphabetic";
-        var bl = ncLines(c, S.brand, lw * 0.88);
-        ncDrawLines(c, bl.slice(0, 2), lw / 2, byy + bs + bh * 0.20, bh * 0.15, "center");
-      }
-      var tx = lw + W * 0.04, maxW = W - tx - W * 0.04, y = ph + bh * 0.16;
-      if (S.kicker){
-        c.fillStyle = S.color;
-        c.font = "700 " + Math.round(H * 0.034) + "px " + NC_FONT;
-        c.textAlign = "left"; c.textBaseline = "alphabetic";
-        c.fillText(S.kicker, tx, y + H * 0.034);
-        y += bh * 0.20;
-      }
-      var fit = ncFit(c, S.headline, maxW, 3, H * 0.085, H * 0.04, (ph + bh - bh * 0.05) - y, 1.28);
-      c.fillStyle = NC_NAVY; c.textBaseline = "alphabetic";
-      ncDrawLines(c, fit.lines, tx, y + fit.px * 0.92, fit.px * 1.28, "left");
+      c.font = "700 " + fit.px + "px " + NC_FONT;
+      ncDrawLines(c, fit.lines, blockW + pad * 0.6, y1 + H * 0.026 + fit.px * 0.92, lh, "left");
+      c.fillStyle = S.color; c.fillRect(0, H - h2, W, h2);
+      ncBrand(c, pad, H - h2 + (h2 - h2 * 0.58) / 2, h2 * 0.58, "#FFFFFF", "left", S);
     }}
   ];
+  if (!NC_TPLS.some(function(x){ return x.id === ncState.tpl; })) ncState.tpl = NC_TPLS[0].id;
 
   /* ---------- Rendering ---------- */
   function ncDraw(c, W, H, S){
