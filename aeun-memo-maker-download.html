@@ -1558,5 +1558,200 @@ main.wrap > p{ order:6; }
 })();
 </script>
 
+<!-- ===== AEUN Cloud Backup (Firebase) — added locally, NOT deployed ===== -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function () {
+  "use strict";
+  var TOOL_ID = "memo";
+  var DATA_KEYS = ["aeun_memo_history_v1", "aeun_memo_shop_v1", "aeun_memo_counter_v1", "aeun_memo_logo_v2"];
+  var LANG_KEY = "aeun_memo_lang_v1";
+  var DEFAULT_EN = false;
+  var BTN_MODE = "langtoggle"; // "langtoggle" or "aftertheme"
+  var firebaseConfig = {
+  "apiKey": "AIzaSyChPYovA4JWwG_pmjm7s50oyvFO46hkFRs",
+  "authDomain": "aeun-tools-7c88a.firebaseapp.com",
+  "projectId": "aeun-tools-7c88a",
+  "storageBucket": "aeun-tools-7c88a.firebasestorage.app",
+  "messagingSenderId": "350979349492",
+  "appId": "1:350979349492:web:1e939fc0ed7665704bb7a1"
+};
+
+  function isEn() {
+    if (!LANG_KEY) return DEFAULT_EN;
+    try { return localStorage.getItem(LANG_KEY) === "en"; } catch (e) { return DEFAULT_EN; }
+  }
+  var T = {
+    login:   { bn: "☁️ লগইন (ব্যাকআপ)", en: "☁️ Login (Backup)" },
+    on:      { bn: "☁️ ব্যাকআপ চালু ✓", en: "☁️ Backup on ✓" },
+    busy:    { bn: "☁️ অপেক্ষা করুন…", en: "☁️ Please wait…" },
+    noNet:   { bn: "ক্লাউড ব্যাকআপের জন্য ইন্টারনেট সংযোগ দরকার। ইন্টারনেট চালু করে আবার চেষ্টা করুন।", en: "Cloud backup needs an internet connection. Please go online and try again." },
+    restore: { bn: "ক্লাউডে এই টুলের আগের ব্যাকআপ পাওয়া গেছে।\n\nসতর্কতা: ব্যাকআপ ফিরিয়ে আনলে এই ডিভাইসের বর্তমান ডেটা বদলে যাবে (ক্লাউডের ডেটাই থাকবে)।\n\nব্যাকআপ ফিরিয়ে আনবেন?", en: "A previous cloud backup for this tool was found.\n\nWarning: restoring will replace the data currently on this device with the cloud backup (the latest saved version wins).\n\nRestore the backup now?" },
+    signout: { bn: "আপনি লগইন করা আছেন — ক্লাউড ব্যাকআপ চালু আছে।\n\nলগআউট করবেন? (লগআউট করলে অটো-ব্যাকআপ বন্ধ হয়ে যাবে, তবে এই ডিভাইসের ডেটা আগের মতোই থাকবে।)", en: "You are signed in — cloud backup is on.\n\nSign out? (Auto-backup will stop, but the data on this device stays as it is.)" },
+    fail:    { bn: "লগইন করা যায়নি। আবার চেষ্টা করুন।", en: "Sign-in failed. Please try again." }
+  };
+  function t(k) { var s = T[k]; return isEn() ? s.en : s.bn; }
+
+  /* ---------- cloud/login button ---------- */
+  var btn = null;
+  function makeButton() {
+    try {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "aeunCloudBtn";
+      btn.textContent = t("login");
+      var placed = false;
+      if (BTN_MODE === "langtoggle") {
+        var lt = document.querySelector(".lang-toggle");
+        if (lt) { btn.className = "lang-btn"; lt.appendChild(btn); placed = true; }
+      }
+      if (!placed) {
+        var th = document.getElementById("themeToggle");
+        if (th && th.parentNode) {
+          btn.className = th.className || "lang-btn";
+          th.parentNode.insertBefore(btn, th.nextSibling);
+          placed = true;
+        }
+      }
+      if (!placed) {
+        var hd = document.querySelector("header") || document.body;
+        btn.setAttribute("style", "margin:6px;padding:6px 12px;border-radius:99px;border:1px solid #1D6FF2;background:transparent;color:inherit;cursor:pointer;font:inherit;");
+        hd.appendChild(btn);
+      }
+      btn.addEventListener("click", onBtnClick);
+      ["langBn", "langEn"].forEach(function (id) {
+        var b = document.getElementById(id);
+        if (b) b.addEventListener("click", function () { setTimeout(refreshBtn, 60); });
+      });
+    } catch (e) { /* button is optional — tool must work without it */ }
+  }
+  function refreshBtn() {
+    if (!btn) return;
+    try { btn.textContent = currentUser ? t("on") : t("login"); } catch (e) {}
+  }
+
+  /* ---------- firebase init (defensive) ---------- */
+  var auth = null, db = null, currentUser = null, sdkOk = false;
+  try {
+    if (typeof firebase !== "undefined" && firebase.initializeApp) {
+      var app = null;
+      try { app = firebase.app(); } catch (e) { app = firebase.initializeApp(firebaseConfig); }
+      auth = firebase.auth();
+      db = firebase.firestore();
+      sdkOk = !!auth && !!db;
+    }
+  } catch (e) { sdkOk = false; auth = null; db = null; }
+
+  /* ---------- snapshot helpers ---------- */
+  function collectLocal() {
+    var out = {};
+    DATA_KEYS.forEach(function (k) {
+      try { var v = localStorage.getItem(k); if (v !== null) out[k] = v; } catch (e) {}
+    });
+    return out;
+  }
+  var origSet = null, origRemove = null;
+  try { origSet = localStorage.setItem.bind(localStorage); origRemove = localStorage.removeItem.bind(localStorage); } catch (e) {}
+
+  function saveSnapshot() {
+    if (!sdkOk || !currentUser || !db) return;
+    try {
+      var snap = collectLocal();
+      db.doc("users/" + currentUser.uid + "/backups/" + TOOL_ID)
+        .set({ keys: snap, updatedAt: firebase.firestore.FieldValue.serverTimestamp() })
+        .catch(function () { /* offline etc. — silent, next change retries */ });
+    } catch (e) {}
+  }
+  var saveTimer = null;
+  function scheduleSave() {
+    if (!currentUser) return;
+    try {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveSnapshot, 2000);
+    } catch (e) {}
+  }
+
+  /* intercept data-key writes for auto-backup */
+  try {
+    var rawSet = localStorage.setItem;
+    var rawRemove = localStorage.removeItem;
+    localStorage.setItem = function (k, v) {
+      var r = rawSet.apply(localStorage, arguments);
+      try { if (DATA_KEYS.indexOf(k) !== -1) scheduleSave(); } catch (e) {}
+      return r;
+    };
+    localStorage.removeItem = function (k) {
+      var r = rawRemove.apply(localStorage, arguments);
+      try { if (DATA_KEYS.indexOf(k) !== -1) scheduleSave(); } catch (e) {}
+      return r;
+    };
+  } catch (e) { /* interception failed — tool keeps working, backup just won't auto-fire */ }
+
+  function checkRestore() {
+    if (!sdkOk || !currentUser || !db) return;
+    db.doc("users/" + currentUser.uid + "/backups/" + TOOL_ID).get()
+      .then(function (docSnap) {
+        try {
+          if (!docSnap.exists) { saveSnapshot(); return; } // first login: seed cloud with local data
+          var cloud = (docSnap.data() && docSnap.data().keys) || {};
+          var local = collectLocal();
+          if (JSON.stringify(cloud) === JSON.stringify(local)) return;
+          var ok = false;
+          try { ok = window.confirm(t("restore")); } catch (e) { ok = false; }
+          if (ok && origSet && origRemove) {
+            DATA_KEYS.forEach(function (k) {
+              try {
+                if (Object.prototype.hasOwnProperty.call(cloud, k)) origSet(k, cloud[k]);
+                else origRemove(k);
+              } catch (e) {}
+            });
+            location.reload();
+          }
+        } catch (e) {}
+      })
+      .catch(function () { /* offline / rules — silent */ });
+  }
+
+  function onBtnClick() {
+    if (!sdkOk || !auth) {
+      try { window.alert(t("noNet")); } catch (e) {}
+      return;
+    }
+    try {
+      if (currentUser) {
+        var out = false;
+        try { out = window.confirm(t("signout")); } catch (e) {}
+        if (out) auth.signOut().catch(function () {});
+      } else {
+        if (btn) btn.textContent = t("busy");
+        var provider = new firebase.auth.GoogleAuthProvider();
+        auth.signInWithPopup(provider).catch(function () {
+          refreshBtn();
+          try { window.alert(t("fail")); } catch (e) {}
+        });
+      }
+    } catch (e) { refreshBtn(); }
+  }
+
+  function start() {
+    makeButton();
+    if (sdkOk && auth) {
+      try {
+        auth.onAuthStateChanged(function (user) {
+          currentUser = user || null;
+          refreshBtn();
+          if (currentUser) checkRestore();
+        });
+      } catch (e) {}
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<!-- ===== /AEUN Cloud Backup ===== -->
+
 </body>
 </html>
