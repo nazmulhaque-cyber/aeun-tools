@@ -1,0 +1,1985 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JLTKK3Q623"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-JLTKK3Q623');
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Memo Maker by AEUN — বাংলা মেমো বানানোর টুল</title>
+    <style>
+        @font-face{ font-family:'Bornomala'; src:url('https://nazmulhaque-cyber.github.io/aeun-tools/fonts/Bornomala-Regular.woff2') format('woff2'),url('https://nazmulhaque-cyber.github.io/aeun-tools/fonts/Bornomala-Regular.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:swap; unicode-range:U+0980-09FF,U+200C-200D; }
+  @font-face{ font-family:'Bornomala'; src:url('https://nazmulhaque-cyber.github.io/aeun-tools/fonts/Bornomala-Bold.woff2') format('woff2'),url('https://nazmulhaque-cyber.github.io/aeun-tools/fonts/Bornomala-Bold.ttf') format('truetype'); font-weight:700; font-style:normal; font-display:swap; unicode-range:U+0980-09FF,U+200C-200D; }
+      :root{
+        --navy:#0B1F3A; --blue:#1D6FF2; --teal:#1D6FF2; --amber:#1D6FF2;
+        --bg:#F4F7FB; --card:#FFFFFF; --text:#334155; --heading:#0B1F3A;
+        --muted:#64748B; --border:#DCE4EE; --input-bg:#FFFFFF;
+        --soft:#EAF1FA; --danger:#DC2626; --wa:#1FA855;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#071426; --card:#0E2440; --text:#D7E1EE; --heading:#F1F5F9;
+          --muted:#94A7BD; --border:#1E3A5C; --input-bg:#0B1F3A; --soft:#123058;
+        }
+      }
+      html[data-theme="night"]{--bg:#0B1F3A;--card:#0E2A4F;--text:#D7E1EE;--heading:#F1F5F9;--muted:#94A7BD;--border:#1E3A5C;--input-bg:#0B1F3A;--soft:#123058;color-scheme:dark;}html[data-theme="night"] .topbar{background:var(--navy);color:#fff;}html[data-theme="night"] .tb-pills span{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#E7F0FB;}html[data-theme="day"]{--bg:#F4F7FB;--card:#FFFFFF;--text:#334155;--heading:#0B1F3A;--muted:#64748B;--border:#DCE4EE;--input-bg:#FFFFFF;--soft:#EAF1FA;color-scheme:light;}html[data-theme="night"] input[type="text"],html[data-theme="night"] input[type="tel"],html[data-theme="night"] input[type="number"],html[data-theme="night"] input[type="date"],html[data-theme="night"] input[type="time"],html[data-theme="night"] input[type="month"],html[data-theme="night"] input[type="week"],html[data-theme="night"] input[type="email"],html[data-theme="night"] input[type="password"],html[data-theme="night"] input[type="search"],html[data-theme="night"] input[type="url"],html[data-theme="night"] textarea,html[data-theme="night"] select,html[data-theme="night"] .item-row input{background:#0B1F3A!important;color:#D7E1EE!important;border-color:#1E3A5C!important}html[data-theme="day"] input[type="text"],html[data-theme="day"] input[type="tel"],html[data-theme="day"] input[type="number"],html[data-theme="day"] input[type="date"],html[data-theme="day"] input[type="time"],html[data-theme="day"] input[type="month"],html[data-theme="day"] input[type="week"],html[data-theme="day"] input[type="email"],html[data-theme="day"] input[type="password"],html[data-theme="day"] input[type="search"],html[data-theme="day"] input[type="url"],html[data-theme="day"] textarea,html[data-theme="day"] select,html[data-theme="day"] .item-row input{background:#F8FAFD!important;color:#334155!important;border-color:#DCE4EE!important}*{ box-sizing:border-box; }html[data-theme="night"]{background:#0B1F3A!important}html[data-theme="night"] body{background:#0B1F3A!important}
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--bg); color:var(--text);
+        font-family:"Bornomala","Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+        font-size:16px; line-height:1.55;
+      }
+      button, input, textarea, select{ font-family:inherit; font-size:1rem; color:inherit; }
+      button{ cursor:pointer; }
+      :focus-visible{ outline:3px solid var(--amber); outline-offset:2px; }
+
+      .topbar{
+        background:var(--navy); color:#fff; padding:18px 16px 20px;
+      }
+      .topbar-inner{ max-width:1080px; margin:0 auto; }
+      .topbar h1{ margin:0; font-size:1.55rem; font-weight:700; letter-spacing:.2px; }
+      .topbar h1 .accent{ color:var(--teal); }
+      .topbar p{ margin:4px 0 0; color:#B9CBE2; font-size:.95rem; }
+
+      .wrap{ max-width:1080px; margin:0 auto; padding:16px 14px 48px; }
+
+      .card{
+        background:var(--card); border:1px solid var(--border);
+        border-radius:14px; padding:18px; margin-bottom:18px;
+      }
+      .card h2{ margin:0 0 4px; font-size:1.2rem; color:var(--heading); font-weight:700; }
+      .card .hint{ margin:0 0 14px; color:var(--muted); font-size:.92rem; }
+
+      /* Download card */
+      .dl-card{
+        border:2px solid var(--amber);
+        background:linear-gradient(180deg, rgba(255,176,32,.10), rgba(255,176,32,0) 70%), var(--card);
+      }
+      .dl-card h2{ display:flex; align-items:center; gap:8px; }
+      .dl-steps{ margin:10px 0 0; padding-left:20px; color:var(--muted); font-size:.93rem; }
+      .dl-steps li{ margin:3px 0; }
+
+      label{ display:block; font-weight:600; font-size:.93rem; margin:0 0 5px; color:var(--heading); }
+      .field{ margin-bottom:13px; }
+      input[type="text"], input[type="tel"], input[type="number"], textarea{
+        width:100%; min-height:46px; padding:10px 12px;
+        border:1.5px solid var(--border); border-radius:10px; background:var(--input-bg);
+      }
+      textarea{ min-height:64px; resize:vertical; }
+      input:focus, textarea:focus{ border-color:var(--blue); outline:none; box-shadow:0 0 0 3px rgba(29,111,242,.18); }
+      .grid2{ display:grid; grid-template-columns:1fr; gap:0 14px; }
+      @media (min-width:640px){ .grid2{ grid-template-columns:1fr 1fr; } }
+
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        min-height:48px; padding:10px 18px; border:none; border-radius:11px;
+        font-weight:700; font-size:1rem; text-decoration:none;
+      }
+      .btn-blue{ background:var(--blue); color:#fff; }
+      .btn-teal{ background:var(--teal); color:#04241E; }
+      .btn-amber{ background:var(--amber); color:#3A2700; }
+      .btn-wa{ background:var(--wa); color:#fff; }
+      .btn-ghost{ background:var(--soft); color:var(--heading); border:1px solid var(--border); }
+      .btn-danger-ghost{ background:transparent; color:var(--danger); border:1.5px solid var(--danger); }
+      .btn-sm{ min-height:40px; padding:7px 13px; font-size:.92rem; border-radius:9px; }
+      .btn:active{ transform:translateY(1px); }
+      .btn-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+      .btn-row .btn{ flex:1 1 150px; }
+
+      .status{ font-size:.92rem; margin-top:10px; min-height:1.3em; color:var(--teal); font-weight:600; }
+      .warn{
+        background:rgba(255,176,32,.14); border:1px solid var(--amber); color:var(--heading);
+        border-radius:10px; padding:10px 12px; font-size:.93rem; margin-bottom:14px; display:none;
+      }
+
+      /* Items */
+      .item-row{
+        display:grid; grid-template-columns:1fr 64px 96px 40px; gap:8px; align-items:end;
+        margin-bottom:10px;
+      }
+      .item-row .lbl{ font-size:.8rem; font-weight:600; color:var(--muted); margin-bottom:3px; display:block; }
+      .item-row input{ min-height:44px; padding:8px 9px; }
+      .rm-btn{
+        width:40px; height:44px; border-radius:9px; border:1.5px solid var(--border);
+        background:var(--soft); color:var(--danger); font-size:1.15rem; font-weight:700; line-height:1;
+      }
+      .line-total{ font-size:.85rem; color:var(--muted); grid-column:1 / -1; margin-top:-4px; }
+
+      .totals-box{
+        background:var(--soft); border-radius:11px; padding:13px 15px; margin-top:6px;
+      }
+      .totals-box .trow{ display:flex; justify-content:space-between; padding:3px 0; font-size:1rem; }
+      .totals-box .trow.grand{ font-weight:700; font-size:1.13rem; color:var(--heading); border-top:1px dashed var(--border); margin-top:6px; padding-top:9px; }
+      .totals-box .trow.due{ font-weight:700; color:var(--danger); }
+
+      .cols{ display:grid; grid-template-columns:1fr; gap:18px; align-items:start; }
+      @media (min-width:920px){ .cols{ grid-template-columns:1fr 1fr; } .cols .card{ margin-bottom:0; } }
+      .cols-wrap{ margin-bottom:18px; }
+      @media (min-width:920px){ .sticky{ position:sticky; top:14px; } }
+
+      /* ===== Memo paper (always light — it's a printed memo) ===== */
+      .paper{
+        background:#fff; color:#334155; border-radius:10px; padding:24px 22px 18px;
+        box-shadow:0 4px 22px rgba(11,31,58,.16); border:1px solid #E2E8F0;
+        font-size:14.5px;
+      }
+      .paper .shop-name{ text-align:center; font-size:1.65rem; font-weight:700; color:#0B1F3A; line-height:1.25; }
+      .paper .shop-meta{ text-align:center; color:#64748B; font-size:.86rem; margin-top:3px; white-space:pre-line; }
+      .paper .rule{ height:3px; background:linear-gradient(90deg,#1D6FF2,#00C2A8); border-radius:2px; margin:13px 0 11px; }
+      .paper .meta-row{ display:flex; justify-content:space-between; gap:10px; font-size:.9rem; }
+      .paper .meta-row b{ color:#0B1F3A; }
+      .paper .cust{
+        background:#F4F7FB; border-radius:8px; padding:10px 12px; margin:11px 0 13px; font-size:.9rem;
+      }
+      .paper .cust b{ color:#0B1F3A; }
+      .paper table{ width:100%; border-collapse:collapse; font-size:.9rem; }
+      .paper th{ background:#0B1F3A; color:#fff; text-align:left; padding:8px 9px; font-weight:600; }
+      .paper th.r, .paper td.r{ text-align:right; }
+      .paper th.c, .paper td.c{ text-align:center; }
+      .paper td{ padding:7px 9px; border-bottom:1px solid #E8EEF5; vertical-align:top; }
+      .paper .ptotals{ margin:12px 0 0 auto; width:min(270px,100%); font-size:.93rem; }
+      .paper .ptotals .trow{ display:flex; justify-content:space-between; padding:2.5px 0; }
+      .paper .ptotals .grand{ font-weight:700; color:#0B1F3A; font-size:1.05rem; border-top:2px solid #0B1F3A; margin-top:5px; padding-top:7px; }
+      .paper .ptotals .due{ font-weight:700; color:#B45309; background:#FFF7E0; border-radius:6px; padding:5px 8px; margin:5px -8px 0; }
+      .paper .bkash{
+        border:1.6px dashed #E2136E; background:#FDF2F8; border-radius:9px;
+        padding:10px 13px; margin-top:15px; font-size:.9rem; color:#831843;
+      }
+      .paper .bkash .num{ font-weight:700; font-size:1.08rem; color:#BE185D; }
+      .paper .foot{ text-align:center; color:#94A3B8; font-size:.76rem; margin-top:15px; }
+      .paper .empty-note{ color:#94A3B8; text-align:center; padding:12px 0; }
+
+      .wa-note{ font-size:.88rem; color:var(--muted); margin-top:9px; }
+
+      /* History */
+      .hist-item{
+        border:1px solid var(--border); border-radius:12px; padding:13px 14px; margin-bottom:11px;
+        background:var(--card);
+      }
+      .hist-head{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+      .hist-head .who{ font-weight:700; color:var(--heading); }
+      .hist-head .amt{ font-weight:700; color:var(--blue); white-space:nowrap; }
+      .hist-sub{ color:var(--muted); font-size:.88rem; margin-top:2px; }
+      .hist-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
+      .hist-actions .btn{ min-height:40px; }
+      .empty-state{
+        text-align:center; color:var(--muted); padding:26px 10px; font-size:.97rem;
+        border:1.5px dashed var(--border); border-radius:12px;
+      }
+
+      /* Modal */
+      .modal-back{
+        position:fixed; inset:0; background:rgba(4,15,30,.55); display:none;
+        align-items:center; justify-content:center; padding:18px; z-index:50;
+      }
+      .modal-back.open{ display:flex; }
+      .modal{
+        background:var(--card); color:var(--text); border-radius:14px; padding:20px;
+        max-width:380px; width:100%;
+      }
+      .modal h3{ margin:0 0 8px; color:var(--heading); font-size:1.1rem; }
+      .modal p{ margin:0 0 16px; color:var(--muted); font-size:.94rem; }
+
+      .toast{
+        position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(80px);
+        background:var(--navy); color:#fff; padding:12px 20px; border-radius:999px;
+        font-weight:600; font-size:.95rem; opacity:0; transition:all .25s ease; z-index:60;
+        max-width:92vw; text-align:center; pointer-events:none;
+      }
+      .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+      @media (prefers-reduced-motion: reduce){ .toast{ transition:none; } .btn:active{ transform:none; } }
+    </style>
+  <link rel="manifest" href="memo-manifest.webmanifest">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="apple-touch-icon" href="memo-icon-192.png">
+  
+<meta name="description" content="বাংলা মেমো ও ইনভয়েস বানানোর ফ্রি টুল — দোকানের প্রোফাইল, আইটেমের হিসাব আর WhatsApp অর্ডার কনফার্ম।">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="apple-touch-icon" href="aeun-icon-192.png">
+<style id="aeun-platform">
+.aeun-bar{position:relative;z-index:60;background:#081627;color:#C7D6EA;font-family:'Bornomala',sans-serif;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;font-size:.86rem}
+.aeun-bar a{color:#fff;text-decoration:none;font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+.aeun-bar .aeun-brand{letter-spacing:.22em;font-weight:700;color:#9CC2FF;font-size:.78rem}
+.aeun-foot{font-family:'Bornomala',sans-serif;text-align:center;color:#64748B;font-size:.82rem;padding:22px 16px 30px;line-height:1.7}
+.aeun-foot a{color:#1D6FF2;text-decoration:none;font-weight:700}
+.dl-btn{color:#fff !important}
+.brand h1 .en{color:#9CC2FF !important}
+</style>
+
+<style id="aeun-ui3">
+body{ background:linear-gradient(180deg,#E3EDFB 0,#F4F7FB 260px) , var(--bg); background-color:var(--bg); }
+.topbar{ background:linear-gradient(135deg,#0B1F3A 0%,#14386B 70%,#1D6FF2 130%); border-radius:0 0 26px 26px; padding:22px 18px 24px; box-shadow:0 14px 34px rgba(11,31,58,.25); }
+.tb-row{ display:flex; align-items:center; gap:14px; }
+.app-ic{ width:58px; height:58px; flex:0 0 58px; border-radius:17px; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; font-size:29px; }
+.topbar h1{ font-size:1.75rem; }
+.topbar h1 .accent{ color:#8FBBFF; }
+.by-line{ color:#8FBBFF; font-weight:700; letter-spacing:.24em; font-size:.74rem; margin-top:1px; }
+.topbar p{ margin-top:12px; font-size:.97rem; }
+.tb-pills{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.tb-pills span{ background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); color:#E7F0FE; border-radius:99px; padding:5px 12px; font-size:.82rem; font-weight:600; }
+.wrap{ padding-top:22px; }
+.card{ border-radius:20px; padding:22px; border-color:#E1EAF3; box-shadow:0 10px 28px rgba(11,31,58,.06); margin-bottom:20px; }
+.card h2{ display:flex; align-items:center; gap:11px; font-size:1.28rem; }
+.card h2::before{ content:''; width:5px; height:23px; border-radius:3px; background:linear-gradient(180deg,#2B7FFF,#1D6FF2); flex:0 0 5px; }
+input[type="text"], input[type="tel"], input[type="number"], textarea{ border-radius:14px; min-height:50px; padding:12px 14px; background:#F8FAFD; }
+@media (prefers-color-scheme: dark){ input[type="text"], input[type="tel"], input[type="number"], textarea{ background:var(--input-bg); } }
+.btn{ border-radius:14px; }
+.btn-blue,.btn-teal,.btn-amber{ background:linear-gradient(180deg,#2B7FFF,#1D6FF2); color:#fff; box-shadow:0 6px 16px rgba(29,111,242,.25); }
+.btn-ghost{ border-radius:14px; }
+.totals-box{ border-radius:16px; }
+.dl-card{ border:1.5px solid #BFD7F8; background:linear-gradient(180deg, rgba(29,111,242,.07), rgba(29,111,242,0) 70%), var(--card); }
+</style>
+<style id="aeun-ui4">
+/* ===== UI4 design polish (design/layout only — no behaviour changes) ===== */
+
+/* Header: soft glow accent + glassier icon/pills */
+.topbar{ position:relative; overflow:hidden; }
+.topbar::after{ content:''; position:absolute; right:-80px; top:-110px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle, rgba(127,179,255,.38), rgba(127,179,255,0) 70%); pointer-events:none; }
+.topbar-inner{ position:relative; z-index:1; }
+.app-ic{ box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 10px 22px rgba(2,10,24,.28); }
+.topbar p{ max-width:56ch; line-height:1.65; }
+.tb-pills span{ letter-spacing:.01em; }
+
+/* Light header (Nazmul's direction, 2026-11-28 night): no big dark block —
+   bright airy header, navy/blue only as accents. Dark-mode phones keep the dark header. */
+@media (prefers-color-scheme: light){
+  .topbar{
+    background:linear-gradient(180deg,#FFFFFF 0%,#EDF3FC 100%);
+    color:var(--heading);
+    box-shadow:0 10px 26px rgba(11,31,58,.07);
+    border-bottom:1px solid #E1EAF3;
+  }
+  .topbar::after{ background:radial-gradient(circle, rgba(29,111,242,.12), rgba(29,111,242,0) 70%); }
+  .app-ic{ background:#FFFFFF; border-color:#D8E6F7; box-shadow:0 8px 20px rgba(11,31,58,.08); }
+  .topbar h1 .accent{ color:var(--blue); }
+  .by-line{ color:var(--blue); }
+  .topbar p{ color:var(--muted); }
+  .tb-pills span{ background:rgba(255,255,255,.78); border-color:#D8E6F7; color:var(--heading); }
+}
+
+/* Cards & rhythm */
+.wrap{ padding-bottom:60px; }
+.card{ box-shadow:0 12px 32px rgba(11,31,58,.07); }
+.card h2{ letter-spacing:.1px; }
+.card .hint{ line-height:1.65; margin-bottom:16px; }
+@media (min-width:920px){ .cols{ gap:22px; } }
+.sticky .card{ box-shadow:0 18px 42px rgba(11,31,58,.11); }
+.dl-card{ border-radius:20px; }
+
+/* Form fields: calmer labels, softer focus, gentle hover */
+label{ font-size:.9rem; letter-spacing:.1px; margin-bottom:6px; }
+.field{ margin-bottom:14px; }
+input[type="text"], input[type="tel"], input[type="number"], textarea{ transition:border-color .15s ease, box-shadow .15s ease; }
+input::placeholder, textarea::placeholder{ color:#9AA9BE; }
+input:focus, textarea:focus{ box-shadow:0 0 0 4px rgba(29,111,242,.16); }
+@media (hover:hover){
+  input[type="text"]:hover, input[type="tel"]:hover, input[type="number"]:hover, textarea:hover{ border-color:rgba(29,111,242,.45); }
+}
+
+/* Item rows become soft sub-cards */
+.item-row{
+  background:rgba(29,111,242,.045); border:1px solid var(--border);
+  border-radius:14px; padding:12px 12px 10px; margin-bottom:12px;
+}
+.item-row input{ background:#FFFFFF; }
+@media (prefers-color-scheme: dark){ .item-row input{ background:var(--input-bg); } }
+.item-row .lbl{ margin-bottom:4px; }
+.line-total{
+  text-align:right; font-weight:700; color:var(--blue); font-size:.88rem;
+  border-top:1px dashed var(--border); padding-top:6px; margin-top:2px;
+}
+.rm-btn{ background:rgba(220,38,38,.06); border-color:transparent; transition:background .15s ease; }
+@media (hover:hover){ .rm-btn:hover{ background:rgba(220,38,38,.13); } }
+
+/* Totals: a proper summary panel */
+.totals-box{
+  background:linear-gradient(180deg,#F2F7FE,#EAF1FA);
+  border:1px solid #D8E6F7; padding:16px 17px; margin-top:14px;
+}
+@media (prefers-color-scheme: dark){ .totals-box{ background:var(--soft); border-color:var(--border); } }
+.totals-box .trow{ padding:4px 0; }
+.totals-box .trow.grand{ font-size:1.22rem; border-top:2px solid rgba(11,31,58,.14); margin-top:8px; padding-top:10px; }
+@media (prefers-color-scheme: dark){ .totals-box .trow.grand{ border-top-color:rgba(255,255,255,.20); } }
+.totals-box .trow.due{ background:rgba(220,38,38,.07); border-radius:9px; padding:7px 10px; margin:7px -10px 0; }
+
+/* Buttons: clear primary / secondary hierarchy */
+.btn{ transition:transform .15s ease, box-shadow .15s ease, filter .15s ease; letter-spacing:.1px; }
+.btn-wa{ box-shadow:0 6px 16px rgba(31,168,85,.22); }
+@media (hover:hover){
+  .btn-blue:hover, .btn-teal:hover, .btn-amber:hover{ filter:brightness(1.06); transform:translateY(-1px); box-shadow:0 10px 22px rgba(29,111,242,.32); }
+  .btn-wa:hover{ filter:brightness(1.05); transform:translateY(-1px); box-shadow:0 10px 22px rgba(31,168,85,.30); }
+  .btn-ghost:hover{ border-color:rgba(29,111,242,.45); }
+}
+
+/* Memo paper: more polished sheet */
+.paper{
+  border-radius:14px; padding:28px 24px 20px;
+  box-shadow:0 18px 44px rgba(11,31,58,.18), 0 3px 10px rgba(11,31,58,.08);
+}
+.paper .shop-name{ letter-spacing:.2px; }
+.paper .rule{ background:linear-gradient(90deg,#0B1F3A,#1D6FF2); height:3.5px; }
+.paper .cust{ border:1px solid #E8EEF5; }
+.paper table{ border-collapse:separate; border-spacing:0; }
+.paper th:first-child{ border-radius:8px 0 0 8px; }
+.paper th:last-child{ border-radius:0 8px 8px 0; }
+.paper tbody tr:nth-child(even) td{ background:#F8FAFC; }
+.paper .ptotals .grand{
+  background:#EAF1FA; border-top:none; border-radius:7px;
+  padding:7px 8px; margin:6px -8px 0;
+}
+
+/* History cards */
+.hist-item{
+  border-radius:16px; padding:16px;
+  box-shadow:0 6px 18px rgba(11,31,58,.05);
+  transition:box-shadow .15s ease, transform .15s ease;
+}
+@media (hover:hover){ .hist-item:hover{ box-shadow:0 12px 26px rgba(11,31,58,.10); transform:translateY(-1px); } }
+.hist-head .who{ font-size:1.05rem; }
+.hist-head .amt{ font-size:1.12rem; }
+.hist-sub{ margin-top:3px; line-height:1.6; }
+
+/* Friendlier empty states */
+.empty-state{ background:rgba(29,111,242,.04); padding:32px 14px; line-height:1.65; }
+.empty-state::before{ content:'🧾'; display:block; font-size:2.1rem; margin-bottom:8px; }
+
+/* Modal & toast depth */
+.modal{ border-radius:18px; box-shadow:0 24px 60px rgba(4,15,30,.35); }
+.toast{ box-shadow:0 14px 34px rgba(11,31,58,.35); }
+
+::selection{ background:rgba(29,111,242,.20); }
+
+@media (prefers-reduced-motion: reduce){
+  .btn, .hist-item, input[type="text"], input[type="tel"], input[type="number"], textarea{ transition:none; }
+}
+
+/* Print: only the memo paper */
+@media print{
+  body{ background:#fff; }
+  body *{ visibility:hidden; }
+  #memoPaper, #memoPaper *{ visibility:visible; }
+  #memoPaper{ position:absolute; left:0; top:0; width:100%; box-shadow:none; border:none; border-radius:0; }
+}
+</style>
+
+<style id="aeun-ui5">
+/* ===== UI5 layout upgrade, round 2 (composition/layout only — no behaviour changes) ===== */
+
+/* ---------- Step flow: numbered headers + a clear header zone ---------- */
+.card.stepped h2::before{ display:none; }
+.step-chip{
+  flex:0 0 34px; width:34px; height:34px; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg,#2B7FFF,#1D6FF2); color:#fff;
+  font-size:1.05rem; font-weight:700; line-height:1;
+  box-shadow:0 5px 12px rgba(29,111,242,.30);
+}
+.card.stepped .hint, .card.list-card .hint{
+  border-bottom:1px solid var(--border);
+  padding-bottom:14px; margin-bottom:18px;
+}
+
+/* ---------- Form groups: hairline-separated chunks inside the memo form ---------- */
+.fgroup + .fgroup{ border-top:1px solid var(--border); margin-top:20px; padding-top:20px; }
+.fgroup > label{ margin-top:0 !important; }
+.fgroup-sum > .grid2{ margin-top:0 !important; }
+.field{ margin-bottom:16px; }
+
+/* ---------- Totals: premium summary card (dividers, aligned amounts) ---------- */
+.totals-box{ padding:18px; }
+.totals-box .trow{ padding:7px 0; }
+.totals-box .trow + .trow{ border-top:1px solid rgba(11,31,58,.07); }
+.totals-box .trow.grand{
+  border-top:2px solid rgba(11,31,58,.16);
+  margin-top:2px; padding-top:11px; font-size:1.3rem;
+}
+.totals-box .trow.due{ border-top:none; }
+.totals-box .trow span:last-child{ font-variant-numeric:tabular-nums; }
+@media (prefers-color-scheme: dark){
+  .totals-box .trow + .trow{ border-top-color:rgba(255,255,255,.09); }
+  .totals-box .trow.grand{ border-top-color:rgba(255,255,255,.22); }
+}
+
+/* ---------- Page composition: history joins the flow, download card last ---------- */
+main.wrap{ display:flex; flex-direction:column; }
+main.wrap > .list-card{ order:4; }
+main.wrap > .dl-card{ order:5; }
+main.wrap > p{ order:6; }
+
+/* ---------- Desktop: wider canvas, form slightly wider than preview ---------- */
+@media (min-width:920px){
+  .wrap, .topbar-inner{ max-width:1180px; }
+  .cols{ grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:24px; }
+  .sticky{ top:20px; }
+}
+
+/* ---------- History: one clean divided list instead of loose cards ---------- */
+#historyBox{ border:1px solid var(--border); border-radius:16px; overflow:hidden; }
+#historyBox:has(.empty-state){ border:none; border-radius:0; overflow:visible; }
+#historyBox .hist-item{
+  border:none; border-radius:0; background:transparent;
+  box-shadow:none; margin-bottom:0; padding:16px 18px;
+}
+#historyBox .hist-item + .hist-item{ border-top:1px solid var(--border); }
+#historyBox .hist-item:hover{ transform:none; box-shadow:none; background:rgba(29,111,242,.035); }
+@media (prefers-color-scheme: dark){
+  #historyBox .hist-item:hover{ background:rgba(127,179,255,.06); }
+}
+@media (min-width:640px){
+  #historyBox .hist-item{
+    display:grid; grid-template-columns:minmax(0,1fr) auto;
+    column-gap:18px; align-items:center;
+  }
+  #historyBox .hist-head{ display:contents; }
+  #historyBox .hist-head .who{ grid-column:1; grid-row:1; }
+  #historyBox .hist-head .amt{ grid-column:2; grid-row:1; justify-self:end; font-variant-numeric:tabular-nums; }
+  #historyBox .hist-sub{ grid-column:1; grid-row:2; }
+  #historyBox .hist-actions{ grid-column:2; grid-row:2; justify-content:flex-end; margin-top:6px; }
+}
+@media (max-width:639px){
+  #historyBox .hist-actions{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  #historyBox .hist-actions .btn{ width:100%; }
+}
+
+/* ---------- Phone: sticky bottom action bar (the same buttons, CSS only) ---------- */
+@media (max-width:919px){
+  body{ padding-bottom:calc(86px + env(safe-area-inset-bottom)); }
+  .action-bar{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    margin:0; flex-wrap:nowrap; gap:8px;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:var(--card); border-top:1px solid var(--border);
+    box-shadow:0 -10px 28px rgba(11,31,58,.12);
+  }
+  .action-bar .btn{
+    flex:1 1 0; min-height:52px; padding:8px 4px;
+    font-size:.93rem; line-height:1.25; border-radius:12px;
+  }
+  .toast{ bottom:100px; }
+}
+@media print{ .action-bar{ display:none; } }
+</style>
+<style id="aeun-memo-templates">
+/* ===== Memo design templates + shop logo (upgrade) ===== */
+.tpl-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 12px; }
+.tpl-row .tpl-lbl{ font-weight:700; color:var(--heading,#0B1F3A); font-size:.92rem; }
+.tpl-chips{ display:inline-flex; gap:2px; padding:3px; border-radius:99px; background:var(--soft); border:1px solid var(--border); }
+.tpl-chip{ border:none; background:transparent; color:var(--muted); font-family:inherit; font-weight:700; font-size:.88rem; padding:6px 14px; border-radius:99px; min-height:34px; line-height:1.2; cursor:pointer; }
+.tpl-chip.active{ background:var(--blue); color:#fff; box-shadow:0 4px 10px rgba(29,111,242,.30); }
+.paper .shop-logo{ display:block; margin:0 auto 10px; max-height:64px; max-width:200px; object-fit:contain; }
+.logo-preview{ max-height:56px; max-width:160px; object-fit:contain; border:1px solid var(--border); border-radius:8px; padding:4px; background:#fff; }
+#memoPaper.tpl-classic{ border:2px solid #0B1F3A; }
+#memoPaper.tpl-classic .shop-name{ font-family:Georgia,'Times New Roman',serif; letter-spacing:.3px; }
+#memoPaper.tpl-classic .rule{ background:#0B1F3A; height:4px; }
+#memoPaper.tpl-modern{ border-top:10px solid #1D6FF2; }
+#memoPaper.tpl-modern .shop-name{ text-align:left; color:#1D6FF2; }
+#memoPaper.tpl-modern .shop-meta{ text-align:left; }
+#memoPaper.tpl-modern .shop-logo{ margin-left:0; }
+#memoPaper.tpl-modern th{ background:#1D6FF2; }
+#memoPaper.tpl-modern .rule{ background:linear-gradient(90deg,#1D6FF2,#00C2A8); height:4px; }
+#memoPaper.tpl-minimal{ box-shadow:none; border:1px solid #E8EEF5; }
+#memoPaper.tpl-minimal .shop-name{ font-size:1.3rem; font-weight:600; }
+#memoPaper.tpl-minimal .rule{ background:#E8EEF5; height:1px; }
+#memoPaper.tpl-minimal th{ background:transparent; color:#0B1F3A; border-bottom:2px solid #0B1F3A; border-radius:0 !important; }
+#memoPaper.tpl-minimal .bkash{ background:transparent; border:1px dashed #CBD5E1; }
+/* ===== Extra blocks used by the new templates (hidden unless a template shows them) ===== */
+.tpl-chips{ flex-wrap:wrap; }
+.paper .doc-title{ display:none; }
+.paper .doc-title span{ display:none; }
+.paper .inwords{ display:none; }
+.paper .sign-row{ display:none; }
+.paper .thanks{ display:none; }
+.paper .cust-lbl{ display:none; }
+/* ===== Classic Shop Memo — traditional Bangladeshi shop memo ===== */
+#memoPaper.tpl-shopmemo{ border:2px solid #14306B; outline:1.5px solid #14306B; outline-offset:4px; border-radius:6px; color:#1F2937; }
+#memoPaper.tpl-shopmemo .doc-title{ display:block; text-align:center; margin-bottom:9px; }
+#memoPaper.tpl-shopmemo .doc-title .dt-cashmemo{ display:inline-block; border:1.5px solid #14306B; color:#14306B; font-weight:700; letter-spacing:2px; padding:2px 18px 3px; border-radius:99px; font-size:.82rem; }
+#memoPaper.tpl-shopmemo .shop-logo{ max-height:56px; }
+#memoPaper.tpl-shopmemo .shop-name{ font-size:2rem; font-weight:800; color:#14306B; letter-spacing:.5px; }
+#memoPaper.tpl-shopmemo .shop-meta{ color:#475569; }
+#memoPaper.tpl-shopmemo .rule{ background:transparent; height:5px; border-top:2.5px solid #14306B; border-bottom:1px solid #14306B; border-radius:0; }
+#memoPaper.tpl-shopmemo .meta-row{ border-bottom:1px solid #94A3B8; padding:0 2px 7px; }
+#memoPaper.tpl-shopmemo .cust{ background:transparent; border:none; border-bottom:1px dashed #94A3B8; border-radius:0; padding:8px 2px; }
+#memoPaper.tpl-shopmemo table{ border:1.5px solid #64748B; }
+#memoPaper.tpl-shopmemo th{ background:#EDF1F7; color:#14306B; border:1px solid #94A3B8; border-radius:0 !important; }
+#memoPaper.tpl-shopmemo td{ border:1px solid #C3CEDD; }
+#memoPaper.tpl-shopmemo tbody tr td{ background:#fff; }
+#memoPaper.tpl-shopmemo .ptotals{ width:min(300px,100%); }
+#memoPaper.tpl-shopmemo .ptotals .grand{ background:transparent; border-top:3px double #14306B; border-radius:0; margin:6px 0 0; padding:7px 0 0; color:#14306B; }
+#memoPaper.tpl-shopmemo .ptotals .due{ background:transparent; margin:5px 0 0; padding:5px 0 0; }
+#memoPaper.tpl-shopmemo .inwords{ display:block; margin-top:14px; font-size:.92rem; border-top:1px dashed #94A3B8; padding-top:9px; }
+#memoPaper.tpl-shopmemo .inwords .iw-lbl{ font-weight:700; color:#14306B; }
+#memoPaper.tpl-shopmemo .bkash{ border:1.5px solid #64748B; background:#fff; color:#1F2937; border-radius:4px; }
+#memoPaper.tpl-shopmemo .bkash .num{ color:#14306B; }
+#memoPaper.tpl-shopmemo .sign-row{ display:flex; justify-content:flex-end; margin-top:40px; }
+#memoPaper.tpl-shopmemo .sign-box{ width:180px; text-align:center; font-size:.85rem; color:#475569; }
+#memoPaper.tpl-shopmemo .sign-box .sign-line{ border-top:1.5px solid #334155; margin-bottom:5px; }
+#memoPaper.tpl-shopmemo .sign-box.sign-buyer{ display:none; }
+/* ===== Modern E-commerce Invoice — clean online-shop invoice ===== */
+#memoPaper.tpl-ecommerce{ border-top:8px solid #0B1F3A; border-radius:6px; }
+#memoPaper.tpl-ecommerce .doc-title{ display:block; text-align:right; margin-bottom:2px; }
+#memoPaper.tpl-ecommerce .doc-title .dt-invoice{ display:inline-block; font-size:.8rem; font-weight:700; letter-spacing:3px; color:#1D6FF2; }
+#memoPaper.tpl-ecommerce .shop-logo{ margin-left:0; }
+#memoPaper.tpl-ecommerce .shop-name{ text-align:left; color:#0B1F3A; }
+#memoPaper.tpl-ecommerce .shop-meta{ text-align:left; }
+#memoPaper.tpl-ecommerce .rule{ background:#E2E8F0; height:1px; margin:14px 0 12px; }
+#memoPaper.tpl-ecommerce .meta-row{ background:#F4F7FB; border-radius:8px; padding:8px 12px; }
+#memoPaper.tpl-ecommerce .cust{ background:transparent; border:1px solid #E8EEF5; }
+#memoPaper.tpl-ecommerce th{ background:transparent; color:#64748B; border-bottom:2px solid #0B1F3A; border-radius:0 !important; font-size:.76rem; letter-spacing:1.5px; }
+#memoPaper.tpl-ecommerce td{ border-bottom:1px solid #EEF2F7; padding:10px 9px; }
+#memoPaper.tpl-ecommerce .ptotals{ width:100%; margin-top:16px; background:#F4F7FB; border-radius:10px; padding:12px 14px; }
+#memoPaper.tpl-ecommerce .ptotals .trow{ padding:3px 0; }
+#memoPaper.tpl-ecommerce .ptotals .grand{ background:#0B1F3A; color:#fff; border-radius:8px; border-top:none; margin:8px -4px 0; padding:9px 10px; }
+#memoPaper.tpl-ecommerce .ptotals .due{ margin:8px -4px 0; }
+#memoPaper.tpl-ecommerce .inwords{ display:block; margin-top:12px; font-size:.88rem; color:#64748B; }
+#memoPaper.tpl-ecommerce .inwords .iw-lbl{ font-weight:700; color:#0B1F3A; }
+#memoPaper.tpl-ecommerce .thanks{ display:block; text-align:center; margin-top:18px; padding-top:12px; border-top:1px dashed #CBD5E1; font-weight:600; color:#0B1F3A; }
+/* ===== Minimal Receipt — narrow thermal-receipt style ===== */
+#memoPaper.tpl-receipt{ max-width:330px; margin-left:auto; margin-right:auto; border:1px solid #E2E8F0; border-radius:4px; box-shadow:0 6px 18px rgba(11,31,58,.10); padding:20px 16px 14px; font-size:13px; }
+#memoPaper.tpl-receipt .shop-logo{ max-height:44px; }
+#memoPaper.tpl-receipt .shop-name{ font-size:1.25rem; font-weight:700; }
+#memoPaper.tpl-receipt .shop-meta{ font-size:.8rem; }
+#memoPaper.tpl-receipt .rule{ background:transparent; height:0; border-top:2px dashed #94A3B8; border-radius:0; margin:10px 0; }
+#memoPaper.tpl-receipt .meta-row{ flex-direction:column; align-items:center; gap:2px; text-align:center; font-size:.85rem; }
+#memoPaper.tpl-receipt .cust{ background:transparent; border:none; border-top:1px dashed #CBD5E1; border-bottom:1px dashed #CBD5E1; border-radius:0; text-align:center; padding:8px 4px; }
+#memoPaper.tpl-receipt th{ background:transparent; color:#0B1F3A; border-bottom:1.5px dashed #94A3B8; border-radius:0 !important; padding:6px 4px; }
+#memoPaper.tpl-receipt td{ border-bottom:1px dashed #E2E8F0; padding:6px 4px; }
+#memoPaper.tpl-receipt tbody tr td{ background:transparent; }
+#memoPaper.tpl-receipt .ptotals{ width:100%; margin-top:10px; }
+#memoPaper.tpl-receipt .ptotals .grand{ background:transparent; border-top:2px dashed #94A3B8; border-radius:0; margin:6px 0 0; padding:8px 0 0; font-size:1.12rem; }
+#memoPaper.tpl-receipt .ptotals .due{ background:transparent; margin:5px 0 0; padding:5px 0 0; }
+#memoPaper.tpl-receipt .bkash{ background:transparent; border:1.5px dashed #94A3B8; color:#334155; }
+#memoPaper.tpl-receipt .bkash .num{ color:#0B1F3A; }
+#memoPaper.tpl-receipt .foot{ margin-top:10px; }
+/* ===== Premium Corporate — refined business invoice ===== */
+#memoPaper.tpl-corporate{ border:1px solid #D8DEE9; border-top:4px solid #0B1F3A; border-radius:8px; position:relative; }
+#memoPaper.tpl-corporate .doc-title{ display:block; position:absolute; top:26px; right:24px; }
+#memoPaper.tpl-corporate .doc-title .dt-invoice{ display:block; font-size:1.35rem; font-weight:800; letter-spacing:3px; color:#0B1F3A; }
+#memoPaper.tpl-corporate .shop-logo{ margin-left:0; margin-right:auto; }
+#memoPaper.tpl-corporate .shop-name{ text-align:left; font-size:1.55rem; color:#0B1F3A; padding-right:150px; }
+#memoPaper.tpl-corporate .shop-meta{ text-align:left; padding-right:150px; }
+#memoPaper.tpl-corporate .rule{ background:linear-gradient(90deg,#0B1F3A 55%,#C9A227); height:3px; }
+#memoPaper.tpl-corporate .meta-row{ border-top:1px solid #E8EEF5; border-bottom:1px solid #E8EEF5; padding:7px 0; }
+#memoPaper.tpl-corporate .cust-lbl{ display:block; font-size:.72rem; font-weight:700; letter-spacing:2px; color:#8A94A6; margin:12px 0 4px; }
+#memoPaper.tpl-corporate .cust{ background:transparent; border:none; border-left:3px solid #C9A227; border-radius:0; margin-top:0; padding:6px 12px; }
+#memoPaper.tpl-corporate th{ letter-spacing:1px; font-size:.78rem; }
+#memoPaper.tpl-corporate .ptotals .grand{ background:#0B1F3A; color:#fff; border-radius:7px; }
+#memoPaper.tpl-corporate .inwords{ display:block; margin-top:14px; border:1px solid #E8EEF5; background:#F8FAFC; border-radius:8px; padding:10px 12px; font-size:.9rem; }
+#memoPaper.tpl-corporate .inwords .iw-lbl{ font-weight:700; color:#0B1F3A; letter-spacing:.5px; }
+#memoPaper.tpl-corporate .bkash{ border:1px solid #E8EEF5; border-left:3px solid #C9A227; background:#FDFBF5; border-radius:6px; color:#44403C; }
+#memoPaper.tpl-corporate .bkash .num{ color:#0B1F3A; }
+#memoPaper.tpl-corporate .sign-row{ display:flex; justify-content:space-between; gap:20px; margin-top:44px; }
+#memoPaper.tpl-corporate .sign-box{ width:190px; text-align:center; font-size:.85rem; color:#64748B; }
+#memoPaper.tpl-corporate .sign-box .sign-line{ border-top:1.5px solid #0B1F3A; margin-bottom:5px; }
+@media print{ #memoPaper{ -webkit-print-color-adjust:exact; print-color-adjust:exact; } .tpl-row{ display:none !important; } #memoPaper.tpl-receipt{ width:300px; left:0; right:0; margin:0 auto; } }
+</style>
+<style id="aeun-i18n">
+/* ===== Language toggle (বাংলা | EN) ===== */
+.lang-row{ display:flex; justify-content:flex-end; margin-bottom:12px; }
+.lang-toggle{ display:inline-flex; gap:2px; padding:3px; border-radius:99px; background:var(--soft); border:1px solid var(--border); }
+.lang-btn{ border:none; background:transparent; color:var(--muted); font-family:inherit; font-weight:700; font-size:.88rem; padding:6px 15px; border-radius:99px; min-height:34px; line-height:1.2; cursor:pointer; }
+.lang-btn.active{ background:var(--blue); color:#fff; box-shadow:0 4px 10px rgba(29,111,242,.30); }
+</style>
+</head>
+  <body>
+<nav class="aeun-bar"><a href="https://aeun.vercel.app/tools.html" data-i18n="navAllTools">&#8592; সব টুল</a><span class="aeun-brand">AEUN</span></nav>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="lang-row">
+          <div class="lang-toggle" role="group" aria-label="Language / ভাষা">
+            <button type="button" id="langBn" class="lang-btn active" aria-pressed="true">বাংলা</button>
+            <button type="button" id="langEn" class="lang-btn" aria-pressed="false">EN</button><button type="button" id="themeToggle" class="lang-btn" aria-pressed="false">🌙 রাতের মোড</button>
+          </div>
+        </div>
+        <div class="tb-row">
+          <div class="app-ic" aria-hidden="true">🧾</div>
+          <div>
+            <h1>Memo <span class="accent">Maker</span></h1>
+            <div class="by-line">BY AEUN</div>
+          </div>
+        </div>
+        <p data-i18n="tagline">ফেসবুক ও WhatsApp বিক্রেতাদের জন্য সহজ বাংলা মেমো — একবার দোকানের তথ্য দিলেই প্রতিটা অর্ডারের সুন্দর মেমো তৈরি।</p>
+        <div class="tb-pills"><span data-i18n="pillFree">✓ সম্পূর্ণ ফ্রি</span><span data-i18n="pillOffline">✓ অফলাইনেও চলে</span><span data-i18n="pillPrivate">✓ ডেটা আপনার ফোনেই থাকে</span></div>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+
+      <!-- Shop profile -->
+      <section class="card stepped" aria-labelledby="shop-h">
+        <h2 id="shop-h"><span class="step-chip" aria-hidden="true">১</span><span data-i18n="shopTitle">🏪 দোকানের তথ্য</span></h2>
+        <p class="hint" data-i18n="shopHint">একবার লিখে সেভ করুন — প্রতিটা মেমোতে এই তথ্য নিজে নিজে বসে যাবে।</p>
+        <div class="grid2">
+          <div class="field">
+            <label for="shopName" data-i18n="shopNameLbl">দোকানের নাম *</label>
+            <input type="text" id="shopName" placeholder="যেমন: রহিম ফ্যাশন হাউস" data-i18n-ph="shopNamePh" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="shopPhone" data-i18n="shopPhoneLbl">দোকানের ফোন নম্বর</label>
+            <input type="tel" id="shopPhone" placeholder="যেমন: 01XXXXXXXXX" data-i18n-ph="phonePh" autocomplete="tel" />
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="shopBkash" data-i18n="shopBkashLbl">বিকাশ / নগদ নম্বর (পেমেন্টের জন্য)</label>
+            <input type="tel" id="shopBkash" placeholder="যেমন: 01XXXXXXXXX" data-i18n-ph="phonePh" />
+          </div>
+          <div class="field">
+            <label for="shopAddress" data-i18n="shopAddrLbl">দোকানের ঠিকানা</label>
+            <input type="text" id="shopAddress" placeholder="যেমন: বগুড়া সদর, বগুড়া" data-i18n-ph="shopAddrPh" />
+          </div>
+        </div>
+                <div class="field" style="margin-bottom:14px;">
+            <label for="shopLogoFile" data-i18n="logoLbl">🖼️ দোকানের লোগো (যদি থাকে)</label>
+            <input type="file" id="shopLogoFile" accept="image/*" />
+            <div style="display:flex; align-items:center; gap:10px; margin-top:8px; flex-wrap:wrap;">
+              <img class="logo-preview" id="shopLogoPreview" alt="" style="display:none;" />
+              <button class="btn btn-ghost btn-sm" id="btnRemoveLogo" type="button" style="display:none;" data-i18n="logoRemove">লোগো সরান</button>
+            </div>
+            <p class="hint" style="margin-top:6px;" data-i18n="logoHint">লোগো বেছে দিলে মেমোর উপরে দেখা যাবে — সেভ বোতাম চাপতে হবে না, নিজে নিজে সেভ হয়ে যাবে।</p>
+          </div>
+        <button class="btn btn-blue" id="btnSaveShop" type="button" data-i18n="btnSaveShop">💾 দোকানের তথ্য সেভ করুন</button>
+        <div class="status" id="shopStatus" role="status"></div>
+      </section>
+
+      <div class="cols cols-wrap">
+        <!-- New memo form -->
+        <section class="card stepped" aria-labelledby="memo-h">
+          <h2 id="memo-h"><span class="step-chip" aria-hidden="true">২</span><span data-i18n="memoTitle">🧾 নতুন মেমো</span></h2>
+          <p class="hint" data-i18n="memoHint">ক্রেতার তথ্য আর পণ্য লিখুন — মোট হিসাব আর মেমো পাশে নিজে নিজে তৈরি হয়ে যাবে।</p>
+          <div class="warn" id="shopWarn" data-i18n="shopWarnTxt">⚠️ দোকানের তথ্য এখনো সেভ করা হয়নি — মেমোর উপরে দোকানের নাম আসবে না। আগে উপরে দোকানের তথ্য সেভ করুন।</div>
+
+          <div class="fgroup">
+          <div class="grid2">
+            <div class="field">
+              <label for="custName" data-i18n="custNameLbl">ক্রেতার নাম *</label>
+              <input type="text" id="custName" placeholder="যেমন: করিম উদ্দিন" data-i18n-ph="custNamePh" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="custPhone" data-i18n="custPhoneLbl">ক্রেতার ফোন / WhatsApp নম্বর *</label>
+              <input type="tel" id="custPhone" placeholder="যেমন: 01XXXXXXXXX" data-i18n-ph="phonePh" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="custAddress" data-i18n="custAddrLbl">ক্রেতার ঠিকানা</label>
+            <textarea id="custAddress" placeholder="যেমন: বাড়ি ১২, রোড ৩, ধানমন্ডি, ঢাকা" data-i18n-ph="custAddrPh"></textarea>
+          </div>
+          </div>
+
+          <div class="fgroup">
+          <label style="margin-top:4px;" data-i18n="itemsLbl">পণ্যের তালিকা</label>
+          <div id="itemsBox"></div>
+          <button class="btn btn-ghost btn-sm" id="btnAddItem" type="button" data-i18n="btnAddItem">➕ আরেকটা পণ্য যোগ করুন</button>
+          </div>
+
+          <div class="fgroup fgroup-sum">
+          <div class="grid2" style="margin-top:16px;">
+            <div class="field">
+              <label for="deliveryCharge" data-i18n="deliveryChargeLbl">ডেলিভারি চার্জ (৳)</label>
+              <input type="number" id="deliveryCharge" inputmode="numeric" min="0" placeholder="০" data-i18n-ph="zeroPh" />
+            </div>
+            <div class="field">
+              <label for="advancePaid" data-i18n="advancePaidLbl">অগ্রিম পেয়েছেন (৳)</label>
+              <input type="number" id="advancePaid" inputmode="numeric" min="0" placeholder="০" data-i18n-ph="zeroPh" />
+            </div>
+          </div>
+
+          <div class="totals-box" aria-live="polite">
+            <div class="trow"><span data-i18n="subtotalLbl">পণ্যের মোট</span><span id="tSubtotal">৳০</span></div>
+            <div class="trow"><span data-i18n="deliveryLbl">ডেলিভারি চার্জ</span><span id="tDelivery">৳০</span></div>
+            <div class="trow grand"><span data-i18n="grandLbl">সর্বমোট</span><span id="tGrand">৳০</span></div>
+            <div class="trow"><span data-i18n="advanceLbl">অগ্রিম পেয়েছেন</span><span id="tAdvance">৳০</span></div>
+            <div class="trow due"><span data-i18n="dueFormLbl">বাকি (ডেলিভারির সময় দেবেন)</span><span id="tDue">৳০</span></div>
+          </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-blue" id="btnNewMemo" type="button" data-i18n="btnNewMemo">✨ নতুন মেমো শুরু করুন</button>
+          </div>
+        </section>
+
+        <!-- Live preview -->
+        <div class="sticky">
+          <section class="card stepped" aria-labelledby="prev-h" style="margin-bottom:0;">
+            <h2 id="prev-h"><span class="step-chip" aria-hidden="true">৩</span><span data-i18n="previewTitle">👀 মেমোর চেহারা</span></h2>
+            <p class="hint"><span data-i18n="memoNoLbl">মেমো নং:</span> <b id="memoNoLabel">—</b> · <span data-i18n="dateLbl">তারিখ:</span> <b id="memoDateLabel">—</b></p>
+
+                        <div class="tpl-row"><span class="tpl-lbl" data-i18n="tplLbl">মেমোর ডিজাইন:</span><span class="tpl-chips" id="tplChips" role="group"><button type="button" class="tpl-chip" data-tpl="classic" data-i18n="tplClassic">ক্লাসিক</button><button type="button" class="tpl-chip" data-tpl="modern" data-i18n="tplModern">মডার্ন</button><button type="button" class="tpl-chip" data-tpl="minimal" data-i18n="tplMinimal">মিনিমাল</button><button type="button" class="tpl-chip" data-tpl="shopmemo" data-i18n="tplShopmemo">শপ মেমো</button><button type="button" class="tpl-chip" data-tpl="ecommerce" data-i18n="tplEcommerce">ই-কমার্স</button><button type="button" class="tpl-chip" data-tpl="receipt" data-i18n="tplReceipt">রিসিট</button><button type="button" class="tpl-chip" data-tpl="corporate" data-i18n="tplCorporate">কর্পোরেট</button></span></div>
+            <div class="paper" id="memoPaper">
+              <div class="doc-title"><span class="dt-cashmemo" data-i18n="docCashMemo">ক্যাশ মেমো</span><span class="dt-invoice" data-i18n="docInvoice">ইনভয়েস</span></div>
+              <img class="shop-logo" id="pShopLogo" alt="" style="display:none;" />
+              <div class="shop-name" id="pShopName">আপনার দোকানের নাম</div>
+              <div class="shop-meta" id="pShopMeta">দোকানের তথ্য সেভ করলে এখানে আসবে</div>
+              <div class="rule"></div>
+              <div class="meta-row">
+                <span><span data-i18n="memoNoLbl">মেমো নং:</span> <b id="pMemoNo">—</b></span>
+                <span><span data-i18n="dateLbl">তারিখ:</span> <b id="pMemoDate">—</b></span>
+              </div>
+              <div class="cust-lbl" data-i18n="billedTo">বিল যার নামে</div>
+              <div class="cust" id="pCust">ক্রেতার তথ্য লিখলে এখানে দেখা যাবে</div>
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="colItem">পণ্য</th>
+                    <th class="c" style="width:52px;" data-i18n="colQty">পরিমাণ</th>
+                    <th class="r" style="width:78px;" data-i18n="colPrice">দাম</th>
+                    <th class="r" style="width:84px;" data-i18n="colTotal">মোট</th>
+                  </tr>
+                </thead>
+                <tbody id="pItems"></tbody>
+              </table>
+              <div class="ptotals">
+                <div class="trow"><span data-i18n="subtotalLbl">পণ্যের মোট</span><span id="pSubtotal">৳০</span></div>
+                <div class="trow"><span data-i18n="deliveryLbl">ডেলিভারি চার্জ</span><span id="pDelivery">৳০</span></div>
+                <div class="trow grand"><span data-i18n="grandLbl">সর্বমোট</span><span id="pGrand">৳০</span></div>
+                <div class="trow"><span data-i18n="advanceLbl">অগ্রিম পেয়েছেন</span><span id="pAdvance">৳০</span></div>
+                <div class="trow due"><span data-i18n="dueAmountLbl">বাকি টাকা</span><span id="pDue">৳০</span></div>
+              </div>
+              <div class="bkash" id="pBkash">
+                <span data-i18n="bkashLine">💳 অর্ডার নিশ্চিত করতে ডেলিভারি চার্জটা বিকাশে অগ্রিম পাঠিয়ে দিন:</span><br />
+                <span data-i18n="bkashNumLbl">বিকাশ / নগদ নম্বর:</span> <span class="num" id="pBkashNum">—</span>
+              </div>
+              <div class="inwords"><span class="iw-lbl" data-i18n="inWordsLbl">কথায়:</span> <span id="pInWords"></span></div>
+              <div class="thanks" data-i18n="thanksLine">আমাদের থেকে কেনার জন্য ধন্যবাদ!</div>
+              <div class="sign-row"><div class="sign-box sign-buyer"><div class="sign-line"></div><span data-i18n="signBuyer">ক্রেতার স্বাক্ষর</span></div><div class="sign-box sign-seller"><div class="sign-line"></div><span data-i18n="signSeller">বিক্রেতার স্বাক্ষর</span></div></div>
+              <div class="foot">Made with Memo Maker · by AEUN</div>
+            </div>
+
+            <div class="btn-row action-bar">
+              <button class="btn btn-teal" id="btnSaveMemo" type="button" data-i18n="btnSaveMemo">💾 মেমো সেভ করুন</button>
+              <button class="btn btn-blue" id="btnDownloadPng" type="button" data-i18n="btnDownloadPng">🖼️ মেমোর ছবি ডাউনলোড</button>
+              <button class="btn btn-blue" id="btnDownloadJpg" type="button" data-i18n="btnDownloadJpg">🖼️ JPG ডাউনলোড</button>
+              <button class="btn btn-wa" id="btnWhatsApp" type="button" data-i18n="btnWhatsApp">💬 WhatsApp-এ পাঠান</button>
+            </div>
+            <p class="wa-note" data-i18n="waNote">ℹ️ WhatsApp-এ চাপ দিলে ক্রেতার নম্বরে অর্ডারের তৈরি লেখাটা খুলে যাবে। মেমোর ছবিটা WhatsApp-এর ভেতর থেকে নিজে হাতে অ্যাটাচ করে দিতে হবে — আগে ছবিটা ডাউনলোড করে রাখলে সুবিধা হবে।</p>
+            <div class="status" id="memoStatus" role="status"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- History -->
+      <!-- Download this tool -->
+      <section class="card dl-card" aria-labelledby="dl-h">
+        <h2 id="dl-h" data-i18n="dlTitle">⬇️ এই টুলটা নিজের কাছে রাখুন</h2>
+        <p class="hint" style="margin-bottom:10px;" data-i18n="dlHint">নিচের বোতামে চাপ দিলে পুরো টুলটা একটা মাত্র HTML ফাইল হিসেবে ডাউনলোড হবে। ফাইলটা নিজের কম্পিউটার/ফোনে রেখে সরাসরি খুলতে পারবেন, অথবা নিজের ওয়েবসাইটে বসাতে পারবেন।</p>
+        <button class="btn btn-amber" id="btnDownloadTool" type="button" data-i18n="dlBtn">📥 Memo Maker ডাউনলোড করুন (HTML ফাইল)</button>
+        <ol class="dl-steps">
+          <li data-i18n="dlStep1">নিজের ওয়েবসাইটে বসাতে চাইলে ফাইলটা GitHub Pages বা Netlify-তে আপলোড করলেই চলবে — আলাদা কোনো সার্ভার লাগবে না।</li>
+          <li data-i18n="dlStep2">দোকানের তথ্য আর সব মেমো প্রত্যেক ব্যবহারকারীর নিজের ব্রাউজারেই সেভ থাকে — একজনের তথ্য আরেকজন দেখতে পায় না।</li>
+        </ol>
+      </section>
+
+      <section class="card list-card" aria-labelledby="hist-h">
+        <h2 id="hist-h" data-i18n="histTitle">🗂️ আগের মেমোসমূহ</h2>
+        <p class="hint" data-i18n="histHint">সেভ করা মেমো এই ব্রাউজারেই থাকে। যেকোনো মেমো আবার খুলে ছবি ডাউনলোড বা WhatsApp-এ পাঠাতে পারবেন।</p>
+        <div id="historyBox"></div>
+      </section>
+
+      <p style="text-align:center; color:var(--muted); font-size:.85rem; margin:6px 0 0;">Memo Maker by AEUN · AI Engineering &amp; Utility Network</p>
+    </main>
+
+    <!-- Delete confirm modal -->
+    <div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h3 id="modalTitle" data-i18n="modalTitle">মেমোটা মুছে ফেলবেন?</h3>
+        <p id="modalText" data-i18n="modalTextStatic">এই মেমোটা স্থায়ীভাবে মুছে যাবে।</p>
+        <div class="btn-row" style="margin-top:0;">
+          <button class="btn btn-ghost" id="btnModalCancel" type="button" data-i18n="modalCancel">না, থাক</button>
+          <button class="btn btn-danger-ghost" id="btnModalOk" type="button" style="background:var(--danger); color:#fff; border:none;" data-i18n="modalOk">হ্যাঁ, মুছুন</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      (function(){
+        "use strict";
+        var LS_SHOP = "aeun_memo_shop_v1";
+        var LS_HISTORY = "aeun_memo_history_v1";
+        var LS_COUNTER = "aeun_memo_counter_v1";
+        var LS_TEMPLATE = "aeun_memo_template_v2";
+        var LS_LOGO = "aeun_memo_logo_v2";
+        var BN_DIGITS = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+        var LS_LANG = "aeun_memo_lang_v1";
+        var lang = "bn";
+        try { if (localStorage.getItem(LS_LANG) === "en") lang = "en"; } catch(e){}
+        var EN_DIGITS = {"০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9"};
+        function toEn(str){
+          return String(str).replace(/[০-৯]/g, function(d){ return EN_DIGITS[d]; });
+        }
+        var T = {"bn": {"docTitle": "Memo Maker by AEUN — বাংলা মেমো বানানোর টুল", "navAllTools": "← সব টুল", "tagline": "ফেসবুক ও WhatsApp বিক্রেতাদের জন্য সহজ বাংলা মেমো — একবার দোকানের তথ্য দিলেই প্রতিটা অর্ডারের সুন্দর মেমো তৈরি।", "pillFree": "✓ সম্পূর্ণ ফ্রি", "pillOffline": "✓ অফলাইনেও চলে", "pillPrivate": "✓ ডেটা আপনার ফোনেই থাকে", "shopTitle": "🏪 দোকানের তথ্য", "shopHint": "একবার লিখে সেভ করুন — প্রতিটা মেমোতে এই তথ্য নিজে নিজে বসে যাবে।", "shopNameLbl": "দোকানের নাম *", "shopNamePh": "যেমন: রহিম ফ্যাশন হাউস", "shopPhoneLbl": "দোকানের ফোন নম্বর", "phonePh": "যেমন: 01XXXXXXXXX", "shopBkashLbl": "বিকাশ / নগদ নম্বর (পেমেন্টের জন্য)", "shopAddrLbl": "দোকানের ঠিকানা", "shopAddrPh": "যেমন: বগুড়া সদর, বগুড়া", "btnSaveShop": "💾 দোকানের তথ্য সেভ করুন", "logoLbl": "🖼️ দোকানের লোগো (যদি থাকে)", "logoHint": "লোগো বেছে দিলে মেমোর উপরে দেখা যাবে — সেভ বোতাম চাপতে হবে না, নিজে নিজে সেভ হয়ে যাবে।", "logoRemove": "লোগো সরান", "logoSaved": "লোগো সেভ হয়েছে ✅", "logoRemoved": "লোগো সরানো হয়েছে", "logoFail": "⚠️ লোগোটা সেভ করা যায়নি — ছোট ছবি দিয়ে আবার চেষ্টা করুন।", "tplLbl": "মেমোর ডিজাইন:", "tplClassic": "ক্লাসিক", "tplModern": "মডার্ন", "tplMinimal": "মিনিমাল", "tplShopmemo": "শপ মেমো", "tplEcommerce": "ই-কমার্স", "tplReceipt": "রিসিট", "tplCorporate": "কর্পোরেট", "docCashMemo": "ক্যাশ মেমো", "docInvoice": "ইনভয়েস", "inWordsLbl": "কথায়:", "billedTo": "বিল যার নামে", "thanksLine": "আমাদের থেকে কেনার জন্য ধন্যবাদ!", "signSeller": "বিক্রেতার স্বাক্ষর", "signBuyer": "ক্রেতার স্বাক্ষর", "memoTitle": "🧾 নতুন মেমো", "memoHint": "ক্রেতার তথ্য আর পণ্য লিখুন — মোট হিসাব আর মেমো পাশে নিজে নিজে তৈরি হয়ে যাবে।", "shopWarnTxt": "⚠️ দোকানের তথ্য এখনো সেভ করা হয়নি — মেমোর উপরে দোকানের নাম আসবে না। আগে উপরে দোকানের তথ্য সেভ করুন।", "custNameLbl": "ক্রেতার নাম *", "custNamePh": "যেমন: করিম উদ্দিন", "custPhoneLbl": "ক্রেতার ফোন / WhatsApp নম্বর *", "custAddrLbl": "ক্রেতার ঠিকানা", "custAddrPh": "যেমন: বাড়ি ১২, রোড ৩, ধানমন্ডি, ঢাকা", "itemsLbl": "পণ্যের তালিকা", "btnAddItem": "➕ আরেকটা পণ্য যোগ করুন", "deliveryChargeLbl": "ডেলিভারি চার্জ (৳)", "advancePaidLbl": "অগ্রিম পেয়েছেন (৳)", "zeroPh": "০", "subtotalLbl": "পণ্যের মোট", "deliveryLbl": "ডেলিভারি চার্জ", "grandLbl": "সর্বমোট", "advanceLbl": "অগ্রিম পেয়েছেন", "dueFormLbl": "বাকি (ডেলিভারির সময় দেবেন)", "dueAmountLbl": "বাকি টাকা", "btnNewMemo": "✨ নতুন মেমো শুরু করুন", "previewTitle": "👀 মেমোর চেহারা", "memoNoLbl": "মেমো নং:", "dateLbl": "তারিখ:", "colItem": "পণ্য", "colQty": "পরিমাণ", "colPrice": "দাম", "colTotal": "মোট", "bkashLine": "💳 অর্ডার নিশ্চিত করতে ডেলিভারি চার্জটা বিকাশে অগ্রিম পাঠিয়ে দিন:", "bkashNumLbl": "বিকাশ / নগদ নম্বর:", "bkashNagadLbl": "বিকাশ / নগদ:", "btnSaveMemo": "💾 মেমো সেভ করুন", "btnDownloadPng": "🖼️ মেমোর ছবি ডাউনলোড", "btnWhatsApp": "💬 WhatsApp-এ পাঠান", "waNote": "ℹ️ WhatsApp-এ চাপ দিলে ক্রেতার নম্বরে অর্ডারের তৈরি লেখাটা খুলে যাবে। মেমোর ছবিটা WhatsApp-এর ভেতর থেকে নিজে হাতে অ্যাটাচ করে দিতে হবে — আগে ছবিটা ডাউনলোড করে রাখলে সুবিধা হবে।", "dlTitle": "⬇️ এই টুলটা নিজের কাছে রাখুন", "dlHint": "নিচের বোতামে চাপ দিলে পুরো টুলটা একটা মাত্র HTML ফাইল হিসেবে ডাউনলোড হবে। ফাইলটা নিজের কম্পিউটার/ফোনে রেখে সরাসরি খুলতে পারবেন, অথবা নিজের ওয়েবসাইটে বসাতে পারবেন।", "dlBtn": "📥 Memo Maker ডাউনলোড করুন (HTML ফাইল)", "dlStep1": "নিজের ওয়েবসাইটে বসাতে চাইলে ফাইলটা GitHub Pages বা Netlify-তে আপলোড করলেই চলবে — আলাদা কোনো সার্ভার লাগবে না।", "dlStep2": "দোকানের তথ্য আর সব মেমো প্রত্যেক ব্যবহারকারীর নিজের ব্রাউজারেই সেভ থাকে — একজনের তথ্য আরেকজন দেখতে পায় না।", "histTitle": "🗂️ আগের মেমোসমূহ", "histHint": "সেভ করা মেমো এই ব্রাউজারেই থাকে। যেকোনো মেমো আবার খুলে ছবি ডাউনলোড বা WhatsApp-এ পাঠাতে পারবেন।", "modalTitle": "মেমোটা মুছে ফেলবেন?", "modalTextStatic": "এই মেমোটা স্থায়ীভাবে মুছে যাবে।", "modalCancel": "না, থাক", "modalOk": "হ্যাঁ, মুছুন", "footPrivacy": "আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।", "shopNameRequired": "⚠️ আগে দোকানের নাম লিখুন।", "shopSaved": "✅ দোকানের তথ্য সেভ হয়েছে। এখন থেকে প্রতিটা মেমোতে এটা আসবে।", "shopSavedToast": "দোকানের তথ্য সেভ হয়েছে ✅", "shopSaveFailed": "⚠️ সেভ করা যায়নি — ব্রাউজারের জায়গা ভরে গেছে কিনা দেখুন।", "itemName": "পণ্যের নাম", "itemNamePh": "যেমন: পাঞ্জাবি", "itemQty": "পরিমাণ", "itemPrice": "দাম (৳)", "removeItem": "এই পণ্যটা সরান", "lineTotal": "লাইন মোট:", "phoneLbl": "ফোন:", "custLbl": "ক্রেতা:", "addrLbl": "ঠিকানা:", "yourShopName": "আপনার দোকানের নাম", "shopMetaEmpty": "দোকানের তথ্য সেভ করলে এখানে আসবে", "custEmpty": "ক্রেতার তথ্য লিখলে এখানে দেখা যাবে", "itemsEmpty": "পণ্য যোগ করলে এখানে দেখা যাবে", "noItems": "কোনো পণ্য নেই", "canvasBkashLine": "অর্ডার নিশ্চিত করতে ডেলিভারি চার্জটা বিকাশে অগ্রিম পাঠিয়ে দিন", "needCustName": "আগে ক্রেতার নাম লিখুন", "needItem": "অন্তত একটা পণ্য যোগ করুন", "needItemFirst": "আগে অন্তত একটা পণ্য যোগ করুন", "needCustPhone": "আগে ক্রেতার ফোন নম্বর লিখুন", "memoSaved": "✅ মেমো সেভ হয়েছে (নং: {no})। নিচে ইতিহাসে পাবেন।", "memoSavedToast": "মেমো সেভ হয়েছে ✅", "memoOpened": "📂 মেমো নং {no} খোলা হয়েছে। বদলালে আবার সেভ করুন।", "modalTextDyn": "মেমো নং {no} ({name}) স্থায়ীভাবে মুছে যাবে।", "memoDeleted": "মেমোটা মুছে ফেলা হয়েছে", "noName": "নাম নেই", "dueLbl": "বাকি:", "paidInFull": "পুরো টাকা পাওয়া গেছে", "histEmpty": "এখনো কোনো মেমো সেভ করা হয়নি। উপরে প্রথম মেমোটা বানিয়ে “মেমো সেভ করুন” চাপুন — এখানে তালিকা আসবে।", "btnOpen": "📂 খুলুন", "btnImage": "🖼️ ছবি", "btnWhatsAppHist": "💬 WhatsApp", "btnDelete": "🗑️ মুছুন", "pngDownloading": "মেমোর ছবি ডাউনলোড হচ্ছে 🖼️", "downloadStarted": "ডাউনলোড শুরু হয়েছে 📥", "btnDownloadJpg": "🖼️ JPG ডাউনলোড", "jpgDownloading": "মেমোর JPG ডাউনলোড হচ্ছে 🖼️", "btnJpg": "JPG"}, "en": {"docTitle": "Memo Maker by AEUN — Easy Memo & Invoice Maker", "navAllTools": "← All Tools", "tagline": "Easy memos for Facebook & WhatsApp sellers — save your shop details once, and get a clean, professional memo for every order.", "pillFree": "✓ Completely free", "pillOffline": "✓ Works offline", "pillPrivate": "✓ Your data stays on your phone", "shopTitle": "🏪 Shop Details", "shopHint": "Save it once — these details appear automatically on every memo.", "shopNameLbl": "Shop name *", "shopNamePh": "e.g. Rahim Fashion House", "shopPhoneLbl": "Shop phone number", "phonePh": "e.g. 01XXXXXXXXX", "shopBkashLbl": "bKash / Nagad number (for payments)", "shopAddrLbl": "Shop address", "shopAddrPh": "e.g. Bogura Sadar, Bogura", "btnSaveShop": "💾 Save Shop Details", "logoLbl": "🖼️ Shop logo (optional)", "logoHint": "Pick a logo and it will appear at the top of the memo — it saves automatically, no Save button needed.", "logoRemove": "Remove logo", "logoSaved": "Logo saved ✅", "logoRemoved": "Logo removed", "logoFail": "⚠️ Couldn't save the logo — please try a smaller image.", "tplLbl": "Memo design:", "tplClassic": "Classic", "tplModern": "Modern", "tplMinimal": "Minimal", "tplShopmemo": "Shop Memo", "tplEcommerce": "E-commerce", "tplReceipt": "Receipt", "tplCorporate": "Corporate", "docCashMemo": "CASH MEMO", "docInvoice": "INVOICE", "inWordsLbl": "In words:", "billedTo": "Billed To", "thanksLine": "Thank you for shopping with us!", "signSeller": "Seller's Signature", "signBuyer": "Customer's Signature", "memoTitle": "🧾 New Memo", "memoHint": "Enter the customer and items — the totals and memo are created for you on the side.", "shopWarnTxt": "⚠️ Shop details haven't been saved yet — your shop name won't appear on the memo. Please save your shop details above first.", "custNameLbl": "Customer name *", "custNamePh": "e.g. Karim Uddin", "custPhoneLbl": "Customer phone / WhatsApp number *", "custAddrLbl": "Customer address", "custAddrPh": "e.g. House 12, Road 3, Dhanmondi, Dhaka", "itemsLbl": "Items", "btnAddItem": "➕ Add Another Item", "deliveryChargeLbl": "Delivery charge (৳)", "advancePaidLbl": "Advance received (৳)", "zeroPh": "0", "subtotalLbl": "Items total", "deliveryLbl": "Delivery charge", "grandLbl": "Grand total", "advanceLbl": "Advance received", "dueFormLbl": "Due (pay on delivery)", "dueAmountLbl": "Amount due", "btnNewMemo": "✨ Start a New Memo", "previewTitle": "👀 Memo Preview", "memoNoLbl": "Memo no:", "dateLbl": "Date:", "colItem": "Item", "colQty": "Qty", "colPrice": "Price", "colTotal": "Total", "bkashLine": "💳 To confirm your order, please send the delivery charge in advance via bKash:", "bkashNumLbl": "bKash / Nagad number:", "bkashNagadLbl": "bKash / Nagad:", "btnSaveMemo": "💾 Save Memo", "btnDownloadPng": "🖼️ Download Memo Image", "btnWhatsApp": "💬 Send via WhatsApp", "waNote": "ℹ️ Tapping WhatsApp opens the ready-made order message for the customer's number. You'll need to attach the memo image yourself inside WhatsApp — it helps to download the image first.", "dlTitle": "⬇️ Keep This Tool for Yourself", "dlHint": "Tap the button below to download the whole tool as a single HTML file. Keep it on your computer or phone and open it directly, or put it on your own website.", "dlBtn": "📥 Download Memo Maker (HTML file)", "dlStep1": "To put it on your website, just upload the file to GitHub Pages or Netlify — no server needed.", "dlStep2": "Shop details and all memos are saved in each user's own browser — no one can see another person's data.", "histTitle": "🗂️ Previous Memos", "histHint": "Saved memos stay in this browser. Open any memo again to download its image or send it via WhatsApp.", "modalTitle": "Delete this memo?", "modalTextStatic": "This memo will be permanently deleted.", "modalCancel": "No, keep it", "modalOk": "Yes, delete", "footPrivacy": "All your data stays on this phone — it is never sent anywhere.", "shopNameRequired": "⚠️ Please enter your shop name first.", "shopSaved": "✅ Shop details saved. They will now appear on every memo.", "shopSavedToast": "Shop details saved ✅", "shopSaveFailed": "⚠️ Couldn't save — please check whether your browser storage is full.", "itemName": "Item name", "itemNamePh": "e.g. Panjabi", "itemQty": "Qty", "itemPrice": "Price (৳)", "removeItem": "Remove this item", "lineTotal": "Line total:", "phoneLbl": "Phone:", "custLbl": "Customer:", "addrLbl": "Address:", "yourShopName": "Your Shop Name", "shopMetaEmpty": "Your shop details will appear here once saved", "custEmpty": "Customer details will appear here", "itemsEmpty": "Items will appear here once added", "noItems": "No items", "canvasBkashLine": "To confirm your order, please send the delivery charge in advance", "needCustName": "Please enter the customer's name first", "needItem": "Please add at least one item", "needItemFirst": "Please add at least one item first", "needCustPhone": "Please enter the customer's phone number first", "memoSaved": "✅ Memo saved (no: {no}). You'll find it in the history below.", "memoSavedToast": "Memo saved ✅", "memoOpened": "📂 Memo no {no} opened. Save again if you make changes.", "modalTextDyn": "Memo no {no} ({name}) will be permanently deleted.", "memoDeleted": "Memo deleted", "noName": "No name", "dueLbl": "Due:", "paidInFull": "Paid in full", "histEmpty": "No memos saved yet. Create your first memo above and tap “Save Memo” — it will appear here as a list.", "btnOpen": "📂 Open", "btnImage": "🖼️ Image", "btnWhatsAppHist": "💬 WhatsApp", "btnDelete": "🗑️ Delete", "pngDownloading": "Downloading memo image 🖼️", "downloadStarted": "Download started 📥", "btnDownloadJpg": "🖼️ Download JPG", "jpgDownloading": "Downloading memo JPG 🖼️", "btnJpg": "JPG"}};
+        function t(key){
+          var d = T[lang] || T.bn;
+          return (key in d) ? d[key] : (T.bn[key] || key);
+        }
+        function tf(key, vals){
+          var s = t(key);
+          for (var k in vals) s = s.split("{" + k + "}").join(String(vals[k]));
+          return s;
+        }
+        function fmtDateISO(iso){
+          var p = String(iso || "").split("-");
+          if (p.length !== 3) return "";
+          var d = new Date(+p[0], +p[1] - 1, +p[2]);
+          try { return d.toLocaleDateString(lang === "en" ? "en-GB" : "bn-BD", { day:"numeric", month:"long", year:"numeric" }); }
+          catch(e){ return lang === "en" ? d.toLocaleDateString("en-GB") : toBn(d.toLocaleDateString("en-GB")); }
+        }
+        function displayDate(m){
+          if (m && m.dateISO) return fmtDateISO(m.dateISO);
+          return (m && m.dateBn) || "";
+        }
+
+        function $(id){ return document.getElementById(id); }
+        function toBn(str){
+          if (lang === "en") return toEn(str);
+          return String(str).replace(/[0-9]/g, function(d){ return BN_DIGITS[+d]; });
+        }
+        function money(n){
+          n = Math.round(Number(n) || 0);
+          return "৳" + toBn(n.toLocaleString(lang === "en" ? "en-US" : "en-IN"));
+        }
+        function num(v){ var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+        function esc(s){
+          return String(s == null ? "" : s)
+            .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+            .replace(/"/g,"&quot;");
+        }
+        function loadJSON(key, fallback){
+          try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+          catch(e){ return fallback; }
+        }
+        function saveJSON(key, val){
+          try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+          catch(e){ return false; }
+        }
+        function todayBn(){
+          try { return new Date().toLocaleDateString("bn-BD", { day:"numeric", month:"long", year:"numeric" }); }
+          catch(e){ return toBn(new Date().toLocaleDateString("en-GB")); }
+        }
+        function todayISO(){ return new Date().toISOString().slice(0,10); }
+
+        var toastTimer = null;
+        function toast(msg){
+          var t = $("toast"); t.textContent = msg; t.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+        }
+
+        /* ---------- Shop profile ---------- */
+        var shop = loadJSON(LS_SHOP, { name:"", phone:"", bkash:"", address:"" });
+
+        function fillShopForm(){
+          $("shopName").value = shop.name || "";
+          $("shopPhone").value = shop.phone || "";
+          $("shopBkash").value = shop.bkash || "";
+          $("shopAddress").value = shop.address || "";
+          $("shopWarn").style.display = shop.name ? "none" : "block";
+        }
+        $("btnSaveShop").addEventListener("click", function(){
+          shop = {
+            name: $("shopName").value.trim(),
+            phone: $("shopPhone").value.trim(),
+            bkash: $("shopBkash").value.trim(),
+            address: $("shopAddress").value.trim()
+          };
+          if (!shop.name){
+            $("shopStatus").textContent = t("shopNameRequired");
+            $("shopName").focus();
+            return;
+          }
+          if (saveJSON(LS_SHOP, shop)){
+            $("shopStatus").textContent = t("shopSaved");
+            toast(t("shopSavedToast"));
+          } else {
+            $("shopStatus").textContent = t("shopSaveFailed");
+          }
+          fillShopForm();
+          renderPreview();
+        });
+
+        /* ---------- Memo state ---------- */
+        var currentId = null;         // id of loaded/saved memo, null = new
+        var currentNo = null;         // memo number for the current draft
+        var counter = parseInt(localStorage.getItem(LS_COUNTER) || "0", 10) || 0;
+
+        function nextMemoNo(){
+          return "AEUN-" + String(counter + 1).padStart(3, "0");
+        }
+
+        function addItemRow(name, qty, price){
+          var box = $("itemsBox");
+          var row = document.createElement("div");
+          row.className = "item-row";
+
+          var nameWrap = document.createElement("div");
+          var nLbl = document.createElement("span"); nLbl.className = "lbl"; nLbl.textContent = t("itemName");
+          var nIn = document.createElement("input");
+          nIn.type = "text"; nIn.className = "it-name"; nIn.placeholder = t("itemNamePh");
+          nIn.value = name || "";
+          nameWrap.appendChild(nLbl); nameWrap.appendChild(nIn);
+
+          var qtyWrap = document.createElement("div");
+          var qLbl = document.createElement("span"); qLbl.className = "lbl"; qLbl.textContent = t("itemQty");
+          var qIn = document.createElement("input");
+          qIn.type = "number"; qIn.className = "it-qty"; qIn.min = "0"; qIn.inputMode = "numeric";
+          qIn.value = (qty == null ? "1" : qty);
+          qtyWrap.appendChild(qLbl); qtyWrap.appendChild(qIn);
+
+          var priceWrap = document.createElement("div");
+          var pLbl = document.createElement("span"); pLbl.className = "lbl"; pLbl.textContent = t("itemPrice");
+          var pIn = document.createElement("input");
+          pIn.type = "number"; pIn.className = "it-price"; pIn.min = "0"; pIn.inputMode = "numeric";
+          pIn.placeholder = t("zeroPh"); pIn.value = (price == null ? "" : price);
+          priceWrap.appendChild(pLbl); priceWrap.appendChild(pIn);
+
+          var rm = document.createElement("button");
+          rm.type = "button"; rm.className = "rm-btn"; rm.textContent = "✕";
+          rm.setAttribute("aria-label", t("removeItem"));
+          rm.addEventListener("click", function(){
+            row.remove();
+            if (!$("itemsBox").querySelector(".item-row")) addItemRow("", 1, "");
+            renderPreview();
+          });
+
+          var lt = document.createElement("div");
+          lt.className = "line-total"; lt.textContent = "";
+
+          row.appendChild(nameWrap); row.appendChild(qtyWrap); row.appendChild(priceWrap); row.appendChild(rm); row.appendChild(lt);
+          box.appendChild(row);
+
+          [nIn, qIn, pIn].forEach(function(el){
+            el.addEventListener("input", renderPreview);
+          });
+        }
+        $("btnAddItem").addEventListener("click", function(){ addItemRow("", 1, ""); });
+
+        function readItems(){
+          var items = [];
+          var rows = $("itemsBox").querySelectorAll(".item-row");
+          rows.forEach(function(row){
+            var name = row.querySelector(".it-name").value.trim();
+            var qty = num(row.querySelector(".it-qty").value);
+            var price = num(row.querySelector(".it-price").value);
+            var lt = row.querySelector(".line-total");
+            if (name || qty || price) lt.textContent = t("lineTotal") + " " + money(qty * price);
+            else lt.textContent = "";
+            if (name || price > 0) items.push({ name: name, qty: qty, price: price });
+          });
+          return items;
+        }
+
+        function computeTotals(items){
+          var subtotal = 0;
+          items.forEach(function(it){ subtotal += it.qty * it.price; });
+          var delivery = num($("deliveryCharge").value);
+          var advance = num($("advancePaid").value);
+          var grand = subtotal + delivery;
+          var due = Math.max(grand - advance, 0);
+          return { subtotal: subtotal, delivery: delivery, advance: advance, grand: grand, due: due };
+        }
+
+        function currentMemo(){
+          var items = readItems();
+          var t = computeTotals(items);
+          return {
+            id: currentId,
+            no: currentNo || nextMemoNo(),
+            dateISO: todayISO(),
+            dateBn: todayBn(),
+            shop: { name: shop.name, phone: shop.phone, bkash: shop.bkash, address: shop.address },
+            customer: {
+              name: $("custName").value.trim(),
+              phone: $("custPhone").value.trim(),
+              address: $("custAddress").value.trim()
+            },
+            items: items,
+            delivery: t.delivery,
+            advance: t.advance,
+            subtotal: t.subtotal,
+            grand: t.grand,
+            due: t.due
+          };
+        }
+
+        /* ---------- Preview ---------- */
+        function renderPreview(){
+          var m = currentMemo();
+          var tot = { subtotal: m.subtotal, delivery: m.delivery, advance: m.advance, grand: m.grand, due: m.due };
+
+          $("memoNoLabel").textContent = toBn(m.no);
+          $("memoDateLabel").textContent = displayDate(m);
+
+          $("tSubtotal").textContent = money(tot.subtotal);
+          $("tDelivery").textContent = money(tot.delivery);
+          $("tGrand").textContent = money(tot.grand);
+          $("tAdvance").textContent = money(tot.advance);
+          $("tDue").textContent = money(tot.due);
+
+          $("pShopName").textContent = m.shop.name || t("yourShopName");
+          var meta = [];
+          if (m.shop.address) meta.push(m.shop.address);
+          if (m.shop.phone) meta.push(t("phoneLbl") + " " + toBn(m.shop.phone));
+          $("pShopMeta").textContent = meta.length ? meta.join("\n") : t("shopMetaEmpty");
+          $("pMemoNo").textContent = toBn(m.no);
+          $("pMemoDate").textContent = displayDate(m);
+
+          var cust = $("pCust");
+          cust.textContent = "";
+          if (m.customer.name || m.customer.phone || m.customer.address){
+            var b = document.createElement("b"); b.textContent = t("custLbl") + " ";
+            cust.appendChild(b);
+            cust.appendChild(document.createTextNode(m.customer.name || "—"));
+            if (m.customer.phone){
+              cust.appendChild(document.createElement("br"));
+              var b2 = document.createElement("b"); b2.textContent = t("phoneLbl") + " ";
+              cust.appendChild(b2);
+              cust.appendChild(document.createTextNode(toBn(m.customer.phone)));
+            }
+            if (m.customer.address){
+              cust.appendChild(document.createElement("br"));
+              var b3 = document.createElement("b"); b3.textContent = t("addrLbl") + " ";
+              cust.appendChild(b3);
+              cust.appendChild(document.createTextNode(m.customer.address));
+            }
+          } else {
+            cust.textContent = t("custEmpty");
+          }
+
+          var tbody = $("pItems");
+          tbody.textContent = "";
+          if (!m.items.length){
+            var tr0 = document.createElement("tr");
+            var td0 = document.createElement("td");
+            td0.colSpan = 4; td0.className = "empty-note";
+            td0.textContent = t("itemsEmpty");
+            tr0.appendChild(td0); tbody.appendChild(tr0);
+          }
+          m.items.forEach(function(it){
+            var tr = document.createElement("tr");
+            var d1 = document.createElement("td"); d1.textContent = it.name || "—";
+            var d2 = document.createElement("td"); d2.className = "c"; d2.textContent = toBn(it.qty);
+            var d3 = document.createElement("td"); d3.className = "r"; d3.textContent = money(it.price);
+            var d4 = document.createElement("td"); d4.className = "r"; d4.textContent = money(it.qty * it.price);
+            tr.appendChild(d1); tr.appendChild(d2); tr.appendChild(d3); tr.appendChild(d4);
+            tbody.appendChild(tr);
+          });
+
+          $("pSubtotal").textContent = money(tot.subtotal);
+          $("pDelivery").textContent = money(tot.delivery);
+          $("pGrand").textContent = money(tot.grand);
+          $("pAdvance").textContent = money(tot.advance);
+          $("pDue").textContent = money(tot.due);
+          $("pBkashNum").textContent = m.shop.bkash ? toBn(m.shop.bkash) : "—";
+          $("pBkash").style.display = m.shop.bkash ? "block" : "none";
+          var iwEl = $("pInWords"); if (iwEl) iwEl.textContent = amountInWords(tot.grand);
+        }
+
+        ["custName","custPhone","custAddress","deliveryCharge","advancePaid"].forEach(function(id){
+          $(id).addEventListener("input", renderPreview);
+        });
+
+        /* ---------- Save / history ---------- */
+        function getHistory(){ return loadJSON(LS_HISTORY, []); }
+
+        function persistMemo(m){
+          var hist = getHistory();
+          if (m.id){
+            for (var i = 0; i < hist.length; i++){
+              if (hist[i].id === m.id){ hist[i] = m; break; }
+            }
+          } else {
+            m.id = "m" + Date.now().toString(36);
+            counter += 1;
+            try { localStorage.setItem(LS_COUNTER, String(counter)); } catch(e){}
+            m.no = "AEUN-" + String(counter).padStart(3, "0");
+            hist.unshift(m);
+            currentId = m.id;
+            currentNo = m.no;
+          }
+          saveJSON(LS_HISTORY, hist);
+          return m;
+        }
+
+        function validateMemo(m){
+          if (!m.customer.name){ toast(t("needCustName")); $("custName").focus(); return false; }
+          if (!m.items.length){ toast(t("needItem")); return false; }
+          return true;
+        }
+
+        $("btnSaveMemo").addEventListener("click", function(){
+          var m = currentMemo();
+          if (!validateMemo(m)) return;
+          m = persistMemo(m);
+          renderHistory(); renderPreview();
+          $("memoStatus").textContent = tf("memoSaved", { no: toBn(m.no) });
+          toast(t("memoSavedToast"));
+        });
+
+        $("btnNewMemo").addEventListener("click", function(){
+          currentId = null; currentNo = null;
+          $("custName").value = ""; $("custPhone").value = ""; $("custAddress").value = "";
+          $("deliveryCharge").value = ""; $("advancePaid").value = "";
+          $("itemsBox").textContent = "";
+          addItemRow("", 1, "");
+          $("memoStatus").textContent = "";
+          renderPreview();
+          $("custName").focus();
+          window.scrollTo({ top: $("memo-h").offsetTop - 10, behavior: "smooth" });
+        });
+
+        function renderHistory(){
+          var hist = getHistory();
+          var box = $("historyBox");
+          box.textContent = "";
+          if (!hist.length){
+            var e = document.createElement("div");
+            e.className = "empty-state";
+            e.textContent = t("histEmpty");
+            box.appendChild(e);
+            return;
+          }
+          hist.forEach(function(m){
+            var item = document.createElement("div");
+            item.className = "hist-item";
+
+            var head = document.createElement("div"); head.className = "hist-head";
+            var who = document.createElement("span"); who.className = "who";
+            who.textContent = (m.customer && m.customer.name) ? m.customer.name : t("noName");
+            var amt = document.createElement("span"); amt.className = "amt";
+            amt.textContent = money(m.grand);
+            head.appendChild(who); head.appendChild(amt);
+
+            var sub = document.createElement("div"); sub.className = "hist-sub";
+            var parts = [t("memoNoLbl") + " " + toBn(m.no), displayDate(m)];
+            if (m.due > 0) parts.push(t("dueLbl") + " " + money(m.due));
+            else parts.push(t("paidInFull"));
+            sub.textContent = parts.filter(Boolean).join(" · ");
+
+            var acts = document.createElement("div"); acts.className = "hist-actions";
+            function mkBtn(label, cls, fn){
+              var b = document.createElement("button");
+              b.type = "button"; b.className = "btn btn-sm " + cls; b.textContent = label;
+              b.addEventListener("click", fn);
+              return b;
+            }
+            acts.appendChild(mkBtn(t("btnOpen"), "btn-ghost", function(){ loadMemo(m); }));
+            acts.appendChild(mkBtn(t("btnImage"), "btn-blue", function(){ downloadPNG(m); }));
+            acts.appendChild(mkBtn(t("btnJpg"), "btn-blue", function(){ downloadPNG(m, false, "jpg"); }));
+            acts.appendChild(mkBtn(t("btnWhatsAppHist"), "btn-wa", function(){ sendWhatsApp(m); }));
+            acts.appendChild(mkBtn(t("btnDelete"), "btn-danger-ghost", function(){ askDelete(m); }));
+
+            item.appendChild(head); item.appendChild(sub); item.appendChild(acts);
+            box.appendChild(item);
+          });
+        }
+
+        function loadMemo(m){
+          currentId = m.id; currentNo = m.no;
+          if (m.shop){ shop = { name: m.shop.name || shop.name, phone: m.shop.phone || shop.phone, bkash: m.shop.bkash || shop.bkash, address: m.shop.address || shop.address }; }
+          $("custName").value = m.customer.name || "";
+          $("custPhone").value = m.customer.phone || "";
+          $("custAddress").value = m.customer.address || "";
+          $("deliveryCharge").value = m.delivery ? m.delivery : "";
+          $("advancePaid").value = m.advance ? m.advance : "";
+          $("itemsBox").textContent = "";
+          if (m.items && m.items.length){
+            m.items.forEach(function(it){ addItemRow(it.name, it.qty, it.price); });
+          } else addItemRow("", 1, "");
+          $("memoStatus").textContent = tf("memoOpened", { no: toBn(m.no) });
+          renderPreview();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /* Delete modal */
+        var pendingDelete = null;
+        function askDelete(m){
+          pendingDelete = m;
+          $("modalText").textContent = tf("modalTextDyn", { no: toBn(m.no), name: (m.customer && m.customer.name) || "" });
+          $("modalBack").classList.add("open");
+        }
+        $("btnModalCancel").addEventListener("click", function(){
+          pendingDelete = null; $("modalBack").classList.remove("open");
+        });
+        $("modalBack").addEventListener("click", function(e){
+          if (e.target === $("modalBack")){ pendingDelete = null; $("modalBack").classList.remove("open"); }
+        });
+        $("btnModalOk").addEventListener("click", function(){
+          if (pendingDelete){
+            var hist = getHistory().filter(function(x){ return x.id !== pendingDelete.id; });
+            saveJSON(LS_HISTORY, hist);
+            if (currentId === pendingDelete.id){ currentId = null; currentNo = null; }
+            pendingDelete = null;
+            renderHistory(); renderPreview();
+            toast(t("memoDeleted"));
+          }
+          $("modalBack").classList.remove("open");
+        });
+
+        /* ---------- PNG rendering (canvas, no library needed) ---------- */
+        function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+          var words = String(text).split(/\s+/);
+          var line = "", yy = y;
+          for (var i = 0; i < words.length; i++){
+            var test = line ? line + " " + words[i] : words[i];
+            if (ctx.measureText(test).width > maxWidth && line){
+              ctx.fillText(line, x, yy); line = words[i]; yy += lineHeight;
+            } else line = test;
+          }
+          if (line) ctx.fillText(line, x, yy);
+          return yy + lineHeight;
+        }
+
+        function drawMemoCanvas(m){
+          var W = 780, scale = 2;
+          var items = m.items || [];
+          var H = 218 + 96 + 46 + items.length * 42 + 168 + (m.shop.bkash ? 96 : 0) + 56;
+          var canvas = document.createElement("canvas");
+          canvas.width = W * scale; canvas.height = H * scale;
+          var ctx = canvas.getContext("2d");
+          ctx.scale(scale, scale);
+          var F = '"Hind Siliguri","Noto Sans Bengali",sans-serif';
+
+          ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
+          var pad = 44, right = W - pad;
+
+          // Header
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#0B1F3A";
+          ctx.font = "700 40px " + F;
+          ctx.fillText(m.shop.name || t("yourShopName"), W/2, 66);
+          ctx.fillStyle = "#64748B";
+          ctx.font = "400 21px " + F;
+          var metaLines = [];
+          if (m.shop.address) metaLines.push(m.shop.address);
+          if (m.shop.phone) metaLines.push(t("phoneLbl") + " " + toBn(m.shop.phone));
+          var yy = 100;
+          metaLines.forEach(function(l){ ctx.fillText(l, W/2, yy); yy += 28; });
+
+          // Gradient rule
+          var grad = ctx.createLinearGradient(pad, 0, right, 0);
+          grad.addColorStop(0, "#0B1F3A"); grad.addColorStop(1, "#1D6FF2");
+          ctx.fillStyle = grad;
+          ctx.fillRect(pad, 128, W - pad*2, 5);
+
+          // Meta row
+          ctx.textAlign = "left"; ctx.fillStyle = "#334155"; ctx.font = "400 21px " + F;
+          ctx.fillText(t("memoNoLbl") + " " + toBn(m.no), pad, 168);
+          ctx.textAlign = "right";
+          ctx.fillText(t("dateLbl") + " " + displayDate(m), right, 168);
+
+          // Customer box
+          ctx.fillStyle = "#F4F7FB";
+          ctx.beginPath(); ctx.roundRect(pad, 188, W - pad*2, 96, 10); ctx.fill();
+          ctx.textAlign = "left"; ctx.fillStyle = "#334155"; ctx.font = "400 21px " + F;
+          var cy = 220;
+          ctx.font = "700 21px " + F; ctx.fillStyle = "#0B1F3A";
+          var custLblTxt = t("custLbl") + " ";
+          ctx.fillText(custLblTxt, pad + 16, cy);
+          var nameW = ctx.measureText(custLblTxt).width;
+          ctx.font = "400 21px " + F; ctx.fillStyle = "#334155";
+          ctx.fillText(m.customer.name || "—", pad + 16 + nameW, cy);
+          cy += 30;
+          var line2 = "";
+          if (m.customer.phone) line2 = t("phoneLbl") + " " + toBn(m.customer.phone);
+          if (m.customer.address) line2 += (line2 ? "   ·   " : "") + t("addrLbl") + " " + m.customer.address;
+          ctx.fillText(line2, pad + 16, cy);
+
+          // Table header
+          var ty = 310;
+          ctx.fillStyle = "#0B1F3A"; ctx.fillRect(pad, ty, W - pad*2, 46);
+          ctx.fillStyle = "#FFFFFF"; ctx.font = "600 21px " + F;
+          ctx.textAlign = "left"; ctx.fillText(t("colItem"), pad + 14, ty + 31);
+          ctx.textAlign = "center"; ctx.fillText(t("colQty"), 520, ty + 31);
+          ctx.textAlign = "right"; ctx.fillText(t("colPrice"), 640, ty + 31);
+          ctx.fillText(t("colTotal"), right - 14, ty + 31);
+
+          // Rows
+          var ry = ty + 46;
+          ctx.font = "400 21px " + F;
+          items.forEach(function(it){
+            ctx.fillStyle = "#334155"; ctx.textAlign = "left";
+            ctx.fillText(String(it.name || "—").slice(0, 34), pad + 14, ry + 29);
+            ctx.textAlign = "center"; ctx.fillText(toBn(it.qty), 520, ry + 29);
+            ctx.textAlign = "right"; ctx.fillText(money(it.price), 640, ry + 29);
+            ctx.fillText(money(it.qty * it.price), right - 14, ry + 29);
+            ctx.strokeStyle = "#E8EEF5"; ctx.beginPath();
+            ctx.moveTo(pad, ry + 42); ctx.lineTo(right, ry + 42); ctx.stroke();
+            ry += 42;
+          });
+          if (!items.length){
+            ctx.fillStyle = "#94A3B8"; ctx.textAlign = "center";
+            ctx.fillText(t("noItems"), W/2, ry + 29); ry += 42;
+          }
+
+          // Totals
+          var totX = W - pad - 300, totY = ry + 34;
+          function trow(label, val, bold, color){
+            ctx.font = (bold ? "700 " : "400 ") + "21px " + F;
+            ctx.fillStyle = color || "#334155";
+            ctx.textAlign = "left"; ctx.fillText(label, totX, totY);
+            ctx.textAlign = "right"; ctx.fillText(val, right, totY);
+            totY += 30;
+          }
+          trow(t("subtotalLbl"), money(m.subtotal));
+          trow(t("deliveryLbl"), money(m.delivery));
+          ctx.strokeStyle = "#0B1F3A"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(totX, totY - 22); ctx.lineTo(right, totY - 22); ctx.stroke();
+          ctx.lineWidth = 1;
+          trow(t("grandLbl"), money(m.grand), true, "#0B1F3A");
+          trow(t("advanceLbl"), money(m.advance));
+          trow(t("dueAmountLbl"), money(m.due), true, "#B45309");
+
+          // bKash box
+          var by = totY + 8;
+          if (m.shop.bkash){
+            ctx.strokeStyle = "#E2136E"; ctx.setLineDash([7, 5]); ctx.lineWidth = 2;
+            ctx.fillStyle = "#FDF2F8";
+            ctx.beginPath(); ctx.roundRect(pad, by, W - pad*2, 82, 10); ctx.fill(); ctx.stroke();
+            ctx.setLineDash([]); ctx.lineWidth = 1;
+            ctx.fillStyle = "#831843"; ctx.font = "400 21px " + F; ctx.textAlign = "left";
+            ctx.fillText(t("canvasBkashLine"), pad + 16, by + 32);
+            ctx.font = "700 24px " + F; ctx.fillStyle = "#BE185D";
+            ctx.fillText(t("bkashNagadLbl") + " " + toBn(m.shop.bkash), pad + 16, by + 64);
+            by += 96;
+          }
+
+          // Footer
+          ctx.fillStyle = "#94A3B8"; ctx.font = "400 17px " + F; ctx.textAlign = "center";
+          ctx.fillText("Made with Memo Maker · by AEUN", W/2, by + 34);
+          return canvas;
+        }
+
+        /* ---------- PNG from the live paper (keeps the chosen template + logo) ----------
+           Renders #memoPaper itself via SVG foreignObject. Any failure (blank
+           render, tainted canvas, old browser) falls back to drawMemoCanvas. */
+        function capturePaperPNG(no, fmt, done){
+          if (typeof fmt === "function"){ done = fmt; fmt = "png"; }
+          fmt = (fmt === "jpg") ? "jpg" : "png";
+          var paper = $("memoPaper");
+          if (!paper || !window.XMLSerializer){ done(false); return; }
+          var finished = false;
+          function fail(){ if (!finished){ finished = true; done(false); } }
+          try {
+            var w = paper.offsetWidth, h = paper.offsetHeight;
+            if (!w || !h){ done(false); return; }
+            var clone = paper.cloneNode(true);
+            clone.removeAttribute("id");
+            function inlineOne(src, dst){
+              var cs = window.getComputedStyle(src), out = "";
+              for (var j = 0; j < cs.length; j++){
+                var prop = cs[j];
+                out += prop + ":" + cs.getPropertyValue(prop) + ";";
+              }
+              dst.style.cssText = out;
+            }
+            var srcEls = paper.querySelectorAll("*"), dstEls = clone.querySelectorAll("*");
+            inlineOne(paper, clone);
+            for (var i = 0; i < srcEls.length && i < dstEls.length; i++){
+              inlineOne(srcEls[i], dstEls[i]);
+            }
+            clone.style.margin = "0"; clone.style.position = "static";
+            clone.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+            var html = new XMLSerializer().serializeToString(clone);
+            var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><foreignObject width="100%" height="100%">' + html + "</foreignObject></svg>";
+            var img = new Image();
+            img.onload = function(){
+              try {
+                var scale = 2;
+                var cv = document.createElement("canvas");
+                cv.width = w * scale; cv.height = h * scale;
+                var cx = cv.getContext("2d");
+                cx.fillStyle = "#FFFFFF"; cx.fillRect(0, 0, cv.width, cv.height);
+                cx.drawImage(img, 0, 0, cv.width, cv.height);
+                var data = cx.getImageData(0, 0, cv.width, cv.height).data;
+                var nonWhite = 0;
+                for (var p = 0; p < data.length; p += 1604){
+                  if (data[p] < 245 || data[p + 1] < 245 || data[p + 2] < 245) nonWhite++;
+                }
+                if (!nonWhite){ fail(); return; }
+                if (!cv.toBlob){ fail(); return; }
+                cv.toBlob(function(blob){
+                  if (!blob){ fail(); return; }
+                  finished = true;
+                  var a = document.createElement("a");
+                  a.href = URL.createObjectURL(blob);
+                  a.download = "memo-" + no + (fmt === "jpg" ? ".jpg" : ".png");
+                  document.body.appendChild(a); a.click(); a.remove();
+                  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+                  toast(t(fmt === "jpg" ? "jpgDownloading" : "pngDownloading"));
+                  done(true);
+                }, fmt === "jpg" ? "image/jpeg" : "image/png", 0.92);
+              } catch(e){ fail(); }
+            };
+            img.onerror = fail;
+            setTimeout(fail, 6000);
+            img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+          } catch(e){ fail(); }
+        }
+
+        function downloadPNG(m, useDom, fmt){
+          if (!m.items.length){ toast(t("needItemFirst")); return; }
+          fmt = (fmt === "jpg") ? "jpg" : "png";
+          if (useDom){
+            capturePaperPNG(m.no, fmt, function(ok){ if (!ok) downloadPNGCanvas(m, fmt); });
+            return;
+          }
+          downloadPNGCanvas(m, fmt);
+        }
+        function downloadPNGCanvas(m, fmt){
+          fmt = (fmt === "jpg") ? "jpg" : "png";
+          function go(){
+            var canvas = drawMemoCanvas(m);
+            if (fmt === "jpg"){
+              var jc = document.createElement("canvas");
+              jc.width = canvas.width; jc.height = canvas.height;
+              var jx = jc.getContext("2d");
+              jx.fillStyle = "#FFFFFF"; jx.fillRect(0, 0, jc.width, jc.height);
+              jx.drawImage(canvas, 0, 0);
+              canvas = jc;
+            }
+            if (canvas.toBlob){
+              canvas.toBlob(function(blob){
+                var a = document.createElement("a");
+                a.href = URL.createObjectURL(blob);
+                a.download = "memo-" + m.no + (fmt === "jpg" ? ".jpg" : ".png");
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+                toast(t(fmt === "jpg" ? "jpgDownloading" : "pngDownloading"));
+              }, fmt === "jpg" ? "image/jpeg" : "image/png", 0.92);
+            } else {
+              var a2 = document.createElement("a");
+              a2.href = canvas.toDataURL(fmt === "jpg" ? "image/jpeg" : "image/png", 0.92);
+              a2.download = "memo-" + m.no + (fmt === "jpg" ? ".jpg" : ".png");
+              document.body.appendChild(a2); a2.click(); a2.remove();
+            }
+          }
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+          else go();
+        }
+        $("btnDownloadPng").addEventListener("click", function(){
+          downloadPNG(currentMemo(), true);
+        });
+        $("btnDownloadJpg").addEventListener("click", function(){
+          downloadPNG(currentMemo(), true, "jpg");
+        });
+
+        /* ---------- WhatsApp ---------- */
+        function waNumber(phone){
+          var d = String(phone || "").replace(/[^0-9]/g, "");
+          if (!d) return "";
+          if (d.indexOf("880") === 0) return d;
+          if (d.charAt(0) === "0") return "880" + d.slice(1);
+          return d;
+        }
+        function waMessageBn(m){
+          var lines = [];
+          lines.push("আসসালামু আলাইকুম " + (m.customer.name || "") + ",");
+          lines.push((m.shop.name || "আমাদের দোকান") + " থেকে আপনার অর্ডারটি পেয়েছি ✅");
+          lines.push("");
+          lines.push("মেমো নং: " + toBn(m.no));
+          lines.push("তারিখ: " + m.dateBn);
+          lines.push("");
+          lines.push("আপনার পণ্য:");
+          m.items.forEach(function(it){
+            lines.push("• " + it.name + " × " + toBn(it.qty) + " — " + money(it.qty * it.price));
+          });
+          lines.push("");
+          lines.push("পণ্যের মোট: " + money(m.subtotal));
+          lines.push("ডেলিভারি চার্জ: " + money(m.delivery));
+          lines.push("সর্বমোট: " + money(m.grand));
+          if (m.advance > 0) lines.push("অগ্রিম পেয়েছেন: " + money(m.advance));
+          lines.push("বাকি (ডেলিভারির সময় দেবেন): " + money(m.due));
+          lines.push("");
+          if (m.shop.bkash && m.delivery > 0){
+            lines.push("অর্ডারটি নিশ্চিত করতে অনুগ্রহ করে ডেলিভারি চার্জ " + money(m.delivery) + " বিকাশে অগ্রিম পাঠিয়ে দিন 🙏");
+            lines.push("বিকাশ / নগদ নম্বর: " + toBn(m.shop.bkash));
+            lines.push("টাকা পাঠিয়ে এই চ্যাটে জানিয়ে দিলেই অর্ডারটি নিশ্চিত হয়ে যাবে।");
+          } else if (m.shop.bkash){
+            lines.push("পেমেন্টের জন্য বিকাশ / নগদ নম্বর: " + toBn(m.shop.bkash));
+          }
+          lines.push("");
+          lines.push("ধন্যবাদ! — " + (m.shop.name || ""));
+          return lines.join("\n");
+        }
+        function waMessageEn(m){
+          var lines = [];
+          lines.push("Hello " + (m.customer.name || "") + ",");
+          lines.push("We've received your order from " + (m.shop.name || "our shop") + " \u2705");
+          lines.push("");
+          lines.push("Memo no: " + m.no);
+          lines.push("Date: " + displayDate(m));
+          lines.push("");
+          lines.push("Your items:");
+          m.items.forEach(function(it){
+            lines.push("\u2022 " + it.name + " \u00d7 " + it.qty + " \u2014 " + money(it.qty * it.price));
+          });
+          lines.push("");
+          lines.push("Items total: " + money(m.subtotal));
+          lines.push("Delivery charge: " + money(m.delivery));
+          lines.push("Grand total: " + money(m.grand));
+          if (m.advance > 0) lines.push("Advance paid: " + money(m.advance));
+          lines.push("Due (pay on delivery): " + money(m.due));
+          lines.push("");
+          if (m.shop.bkash && m.delivery > 0){
+            lines.push("To confirm your order, please send the delivery charge " + money(m.delivery) + " in advance via bKash 🙏");
+            lines.push("bKash / Nagad number: " + toEn(m.shop.bkash));
+            lines.push("Just reply here once you've sent it, and your order will be confirmed.");
+          } else if (m.shop.bkash){
+            lines.push("bKash / Nagad number for payment: " + toEn(m.shop.bkash));
+          }
+          lines.push("");
+          lines.push("Thank you! \u2014 " + (m.shop.name || ""));
+          return lines.join("\n");
+        }
+        function waMessage(m){
+          return lang === "en" ? waMessageEn(m) : waMessageBn(m);
+        }
+        function sendWhatsApp(m){
+          var num = waNumber(m.customer.phone);
+          if (!num){ toast(t("needCustPhone")); $("custPhone").focus(); return; }
+          if (!m.items.length){ toast(t("needItemFirst")); return; }
+          var url = "https://wa.me/" + num + "?text=" + encodeURIComponent(waMessage(m));
+          window.open(url, "_blank");
+        }
+        $("btnWhatsApp").addEventListener("click", function(){
+          var m = currentMemo();
+          if (!m.customer.name){ toast(t("needCustName")); $("custName").focus(); return; }
+          sendWhatsApp(m);
+        });
+
+        /* ---------- Download this tool itself ---------- */
+        $("btnDownloadTool").addEventListener("click", function(){
+          var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+          var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "memo-maker-by-aeun.html";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+          toast(t("downloadStarted"));
+        });
+
+        /* ---------- Language (বাংলা / English) ---------- */
+        function applyLang(l, skipStore){
+          lang = (l === "en") ? "en" : "bn";
+          if (!skipStore){ try { localStorage.setItem(LS_LANG, lang); } catch(e){} }
+          document.documentElement.lang = lang;
+          document.title = t("docTitle");
+          var nodes = document.querySelectorAll("[data-i18n]");
+          for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute("data-i18n"));
+          var phs = document.querySelectorAll("[data-i18n-ph]");
+          for (var j = 0; j < phs.length; j++) phs[j].placeholder = t(phs[j].getAttribute("data-i18n-ph"));
+          var chips = document.querySelectorAll(".step-chip");
+          for (var c = 0; c < chips.length; c++) chips[c].textContent = toBn(String(c + 1));
+          $("langBn").classList.toggle("active", lang === "bn");
+          $("langEn").classList.toggle("active", lang === "en");
+          $("langBn").setAttribute("aria-pressed", lang === "bn" ? "true" : "false");
+          $("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+          document.querySelectorAll("#itemsBox .item-row").forEach(function(row){
+            var lbls = row.querySelectorAll(".lbl");
+            if (lbls[0]) lbls[0].textContent = t("itemName");
+            if (lbls[1]) lbls[1].textContent = t("itemQty");
+            if (lbls[2]) lbls[2].textContent = t("itemPrice");
+            var nIn = row.querySelector(".it-name"); if (nIn) nIn.placeholder = t("itemNamePh");
+            var pIn = row.querySelector(".it-price"); if (pIn) pIn.placeholder = t("zeroPh");
+            var rm = row.querySelector(".rm-btn"); if (rm) rm.setAttribute("aria-label", t("removeItem"));
+          });
+          $("shopWarn").style.display = shop.name ? "none" : "block";
+          $("shopStatus").textContent = "";
+          $("memoStatus").textContent = "";
+          renderPreview();
+          renderHistory();
+        }
+        $("langBn").addEventListener("click", function(){ if (lang !== "bn") applyLang("bn"); });
+        $("langEn").addEventListener("click", function(){ if (lang !== "en") applyLang("en"); }); /* AEUN night mode */ var LS_THEME="aeun_memo_theme_v1"; var aeunTheme="day"; try{ if(localStorage.getItem(LS_THEME)==="night") aeunTheme="night"; }catch(e){} function themeLabel(){ if(lang==="en") return aeunTheme==="night"?"☀️ Day mode":"🌙 Night mode"; return aeunTheme==="night"?"☀️ দিনের মোড":"🌙 রাতের মোড"; } function syncThemeBtn(){ var b=$("themeToggle"); if(b){ b.textContent=themeLabel(); b.setAttribute("aria-pressed", aeunTheme==="night"?"true":"false"); } } function applyTheme(){ document.documentElement.setAttribute("data-theme", aeunTheme); syncThemeBtn(); } function toggleTheme(){ aeunTheme=(aeunTheme==="night")?"day":"night"; try{ localStorage.setItem(LS_THEME, aeunTheme); }catch(e){} applyTheme(); } (function(){ if(window.__aeunThemeInit){ applyTheme(); return; } window.__aeunThemeInit=true; var t=$("themeToggle"); if(t) t.addEventListener("click", toggleTheme); ["langBn","langEn"].forEach(function(id){ var b=$(id); if(b) b.addEventListener("click", function(){ setTimeout(syncThemeBtn, 0); }); }); applyTheme(); })();
+
+                /* ---------- Memo templates + shop logo (upgrade) ---------- */
+        var memoTemplate = "classic";
+        try { var tv = localStorage.getItem(LS_TEMPLATE); if (tv === "modern" || tv === "minimal" || tv === "classic" || tv === "shopmemo" || tv === "ecommerce" || tv === "receipt" || tv === "corporate") memoTemplate = tv; } catch(e){}
+        var shopLogo = "";
+        try { shopLogo = localStorage.getItem(LS_LOGO) || ""; } catch(e){}
+        /* ---------- Amount in words (for Shop Memo / E-commerce / Corporate) ---------- */
+        var BN_WORDS = ["শূন্য","এক","দুই","তিন","চার","পাঁচ","ছয়","সাত","আট","নয়","দশ","এগারো","বারো","তেরো","চৌদ্দ","পনেরো","ষোলো","সতেরো","আঠারো","উনিশ","বিশ","একুশ","বাইশ","তেইশ","চব্বিশ","পঁচিশ","ছাব্বিশ","সাতাশ","আঠাশ","ঊনত্রিশ","ত্রিশ","একত্রিশ","বত্রিশ","তেত্রিশ","চৌত্রিশ","পঁয়ত্রিশ","ছত্রিশ","সাঁইত্রিশ","আটত্রিশ","ঊনচল্লিশ","চল্লিশ","একচল্লিশ","বিয়াল্লিশ","তেতাল্লিশ","চুয়াল্লিশ","পঁয়তাল্লিশ","ছেচল্লিশ","সাতচল্লিশ","আটচল্লিশ","ঊনপঞ্চাশ","পঞ্চাশ","একান্ন","বায়ান্ন","তিপ্পান্ন","চুয়ান্ন","পঞ্চান্ন","ছাপ্পান্ন","সাতান্ন","আটান্ন","ঊনষাট","ষাট","একষট্টি","বাষট্টি","তেষট্টি","চৌষট্টি","পঁয়ষট্টি","ছেষট্টি","সাতষট্টি","আটষট্টি","ঊনসত্তর","সত্তর","একাত্তর","বাহাত্তর","তিয়াত্তর","চুয়াত্তর","পঁচাত্তর","ছিয়াত্তর","সাতাত্তর","আটাত্তর","ঊনআশি","আশি","একাশি","বিরাশি","তিরাশি","চুরাশি","পঁচাশি","ছিয়াশি","সাতাশি","আটাশি","ঊননব্বই","নব্বই","একানব্বই","বিরানব্বই","তিরানব্বই","চুরানব্বই","পঁচানব্বই","ছিয়ানব্বই","সাতানব্বই","আটানব্বই","নিরানব্বই"];
+        function bnWords(n){
+          n = Math.floor(Math.abs(n));
+          if (n === 0) return BN_WORDS[0];
+          var parts = [];
+          var cr = Math.floor(n / 10000000); n = n % 10000000;
+          var lk = Math.floor(n / 100000); n = n % 100000;
+          var hz = Math.floor(n / 1000); n = n % 1000;
+          var sh = Math.floor(n / 100); var rest = n % 100;
+          if (cr) parts.push(bnWords(cr) + " কোটি");
+          if (lk) parts.push(BN_WORDS[lk] + " লক্ষ");
+          if (hz) parts.push(BN_WORDS[hz] + " হাজার");
+          if (sh) parts.push(BN_WORDS[sh] + " শত");
+          if (rest) parts.push(BN_WORDS[rest]);
+          return parts.join(" ");
+        }
+        var EN_SMALL = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+        var EN_TENS = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+        function enUnder1000(n){
+          var parts = [];
+          var h = Math.floor(n / 100); var r = n % 100;
+          if (h) parts.push(EN_SMALL[h] + " Hundred");
+          if (r){
+            if (r < 20) parts.push(EN_SMALL[r]);
+            else { var tt = Math.floor(r / 10), oo = r % 10; parts.push(EN_TENS[tt] + (oo ? "-" + EN_SMALL[oo] : "")); }
+          }
+          return parts.join(" ");
+        }
+        function enWords(n){
+          n = Math.floor(Math.abs(n));
+          if (n === 0) return EN_SMALL[0];
+          var parts = [];
+          var ml = Math.floor(n / 1000000); n = n % 1000000;
+          var th = Math.floor(n / 1000); var rest = n % 1000;
+          if (ml) parts.push(enUnder1000(ml) + " Million");
+          if (th) parts.push(enUnder1000(th) + " Thousand");
+          if (rest) parts.push(enUnder1000(rest));
+          return parts.join(" ");
+        }
+        function amountInWords(n){
+          n = Math.round(Number(n) || 0);
+          return (lang === "en") ? (enWords(n) + " Taka Only") : (bnWords(n) + " টাকা মাত্র");
+        }
+        function applyTemplate(){
+          var paper = $("memoPaper");
+          paper.classList.remove("tpl-classic", "tpl-modern", "tpl-minimal", "tpl-shopmemo", "tpl-ecommerce", "tpl-receipt", "tpl-corporate");
+          paper.classList.add("tpl-" + memoTemplate);
+          var chips = document.querySelectorAll("#tplChips .tpl-chip");
+          for (var i = 0; i < chips.length; i++){
+            var on = chips[i].getAttribute("data-tpl") === memoTemplate;
+            chips[i].classList.toggle("active", on);
+            chips[i].setAttribute("aria-pressed", on ? "true" : "false");
+          }
+          var pImg = $("pShopLogo");
+          if (shopLogo){ pImg.src = shopLogo; pImg.style.display = "block"; } else { pImg.removeAttribute("src"); pImg.style.display = "none"; }
+          var prev = $("shopLogoPreview");
+          if (shopLogo){ prev.src = shopLogo; prev.style.display = "block"; } else { prev.removeAttribute("src"); prev.style.display = "none"; }
+          $("btnRemoveLogo").style.display = shopLogo ? "" : "none";
+        }
+        $("tplChips").addEventListener("click", function(ev){
+          var b = ev.target.closest ? ev.target.closest("[data-tpl]") : null;
+          if (!b) return;
+          memoTemplate = b.getAttribute("data-tpl");
+          try { localStorage.setItem(LS_TEMPLATE, memoTemplate); } catch(e){}
+          applyTemplate();
+        });
+        $("shopLogoFile").addEventListener("change", function(){
+          var f = this.files && this.files[0];
+          if (!f) return;
+          var rd = new FileReader();
+          rd.onload = function(){
+            var img = new Image();
+            img.onload = function(){
+              var max = 360, w = img.width, h = img.height;
+              var sc = Math.min(1, max / Math.max(w, h));
+              var cv = document.createElement("canvas");
+              cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc));
+              cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+              var url = cv.toDataURL(f.type === "image/png" ? "image/png" : "image/jpeg", 0.85);
+              if (url.length > 900000) url = cv.toDataURL("image/jpeg", 0.82);
+              try { localStorage.setItem(LS_LOGO, url); shopLogo = url; applyTemplate(); toast(t("logoSaved")); }
+              catch(e){ toast(t("logoFail")); }
+            };
+            img.onerror = function(){ toast(t("logoFail")); };
+            img.src = rd.result;
+          };
+          rd.readAsDataURL(f);
+          this.value = "";
+        });
+        $("btnRemoveLogo").addEventListener("click", function(){
+          shopLogo = "";
+          try { localStorage.removeItem(LS_LOGO); } catch(e){}
+          applyTemplate();
+          toast(t("logoRemoved"));
+        });
+        applyTemplate();
+
+        /* ---------- Init ---------- */
+        fillShopForm();
+        $("itemsBox").textContent = "";
+        addItemRow("", 1, "");
+        renderPreview();
+        renderHistory();
+        applyLang(lang, true);
+      })();
+    </script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+<footer class="aeun-foot"><span data-i18n="footPrivacy">আপনার সব তথ্য এই ফোনেই থাকে — কোথাও পাঠানো হয় না।</span><br><a href="https://aeun.vercel.app/tools.html">AEUN Tools</a> · v2.1 · AEUN — AI Engineering &amp; Utility Network</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  if (!window.AEUNCore) return;
+  function $(id){ return document.getElementById(id); }
+  function fire(el){ el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }
+  var map = { shopName:'name', shopPhone:'phone', shopBkash:'bkash', shopAddress:'address' };
+  var prof = AEUNCore.getProfile();
+  Object.keys(map).forEach(function(id){
+    var el = $(id); if (!el) return;
+    if (!el.value && prof[map[id]]){ el.value = prof[map[id]]; fire(el); }
+    el.addEventListener('change', function(){
+      var patch = {}; Object.keys(map).forEach(function(i2){ var e2=$(i2); if(e2) patch[map[i2]] = e2.value.trim(); });
+      AEUNCore.setProfile(patch);
+    });
+  });
+  var hd = AEUNCore.takeHandoff();
+  if (hd){
+    if (hd.customer){
+      if (hd.customer.name && $('custName')) $('custName').value = hd.customer.name;
+      if (hd.customer.phone && $('custPhone')) $('custPhone').value = hd.customer.phone;
+      if (hd.customer.address && $('custAddress')) $('custAddress').value = hd.customer.address;
+    }
+    var items = hd.items || [];
+    function fill(){
+      var rows = document.querySelectorAll('#itemsBox .item-row');
+      items.forEach(function(it, idx){
+        if (idx >= rows.length){ var b = $('btnAddItem'); if (b){ b.click(); rows = document.querySelectorAll('#itemsBox .item-row'); } }
+        var row = rows[idx]; if (!row) return;
+        var n = row.querySelector('.it-name'), q = row.querySelector('.it-qty'), p = row.querySelector('.it-price');
+        if (n){ n.value = it.name || ''; fire(n); }
+        if (q){ q.value = it.qty || 1; fire(q); }
+        if (p){ p.value = (it.price == null ? '' : it.price); fire(p); }
+      });
+      var note = document.createElement('div');
+      note.textContent = (function(){ try { return localStorage.getItem('aeun_memo_lang_v1') === 'en'; } catch(e){ return false; } })() ? '\u2713 Order received from Order Bot \u2014 go ahead and create the memo.' : '✓ Order Bot থেকে অর্ডারটা এসেছে — মেমো তৈরি করে নিন।';
+      note.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:99;background:#0B1F3A;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 10px 26px rgba(11,31,58,.35);max-width:92vw;text-align:center';
+      document.body.appendChild(note);
+      setTimeout(function(){ note.remove(); }, 5000);
+    }
+    if (document.readyState === 'complete') fill(); else window.addEventListener('load', fill);
+  }
+})();
+</script>
+
+
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  var hist = [];
+  try { hist = JSON.parse(localStorage.getItem('aeun_memo_history_v1') || '[]'); } catch(e){}
+  if (!Array.isArray(hist) || !hist.length) return;
+  var seen = {}, list = document.createElement('datalist'); list.id = 'aeunCustList';
+  hist.forEach(function(m){
+    var c = m && m.customer; if (!c || !c.name) return;
+    if (!seen[c.name]){ seen[c.name] = c; var o = document.createElement('option'); o.value = c.name; list.appendChild(o); }
+  });
+  document.body.appendChild(list);
+  var cn = $('custName'); if (!cn) return;
+  cn.setAttribute('list', 'aeunCustList');
+  cn.addEventListener('change', function(){
+    var c = seen[cn.value.trim()]; if (!c) return;
+    var ph = $('custPhone'), ad = $('custAddress');
+    if (ph && !ph.value && c.phone) ph.value = c.phone;
+    if (ad && !ad.value && c.address) ad.value = c.address;
+  });
+})();
+</script>
+
+<!-- ===== AEUN Cloud Backup (Firebase) — added locally, NOT deployed ===== -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function () {
+  "use strict";
+  var TOOL_ID = "memo";
+  var DATA_KEYS = ["aeun_memo_history_v1", "aeun_memo_shop_v1", "aeun_memo_counter_v1", "aeun_memo_logo_v2"];
+  var LANG_KEY = "aeun_memo_lang_v1";
+  var DEFAULT_EN = false;
+  var BTN_MODE = "langtoggle"; // "langtoggle" or "aftertheme"
+  var firebaseConfig = {
+  "apiKey": "AIzaSyChPYovA4JWwG_pmjm7s50oyvFO46hkFRs",
+  "authDomain": "aeun-tools-7c88a.firebaseapp.com",
+  "projectId": "aeun-tools-7c88a",
+  "storageBucket": "aeun-tools-7c88a.firebasestorage.app",
+  "messagingSenderId": "350979349492",
+  "appId": "1:350979349492:web:1e939fc0ed7665704bb7a1"
+};
+
+  function isEn() {
+    if (!LANG_KEY) return DEFAULT_EN;
+    try { return localStorage.getItem(LANG_KEY) === "en"; } catch (e) { return DEFAULT_EN; }
+  }
+  var T = {
+    login:   { bn: "☁️ লগইন (ব্যাকআপ)", en: "☁️ Login (Backup)" },
+    on:      { bn: "☁️ ব্যাকআপ চালু ✓", en: "☁️ Backup on ✓" },
+    busy:    { bn: "☁️ অপেক্ষা করুন…", en: "☁️ Please wait…" },
+    noNet:   { bn: "ক্লাউড ব্যাকআপের জন্য ইন্টারনেট সংযোগ দরকার। ইন্টারনেট চালু করে আবার চেষ্টা করুন।", en: "Cloud backup needs an internet connection. Please go online and try again." },
+    restore: { bn: "ক্লাউডে এই টুলের আগের ব্যাকআপ পাওয়া গেছে।\n\nসতর্কতা: ব্যাকআপ ফিরিয়ে আনলে এই ডিভাইসের বর্তমান ডেটা বদলে যাবে (ক্লাউডের ডেটাই থাকবে)।\n\nব্যাকআপ ফিরিয়ে আনবেন?", en: "A previous cloud backup for this tool was found.\n\nWarning: restoring will replace the data currently on this device with the cloud backup (the latest saved version wins).\n\nRestore the backup now?" },
+    signout: { bn: "আপনি লগইন করা আছেন — ক্লাউড ব্যাকআপ চালু আছে।\n\nলগআউট করবেন? (লগআউট করলে অটো-ব্যাকআপ বন্ধ হয়ে যাবে, তবে এই ডিভাইসের ডেটা আগের মতোই থাকবে।)", en: "You are signed in — cloud backup is on.\n\nSign out? (Auto-backup will stop, but the data on this device stays as it is.)" },
+    fail:    { bn: "লগইন করা যায়নি। আবার চেষ্টা করুন।", en: "Sign-in failed. Please try again." }
+  };
+  function t(k) { var s = T[k]; return isEn() ? s.en : s.bn; }
+
+  /* ---------- cloud/login button ---------- */
+  var btn = null;
+  function makeButton() {
+    try {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "aeunCloudBtn";
+      btn.textContent = t("login");
+      var placed = false;
+      if (BTN_MODE === "langtoggle") {
+        var lt = document.querySelector(".lang-toggle");
+        if (lt) { btn.className = "lang-btn"; lt.appendChild(btn); placed = true; }
+      }
+      if (!placed) {
+        var th = document.getElementById("themeToggle");
+        if (th && th.parentNode) {
+          btn.className = th.className || "lang-btn";
+          th.parentNode.insertBefore(btn, th.nextSibling);
+          placed = true;
+        }
+      }
+      if (!placed) {
+        var hd = document.querySelector("header") || document.body;
+        btn.setAttribute("style", "margin:6px;padding:6px 12px;border-radius:99px;border:1px solid #1D6FF2;background:transparent;color:inherit;cursor:pointer;font:inherit;");
+        hd.appendChild(btn);
+      }
+      btn.addEventListener("click", onBtnClick);
+      ["langBn", "langEn"].forEach(function (id) {
+        var b = document.getElementById(id);
+        if (b) b.addEventListener("click", function () { setTimeout(refreshBtn, 60); });
+      });
+    } catch (e) { /* button is optional — tool must work without it */ }
+  }
+  function refreshBtn() {
+    if (!btn) return;
+    try { btn.textContent = currentUser ? t("on") : t("login"); } catch (e) {}
+  }
+
+  /* ---------- firebase init (defensive) ---------- */
+  var auth = null, db = null, currentUser = null, sdkOk = false;
+  try {
+    if (typeof firebase !== "undefined" && firebase.initializeApp) {
+      var app = null;
+      try { app = firebase.app(); } catch (e) { app = firebase.initializeApp(firebaseConfig); }
+      auth = firebase.auth();
+      db = firebase.firestore();
+      sdkOk = !!auth && !!db;
+    }
+  } catch (e) { sdkOk = false; auth = null; db = null; }
+
+  /* ---------- snapshot helpers ---------- */
+  function collectLocal() {
+    var out = {};
+    DATA_KEYS.forEach(function (k) {
+      try { var v = localStorage.getItem(k); if (v !== null) out[k] = v; } catch (e) {}
+    });
+    return out;
+  }
+  var origSet = null, origRemove = null;
+  try { origSet = localStorage.setItem.bind(localStorage); origRemove = localStorage.removeItem.bind(localStorage); } catch (e) {}
+
+  function saveSnapshot() {
+    if (!sdkOk || !currentUser || !db) return;
+    try {
+      var snap = collectLocal();
+      db.doc("users/" + currentUser.uid + "/backups/" + TOOL_ID)
+        .set({ keys: snap, updatedAt: firebase.firestore.FieldValue.serverTimestamp() })
+        .catch(function () { /* offline etc. — silent, next change retries */ });
+    } catch (e) {}
+  }
+  var saveTimer = null;
+  function scheduleSave() {
+    if (!currentUser) return;
+    try {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveSnapshot, 2000);
+    } catch (e) {}
+  }
+
+  /* intercept data-key writes for auto-backup */
+  try {
+    var rawSet = localStorage.setItem;
+    var rawRemove = localStorage.removeItem;
+    localStorage.setItem = function (k, v) {
+      var r = rawSet.apply(localStorage, arguments);
+      try { if (DATA_KEYS.indexOf(k) !== -1) scheduleSave(); } catch (e) {}
+      return r;
+    };
+    localStorage.removeItem = function (k) {
+      var r = rawRemove.apply(localStorage, arguments);
+      try { if (DATA_KEYS.indexOf(k) !== -1) scheduleSave(); } catch (e) {}
+      return r;
+    };
+  } catch (e) { /* interception failed — tool keeps working, backup just won't auto-fire */ }
+
+  function checkRestore() {
+    if (!sdkOk || !currentUser || !db) return;
+    db.doc("users/" + currentUser.uid + "/backups/" + TOOL_ID).get()
+      .then(function (docSnap) {
+        try {
+          if (!docSnap.exists) { saveSnapshot(); return; } // first login: seed cloud with local data
+          var cloud = (docSnap.data() && docSnap.data().keys) || {};
+          var local = collectLocal();
+          if (JSON.stringify(cloud) === JSON.stringify(local)) return;
+          var ok = false;
+          try { ok = window.confirm(t("restore")); } catch (e) { ok = false; }
+          if (ok && origSet && origRemove) {
+            DATA_KEYS.forEach(function (k) {
+              try {
+                if (Object.prototype.hasOwnProperty.call(cloud, k)) origSet(k, cloud[k]);
+                else origRemove(k);
+              } catch (e) {}
+            });
+            location.reload();
+          }
+        } catch (e) {}
+      })
+      .catch(function () { /* offline / rules — silent */ });
+  }
+
+  function onBtnClick() {
+    if (!sdkOk || !auth) {
+      try { window.alert(t("noNet")); } catch (e) {}
+      return;
+    }
+    try {
+      if (currentUser) {
+        var out = false;
+        try { out = window.confirm(t("signout")); } catch (e) {}
+        if (out) auth.signOut().catch(function () {});
+      } else {
+        if (btn) btn.textContent = t("busy");
+        var provider = new firebase.auth.GoogleAuthProvider();
+        auth.signInWithPopup(provider).catch(function () {
+          refreshBtn();
+          try { window.alert(t("fail")); } catch (e) {}
+        });
+      }
+    } catch (e) { refreshBtn(); }
+  }
+
+  function start() {
+    makeButton();
+    if (sdkOk && auth) {
+      try {
+        auth.onAuthStateChanged(function (user) {
+          currentUser = user || null;
+          refreshBtn();
+          if (currentUser) checkRestore();
+        });
+      } catch (e) {}
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<!-- ===== /AEUN Cloud Backup ===== -->
+
+</body>
+</html>
