@@ -29,36 +29,62 @@
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     background:var(--bg);color:var(--navy);line-height:1.5;
-    padding:22px 16px 40px;
   }
-  .wrap{max-width:1060px;margin:0 auto}
-  /* ---------- header ---------- */
-  header.top{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:18px}
-  .brand{display:flex;align-items:center;gap:12px;margin-right:auto}
-  .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#9a7bff);
-    display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:800;box-shadow:var(--shadow)}
-  .brand h1{font-size:1.28rem;letter-spacing:-.01em;line-height:1.15}
-  .brand p{font-size:.83rem;color:var(--muted)}
-  .currency-box{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
-    border-radius:12px;padding:8px 12px;box-shadow:var(--shadow)}
-  .currency-box label{font-size:.8rem;color:var(--muted);font-weight:600}
   select,input,button{font:inherit}
   select,input[type="text"],input[type="number"],input[type="date"]{
     border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;color:var(--navy);
     outline:none;transition:border-color .15s, box-shadow .15s;width:100%}
   select:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-  .currency-box select{width:auto;border:none;box-shadow:none;padding:2px 4px;font-weight:700}
-  .currency-box select:focus{box-shadow:none}
-  /* ---------- tabs ---------- */
-  .tabs{display:flex;gap:6px;background:#e9e9f4;border-radius:14px;padding:5px;margin-bottom:20px}
-  .tabs button{flex:1;border:none;background:transparent;padding:11px 10px;border-radius:10px;cursor:pointer;
-    font-weight:700;color:var(--navy-2);font-size:.95rem;transition:background .15s,color .15s}
-  .tabs button.active{background:#fff;color:var(--accent-dark);box-shadow:0 2px 8px rgba(22,29,51,.10)}
+  .hidden{display:none!important}
+  /* ---------- app shell (sidebar dashboard) ---------- */
+  .app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+  .sidebar{
+    background:linear-gradient(180deg,#16233F 0%,#1B2A4A 55%,#22345C 100%);
+    color:#EAF0FA;position:sticky;top:0;height:100vh;overflow-y:auto;
+    padding:22px 16px;display:flex;flex-direction:column;gap:18px;
+  }
+  .sb-brand{display:flex;gap:12px;align-items:center;padding:2px 6px 0}
+  .sb-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#9a7bff);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:800;flex:0 0 auto}
+  .sb-name{font-weight:800;font-size:1.02rem;line-height:1.25;color:#fff}
+  .sb-by{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#A9B8D4;font-weight:700;margin-top:2px}
+  .sb-nav{display:flex;flex-direction:column;gap:4px}
+  .sb-nav a{
+    display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;color:#C9D5E8;
+    text-decoration:none;font-weight:600;font-size:.95rem;
+  }
+  .sb-nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+  .sb-nav a.active{background:rgba(138,107,255,.25);color:#fff;box-shadow:inset 3px 0 0 #8a6bff}
+  .sb-nav .nav-ic{font-size:1.05rem;width:22px;text-align:center;flex:0 0 auto}
+  .sb-badge{margin-left:auto;background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;min-width:22px;height:22px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+  .sb-summary{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px}
+  .sb-summary .k{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#A9B8D4}
+  .sb-summary .v{font-size:1.25rem;font-weight:800;color:#fff;margin:2px 0 10px;letter-spacing:-.01em}
+  .sb-summary .v:last-child{margin-bottom:0}
+  .sb-note{font-size:.8rem;color:#A9B8D4;line-height:1.5;margin:0;padding:0 6px}
+  .main{padding:22px 22px 40px;min-width:0}
+  .main-in{max-width:1060px;margin:0 auto}
+  .view{display:none}
+  .view.active{display:block;animation:fadein .18s ease}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  .view-head{margin:4px 2px 18px}
+  .view-head h1{margin:0 0 4px;font-size:1.7rem;font-weight:800;letter-spacing:-.01em}
+  .view-head p{margin:0;color:var(--muted);font-size:.95rem;max-width:62ch}
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr}
+    .sidebar{position:sticky;top:0;z-index:50;height:auto;padding:10px 12px 8px}
+    .sb-summary,.sb-note{display:none}
+    .sb-brand{padding:0 4px 8px}
+    .sb-nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px;scrollbar-width:none}
+    .sb-nav a{white-space:nowrap;padding:8px 12px}
+    .sb-nav a.active{box-shadow:inset 0 -3px 0 #8a6bff}
+    .main{padding:16px 12px 36px}
+  }
   /* ---------- cards & layout ---------- */
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
   .card h2{font-size:1.02rem;margin-bottom:4px}
   .card .sub{font-size:.85rem;color:var(--muted);margin-bottom:16px}
   .grid-rate{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .grid-rate .card{margin-bottom:0}
   .field{margin-bottom:14px}
   .field label{display:block;font-size:.83rem;font-weight:600;color:var(--navy-2);margin-bottom:6px}
   .field .hint{font-size:.76rem;color:var(--faint);margin-top:4px}
@@ -127,15 +153,27 @@
   .empty .big{font-size:1.05rem;font-weight:700;color:var(--navy-2);margin-bottom:5px}
   .empty p{font-size:.88rem;margin-bottom:14px}
   .stack{display:grid;gap:18px}
-  .data-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+  .stack .card{margin-bottom:0}
+  .data-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .data-bar .note{font-size:.8rem;color:var(--faint);margin-right:auto}
+  .currency-box{display:flex;align-items:center;gap:8px}
+  .currency-box label{font-size:.85rem;color:var(--navy-2);font-weight:600}
+  .currency-box select{width:auto;font-weight:700}
+  /* ---------- owed view ---------- */
+  .owed-total{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .owed-total .amt{font-size:2rem;font-weight:800;letter-spacing:-.01em;color:var(--warn)}
+  .owed-total .lbl{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .owed-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line)}
+  .owed-row:last-child{border-bottom:0}
+  .owed-main b{display:block;font-size:.95rem}
+  .owed-sub{color:var(--muted);font-size:.84rem}
+  .owed-amt{font-weight:800;font-size:1.05rem;color:var(--warn);white-space:nowrap}
   footer.app{margin-top:26px;text-align:center;color:var(--faint);font-size:.82rem}
   footer.app b{color:var(--muted)}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;
     padding:11px 20px;border-radius:12px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;z-index:50;box-shadow:var(--shadow)}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .err{color:var(--bad);font-size:.8rem;margin-top:6px;display:none}
-  .hidden{display:none!important}
   #printArea{display:none}
   /* ---------- responsive ---------- */
   @media (max-width:900px){
@@ -156,8 +194,8 @@
   }
   /* ---------- print ---------- */
   @media print{
-    body{background:#fff;padding:0}
-    .wrap{display:none!important}
+    body{background:#fff}
+    .app{display:none!important}
     .toast{display:none!important}
     #printArea{display:block;font-size:13px;color:#000}
     #printArea h1{font-size:20px;margin-bottom:2px}
@@ -170,34 +208,90 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="app">
 
-  <header class="top">
-    <div class="brand">
-      <div class="logo">£</div>
+  <aside class="sidebar" aria-label="Navigation">
+    <div class="sb-brand">
+      <div class="sb-mark" aria-hidden="true">&pound;</div>
       <div>
-        <h1>Freelance Money Suite</h1>
-        <p>Know your rate. Track every payment. By AEUN.</p>
+        <div class="sb-name">Freelance Money Suite</div>
+        <div class="sb-by">by AEUN</div>
       </div>
     </div>
-    <div class="currency-box">
-      <label for="currencySel">Currency</label>
-      <select id="currencySel">
-        <option value="USD">USD $</option>
-        <option value="GBP">GBP £</option>
-        <option value="EUR">EUR €</option>
-      </select>
+    <nav class="sb-nav">
+      <a href="#dashboard" data-view="dashboard" class="active"><span class="nav-ic">&#127968;</span>Dashboard</a>
+      <a href="#rate" data-view="rate"><span class="nav-ic">&#128176;</span>Rate Calculator</a>
+      <a href="#income" data-view="income"><span class="nav-ic">&#128202;</span>Income Log</a>
+      <a href="#owed" data-view="owed"><span class="nav-ic">&#129534;</span>Owed to You<span class="sb-badge" id="owedBadge" style="display:none">0</span></a>
+      <a href="#data" data-view="data"><span class="nav-ic">&#9881;&#65039;</span>Data &amp; Backup</a>
+    </nav>
+    <div class="sb-summary">
+      <div class="k">Minimum hourly rate</div>
+      <div class="v" id="sbRate">&mdash;</div>
+      <div class="k">Owed to you</div>
+      <div class="v" id="sbPending">&mdash;</div>
+      <div class="k">Entries logged</div>
+      <div class="v" id="sbEntries">&mdash;</div>
     </div>
-  </header>
+    <p class="sb-note">Private by design — your numbers never leave this browser. No account, no tracking, works offline.</p>
+  </aside>
 
-  <nav class="tabs" role="tablist">
-    <button id="tabBtnRate" class="active" role="tab">💰 Rate Calculator</button>
-    <button id="tabBtnTrack" role="tab">📊 Income Tracker</button>
-  </nav>
+  <main class="main">
+    <div class="main-in">
 
-  <!-- ================= TAB A : RATE CALCULATOR ================= -->
-  <section id="tabRate">
-    <div class="grid-rate">
+      <!-- ================= VIEW : DASHBOARD ================= -->
+      <section class="view" id="view-dashboard">
+        <div class="view-head">
+          <h1>Your money at a glance</h1>
+          <p>This month, your best month, and what clients still owe you — plus the rate you should be charging.</p>
+        </div>
+
+<div class="stats">
+      <div class="stat"><div class="lbl">This month</div><div class="val" id="stThis">$0</div><div class="note" id="stThisNote">—</div></div>
+      <div class="stat"><div class="lbl">Last month</div><div class="val" id="stLast">$0</div><div class="note" id="stLastNote">—</div></div>
+      <div class="stat"><div class="lbl">Best month</div><div class="val" id="stBest">$0</div><div class="note" id="stBestNote">—</div></div>
+      <div class="stat warn"><div class="lbl">Pending (owed to you)</div><div class="val" id="stPending">$0</div><div class="note" id="stPendingNote">—</div></div>
+    </div>
+
+<div class="card">
+        <h2>Last 6 months</h2>
+        <p class="sub">Total invoiced per month, paid and pending combined.</p>
+        <div class="chart" id="chart"></div>
+      </div>
+
+        <div class="card">
+          <h2>Your minimum rate</h2>
+          <p class="sub">From the Rate Calculator — charge less than this and you are paying to work.</p>
+          <div class="big-rates">
+            <div class="big-rate hero">
+              <div class="lbl">Minimum hourly rate</div>
+              <div class="val" id="dRate">$0</div>
+            </div>
+            <div class="big-rate">
+              <div class="lbl">Day rate (8h)</div>
+              <div class="val" id="dDay">$0</div>
+            </div>
+            <div class="big-rate">
+              <div class="lbl">Billable hrs / year</div>
+              <div class="val" id="dHours">0</div>
+            </div>
+            <div class="big-rate">
+              <div class="lbl">Sample project price</div>
+              <div class="val" id="dProject">$0</div>
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-small" id="btnRateGo" type="button">Open the Rate Calculator</button>
+        </div>
+      </section>
+
+      <!-- ================= VIEW : RATE CALCULATOR ================= -->
+      <section class="view" id="view-rate">
+        <div class="view-head">
+          <h1>Rate Calculator</h1>
+          <p>Your true minimum rate, built from your real life — the income you want, the hours you can actually bill, your expenses, tax and a safety buffer.</p>
+        </div>
+
+<div class="grid-rate">
       <div class="card">
         <h2>Your numbers</h2>
         <p class="sub">Tell the calculator what you want to earn and how you work. Your rate updates live.</p>
@@ -307,25 +401,16 @@
         </div>
       </div>
     </div>
-  </section>
+      </section>
 
-  <!-- ================= TAB B : INCOME TRACKER ================= -->
-  <section id="tabTrack" class="hidden">
-    <div class="stats">
-      <div class="stat"><div class="lbl">This month</div><div class="val" id="stThis">$0</div><div class="note" id="stThisNote">—</div></div>
-      <div class="stat"><div class="lbl">Last month</div><div class="val" id="stLast">$0</div><div class="note" id="stLastNote">—</div></div>
-      <div class="stat"><div class="lbl">Best month</div><div class="val" id="stBest">$0</div><div class="note" id="stBestNote">—</div></div>
-      <div class="stat warn"><div class="lbl">Pending (owed to you)</div><div class="val" id="stPending">$0</div><div class="note" id="stPendingNote">—</div></div>
-    </div>
-
-    <div class="stack">
-      <div class="card">
-        <h2>Last 6 months</h2>
-        <p class="sub">Total invoiced per month, paid and pending combined.</p>
-        <div class="chart" id="chart"></div>
-      </div>
-
-      <div class="card">
+      <!-- ================= VIEW : INCOME LOG ================= -->
+      <section class="view" id="view-income">
+        <div class="view-head">
+          <h1>Income Log</h1>
+          <p>Every invoice and payment, by client, project and status — if it isn't logged, it didn't happen.</p>
+        </div>
+        <div class="stack">
+<div class="card">
         <h2 id="formTitle">Log income</h2>
         <p class="sub">Every invoice you send or payment you receive — if it isn't logged, it didn't happen.</p>
         <form class="entry-form" id="entryForm" novalidate>
@@ -344,7 +429,7 @@
         <div class="err" id="formErr"></div>
       </div>
 
-      <div class="card">
+<div class="card">
         <div class="toolbar">
           <div class="seg" role="group" aria-label="Filter by status">
             <button type="button" data-filter="All" class="active">All</button>
@@ -366,20 +451,65 @@
           <button class="btn btn-primary" id="btnDemo2" type="button">Load demo data</button>
         </div>
       </div>
-    </div>
+        </div>
+      </section>
 
-    <div class="data-bar">
+      <!-- ================= VIEW : OWED TO YOU ================= -->
+      <section class="view" id="view-owed">
+        <div class="view-head">
+          <h1>Owed to You</h1>
+          <p>Every pending invoice in one place, biggest first — your follow-up list, so no payment quietly slips away.</p>
+        </div>
+        <div class="card">
+          <div class="owed-total">
+            <span class="amt" id="owedTotal">$0</span>
+            <span class="lbl">still to collect</span>
+          </div>
+          <p class="sub">Pending entries from your Income Log, largest amount first.</p>
+          <div id="owedList"></div>
+          <div class="data-bar" style="margin-top:16px">
+            <span class="note">Mark an invoice as paid in the Income Log and it leaves this list automatically.</span>
+            <button class="btn btn-ghost btn-small" id="btnOwedGo" type="button">Open the Income Log</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VIEW : DATA & BACKUP ================= -->
+      <section class="view" id="view-data">
+        <div class="view-head">
+          <h1>Data &amp; Backup</h1>
+          <p>Currency, demo data and backups. Everything is stored only in this browser, on this device — there is no account and no cloud.</p>
+        </div>
+        <div class="card">
+          <h2>Currency</h2>
+          <p class="sub">Used for every figure in the app. Amounts are not converted — only the symbol changes.</p>
+          <div class="currency-box">
+            <label for="currencySel">Currency</label>
+            <select id="currencySel">
+              <option value="USD">USD $</option>
+              <option value="GBP">GBP £</option>
+              <option value="EUR">EUR €</option>
+            </select>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Your data</h2>
+          <p class="sub">Load the demo dataset to explore, export a JSON backup before you switch devices, import it to restore, or clear everything and start again.</p>
+<div class="data-bar">
       <span class="note">Your data lives only in this browser, on this device.</span>
       <button class="btn btn-ghost btn-small" id="btnDemo" type="button">Load demo data</button>
       <button class="btn btn-ghost btn-small" id="btnExport" type="button">⬇ Export backup (JSON)</button>
       <label class="btn btn-ghost btn-small" style="cursor:pointer">⬆ Import backup<input type="file" id="importFile" accept=".json,application/json" hidden></label>
       <button class="btn btn-ghost btn-small" id="btnClear" type="button" style="color:var(--bad)">Clear all data</button>
     </div>
-  </section>
+        </div>
+      </section>
 
-  <footer class="app">
-    <b>Freelance Money Suite by AEUN</b> — estimates only, not tax advice. For real tax decisions, talk to a qualified accountant.
-  </footer>
+      <footer class="app">
+        <b>Freelance Money Suite by AEUN</b> — estimates only, not tax advice. For real tax decisions, talk to a qualified accountant.
+      </footer>
+    </div>
+  </main>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -447,16 +577,6 @@
     if(p.length !== 3) return dateStr || "—";
     return MONTHS[parseInt(p[1],10)-1] + " " + parseInt(p[2],10) + ", " + p[0];
   }
-
-  /* =============== TABS =============== */
-  function showTab(which){
-    $("tabRate").classList.toggle("hidden", which !== "rate");
-    $("tabTrack").classList.toggle("hidden", which !== "track");
-    $("tabBtnRate").classList.toggle("active", which === "rate");
-    $("tabBtnTrack").classList.toggle("active", which === "track");
-  }
-  $("tabBtnRate").addEventListener("click", function(){ showTab("rate"); });
-  $("tabBtnTrack").addEventListener("click", function(){ showTab("track"); });
 
   /* =============== CURRENCY =============== */
   $("currencySel").value = state.currency;
@@ -549,6 +669,7 @@
     $("barExp").style.width = pct(expHr) + "%";
     $("barMargin").style.width = pct(marginHr) + "%";
     $("barTax").style.width = pct(taxHr) + "%";
+    updateSidebar();
   }
   syncMode();
   $("taxVal").textContent = r.tax + "%";
@@ -595,6 +716,8 @@
 
     renderChart(totals, nowK);
     renderTable();
+    renderOwed();
+    updateSidebar();
   }
 
   function renderChart(totals, nowK){
@@ -843,7 +966,63 @@
     window.print();
   });
 
+  /* =============== VIEWS (sidebar dashboard) =============== */
+  var VIEWS = ["dashboard", "rate", "income", "owed", "data"];
+  function viewFromHash(){
+    var h = (location.hash || "").replace("#", "");
+    return VIEWS.indexOf(h) === -1 ? "dashboard" : h;
+  }
+  function showView(v){
+    if (VIEWS.indexOf(v) === -1) v = "dashboard";
+    VIEWS.forEach(function(x){
+      var s = $("view-" + x);
+      if (s) s.classList.toggle("active", x === v);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function(a){
+      a.classList.toggle("active", a.getAttribute("data-view") === v);
+    });
+    if ((location.hash || "").replace("#", "") !== v) history.replaceState(null, "", "#" + v);
+    window.scrollTo(0, 0);
+  }
+  function updateSidebar(){
+    var pend = state.entries.filter(function(e){ return e.status === "Pending"; });
+    var pendTotal = pend.reduce(function(s, e){ return s + (Number(e.amount) || 0); }, 0);
+    var sr = $("sbRate"); if (sr) sr.textContent = $("outHourly").textContent;
+    var sp = $("sbPending"); if (sp) sp.textContent = money(pendTotal);
+    var se = $("sbEntries"); if (se) se.textContent = state.entries.length + (state.entries.length === 1 ? " entry" : " entries");
+    var b = $("owedBadge");
+    if (b){ b.textContent = pend.length; b.style.display = pend.length ? "" : "none"; }
+    var dr = $("dRate"); if (dr) dr.textContent = $("outHourly").textContent;
+    var dd = $("dDay"); if (dd) dd.textContent = $("outDay").textContent;
+    var dh = $("dHours"); if (dh) dh.textContent = $("outHours").textContent;
+    var dp = $("dProject"); if (dp) dp.textContent = $("outProject").textContent;
+  }
+  function renderOwed(){
+    var box = $("owedList");
+    if (!box) return;
+    var pend = state.entries.filter(function(e){ return e.status === "Pending"; })
+      .sort(function(a, b){ return (Number(b.amount) || 0) - (Number(a.amount) || 0); });
+    var tot = pend.reduce(function(s, e){ return s + (Number(e.amount) || 0); }, 0);
+    var t = $("owedTotal"); if (t) t.textContent = money(tot);
+    if (!pend.length){
+      box.innerHTML = '<div class="empty"><div class="big">Nothing outstanding &#127881;</div><p>Every logged invoice is marked as paid. New pending invoices will show up here automatically.</p></div>';
+      return;
+    }
+    box.innerHTML = pend.map(function(e){
+      return '<div class="owed-row"><div class="owed-main"><b>' + esc(e.client) + '</b>' +
+        '<span class="owed-sub">' + esc(e.project || "—") + ' &middot; ' + esc(fmtDate(e.date)) + '</span></div>' +
+        '<div class="owed-amt">' + money(e.amount) + '</div></div>';
+    }).join("");
+  }
+  document.querySelectorAll("[data-view]").forEach(function(a){
+    a.addEventListener("click", function(e){ e.preventDefault(); showView(a.getAttribute("data-view")); });
+  });
+  var og = $("btnOwedGo"); if (og) og.addEventListener("click", function(){ showView("income"); });
+  var rg = $("btnRateGo"); if (rg) rg.addEventListener("click", function(){ showView("rate"); });
+  window.addEventListener("hashchange", function(){ showView(viewFromHash()); });
+
   renderTracker();
+  showView(viewFromHash());
 })();
 </script>
 </body>
