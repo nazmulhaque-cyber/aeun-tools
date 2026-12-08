@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>AEUN Rota Planner</title>
+    <title>AEUN Rota Planner · v2 redesign preview</title>
     <style>
       :root{
         --navy:#0B1F3A; --navy-2:#12294D; --navy-3:#1B3A66;
@@ -102,7 +102,7 @@
       .grid{display:grid;gap:16px}
       .grid.stats{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
       .grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-      .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+      .stat{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
       .stat .stat-label{font-size:12.5px;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
       .stat .stat-value{font-size:27px;font-weight:800;color:var(--navy);margin-top:4px;line-height:1.1}
       .stat .stat-note{font-size:13px;color:var(--ink-2);margin-top:5px}
@@ -118,6 +118,16 @@
       }
       .empty .empty-title{font-size:16px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
       .empty p{margin:0 auto 14px;max-width:440px;font-size:14px}
+      .empty-ico{width:56px;height:56px;border-radius:50%;background:#EAF2FF;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:26px;margin:2px auto 14px}
+      .field-error{display:none;color:var(--danger);font-size:12.5px;font-weight:600;margin-top:2px}
+      .field-error.show{display:block}
+      .field input.invalid,.field select.invalid,.field textarea.invalid{border-color:var(--danger);box-shadow:0 0 0 3px rgba(220,38,38,.15)}
+      .nav-label{font-size:11px;letter-spacing:1.2px;color:#7E93B5;text-transform:uppercase;padding:12px 12px 4px;font-weight:700}
+      .stat.a-teal{border-top-color:var(--teal)}
+      .stat.a-amber{border-top-color:var(--amber)}
+      .stat.a-green{border-top-color:#059669}
+      .stat.a-red{border-top-color:var(--danger)}
+      .today-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:1px}
       .note-line{font-size:12.5px;color:var(--muted);margin-top:10px}
 
       /* ---------- Tables ---------- */
@@ -224,6 +234,8 @@
         max-width:calc(100vw - 32px);text-align:center;
       }
       #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+      #toast.success{background:#047857}
+      #toast.error{background:#B91C1C}
 
       .settings-block{margin-bottom:16px}
       .danger-zone{border-color:#F3B4B4}
@@ -273,12 +285,18 @@
         .brand{padding:12px 16px 8px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:0}
         .brand .brand-biz{margin-top:0}
         .side-foot{display:none}
-        .nav{flex-direction:row;flex-wrap:wrap;overflow-x:visible;padding:6px 10px 12px;gap:4px}
-        .nav button{white-space:nowrap;width:auto;padding:8px 12px}
+        .nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:6px 10px 12px;gap:4px;scrollbar-width:none}
+        .nav::-webkit-scrollbar{display:none}
+        .nav-label{display:none}
+        .nav button{white-space:nowrap;width:auto;padding:8px 12px;flex:0 0 auto}
         .nav .badge{margin-left:4px}
         .main{padding:18px 14px 50px}
         .form-grid{grid-template-columns:1fr}
         .view-head h1{font-size:21px}
+        .grid.stats{grid-template-columns:repeat(2,1fr)}
+        .modal-back{padding:12px 8px}
+        .modal{padding:18px}
+        .main-inner{max-width:100%}
       }
 
       /* ---------- Premium polish (v1.1) ---------- */
@@ -319,6 +337,7 @@
           <div class="brand-biz" id="brandBiz"></div>
         </div>
         <nav class="nav" id="mainNav" aria-label="Main">
+          <div class="nav-label">Menu</div>
           <button type="button" data-view="dashboard" class="active"><span class="nav-ico">▦</span>Dashboard</button>
           <button type="button" data-view="rota"><span class="nav-ico">▤</span>Weekly Rota</button>
           <button type="button" data-view="leave"><span class="nav-ico">✈</span>Leave<span class="badge" id="pendingBadge" style="display:none"></span></button>
@@ -326,7 +345,7 @@
           <button type="button" data-view="templates"><span class="nav-ico">◷</span>Shift Templates</button>
           <button type="button" data-view="settings"><span class="nav-ico">⚙</span>Settings</button>
         </nav>
-        <div class="side-foot">AEUN Rota Planner<br />Your data stays in this browser.</div>
+        <div class="side-foot">AEUN Rota Planner · v2 preview<br />Your data stays in this browser.</div>
       </aside>
 
       <main class="main">
@@ -390,7 +409,7 @@
             <div class="card">
               <h2>Request leave</h2>
               <p style="color:var(--muted);font-size:13.5px;margin:4px 0 14px">New requests start as <strong>Pending</strong>. Leave length counts working days only (Monday–Friday).</p>
-              <form id="leaveForm">
+              <form novalidate id="leaveForm">
                 <div class="form-grid">
                   <div class="field">
                     <label for="lfEmployee">Employee</label>
@@ -610,7 +629,7 @@
       <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="empModalTitle">
         <h2 id="empModalTitle">Add employee</h2>
         <div class="modal-sub">The hourly rate is used only to estimate rota labour cost — never for payroll.</div>
-        <form id="empForm">
+        <form novalidate id="empForm">
           <div class="form-grid">
             <div class="field">
               <label for="efName">Full name *</label>
@@ -662,7 +681,7 @@
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tplModalTitle">
         <h2 id="tplModalTitle">Add shift template</h2>
         <div class="modal-sub" id="tplPaidLine">Paid hours update as you type.</div>
-        <form id="tplForm">
+        <form novalidate id="tplForm">
           <div class="field">
             <label for="tfName">Template name *</label>
             <input type="text" id="tfName" required placeholder="e.g. Early" />
@@ -698,7 +717,7 @@
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="leaveModalTitle">
         <h2 id="leaveModalTitle">Edit leave request</h2>
         <div class="modal-sub">Leave length counts working days only (Monday–Friday).</div>
-        <form id="leaveEditForm">
+        <form novalidate id="leaveEditForm">
           <div class="form-grid">
             <div class="field">
               <label for="lefEmployee">Employee</label>
@@ -947,9 +966,10 @@ function employeeWeekHours(empId, dates){
 
 /* ---------- Toast & confirm ---------- */
 var toastTimer = null;
-function toast(msg){
+function toast(msg, type){
   var el = document.getElementById("toast");
-  el.textContent = msg; el.classList.add("show");
+  el.textContent = (type === "success" ? "✓ " : type === "error" ? "✕ " : "") + msg;
+  el.className = "show" + (type ? " " + type : "");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
 }
@@ -968,6 +988,26 @@ document.getElementById("confirmYes").addEventListener("click", function(){
   document.getElementById("confirmBack").classList.remove("open");
   var cb = confirmCb; confirmCb = null;
   if(cb) cb();
+});
+
+/* ---------- Inline field errors ---------- */
+function fieldError(input, msg){
+  if(!input) return;
+  var wrap = input.closest(".field"); if(!wrap) return;
+  var err = wrap.querySelector(".field-error");
+  if(!err){ err = document.createElement("div"); err.className = "field-error"; wrap.appendChild(err); }
+  err.textContent = msg; err.classList.add("show");
+  input.classList.add("invalid"); input.setAttribute("aria-invalid", "true");
+}
+function clearFieldError(input){
+  if(!input) return;
+  var wrap = input.closest(".field"); if(!wrap) return;
+  var err = wrap.querySelector(".field-error");
+  if(err){ err.textContent = ""; err.classList.remove("show"); }
+  input.classList.remove("invalid"); input.removeAttribute("aria-invalid");
+}
+document.addEventListener("input", function(e){
+  if(e.target && e.target.closest && e.target.closest(".field")) clearFieldError(e.target);
 });
 
 /* ---------- Navigation ---------- */
@@ -1053,22 +1093,37 @@ function renderDashboard(){
 
   var html = "";
   if(actives.length === 0 && state.employees.length === 0){
-    html += '<div class="empty"><div class="empty-title">Welcome to AEUN Rota Planner</div>' +
+    html += '<div class="empty"><div class="empty-ico">▦</div><div class="empty-title">Welcome to AEUN Rota Planner</div>' +
       '<p>Nothing is set up yet. Add your first employee, create a shift template or two, and your rota builds itself. You can also explore with ready-made example data from Settings.</p>' +
       '<button type="button" class="btn primary" id="dashAddEmp">Add your first employee</button> ' +
       '<button type="button" class="btn" data-goto-settings>Load demo data in Settings</button></div>';
   }
 
   html += '<div class="grid stats">' +
-    statCard("Active employees", String(actives.length), state.employees.length - actives.length > 0 ? (state.employees.length - actives.length) + " archived" : "Everyone on the team") +
-    statCard("Working today", String(workingToday.length), workingToday.length ? workingToday.map(function(w){ return esc(w.emp.name.split(" ")[0]); }).join(", ") : "Nobody is scheduled today") +
-    statCard("On leave today", String(onLeaveToday.length), onLeaveToday.length ? onLeaveToday.map(function(e){ return esc(e.name); }).join(", ") : "Nobody is away today") +
-    statCard("Scheduled hours this week", fmtHours(totals.hours) + " h", "Across " + actives.length + " active staff") +
-    statCard("Estimated labour cost this week", money(totals.cost), "Paid hours × hourly rates — estimate only") +
-    statCard("Pending leave requests", String(pendingCount), pendingCount ? "Waiting for a decision" : "Nothing waiting") +
+    statCard("Active employees", String(actives.length), actives.length === 0 ? "Add your team to get started" : (state.employees.length - actives.length > 0 ? (state.employees.length - actives.length) + " archived" : "Everyone on the team"), "") +
+    statCard("Working today", String(workingToday.length), workingToday.length ? workingToday.map(function(w){ return esc(w.emp.name.split(" ")[0]); }).join(", ") : "Nobody is scheduled today", "a-teal") +
+    statCard("On leave today", String(onLeaveToday.length), onLeaveToday.length ? onLeaveToday.map(function(e){ return esc(e.name); }).join(", ") : "Nobody is away today", "a-amber") +
+    statCard("Scheduled hours this week", fmtHours(totals.hours) + " h", "Across " + actives.length + " active staff", "") +
+    statCard("Estimated labour cost this week", money(totals.cost), "Paid hours × hourly rates — estimate only", "a-green") +
+    statCard("Pending leave requests", String(pendingCount), pendingCount ? "Waiting for a decision" : "Nothing waiting", pendingCount ? "a-red" : "") +
   '</div>';
 
   html += '<div class="grid two section-gap">';
+  /* Today at a glance */
+  html += '<div class="card"><h2>Today at a glance</h2>';
+  if(workingToday.length === 0 && onLeaveToday.length === 0){
+    html += '<p style="color:var(--muted);margin:6px 0 0">Nobody is scheduled to work today.</p>';
+  } else {
+    html += '<ul class="list-clean">';
+    workingToday.forEach(function(w){
+      html += '<li><span class="today-dot" style="background:' + esc(w.shift.color || "#94A3B8") + '"></span><span class="who">' + esc(w.emp.name) + '</span><span class="meta">' + esc(w.shift.start) + "–" + esc(w.shift.end) + (w.shift.templateName ? " · " + esc(w.shift.templateName) : "") + " · " + fmtHours(paidHours(w.shift.start, w.shift.end, w.shift.breakMins)) + 'h paid</span></li>';
+    });
+    onLeaveToday.forEach(function(e){
+      html += '<li><span class="today-dot" style="background:#FFB020"></span><span class="who">' + esc(e.name) + '</span><span class="meta">On leave today</span></li>';
+    });
+    html += '</ul>';
+  }
+  html += '</div>';
   /* Away this week */
   html += '<div class="card"><h2>Away this week</h2>';
   if(awayThisWeek.length === 0){
@@ -1118,8 +1173,8 @@ function renderDashboard(){
   var gotoSettings = document.querySelector("[data-goto-settings]");
   if(gotoSettings) gotoSettings.addEventListener("click", function(){ showView("settings"); });
 }
-function statCard(label, value, note){
-  return '<div class="stat"><div class="stat-label">' + esc(label) + '</div><div class="stat-value">' + esc(value) +
+function statCard(label, value, note, accent){
+  return '<div class="stat' + (accent ? ' ' + accent : '') + '"><div class="stat-label">' + esc(label) + '</div><div class="stat-value">' + esc(value) +
     '</div><div class="stat-note">' + note + '</div></div>';
 }
 
@@ -1134,7 +1189,7 @@ function renderRota(){
 
   var container = document.getElementById("rotaContent");
   if(actives.length === 0){
-    container.innerHTML = '<div class="empty"><div class="empty-title">No active employees yet</div>' +
+    container.innerHTML = '<div class="empty"><div class="empty-ico">▤</div><div class="empty-title">No active employees yet</div>' +
       '<p>The rota needs people. Add employees first, then click any day to give them a shift.</p>' +
       '<button type="button" class="btn primary" id="rotaAddEmp">Go to Employees</button></div>';
     document.getElementById("rotaAddEmp").addEventListener("click", function(){ showView("employees"); });
@@ -1241,7 +1296,7 @@ document.getElementById("copyLastWeek").addEventListener("click", function(){
     });
   });
   saveState(); renderAll();
-  toast(copied > 0 ? "Copied " + copied + " entr" + (copied === 1 ? "y" : "ies") + " from last week" + (skippedLeave ? " (" + skippedLeave + " skipped — on leave)" : "") : "Nothing to copy — last week has no entries for this team");
+  toast(copied > 0 ? "Copied " + copied + " entr" + (copied === 1 ? "y" : "ies") + " from last week" + (skippedLeave ? " (" + skippedLeave + " skipped — on leave)" : "") : "Nothing to copy — last week has no entries for this team", copied > 0 ? "success" : "info");
 });
 document.getElementById("clearWeek").addEventListener("click", function(){
   var ws = state.settings.weekStart;
@@ -1250,7 +1305,7 @@ document.getElementById("clearWeek").addEventListener("click", function(){
   if(count === 0){ toast("This week is already empty"); return; }
   askConfirm("Clear this week?", "This removes all " + count + " shift entries between " + fmtDate(dates[0]) + " and " + fmtDate(dates[6]) + ". Leave requests are not affected.", "Clear week", function(){
     state.shifts = state.shifts.filter(function(sh){ return dates.indexOf(sh.date) === -1; });
-    saveState(); renderAll(); toast("Week cleared");
+    saveState(); renderAll(); toast("Week cleared", "success");
   });
 });
 
@@ -1324,7 +1379,7 @@ document.getElementById("cmRemove").addEventListener("click", function(){
   var existing = shiftFor(cellCtx.empId, cellCtx.iso);
   if(existing){
     state.shifts = state.shifts.filter(function(sh){ return sh.id !== existing.id; });
-    saveState(); closeCellEditor(); renderAll(); toast("Entry removed");
+    saveState(); closeCellEditor(); renderAll(); toast("Entry removed", "success");
   }
 });
 document.getElementById("cmSave").addEventListener("click", function(){
@@ -1336,7 +1391,7 @@ document.getElementById("cmSave").addEventListener("click", function(){
     entry = { employeeId: empId, date: iso, type: "dayoff", start: "", end: "", breakMins: 0, templateName: "", color: "", note: note };
   } else {
     var s = document.getElementById("cmStart").value, e = document.getElementById("cmEnd").value;
-    if(!s || !e){ toast("Please enter both a start and an end time"); return; }
+    if(!s || !e){ if(!s) fieldError(document.getElementById("cmStart"), "Enter a start time"); if(!e) fieldError(document.getElementById("cmEnd"), "Enter an end time"); toast("Please enter both a start and an end time", "error"); return; }
     var tpl = templateById(document.getElementById("cmTemplate").value);
     var fromTemplate = tpl && tpl.start === s && tpl.end === e && num(tpl.breakMins,0) === num(document.getElementById("cmBreak").value,0);
     entry = {
@@ -1350,7 +1405,7 @@ document.getElementById("cmSave").addEventListener("click", function(){
   if(existing){ entry.id = existing.id; Object.assign(existing, entry); }
   else { entry.id = uid(); state.shifts.push(entry); }
   saveState(); closeCellEditor(); renderAll();
-  toast(cellCtx.mode === "dayoff" ? "Day off saved" : "Shift saved");
+  toast(cellCtx.mode === "dayoff" ? "Day off saved" : "Shift saved", "success");
 });
 
 /* ============================================================
@@ -1378,9 +1433,13 @@ document.getElementById("leaveForm").addEventListener("submit", function(e){
   e.preventDefault();
   var empId = document.getElementById("lfEmployee").value;
   var first = document.getElementById("lfFirst").value, last = document.getElementById("lfLast").value;
-  if(!empId){ toast("Add an employee first"); return; }
-  if(!first || !last){ toast("Pick the first and last day"); return; }
-  if(last < first){ toast("Last day must be after the first day"); return; }
+  if(!empId){ toast("Add an employee first", "error"); return; }
+  var lfBad = false;
+  if(!first){ fieldError(document.getElementById("lfFirst"), "Pick the first day"); lfBad = true; } else clearFieldError(document.getElementById("lfFirst"));
+  if(!last){ fieldError(document.getElementById("lfLast"), "Pick the last day"); lfBad = true; } else clearFieldError(document.getElementById("lfLast"));
+  if(lfBad){ toast("Pick the first and last day", "error"); return; }
+  if(last < first){ fieldError(document.getElementById("lfLast"), "The last day is before the first day"); toast("Last day must be after the first day", "error"); return; }
+  clearFieldError(document.getElementById("lfLast"));
   state.leaves.push({
     id: uid(), employeeId: empId,
     type: document.getElementById("lfType").value,
@@ -1389,7 +1448,7 @@ document.getElementById("leaveForm").addEventListener("submit", function(e){
   });
   saveState();
   document.getElementById("lfNote").value = "";
-  updateLeaveDays(); renderAll(); toast("Leave request added as Pending");
+  updateLeaveDays(); renderAll(); toast("Leave request added as Pending", "success");
 });
 
 function renderLeave(){
@@ -1402,7 +1461,7 @@ function renderLeave(){
   var actives = state.employees.slice().sort(function(a,b){ return a.name < b.name ? -1 : 1; });
   var bc = document.getElementById("balanceContent");
   if(actives.length === 0){
-    bc.innerHTML = '<div class="empty"><div class="empty-title">No employees yet</div><p>Add employees and their leave balances will appear here.</p></div>';
+    bc.innerHTML = '<div class="empty"><div class="empty-ico">✈</div><div class="empty-title">No employees yet</div><p>Add employees and their leave balances will appear here.</p></div>';
   } else {
     var rows = actives.map(function(emp){
       var t = leaveYearTotals(emp.id, year);
@@ -1422,7 +1481,7 @@ function renderLeave(){
 
   var list = document.getElementById("leaveList");
   if(state.leaves.length === 0){
-    list.innerHTML = '<div class="empty"><div class="empty-title">No leave requests yet</div><p>Use the form above to record the first one.</p></div>';
+    list.innerHTML = '<div class="empty"><div class="empty-ico">✈</div><div class="empty-title">No leave requests yet</div><p>Use the form above to record the first one.</p></div>';
     return;
   }
   var sorted = state.leaves.slice().sort(function(a,b){ return a.firstDay < b.firstDay ? 1 : -1; });
@@ -1447,13 +1506,13 @@ function renderLeave(){
       var id = btn.getAttribute("data-id"), act = btn.getAttribute("data-leave-act");
       var leave = state.leaves.filter(function(x){ return x.id === id; })[0];
       if(!leave) return;
-      if(act === "approve"){ leave.status = "Approved"; saveState(); renderAll(); toast("Leave approved"); }
-      else if(act === "decline"){ leave.status = "Declined"; saveState(); renderAll(); toast("Leave declined"); }
+      if(act === "approve"){ leave.status = "Approved"; saveState(); renderAll(); toast("Leave approved", "success"); }
+      else if(act === "decline"){ leave.status = "Declined"; saveState(); renderAll(); toast("Leave declined", "success"); }
       else if(act === "edit"){ openLeaveEdit(leave); }
       else if(act === "delete"){
         askConfirm("Delete this leave request?", "The request will be removed permanently and balances will update.", "Delete", function(){
           state.leaves = state.leaves.filter(function(x){ return x.id !== id; });
-          saveState(); renderAll(); toast("Leave request deleted");
+          saveState(); renderAll(); toast("Leave request deleted", "success");
         });
       }
     });
@@ -1486,7 +1545,8 @@ document.getElementById("leaveEditForm").addEventListener("submit", function(e){
   var leave = state.leaves.filter(function(x){ return x.id === editingLeaveId; })[0];
   if(!leave) return;
   var first = document.getElementById("lefFirst").value, last = document.getElementById("lefLast").value;
-  if(last < first){ toast("Last day must be after the first day"); return; }
+  if(last < first){ fieldError(document.getElementById("lefLast"), "The last day is before the first day"); toast("Last day must be after the first day", "error"); return; }
+  clearFieldError(document.getElementById("lefLast"));
   leave.employeeId = document.getElementById("lefEmployee").value;
   leave.type = document.getElementById("lefType").value;
   leave.firstDay = first; leave.lastDay = last;
@@ -1494,7 +1554,7 @@ document.getElementById("leaveEditForm").addEventListener("submit", function(e){
   leave.note = document.getElementById("lefNote").value.trim();
   saveState();
   document.getElementById("leaveModalBack").classList.remove("open");
-  renderAll(); toast("Leave request updated");
+  renderAll(); toast("Leave request updated", "success");
 });
 
 /* ============================================================
@@ -1507,7 +1567,7 @@ function renderEmployees(){
     actives.length + " active" + (state.employees.length - actives.length > 0 ? " · " + (state.employees.length - actives.length) + " archived" : "");
   var container = document.getElementById("employeeContent");
   if(state.employees.length === 0){
-    container.innerHTML = '<div class="empty"><div class="empty-title">No employees yet</div>' +
+    container.innerHTML = '<div class="empty"><div class="empty-ico">☰</div><div class="empty-title">No employees yet</div>' +
       '<p>Add the people on your team — name, role, hourly rate and contracted hours — and they will appear on the rota.</p>' +
       '<button type="button" class="btn primary" id="empEmptyAdd">Add your first employee</button></div>';
     document.getElementById("empEmptyAdd").addEventListener("click", function(){ openEmployeeModal(null); });
@@ -1521,7 +1581,7 @@ function renderEmployees(){
     var remaining = leaveRemaining(emp, year);
     return '<div class="item-card"><div class="ic-head"><div style="flex:1">' +
       '<div class="ic-title">' + esc(emp.name) + '</div>' +
-      '<div class="ic-sub">' + esc(emp.role || "No role set") + '</div></div>' +
+      (emp.role ? '<div class="ic-sub">' + esc(emp.role) + '</div>' : "") + '</div>' +
       (emp.archived ? '<span class="pill archived">Archived</span>' : '<span class="pill active">Active</span>') + '</div>' +
       '<dl class="ic-rows">' +
       '<div><dt>Hourly rate</dt><dd>' + money(num(emp.rate,0)) + ' /h</dd></div>' +
@@ -1546,14 +1606,14 @@ function renderEmployees(){
       if(act === "edit") openEmployeeModal(emp);
       else if(act === "archive"){
         emp.archived = !emp.archived; saveState(); renderAll();
-        toast(emp.archived ? emp.name + " archived — hidden from the rota" : emp.name + " is active again");
+        toast(emp.archived ? emp.name + " archived — hidden from the rota" : emp.name + " is active again", "success");
       }
       else if(act === "delete"){
         askConfirm("Delete " + emp.name + "?", "This permanently removes the employee together with all of their shifts and leave requests.", "Delete employee", function(){
           state.employees = state.employees.filter(function(x){ return x.id !== id; });
           state.shifts = state.shifts.filter(function(x){ return x.employeeId !== id; });
           state.leaves = state.leaves.filter(function(x){ return x.employeeId !== id; });
-          saveState(); renderAll(); toast("Employee deleted");
+          saveState(); renderAll(); toast("Employee deleted", "success");
         });
       }
     });
@@ -1579,7 +1639,8 @@ document.getElementById("efCancel").addEventListener("click", function(){ docume
 document.getElementById("empForm").addEventListener("submit", function(e){
   e.preventDefault();
   var name = document.getElementById("efName").value.trim();
-  if(!name){ toast("Please enter a name"); return; }
+  if(!name){ fieldError(document.getElementById("efName"), "Enter the employee's name"); toast("Please enter a name", "error"); return; }
+  clearFieldError(document.getElementById("efName"));
   var data = {
     name: name,
     role: document.getElementById("efRole").value.trim(),
@@ -1594,11 +1655,11 @@ document.getElementById("empForm").addEventListener("submit", function(e){
   if(editingEmpId){
     var emp = employeeById(editingEmpId);
     if(emp) Object.assign(emp, data);
-    toast("Employee updated");
+    toast("Employee updated", "success");
   } else {
     data.id = uid(); data.archived = false;
     state.employees.push(data);
-    toast("Employee added");
+    toast("Employee added", "success");
   }
   saveState();
   document.getElementById("empModalBack").classList.remove("open");
@@ -1611,7 +1672,7 @@ document.getElementById("empForm").addEventListener("submit", function(e){
 function renderTemplates(){
   var container = document.getElementById("templateContent");
   if(state.templates.length === 0){
-    container.innerHTML = '<div class="empty"><div class="empty-title">No shift templates yet</div>' +
+    container.innerHTML = '<div class="empty"><div class="empty-ico">◷</div><div class="empty-title">No shift templates yet</div>' +
       '<p>Templates like “Early 07:00–15:00” let you fill the rota in one click instead of typing times every time.</p>' +
       '<button type="button" class="btn primary" id="tplEmptyAdd">Add your first template</button></div>';
     document.getElementById("tplEmptyAdd").addEventListener("click", function(){ openTemplateModal(null); });
@@ -1642,7 +1703,7 @@ function renderTemplates(){
       else if(act === "delete"){
         askConfirm("Delete template “" + tpl.name + "”?", "Shifts already on the rota keep their times; only the reusable template is removed.", "Delete template", function(){
           state.templates = state.templates.filter(function(x){ return x.id !== id; });
-          saveState(); renderAll(); toast("Template deleted");
+          saveState(); renderAll(); toast("Template deleted", "success");
         });
       }
     });
@@ -1676,7 +1737,8 @@ document.getElementById("tfCancel").addEventListener("click", function(){ docume
 document.getElementById("tplForm").addEventListener("submit", function(e){
   e.preventDefault();
   var name = document.getElementById("tfName").value.trim();
-  if(!name){ toast("Please enter a template name"); return; }
+  if(!name){ fieldError(document.getElementById("tfName"), "Give the template a name, e.g. Early"); toast("Please enter a template name", "error"); return; }
+  clearFieldError(document.getElementById("tfName"));
   var data = {
     name: name,
     start: document.getElementById("tfStart").value,
@@ -1684,14 +1746,14 @@ document.getElementById("tplForm").addEventListener("submit", function(e){
     breakMins: Math.max(0, num(document.getElementById("tfBreak").value, 0)),
     color: document.getElementById("tfColor").value || "#1D6FF2"
   };
-  if(!data.start || !data.end){ toast("Please enter both times"); return; }
+  if(!data.start || !data.end){ if(!data.start) fieldError(document.getElementById("tfStart"), "Pick a start time"); if(!data.end) fieldError(document.getElementById("tfEnd"), "Pick an end time"); toast("Please enter both times", "error"); return; }
   if(editingTplId){
     var tpl = templateById(editingTplId);
     if(tpl) Object.assign(tpl, data);
-    toast("Template updated");
+    toast("Template updated", "success");
   } else {
     data.id = uid(); state.templates.push(data);
-    toast("Template added");
+    toast("Template added", "success");
   }
   saveState();
   document.getElementById("tplModalBack").classList.remove("open");
@@ -1722,7 +1784,7 @@ document.getElementById("settingsForm").addEventListener("submit", function(e){
   state.settings.weekStart = document.getElementById("sfWeekStart").value;
   state.settings.defaultEntitlement = Math.max(0, num(document.getElementById("sfEntitlement").value, 25));
   state.settings.rotaNote = document.getElementById("sfRotaNote").value.trim();
-  saveState(); renderAll(); toast("Settings saved");
+  saveState(); renderAll(); toast("Settings saved", "success");
 });
 document.getElementById("exportBtn").addEventListener("click", function(){
   var payload = {
@@ -1738,7 +1800,7 @@ document.getElementById("exportBtn").addEventListener("click", function(){
   document.body.appendChild(a); a.click();
   document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
-  toast("Backup downloaded");
+  toast("Backup downloaded", "success");
 });
 document.getElementById("importBtn").addEventListener("click", function(){
   document.getElementById("importFile").click();
@@ -1751,9 +1813,9 @@ document.getElementById("importFile").addEventListener("change", function(){
   reader.onload = function(){
     var parsed;
     try{ parsed = JSON.parse(String(reader.result)); }
-    catch(err){ toast("That file is not a valid backup"); return; }
+    catch(err){ toast("That file is not a valid backup", "error"); return; }
     if(!parsed || !Array.isArray(parsed.employees) || !Array.isArray(parsed.shifts)){
-      toast("That file does not look like an AEUN Rota Planner backup"); return;
+      toast("That file does not look like an AEUN Rota Planner backup", "error"); return;
     }
     askConfirm("Import this backup?", "It will replace everything currently saved — employees, templates, shifts, leave and settings.", "Import & replace", function(){
       var base = defaultState();
@@ -1765,7 +1827,7 @@ document.getElementById("importFile").addEventListener("change", function(){
       state = base;
       rotaAnchor = todayISO();
       saveState(); fillSettingsForm(); renderAll();
-      toast("Backup imported");
+      toast("Backup imported", "success");
     });
   };
   reader.readAsText(file);
@@ -1775,7 +1837,7 @@ document.getElementById("eraseBtn").addEventListener("click", function(){
     state = defaultState();
     rotaAnchor = todayISO();
     saveState(); fillSettingsForm(); renderAll();
-    toast("All data erased — starting empty");
+    toast("All data erased — starting empty", "success");
   });
 });
 document.getElementById("demoBtn").addEventListener("click", function(){
@@ -1783,7 +1845,7 @@ document.getElementById("demoBtn").addEventListener("click", function(){
     state = buildDemoData();
     rotaAnchor = todayISO();
     saveState(); fillSettingsForm(); renderAll();
-    toast("Sample data loaded — explore the rota");
+    toast("Sample data loaded — explore the rota", "success");
     showView("dashboard");
   });
 });

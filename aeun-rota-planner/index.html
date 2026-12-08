@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEUN Rota Planner — Staff Rotas, Shifts &amp; Leave Manager</title>
+<meta name="description" content="Plan the weekly staff rota in minutes, manage leave requests and balances, and see hours and estimated labour cost instantly. One file, no subscription, works offline.">
+<style>
+  :root{--navy:#0B1F3A;--navy2:#12294D;--blue:#1D6FF2;--ink:#0F172A;--mut:#64748B;--line:#E2E8F0;--bg:#F4F7FB;--teal:#00C2A8}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);z-index:10}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--navy);text-decoration:none}
+  .logo span{width:34px;height:34px;border-radius:9px;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:17px}
+  .logo em{font-style:normal;color:var(--teal)}
+  .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;padding:12px 26px;border-radius:10px;text-decoration:none;font-size:16px;border:0;cursor:pointer}
+  .btn:hover{background:#1559C7}
+  .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  .btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  .btn.dark{background:var(--navy)}
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,#12264A 60%,#123B7A 100%);color:#fff;padding:84px 0 72px}
+  .hero h1{font-size:52px;line-height:1.12;letter-spacing:-1px;max-width:680px}
+  .hero h1 em{font-style:normal;color:#7FB3FF}
+  .hero p{color:#CBD5E1;font-size:19px;max-width:620px;margin:20px 0 30px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .hero .note{font-size:14px;color:#94A3B8;margin-top:16px}
+  .hero .shot{margin-top:48px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .hero .shot img{width:100%;display:block}
+  section{padding:72px 0}
+  .alt{background:var(--bg)}
+  h2{font-size:34px;letter-spacing:-.5px;margin-bottom:12px;color:var(--navy)}
+  .sub{color:var(--mut);font-size:18px;max-width:660px;margin-bottom:36px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+  .card h3{font-size:18px;margin:12px 0 6px;color:var(--navy)}
+  .card p{color:var(--mut);font-size:15px}
+  .ic{width:44px;height:44px;border-radius:11px;background:#EAF2FF;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:22px}
+  .who{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .who .card h3{margin-top:0}
+  .who .card p{font-size:15px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+  .step b{font-size:13px;color:var(--blue);letter-spacing:1px}
+  .step h3{margin:8px 0 6px;color:var(--navy)}
+  .step p{color:var(--mut);font-size:15px}
+  .tour{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .tour figure{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .tour img{width:100%;display:block;border-bottom:1px solid var(--line)}
+  .tour figcaption{padding:16px 20px}
+  .tour figcaption b{display:block;font-size:16px;color:var(--navy)}
+  .tour figcaption span{font-size:14px;color:var(--mut)}
+  .tour .wide{grid-column:1/-1}
+  .specs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .specs span{background:#EAF2FF;color:#12325F;border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600}
+  .price{background:var(--navy);color:#fff;border-radius:20px;padding:48px;text-align:center}
+  .price h2{color:#fff}
+  .price .amt{font-size:56px;font-weight:800;margin:10px 0 4px}
+  .price p{color:#CBD5E1}
+  .price .btn{margin-top:26px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+  .faq summary{font-weight:700;cursor:pointer;color:var(--navy)}
+  .faq p{color:var(--mut);margin-top:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:14px;text-align:center}
+  @media(max-width:760px){
+    header .wrap{padding:0 16px}
+    .logo{font-size:17px;white-space:nowrap}
+    .logo span{width:30px;height:30px;font-size:15px}
+    header .btn{padding:9px 14px;font-size:14px;white-space:nowrap}
+    .hero{padding:56px 0}
+    .hero h1{font-size:36px}
+    .grid,.steps,.tour,.who{grid-template-columns:1fr}
+    .tour .wide{grid-column:auto}
+    section{padding:52px 0}
+    .price{padding:36px 22px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><span>▤</span> AEUN <em>Rota Planner</em></a>
+    <a class="btn" href="https://nazmulhaque-cyber.github.io/aeun-tools/aeun-rota-planner.html">Live Demo →</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>The weekly rota, done in minutes. <em>Not hours.</em></h1>
+    <p>AEUN Rota Planner is a complete staff scheduling and time-off planner — a click-to-edit weekly grid, leave requests with balances, and the week's hours and estimated labour cost at a glance. One file, no subscription, works offline.</p>
+    <div class="cta">
+      <a class="btn" href="https://nazmulhaque-cyber.github.io/aeun-tools/aeun-rota-planner.html">Try the Live Demo →</a>
+      <a class="btn ghost" href="#pricing">See pricing</a>
+    </div>
+    <p class="note">No sign-up. No monthly fee. Your data stays in your own browser.</p>
+    <div class="shot"><img src="shot-2.png" alt="AEUN Rota Planner weekly rota — six staff across seven days with per-person totals and the week labour cost"></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="sub">Most rota tools stop at the grid. Rota Planner handles the leave book, the balances and the cost picture too — so the rota, the holiday calendar and the wage estimate never live in three different places again.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">▤</div><h3>Click-to-edit weekly rota</h3><p>Staff down the side, seven days across the top. Click any cell to drop in a shift or mark a day off, and watch per-person totals update — with a warning when someone goes over their contracted hours.</p></div>
+      <div class="card"><div class="ic">◷</div><h3>Shift templates &amp; overnight shifts</h3><p>Save your Early, Day, Late and Night patterns once, then reuse them in one click. Shifts that run past midnight — 22:00 to 06:00 — are calculated properly, minus the unpaid break.</p></div>
+      <div class="card"><div class="ic">✈</div><h3>Leave without the spreadsheet</h3><p>Annual, sick, unpaid and other leave requests, approved or declined in one click. Working days are counted automatically and approved leave appears on the rota, blocking double-booking.</p></div>
+      <div class="card"><div class="ic">⚖</div><h3>Balances that answer themselves</h3><p>Every employee's balance — entitlement minus approved and pending — stays up to date on its own, so “how many days do I have left?” never needs a spreadsheet again.</p></div>
+      <div class="card"><div class="ic">▦</div><h3>A dashboard that tells the day</h3><p>Who is working today, who is away, scheduled hours and estimated labour cost for the week, pending requests and any day with nobody scheduled — the whole week in one glance.</p></div>
+      <div class="card"><div class="ic">💰</div><h3>Hours &amp; labour cost, instantly</h3><p>The rota totals paid hours and the estimated labour cost (paid hours × hourly rate — an estimate only, never payroll) for every person and for the whole week.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>Private by design</h3><p>Single HTML file, no server, no database. All data stays in your browser (localStorage), with JSON backup export and import. Works fully offline.</p></div>
+      <div class="card"><div class="ic">🖨</div><h3>Print-ready rota sheets</h3><p>One click builds a clean rota sheet or leave summary for the wall or the noticeboard — business name, week dates and your own note printed at the top.</p></div>
+      <div class="card"><div class="ic">↻</div><h3>Copy last week in one click</h3><p>A good week becomes next week's starting point. Copy it over, adjust the gaps, and approved leave is respected automatically — nobody gets scheduled over a holiday.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Who it's for</h2>
+    <p class="sub">Built for small teams where one person does the rota — no HR department, no monthly software bill, no training course.</p>
+    <div class="who">
+      <div class="card"><h3>☕ Cafés &amp; restaurants</h3><p>Early, day, late and night shifts across a seven-day week, with a sample café team included so you can see it working before you add your own staff.</p></div>
+      <div class="card"><h3>🛍️ Shops &amp; retail</h3><p>Part-time and weekend staff, contracted hours per person, and a clear warning whenever someone is scheduled over their contract.</p></div>
+      <div class="card"><h3>💇 Salons, clinics &amp; studios</h3><p>Small teams where leave clashes hurt. Approved leave blocks the rota automatically, and balances show who still has days left.</p></div>
+      <div class="card"><h3>🏢 Any small team</h3><p>Up to any size, from two people to fifty. If you plan shifts in a spreadsheet today, this replaces it — and answers the leave questions too.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Product tour — every screen, real</h2>
+    <p class="sub">Real screens from the app, with the sample café team (The Corner Café, six staff) so you can see exactly how it works. Try the same screens live in the demo.</p>
+    <div class="tour">
+      <figure class="wide"><img loading="lazy" src="shot-1.png" alt="Dashboard — active employees, working today, on leave today, scheduled hours, estimated labour cost and pending leave requests"><figcaption><b>Dashboard</b><span>Who is working today, who is away, the week's hours and estimated labour cost, and any day with nobody scheduled.</span></figcaption></figure>
+      <figure class="wide"><img loading="lazy" src="shot-2.png" alt="Weekly rota — six staff across seven days, shifts colour-coded by template, approved leave shown, per-person totals and week labour cost"><figcaption><b>Weekly rota</b><span>The heart of the app. Click any cell to add or change a shift; approved leave shows first and blocks double-booking.</span></figcaption></figure>
+      <figure><img loading="lazy" src="shot-modal.png" alt="Shift editor — Tom Becker, Monday 7 December, Early template 07:00 to 15:00, 7.5 hours paid"><figcaption><b>Shift editor</b><span>Pick a template, adjust the times, paid time works itself out — including shifts past midnight.</span></figcaption></figure>
+      <figure><img loading="lazy" src="shot-3.png" alt="Employee cards — roles, hourly rates, contracted hours and leave remaining for all six staff"><figcaption><b>Employees</b><span>Your team at a glance — role, hourly rate, contracted hours and leave remaining.</span></figcaption></figure>
+      <figure><img loading="lazy" src="shot-4.png" alt="Leave balances table and all leave requests with pending, approved and declined statuses"><figcaption><b>Leave balances &amp; requests</b><span>Entitlement, approved and pending days per person, with one-click approve and decline.</span></figcaption></figure>
+      <figure><img loading="lazy" src="shot-4-top.png" alt="Leave request form — employee, leave type, first and last day, working days counted automatically"><figcaption><b>Request leave</b><span>New requests start as Pending. Leave length counts working days only, Monday to Friday.</span></figcaption></figure>
+      <figure><img loading="lazy" src="shot-5.png" alt="Shift templates — Early, Day, Late and Night with times, breaks and paid hours"><figcaption><b>Shift templates</b><span>Reusable shifts you drop into the rota in one click — paid hours already have the unpaid break taken off.</span></figcaption></figure>
+      <figure><img loading="lazy" src="shot-6.png" alt="Settings — business profile, currency, week start, leave entitlement, backup and restore"><figcaption><b>Settings &amp; backup</b><span>Business details, currency (USD, GBP or EUR), week start and JSON backup export and import.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>How to use it</h2>
+    <p class="sub">Three steps, and this week's rota is already on the wall.</p>
+    <div class="steps">
+      <div class="step"><b>STEP 1</b><h3>Set up once</h3><p>Save your business name, currency (USD, GBP or EUR), week start and default leave entitlement. Add your team and your shift templates — or explore first with the built-in sample café.</p></div>
+      <div class="step"><b>STEP 2</b><h3>Build the week</h3><p>Click cells to assign shifts, or copy a good week into the next one. Check the per-person totals and the estimated labour cost as you go.</p></div>
+      <div class="step"><b>STEP 3</b><h3>Share &amp; approve</h3><p>Print the rota sheet for the wall, then approve leave requests as they come in — balances and the rota update themselves.</p></div>
+    </div>
+    <div class="specs" style="margin-top:28px">
+      <span>Single HTML file</span><span>No server · no database</span><span>Works offline</span><span>Data stays in your browser</span><span>JSON backup &amp; restore</span><span>Print-ready sheets</span><span>Desktop, tablet &amp; phone</span><span>USD · GBP · EUR</span>
+    </div>
+    <p style="margin-top:28px"><a class="btn dark" href="https://nazmulhaque-cyber.github.io/aeun-tools/aeun-rota-planner.html">Open the Live Demo →</a></p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="price">
+      <h2>One price. Yours forever.</h2>
+      <div class="amt">$39</div>
+      <p>One-time payment — no subscription, no per-employee fee.<br>Comparable scheduling software costs $10–$30 every month, per location.</p>
+      <a class="btn" href="https://nazmulhaque-cyber.github.io/aeun-tools/aeun-rota-planner.html">Try the Live Demo first →</a>
+      <p style="margin-top:18px;font-size:14px">You receive the complete app as a single HTML file — open it in any modern browser or host it anywhere static.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap faq">
+    <h2>Questions, answered</h2>
+    <p class="sub">The short version — the full guide is inside the package.</p>
+    <details><summary>Do I need a server or a subscription?</summary><p>No. It is a single HTML file. Open it in any modern browser, or put it on any static hosting. There is no server, no database and no monthly fee.</p></details>
+    <details><summary>Where is my data stored?</summary><p>In your own browser (localStorage). Nothing leaves your device. A built-in JSON export/import keeps your data portable and backed up.</p></details>
+    <details><summary>Does it run payroll?</summary><p>No — and it says so in the app. Labour cost is an estimate only: paid hours multiplied by each person's hourly rate, with no tax or statutory calculations.</p></details>
+    <details><summary>Can it handle night shifts?</summary><p>Yes. A finish time earlier than the start time counts as running past midnight, so a 22:00–06:00 shift is paid correctly, minus its unpaid break.</p></details>
+    <details><summary>How does leave work?</summary><p>Requests start as Pending. Approve or decline in one click; working days (Monday–Friday) are counted automatically, balances update themselves, and approved leave appears on the rota so nobody can be scheduled over it.</p></details>
+    <details><summary>Can I use it on my phone?</summary><p>Yes — the layout is responsive for phone, tablet and desktop, and it works offline once opened.</p></details>
+    <details><summary>What if I make a mistake?</summary><p>Shifts, templates, employees and leave requests can all be edited or deleted, and a full week can be cleared in one click. Export a JSON backup first and you can always restore it.</p></details>
+  </div>
+</section>
+
+<footer>
+  AEUN Rota Planner — staff rotas, shifts &amp; leave · by AEUN
+</footer>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quote Builder — Professional Quotes, Estimates &amp; Invoices for Contractors</title>
+<meta name="description" content="Quote Builder is a complete quoting system for builders, plumbers, electricians, roofers, painters and every trade business — create the quote, track the win, send the invoice. One file, no subscription, works offline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EA580C'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Quote Builder — Professional Quotes, Estimates &amp; Invoices">
+<meta property="og:description" content="Create a professional contractor quote in minutes, track wins and losses, and convert accepted quotes into invoices. One file, no subscription, works offline.">
+<meta property="og:image" content="cover.jpg">
+<style>
+  :root{--navy:#0B1B33;--navy2:#0F172A;--blue:#1D6FF2;--ink:#0F172A;--mut:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--orange:#EA580C;--orange2:#F97316}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;color:var(--ink)}
+  .logo .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(180deg,var(--orange2),var(--orange));color:#fff;display:inline-flex;align-items:center;justify-content:center}
+  .logo .mark svg{width:19px;height:19px}
+  header nav{display:flex;gap:22px}
+  header nav a{color:var(--mut);text-decoration:none;font-size:14.5px;font-weight:600}
+  header nav a:hover{color:var(--ink)}
+  .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;padding:12px 26px;border-radius:10px;text-decoration:none;font-size:16px;border:0;cursor:pointer}
+  .btn:hover{background:#1559C7}
+  .btn.orange{background:linear-gradient(180deg,var(--orange2),var(--orange))}
+  .btn.orange:hover{filter:brightness(.95)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn.sm{padding:9px 18px;font-size:14.5px}
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,#12264A 60%,#123B7A 100%);color:#fff;padding:84px 0 76px}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:#FDBA74;text-transform:uppercase}
+  .hero h1{font-size:52px;line-height:1.12;letter-spacing:-1px;max-width:660px;margin-top:14px}
+  .hero h1 em{font-style:normal;color:#7FB3FF}
+  .hero p.lede{color:#CBD5E1;font-size:19px;max-width:620px;margin:20px 0 30px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .hero .note{font-size:14px;color:#94A3B8;margin-top:16px}
+  .browser{margin-top:48px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.35);background:#0F172A}
+  .browser .bar{display:flex;gap:7px;padding:11px 14px;background:#1E293B}
+  .browser .bar i{width:11px;height:11px;border-radius:50%;background:#475569;display:block}
+  .browser .bar i:first-child{background:#F87171}.browser .bar i:nth-child(2){background:#FBBF24}.browser .bar i:nth-child(3){background:#34D399}
+  .browser img{width:100%;display:block}
+  .strip{border-bottom:1px solid var(--line);padding:20px 0}
+  .strip .wrap{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+  .strip span{font-size:14.5px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:8px}
+  .strip span b{color:var(--orange);font-size:17px}
+  section{padding:72px 0}
+  .alt{background:var(--bg)}
+  h2{font-size:34px;letter-spacing:-.5px;margin-bottom:12px}
+  .sub{color:var(--mut);font-size:18px;max-width:660px;margin-bottom:36px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .grid.two{grid-template-columns:repeat(2,1fr)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+  .card h3{font-size:18px;margin:12px 0 6px}
+  .card p{color:var(--mut);font-size:15px}
+  .ic{width:44px;height:44px;border-radius:11px;background:#FFF3E8;color:var(--orange);display:flex;align-items:center;justify-content:center}
+  .ic svg{width:23px;height:23px}
+  .who .card h3{margin-top:0}
+  .who .card p b{color:var(--ink)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+  .step b{font-size:13px;color:var(--orange);letter-spacing:1px}
+  .step h3{margin:8px 0 6px}
+  .step p{color:var(--mut);font-size:15px}
+  .v2{background:var(--navy);color:#fff;border-radius:20px;padding:40px 44px}
+  .v2 h2{color:#fff}
+  .v2 p.lede{color:#CBD5E1;max-width:640px}
+  .v2 ul{list-style:none;margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+  .v2 li{color:#E2E8F0;font-size:15.5px;padding-left:28px;position:relative}
+  .v2 li::before{content:"✓";position:absolute;left:0;color:#4ADE80;font-weight:800}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .shots figure{margin:0}
+  .shots img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;box-shadow:0 8px 28px -12px rgba(15,23,42,.25)}
+  .shots figure figcaption{font-size:14.5px;color:var(--mut);margin-top:10px}
+  .shots figure figcaption b{color:var(--ink)}
+  .price{background:var(--navy);color:#fff;border-radius:20px;padding:48px;text-align:center}
+  .price h2{color:#fff}
+  .price .amt{font-size:56px;font-weight:800;margin:10px 0 4px}
+  .price p{color:#CBD5E1}
+  .price ul{list-style:none;color:#E2E8F0;font-size:15.5px;margin:20px auto 0;max-width:420px;text-align:left}
+  .price li{padding:5px 0 5px 28px;position:relative}
+  .price li::before{content:"✓";position:absolute;left:0;color:#4ADE80;font-weight:800}
+  .price .btn{margin-top:26px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+  .faq summary{font-weight:700;cursor:pointer;font-size:16px}
+  .faq p{color:var(--mut);margin-top:8px;font-size:15px}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:14px;text-align:center}
+  footer a{color:var(--blue);text-decoration:none}
+  @media(max-width:760px){
+    .hero h1{font-size:36px}
+    .grid,.grid.two,.steps,.shots,.v2 ul{grid-template-columns:1fr}
+    section{padding:52px 0}
+    header nav{display:none}
+    header .wrap{height:56px}
+    .logo{font-size:17px;white-space:nowrap}
+    header .btn.sm{display:none}
+    .v2{padding:30px 24px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></span> Quote Builder</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#tour">Screenshots</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn sm" href="https://nazmulhaque-cyber.github.io/aeun-tools/aeun-quote-builder.html">Try the Live Demo →</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">For contractors &amp; tradespeople</div>
+    <h1>Professional quotes in minutes. <em>Not hours.</em></h1>
+    <p class="lede">Quote Builder is a complete quoting system for builders, plumbers, electricians, roofers, painters and every trade business — create the quote, track the win, send the invoice. One file, no subscription, works offline.</p>
+    <div class="cta">
+      <a class="btn orange" href="https://nazmulhaque-cyber.github.io/aeun-tools/aeun-quote-builder.html">Try the Live Demo →</a>
+      <a class="btn ghost" href="#tour" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">See the screenshots</a>
+    </div>
+    <p class="note">No sign-up. No monthly fee. Your data stays in your own browser.</p>
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <img src="shot-1-dashboard.png" alt="Quote Builder dashboard — quotes this month, win rate, accepted value and outstanding balance">
+    </div>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="wrap">
+    <span><b>✓</b> Single HTML file</span>
+    <span><b>✓</b> No subscription</span>
+    <span><b>✓</b> Works offline</span>
+    <span><b>✓</b> No server, no database</span>
+    <span><b>✓</b> Desktop, tablet &amp; phone</span>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Everything after “yes” is handled too</h2>
+    <p class="sub">Most quoting tools stop at the PDF. Quote Builder follows the job all the way to payment.</p>
+    <div class="grid" id="features">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div><h3>Quotes in minutes</h3><p>Pick the client, add line items from your reusable library — materials and labour, quantities and units. Subtotal, discount, tax and deposit calculate themselves.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div><h3>Know your win rate</h3><p>Every quote moves through Draft → Sent → Accepted → Declined → Expired. The dashboard shows quotes this month, win rate and total accepted value at a glance.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M15 9.5c0-1.5-1.3-2.5-3-2.5s-3 1-3 2.5 1 2 3 2.5 3 1 3 2.5-1.3 2.5-3 2.5-3-1-3-2.5"/></svg></div><h3>Quote → invoice in one click</h3><p>An accepted quote becomes a numbered invoice instantly. Record part or full payments and the balance updates itself.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div><h3>Print-ready documents</h3><p>Professional Quote and Invoice printouts with an itemised table, terms and a client acceptance signature block. Print or save as PDF.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Clients &amp; item library</h3><p>A client book with per-client quote counts and totals, plus reusable line items for the jobs and materials you quote again and again.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Private by design</h3><p>Single HTML file, no server, no database. All data stays in your browser (localStorage), with JSON backup export and import. Works fully offline.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt who">
+  <div class="wrap">
+    <h2>Who it’s for</h2>
+    <p class="sub">Built for the trades — for anyone who prices a job, sends a quote, and then has to get paid for it.</p>
+    <div class="grid two">
+      <div class="card"><h3>General contractors &amp; builders</h3><p><b>Kitchen remodels, extensions, full refits.</b> Long itemised quotes with labour and materials, a deposit up front, and an invoice that follows the same numbers.</p></div>
+      <div class="card"><h3>Plumbers, electricians &amp; HVAC</h3><p><b>Call-outs, installs and repairs.</b> Quote the visit and the parts from your library in a couple of minutes, straight from the van or the job site.</p></div>
+      <div class="card"><h3>Roofers, painters &amp; decorators</h3><p><b>Per-square-foot and per-day pricing.</b> Quantities and units are built in, so a fence, a roof or a full repaint prices itself as you type.</p></div>
+      <div class="card"><h3>Remodelers, landscapers &amp; handymen</h3><p><b>Small jobs, lots of them.</b> Duplicate last month’s similar quote, change the client and the price, and send it — instead of starting from a blank page every time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Three steps, and the first quote is already on its way to the client.</p>
+    <div class="steps">
+      <div class="step"><b>STEP 1</b><h3>Set up once</h3><p>Save your business profile, currency (USD, GBP or EUR), tax rate, quote validity and deposit. Done once, used on every quote.</p></div>
+      <div class="step"><b>STEP 2</b><h3>Build the quote</h3><p>Add the client and line items, check the automatic totals, and print or save the professional quote as a PDF.</p></div>
+      <div class="step"><b>STEP 3</b><h3>Get paid</h3><p>When the client accepts, convert to an invoice in one click and track payments until the balance is zero.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="v2">
+      <h2>What’s new in version 2.0</h2>
+      <p class="lede">A full redesign of every screen — the same quoting engine, rebuilt around a clear sidebar, a dashboard that answers the business questions first, and a phone layout that actually fits.</p>
+      <ul>
+        <li>Sidebar menu with a clear dashboard on every screen</li>
+        <li>Loading indicators when views open and actions save</li>
+        <li>Clear success and error messages — no silent failures</li>
+        <li>Friendly empty states with one-click sample data restore</li>
+        <li>Full responsiveness: desktop, tablet and mobile</li>
+        <li>Mobile bottom navigation with a More sheet</li>
+        <li>Colour-coded dashboard stats and tidier row actions</li>
+        <li>No placeholder text — every screen is fully designed</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="tour">
+  <div class="wrap">
+    <h2>See it in action</h2>
+    <p class="sub">Real screens from the app — with sample trade data, so you can see exactly how it works. Screenshots show version 2.0, the file you receive.</p>
+    <div class="shots">
+      <figure><img loading="lazy" src="shot-1-dashboard.png" alt="Quote Builder dashboard with quotes this month, win rate, accepted value and outstanding balance"><figcaption><b>Dashboard.</b> Quotes this month, win rate, accepted value and outstanding balance — plus recent quotes and open invoices.</figcaption></figure>
+      <figure><img loading="lazy" src="shot-2-editor.png" alt="Quote editor with job details, line items and automatic totals"><figcaption><b>Quote builder.</b> Job details, line items, discount, tax and deposit — totals update as you type.</figcaption></figure>
+      <figure><img loading="lazy" src="shot-5-quotes.png" alt="Quotes list with search, status filters and actions"><figcaption><b>All quotes.</b> Search, filter by status, duplicate, print or convert an accepted quote to an invoice.</figcaption></figure>
+      <figure><img loading="lazy" src="shot-3-clients.png" alt="Client list with contact details, quote counts and totals"><figcaption><b>Client list.</b> Every client with contact details, how many quotes they have, and their total quoted value.</figcaption></figure>
+      <figure><img loading="lazy" src="shot-4-invoices.png" alt="Invoice list with totals, paid amounts and balance due"><figcaption><b>Invoice list.</b> Totals, amounts paid, balance due and status — record a payment in one click.</figcaption></figure>
+      <figure><img loading="lazy" src="shot-6-print.png" alt="Print-ready quote document with itemised table and totals"><figcaption><b>Print-ready quote.</b> A professional document your client will take seriously — print or save as PDF.</figcaption></figure>
+    </div>
+    <p style="margin-top:28px"><a class="btn orange" href="https://nazmulhaque-cyber.github.io/aeun-tools/aeun-quote-builder.html">Open the Live Demo →</a></p>
+  </div>
+</section>
+
+<section class="alt" id="pricing">
+  <div class="wrap">
+    <div class="price">
+      <h2>One price. Yours forever.</h2>
+      <div class="amt">$49</div>
+      <p>One-time payment — no subscription, no per-quote fee.<br>Comparable quoting software costs $20–$50 every month.</p>
+      <ul>
+        <li>The complete app — a single HTML file, yours to keep</li>
+        <li>Dashboard, quotes, invoices, clients &amp; item library</li>
+        <li>Print-ready quote &amp; invoice documents (PDF via print)</li>
+        <li>JSON backup export &amp; import, offline use</li>
+        <li>Full setup guide included</li>
+      </ul>
+      <a class="btn orange" href="https://nazmulhaque-cyber.github.io/aeun-tools/aeun-quote-builder.html">Try the Live Demo first →</a>
+      <p style="margin-top:18px;font-size:14px">Includes the complete app (index.html), full setup guide and licence.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap faq" id="faq">
+    <h2>Questions, answered</h2>
+    <p class="sub">The short version — the full guide is inside the package.</p>
+    <details><summary>Do I need a server or a subscription?</summary><p>No. It is a single HTML file. Open it in any modern browser, or put it on any static hosting. There is no server, no database and no monthly fee.</p></details>
+    <details><summary>Where is my data stored?</summary><p>In your own browser (localStorage). Nothing leaves your device. A built-in JSON export/import keeps your data portable and backed up.</p></details>
+    <details><summary>Which currencies and taxes are supported?</summary><p>USD, GBP and EUR, with a Sales Tax or VAT label and your own default tax rate. Quote validity, deposit percentage and numbering prefixes are all configurable.</p></details>
+    <details><summary>Can I use it on my phone?</summary><p>Yes — the layout is responsive for phone, tablet and desktop, with a bottom navigation bar on phones, and it works offline once opened.</p></details>
+    <details><summary>What do I get when I buy?</summary><p>The complete app as a single HTML file, plus the setup guide. Open the file in a browser and it is ready — sample data is loaded on first run so you can explore, and you can erase it in Settings when you are ready to use your own data.</p></details>
+    <details><summary>What changed in version 2.0?</summary><p>Every screen was redesigned: a sidebar menu with a clear dashboard, loading indicators, clear success and error messages, friendly empty states, and full responsiveness on desktop, tablet and mobile. The quoting, invoicing and money math are unchanged.</p></details>
+  </div>
+</section>
+
+<footer>
+  Quote Builder — quotes &amp; invoices for the trades<br>
+  <a href="https://nazmulhaque-cyber.github.io/aeun-tools/aeun-quote-builder.html">Try the live demo</a> · $49 one-time
+</footer>
+</body>
+</html>

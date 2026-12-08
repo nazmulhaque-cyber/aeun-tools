@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Budget Planner by AEUN — Every cost in one calm place</title>
+<meta name="description" content="Wedding Budget Planner by AEUN: track estimates, real costs and payments for your wedding, with vendors, guest list, RSVPs and a countdown timeline. One file, no account, your data stays in your browser. $39 one-time.">
+<style>
+  :root{
+    --bg:#FBF7F2; --card:#FFFFFF; --ink:#33272E; --body:#57444E; --muted:#9A8590;
+    --line:#EDDFD4; --accent:#B4552D; --accent-dark:#96431F; --accent-soft:#F7E8DE;
+    --navy:#16233F; --navy2:#22345C; --good:#2E7D52; --bad:#C0392B;
+    --shadow:0 10px 30px rgba(90,50,30,.08); --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--body);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",Times,serif;color:var(--ink);line-height:1.25}
+  a{color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,247,242,.96);border-bottom:1px solid var(--line)}
+  .topbar{display:flex;align-items:center;gap:14px;padding:14px 20px;max-width:1080px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+  .mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#B4552D,#D98E5F);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto}
+  .brand b{font-family:Georgia,serif;font-size:1.05rem;line-height:1.2;display:block}
+  .brand small{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .topbar nav{margin-left:auto;display:flex;gap:18px;align-items:center}
+  .topbar nav a{color:var(--body);text-decoration:none;font-weight:600;font-size:.93rem}
+  .topbar nav a:hover{color:var(--accent-dark)}
+  @media(max-width:760px){.topbar nav a.hide-m{display:none}.topbar .btn{display:none}}
+  .btn{border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:99px;padding:12px 24px;min-height:46px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+  .btn-accent{background:var(--accent);color:#fff}
+  .btn-accent:hover{background:var(--accent-dark)}
+  .btn-ghost{background:var(--accent-soft);color:var(--accent-dark)}
+  .btn-line{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .btn-sm{padding:9px 18px;min-height:40px;font-size:.9rem}
+  .price-pill{background:var(--navy);color:#FFF3E8;font-weight:700;border-radius:99px;padding:9px 16px;font-size:.92rem;white-space:nowrap}
+  /* hero */
+  .hero{padding:56px 0 8px;text-align:center}
+  .hero h1{font-size:2.6rem;margin:0 0 14px}
+  .hero p.lede{font-size:1.18rem;max-width:640px;margin:0 auto 26px;color:var(--body)}
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .hero-shot{margin:40px auto 0;border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 60px rgba(90,50,30,.18);border:1px solid var(--line)}
+  .hero-shot img{display:block;width:100%;height:auto}
+  .caption{font-size:.86rem;color:var(--muted);margin:10px 0 0}
+  /* trust strip */
+  .strip{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:36px 0 8px}
+  .strip span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:700;font-size:.88rem;color:var(--ink);box-shadow:var(--shadow)}
+  /* sections */
+  section.block{padding:56px 0 8px}
+  section.block h2{font-size:1.9rem;margin:0 0 8px;text-align:center}
+  section.block .sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 32px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid3,.grid2{grid-template-columns:1fr}.hero h1{font-size:2rem}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .card .ic{font-size:1.9rem}
+  .card h3{margin:10px 0 6px;font-size:1.2rem}
+  .card p{margin:0;font-size:.96rem}
+  .card ul{margin:8px 0 0;padding-left:20px;font-size:.96rem}
+  .card li{margin-bottom:6px}
+  /* tour */
+  .tour figure{margin:0 0 28px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .tour figure img{display:block;width:100%;height:auto}
+  .tour figcaption{padding:16px 20px}
+  .tour figcaption b{font-family:Georgia,serif;color:var(--ink);font-size:1.1rem}
+  .tour figcaption p{margin:4px 0 0;font-size:.95rem}
+  /* steps */
+  .steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .step .n{width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.05rem;margin-bottom:12px}
+  .step h3{margin:0 0 6px;font-size:1.1rem}
+  .step p{margin:0;font-size:.95rem}
+  /* pricing */
+  .price-card{max-width:560px;margin:0 auto;background:linear-gradient(135deg,#3A2733 0%,#5A3548 60%,#7A4636 100%);color:#FFF6EE;border-radius:22px;padding:36px;box-shadow:var(--shadow);text-align:center}
+  .price-card h3{color:#FFF6EE;font-size:1.5rem;margin:0 0 4px}
+  .price-card .amount{font-family:Georgia,serif;font-size:3rem;margin:10px 0 2px}
+  .price-card .amount small{font-size:1rem;font-family:inherit}
+  .price-card p{color:#F3D9C8;margin:0 0 18px}
+  .price-card ul{text-align:left;max-width:380px;margin:0 auto 24px;padding-left:20px}
+  .price-card li{margin-bottom:8px}
+  .price-card .btn-accent{background:#fff;color:var(--accent-dark)}
+  .price-card .btn-accent:hover{background:#FFE9D6}
+  /* faq */
+  .faq{max-width:760px;margin:0 auto}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px;box-shadow:var(--shadow)}
+  summary{font-weight:700;color:var(--ink);cursor:pointer;font-size:1rem}
+  details p{margin:10px 0 0;font-size:.96rem}
+  footer{text-align:center;color:var(--muted);font-size:.9rem;padding:48px 20px 40px;border-top:1px solid var(--line);margin-top:56px}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">&#128141;</span>
+      <span><b>Wedding Budget Planner</b><small>by AEUN</small></span>
+    </a>
+    <nav>
+      <a class="hide-m" href="#tour">Product tour</a>
+      <a class="hide-m" href="#how">How to use</a>
+      <a class="hide-m" href="#faq">FAQ</a>
+      <span class="price-pill">$39 one-time</span>
+      <a class="btn btn-accent btn-sm" href="../aeun-wedding-budget-planner.html?demo=1">Try the live demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Every wedding cost in one calm place.</h1>
+      <p class="lede">Estimates, real costs and payments for your whole wedding &mdash; with vendors, a guest list, RSVPs and a countdown timeline. No account, no server, no spreadsheet chaos.</p>
+      <div class="cta-row">
+        <a class="btn btn-accent" href="../aeun-wedding-budget-planner.html?demo=1">Try the live demo &mdash; free</a>
+        <a class="btn btn-line" href="#tour">See every screen</a>
+      </div>
+      <div class="hero-shot">
+        <img src="cover.jpg" alt="Wedding Budget Planner dashboard — Emma and James's wedding, $25,000 budget, $22,180 actual cost, $13,340 still to pay" width="1600" height="900">
+      </div>
+      <p class="caption">The dashboard &mdash; Emma &amp; James&rsquo;s wedding, $25,000 budget. A real screen from the app, with the demo wedding loaded.</p>
+      <div class="strip">
+        <span>&#10003; No account</span>
+        <span>&#10003; No server &mdash; data stays in your browser</span>
+        <span>&#10003; Works in any modern browser</span>
+        <span>&#10003; One file, yours to keep</span>
+        <span>&#10003; $39 one-time</span>
+      </div>
+    </div>
+
+    <section class="block" id="what">
+      <h2>What it does</h2>
+      <p class="sub">One planner for the money side of the wedding &mdash; from the first quote to the final payment.</p>
+      <div class="grid3">
+        <div class="card">
+          <div class="ic">&#128203;</div>
+          <h3>Estimates vs. reality</h3>
+          <p>Every booking gets an estimate, a real agreed price and what you have paid. The dashboard shows at a glance how much of your budget is used &mdash; and which categories are over their estimate.</p>
+        </div>
+        <div class="card">
+          <div class="ic">&#128178;</div>
+          <h3>Never miss a payment</h3>
+          <p>A &ldquo;still to pay&rdquo; list, biggest first, so no deposit or final payment slips past. Every vendor shows what they are owed, what is paid, and every booking with them.</p>
+        </div>
+        <div class="card">
+          <div class="ic">&#128197;</div>
+          <h3>A plan, not just a list</h3>
+          <p>Set the date once and the timeline builds itself &mdash; venue, caterer, invitations, final payments &mdash; each with its due date. Tick jobs off as you go.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="who">
+      <h2>Who it&rsquo;s for</h2>
+      <p class="sub">Built for the people actually paying for the wedding &mdash; not for event agencies.</p>
+      <div class="grid3">
+        <div class="card">
+          <div class="ic">&#128141;</div>
+          <h3>Couples planning it themselves</h3>
+          <p>You are booking the venue, the caterer and the photographer on your own. This keeps every quote, deposit and due date in one place you both can see.</p>
+        </div>
+        <div class="card">
+          <div class="ic">&#128101;</div>
+          <h3>Couples with family helping</h3>
+          <p>Parents contributing, siblings booking things? One shared picture of the budget &mdash; export a backup (JSON) or print a summary to hand over.</p>
+        </div>
+        <div class="card">
+          <div class="ic">&#127880;</div>
+          <h3>Small and destination weddings</h3>
+          <p>120 guests or 40, at home or abroad &mdash; the same calm tracking. Cost per guest is worked out for you from your budget and headcount.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="features">
+      <h2>Features &amp; benefits</h2>
+      <p class="sub">Everything a couple needs to stay in control of the money &mdash; nothing they don&rsquo;t.</p>
+      <div class="grid2">
+        <div class="card">
+          <h3>&#127968; Dashboard that answers the question</h3>
+          <ul>
+            <li>Total budget, estimated, actual, paid and still to pay &mdash; always visible</li>
+            <li>Budget-used meter and per-category bars, with &ldquo;over estimate&rdquo; flags</li>
+            <li>Next payment due, next timeline job and RSVP summary at a glance</li>
+            <li>Countdown banner and sidebar summary with days to go</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>&#128203; My Budget &mdash; the planner itself</h3>
+          <ul>
+            <li>One line per booking or purchase: estimate, actual, paid, due, status</li>
+            <li>Filter by category or payment status, search by item or vendor</li>
+            <li>Custom categories, plus the 11 standard wedding categories</li>
+            <li>Paid-in-full, partly-paid and nothing-paid pills on every row</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>&#128101; Guest list &amp; RSVPs</h3>
+          <ul>
+            <li>Track who is coming, whose side they are on, and plus-ones</li>
+            <li>RSVP status per guest &mdash; accepted, awaiting reply, declined</li>
+            <li>Live counts (8 of 12 accepted) so the caterer gets a number you trust</li>
+            <li>Sidebar badge shows how many replies are still outstanding</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>&#129309; Vendors, in one place</h3>
+          <ul>
+            <li>Grouped automatically from your budget items</li>
+            <li>Biggest outstanding balance first &mdash; the people to pay, in order</li>
+            <li>Every booking with each vendor, with what is paid on each</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>&#128197; Timeline that builds itself</h3>
+          <ul>
+            <li>11 jobs from booking the venue to the wedding day itself</li>
+            <li>Due dates calculated from your wedding date</li>
+            <li>Overdue and due-soon flags; progress meter (6 of 11 done)</li>
+            <li>Tick jobs off &mdash; progress saves automatically</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>&#128274; Private by design</h3>
+          <ul>
+            <li>No account, no server, no tracking &mdash; everything saves in your browser</li>
+            <li>Works in US dollars, pounds or euros; cost per guest included</li>
+            <li>Export a JSON backup, import it on another device, print a summary</li>
+            <li>Clear success and error messages; friendly empty states when you start</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block tour" id="tour">
+      <h2>Product tour</h2>
+      <p class="sub">Every screen, from the demo wedding &mdash; Emma &amp; James, 120 guests, $25,000 budget. These are real screenshots of the actual app, not mockups.</p>
+
+      <figure>
+        <img src="shot-1-dashboard.png" alt="Dashboard — total budget $25,000, actual cost $22,180, paid $8,840, still to pay $13,340, budget used 89%, spend by category" width="1920" height="1080">
+        <figcaption><b>1 &middot; Dashboard</b><p>The whole wedding at a glance: budget used, spend by category with over-estimate flags, next payment due, next timeline job and RSVPs.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="shot-2-budget.png" alt="My Budget — ten cost lines from Rosewood Hall to the vintage car, with estimated, actual, paid, due and payment status" width="1920" height="1080">
+        <figcaption><b>2 &middot; My Budget</b><p>Every booking and purchase on one line &mdash; estimate, real agreed price, paid so far, still due, and payment status. Filter, search, add, edit, delete.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="shot-3-guests.png" alt="Guest List — twelve guests with RSVP status, 8 accepted, 3 awaiting reply, 1 declined" width="1920" height="1080">
+        <figcaption><b>3 &middot; Guest List</b><p>Who is coming, whose side they are on, plus-ones, and an RSVP status you can change in one click. Counts update live.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="shot-4-vendors.png" alt="Vendors — Golden Fork Catering $4,450 due, Rosewood Events $3,800 due, and every other vendor with their outstanding balance" width="1920" height="1080">
+        <figcaption><b>4 &middot; Vendors</b><p>Every vendor grouped from your budget items, biggest outstanding balance first, with each booking and what is paid on it.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="shot-5-payments.png" alt="Payments — eight bookings with money outstanding, from $4,450 for catering down to $300 for transport" width="1920" height="1080">
+        <figcaption><b>5 &middot; Payments</b><p>Your payment to-do list: every booking with money outstanding, biggest first, so no deposit or final payment is ever missed.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="shot-6-timeline.png" alt="Timeline — eleven jobs from booking the venue to the wedding day, 6 of 11 done, with due dates" width="1920" height="1080">
+        <figcaption><b>6 &middot; Timeline</b><p>Eleven jobs on the road to the wedding, due dates worked out from your date, ticked off as you go. 6 of 11 done here.</p></figcaption>
+      </figure>
+      <figure>
+        <img src="shot-7-setup.png" alt="Setup and Data — couple names, wedding date, guest count, total budget, currency, backup export and import" width="1920" height="1080">
+        <figcaption><b>7 &middot; Setup &amp; Data</b><p>The wedding basics, your custom categories, and backups &mdash; export a JSON backup, import it elsewhere, or print a summary.</p></figcaption>
+      </figure>
+    </section>
+
+    <section class="block" id="how">
+      <h2>How to use it</h2>
+      <p class="sub">Four steps, about five minutes &mdash; then the planner looks after the numbers.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="n">1</div>
+          <h3>Set the basics</h3>
+          <p>Open Setup &amp; Data and add the couple&rsquo;s names, wedding date, guest count, total budget and currency. Cost per guest is worked out for you.</p>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <h3>Add your costs</h3>
+          <p>In My Budget, add each booking or purchase with its estimate and vendor. When a real quote arrives, add the actual price and what you have paid.</p>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <h3>Track people &amp; payments</h3>
+          <p>Add guests and their RSVPs, watch the Vendors and Payments views, and tick timeline jobs off as they are done.</p>
+        </div>
+        <div class="step">
+          <div class="n">4</div>
+          <h3>Back it up</h3>
+          <p>Everything saves automatically in your browser. Export a JSON backup before switching devices, or print a summary to share.</p>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:28px">Not sure? <a href="../aeun-wedding-budget-planner.html?demo=1">Load the demo wedding</a> &mdash; Emma &amp; James&rsquo;s full $25,000 wedding is already filled in, so you can explore every screen before you add a single cost. Clear it in one click when you are ready.</p>
+    </section>
+
+    <section class="block" id="pricing">
+      <h2>Pricing</h2>
+      <p class="sub">One payment. No subscription, no per-wedding fee.</p>
+      <div class="price-card">
+        <h3>Wedding Budget Planner</h3>
+        <div class="amount">$39 <small>one-time</small></div>
+        <p>Buy it once on Vibe96. Yours to keep.</p>
+        <ul>
+          <li>The complete app &mdash; a single HTML file that runs in any modern browser</li>
+          <li>Dashboard, budget planner, guest list &amp; RSVPs, vendors, payments, timeline</li>
+          <li>Demo wedding included, so you can see it working in seconds</li>
+          <li>USD, GBP and EUR; custom categories; JSON backup &amp; print summary</li>
+          <li>No account, no server &mdash; your wedding data never leaves your device</li>
+        </ul>
+        <a class="btn btn-accent" href="../aeun-wedding-budget-planner.html?demo=1">Try the live demo &mdash; free</a>
+        <p style="margin:14px 0 0;font-size:.9rem;color:#F3D9C8">The demo opens the real app with the sample wedding loaded.</p>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <h2>Frequently asked questions</h2>
+      <p class="sub">The things couples ask before they buy.</p>
+      <div class="faq">
+        <details>
+          <summary>Do I need an account or an internet connection to use it?</summary>
+          <p>No. The planner is a single HTML file that runs entirely in your browser. There is no account, no sign-in and no server. Once the file is on your device, it works offline.</p>
+        </details>
+        <details>
+          <summary>Where is my wedding data stored?</summary>
+          <p>In your browser, on your device only. Nothing is sent anywhere. Export a JSON backup from Setup &amp; Data before switching devices, then import it on the new one.</p>
+        </details>
+        <details>
+          <summary>Can I use it for more than one wedding?</summary>
+          <p>Yes. Export a backup of one wedding, clear the planner, and start the next. Import the backup any time to switch back.</p>
+        </details>
+        <details>
+          <summary>What currencies does it support?</summary>
+          <p>US dollars ($), British pounds (&pound;) and euros (&euro;). Pick one in Setup &amp; Data and every amount in the planner uses it, including cost per guest.</p>
+        </details>
+        <details>
+          <summary>How do I try it before buying?</summary>
+          <p>Click &ldquo;Try the live demo&rdquo; anywhere on this page. It opens the real app with Emma &amp; James&rsquo;s demo wedding loaded &mdash; a $25,000 budget, 10 costs, 12 guests and a half-finished timeline &mdash; so you can click through every screen. Your own data stays untouched; clear the demo in one click from Setup &amp; Data.</p>
+        </details>
+        <details>
+          <summary>What do I actually get for $39?</summary>
+          <p>The complete Wedding Budget Planner app as a single HTML file, including the demo wedding, all seven screens (dashboard, budget, guest list, vendors, payments, timeline, setup), and everything on this page. One payment on Vibe96, no subscription.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Wedding Budget Planner by AEUN &middot; $39 one-time on Vibe96<br>
+  <a href="../aeun-wedding-budget-planner.html?demo=1">Try the live demo</a> &middot; <a href="#tour">Product tour</a> &middot; <a href="#faq">FAQ</a><br>
+  Your data never leaves your device.
+</footer>
+
+</body>
+</html>
