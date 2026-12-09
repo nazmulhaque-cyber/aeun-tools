@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator Builder — Cost Calculator Builder</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg>
+      </span>
+      Cost Calculator Builder
+    </a>
+    <nav class="nav">
+      <a href="index.html">Demo</a>
+      <a href="builder.html" class="nav-on">Builder</a>
+      <a href="HowToSetup.md">Setup Guide</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap builder-layout">
+  <section class="editor" id="editor">
+    <h1 class="page-title">Build your calculator</h1>
+    <p class="page-sub">Changes preview live on the right and save automatically in this browser.</p>
+
+    <div class="card">
+      <h2>Start from a preset</h2>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" data-preset="cleaning">Cleaning Service</button>
+        <button type="button" class="btn btn-ghost" data-preset="webdesign">Web Design</button>
+        <button type="button" class="btn btn-ghost" data-preset="construction">Construction / Remodel</button>
+        <button type="button" class="btn btn-ghost" data-preset="blank">Blank calculator</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Business settings</h2>
+      <div class="grid-2">
+        <label class="field">Business name
+          <input type="text" id="set-businessName" placeholder="e.g. SparkleClean Co.">
+        </label>
+        <label class="field">Calculator title
+          <input type="text" id="set-title" placeholder="e.g. Home Cleaning Cost Calculator">
+        </label>
+        <label class="field">Currency
+          <select id="set-currency">
+            <option value="USD">USD — US Dollar ($)</option>
+            <option value="GBP">GBP — British Pound (£)</option>
+            <option value="EUR">EUR — Euro (€)</option>
+            <option value="BDT">BDT — Bangladeshi Taka (৳)</option>
+          </select>
+        </label>
+        <label class="field">Primary colour
+          <span class="color-row">
+            <input type="color" id="set-primaryColor">
+            <input type="text" id="set-primaryColorText" placeholder="#2563eb">
+          </span>
+        </label>
+        <label class="field">Tax / VAT rate %
+          <input type="number" id="set-taxRate" min="0" max="100" step="0.1" placeholder="0 = no tax">
+        </label>
+        <label class="field">Tax label
+          <input type="text" id="set-taxLabel" placeholder="VAT">
+        </label>
+        <label class="field">WhatsApp number (with country code)
+          <input type="text" id="set-whatsapp" placeholder="15551234567">
+        </label>
+        <label class="field">Contact email (for the Email button)
+          <input type="email" id="set-email" placeholder="quotes@yourbusiness.com">
+        </label>
+      </div>
+      <p class="hint">Leave WhatsApp or email empty to hide that button in the calculator.</p>
+    </div>
+
+    <div id="groupEditors"></div>
+
+    <div class="card">
+      <h2>Add a section</h2>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" data-add-group="radio">+ Single choice (radio)</button>
+        <button type="button" class="btn btn-ghost" data-add-group="checkbox">+ Multiple choice (checkbox)</button>
+        <button type="button" class="btn btn-ghost" data-add-group="addon">+ Fixed add-ons</button>
+        <button type="button" class="btn btn-ghost" data-add-group="quantity">+ Quantity</button>
+        <button type="button" class="btn btn-ghost" data-add-group="slider">+ Slider</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Save, share &amp; embed</h2>
+      <div class="btn-row">
+        <button type="button" class="btn" id="btnExport">Download config (JSON)</button>
+        <label class="btn btn-ghost file-btn">Import config (JSON)
+          <input type="file" id="fileImport" accept=".json,application/json" hidden>
+        </label>
+        <button type="button" class="btn btn-ghost" id="btnCopyEmbed">Copy embed code</button>
+      </div>
+      <label class="field">Embed code — paste into your website (see HowToSetup.md)
+        <textarea id="embedCode" rows="7" readonly spellcheck="false"></textarea>
+      </label>
+      <label class="field">…or paste a config JSON here and load it
+        <textarea id="importText" rows="4" spellcheck="false" placeholder='{"businessName": "...", "groups": [...]}'></textarea>
+      </label>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" id="btnImportText">Load pasted JSON</button>
+        <span class="hint" id="shareMsg" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="preview-pane">
+    <div class="preview-sticky">
+      <h2 class="preview-title">Live preview</h2>
+      <div id="preview"></div>
+      <p class="hint">This is the exact widget your visitors will use — try it.</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Cost Calculator Builder — a framework-free HTML/CSS/JavaScript package. No server, no database.</div>
+</footer>
+
+<script src="js/calc-core.js"></script>
+<script src="js/sample-data.js"></script>
+<script src="widget/calculator-widget.js"></script>
+<script src="js/builder.js"></script>
+</body>
+</html>
