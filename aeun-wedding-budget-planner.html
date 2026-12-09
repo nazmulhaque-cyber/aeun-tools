@@ -165,6 +165,61 @@
   dialog::backdrop{background:rgba(51,39,46,.45)}
   dialog .body{padding:22px}
   dialog h2{margin:0 0 4px;font-size:1.3rem}
+  /* ---------- v2: glance, loading, notices, guests, timeline ---------- */
+  .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  @media(max-width:760px){.glance{grid-template-columns:1fr}}
+  .gcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+  .gcard .k{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .gcard .v{font-family:Georgia,serif;font-size:1.1rem;color:var(--ink);margin-top:4px}
+  .gcard .s{font-size:.86rem;color:var(--muted);margin-top:2px}
+  .catgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+  @media(max-width:760px){.catgrid{grid-template-columns:1fr}}
+  .notice{border-radius:12px;padding:12px 16px;font-weight:600;margin-bottom:14px}
+  .notice.success{background:#E5F2EA;color:var(--good)}
+  .notice.error{background:#FBEAE7;color:var(--bad)}
+  .toast.success{background:#2E7D52}
+  .toast.error{background:#C0392B}
+  .main-in{position:relative}
+  .view-loading .view.active{opacity:.25;transition:opacity .15s}
+  .view-loading::after{content:'Loading\2026';position:absolute;top:10px;right:14px;z-index:5;background:#33272E;color:#FFF3E8;font-size:.8rem;font-weight:700;padding:7px 14px;border-radius:99px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+  .btn.loading{opacity:.75;pointer-events:none}
+  .btn.loading::before{content:'';width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .chip{background:var(--accent-soft);color:var(--accent-dark);font-weight:700;font-size:.85rem;border-radius:99px;padding:6px 14px}
+  .chip.green{background:#E5F2EA;color:var(--good)}
+  .chip.red{background:#FBEAE7;color:var(--bad)}
+  .chip.grey{background:#F1E9E4;color:var(--muted)}
+  .guest-form{display:grid;grid-template-columns:2fr 1fr 1fr auto auto;gap:10px;align-items:center;margin-bottom:6px}
+  @media(max-width:760px){.guest-form{grid-template-columns:1fr 1fr}}
+  .guest-form .check{display:flex;gap:6px;align-items:center;font-weight:600;color:var(--ink);margin:0;white-space:nowrap}
+  .guest-form .check input{width:auto}
+  .pill-rsvp-accepted{background:#E5F2EA;color:var(--good)}
+  .pill-rsvp-invited{background:#FBF0DC;color:#96690F}
+  .pill-rsvp-declined{background:#F1E9E4;color:var(--muted)}
+  #guestBody select{padding:8px 10px}
+  #guestBody td{padding:8px}
+  .tl-item{display:flex;gap:12px;align-items:flex-start;padding:8px 2px;border-bottom:1px dashed var(--line);cursor:pointer}
+  .tl-item:last-child{border-bottom:0}
+  .tl-item input[type=checkbox]{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto;cursor:pointer}
+  .tl-item .t{flex:1;min-width:0;display:block}
+  .tl-item .t b{color:var(--ink)}
+  .tl-item .t .sub{display:block;margin:2px 0 0}
+  .tl-item.done .t b{color:var(--muted);text-decoration:line-through}
+  .tl-due{font-size:.85rem;font-weight:700;white-space:nowrap;color:var(--muted)}
+  .tl-due.over{color:var(--bad)}
+  .tl-due.soon{color:#96690F}
+  @media(max-width:640px){
+    .tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%}
+    .tablewrap thead{display:none}
+    .tablewrap tr{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:6px 12px}
+    .tablewrap td{border-bottom:0;padding:7px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+    .tablewrap td::before{content:attr(data-label);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    .tablewrap td:first-child{display:block}
+    .tablewrap td:first-child::before{content:'';display:none}
+    .tablewrap tfoot tr{border:0;padding:0}
+    .tablewrap tfoot td{display:flex}
+  }
   @media print{
     body{background:#fff}
     .sidebar,.no-print{display:none!important}
@@ -189,7 +244,9 @@
       <a href="#dashboard" data-view="dashboard" class="active"><span class="nav-ic">&#127968;</span>Dashboard</a>
       <a href="#budget" data-view="budget"><span class="nav-ic">&#128203;</span>My Budget</a>
       <a href="#vendors" data-view="vendors"><span class="nav-ic">&#129309;</span>Vendors</a>
+      <a href="#guests" data-view="guests"><span class="nav-ic">&#128101;</span>Guest List<span class="sb-badge" id="guestBadge" style="display:none">0</span></a>
       <a href="#payments" data-view="payments"><span class="nav-ic">&#128178;</span>Payments<span class="sb-badge" id="payBadge" style="display:none">0</span></a>
+      <a href="#timeline" data-view="timeline"><span class="nav-ic">&#128197;</span>Timeline<span class="sb-badge" id="tlBadge" style="display:none">0</span></a>
       <a href="#setup" data-view="setup"><span class="nav-ic">&#9881;&#65039;</span>Setup &amp; Data</a>
     </nav>
     <div class="sb-summary">
@@ -204,6 +261,7 @@
   </aside>
 
   <main class="main"><div class="main-in">
+    <div id="notice" class="notice hidden" role="status"></div>
 
     <section class="view active" id="view-dashboard" aria-label="Dashboard">
       <div class="view-head">
@@ -218,6 +276,11 @@
       <div class="stat good"><div class="k">Paid so far</div><div class="v" id="stPaid">—</div></div>
       <div class="stat warn"><div class="k">Still to pay</div><div class="v" id="stDue">—</div></div>
     </div>
+      <div class="glance" id="glanceRow">
+        <div class="gcard"><div class="k">Next payment due</div><div class="v" id="glNextPay">&mdash;</div><div class="s" id="glNextPaySub"></div></div>
+        <div class="gcard"><div class="k">Next on the timeline</div><div class="v" id="glNextTl">&mdash;</div><div class="s" id="glNextTlSub"></div></div>
+        <div class="gcard"><div class="k">RSVPs</div><div class="v" id="glRsvp">&mdash;</div><div class="s" id="glRsvpSub"></div></div>
+      </div>
     <div class="card">
       <h3>Budget used</h3>
       <p class="sub" id="budgetMeterText">Actual cost against your total budget.</p>
@@ -363,6 +426,63 @@
   </section>
     </section>
 
+    <section class="view" id="view-guests" aria-label="Guest list">
+      <div class="view-head"><h2>Guest List</h2><p>Who is coming &mdash; track RSVPs for your key guests, so the caterer gets a final number you can trust.</p></div>
+      <section class="card" aria-label="Guests">
+        <h2>Guests</h2>
+        <p class="sub" id="guestSummary">No guests on the list yet.</p>
+        <div class="chips" id="guestChips"></div>
+        <div class="guest-form no-print" style="margin-top:14px">
+          <input id="gName" type="text" placeholder="Guest name, e.g. Sarah Mitchell" autocomplete="off" aria-label="Guest name">
+          <select id="gSide" aria-label="Side">
+            <option value="Bride">Bride&rsquo;s side</option>
+            <option value="Groom">Groom&rsquo;s side</option>
+            <option value="Both">Both / family friend</option>
+          </select>
+          <select id="gRsvp" aria-label="RSVP status">
+            <option value="invited">Awaiting reply</option>
+            <option value="accepted">Accepted</option>
+            <option value="declined">Declined</option>
+          </select>
+          <label class="check"><input type="checkbox" id="gPlus"> Plus-one</label>
+          <button class="btn btn-accent btn-sm" id="btnAddGuest" type="button">+ Add guest</button>
+        </div>
+        <p class="sub" id="guestErr" style="color:var(--bad);min-height:1.2em;margin:6px 0 0"></p>
+        <div id="guestEmpty" class="empty hidden">
+          <div class="big">&#128101;</div>
+          <h2>No guests yet</h2>
+          <p>Add the people who matter most above &mdash; or load the demo wedding to see a full guest list with RSVPs in action.</p>
+        </div>
+        <div class="tablewrap" id="guestTableWrap">
+          <table>
+            <thead>
+              <tr><th>Guest</th><th>Side</th><th>RSVP</th><th>Plus-one</th><th class="no-print"></th></tr>
+            </thead>
+            <tbody id="guestBody"></tbody>
+          </table>
+        </div>
+        <p class="sub" style="margin-top:12px">The full headcount lives in Setup &mdash; this list tracks who has actually replied.</p>
+      </section>
+    </section>
+
+    <section class="view" id="view-timeline" aria-label="Timeline">
+      <div class="view-head"><h2>Timeline</h2><p>Every job on the road to the wedding, in order &mdash; tick them off as you go, and nothing slips.</p></div>
+      <section class="card" aria-label="Wedding timeline">
+        <h2>Your countdown plan</h2>
+        <p class="sub" id="tlSummary">Set your wedding date in Setup to build your timeline.</p>
+        <div class="meter"><i id="tlMeter" style="width:0%"></i></div>
+        <div id="tlList" style="margin-top:8px"></div>
+        <div id="tlEmpty" class="empty hidden">
+          <div class="big">&#128197;</div>
+          <h2>No wedding date yet</h2>
+          <p>Your timeline is built from the wedding date &mdash; set it once, and every job lands on the right day automatically.</p>
+          <div class="actions" style="justify-content:center">
+            <button class="btn btn-accent" id="btnTlSetup" type="button">Set the wedding date</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
     <footer>Wedding Budget Planner by AEUN · Your data never leaves this device.</footer>
   </div></main>
 </div>
@@ -374,7 +494,7 @@
     <p class="sub">Leave “Actual” empty until you have a real quote — the estimate will be used in its place for totals.</p>
     <form id="itemForm" method="dialog">
       <label for="fName">Item name *</label>
-      <input id="fName" type="text" placeholder="e.g. Rosewood Hall booking" required>
+      <input id="fName" type="text" placeholder="e.g. Rosewood Hall booking">
       <div class="row2">
         <div>
           <label for="fCat">Category</label>
@@ -406,6 +526,17 @@
   </div>
 </dialog>
 
+<dialog id="confirmDlg">
+  <div class="body">
+    <h2 id="confirmTitle">Are you sure?</h2>
+    <p class="sub" id="confirmText"></p>
+    <div class="actions">
+      <button class="btn btn-danger" id="confirmOk" type="button">Confirm</button>
+      <button class="btn btn-line" id="confirmCancel" type="button">Cancel</button>
+    </div>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -419,7 +550,9 @@
     return {
       setup: { names:'', date:'', budget:'', guests:'', currency:'USD' },
       customCats: [],
-      items: []
+      items: [],
+      guests: [],
+      doneMilestones: {}
     };
   }
   function load(){
@@ -431,6 +564,8 @@
       if (!d.setup) d.setup = blank().setup;
       if (!Array.isArray(d.customCats)) d.customCats = [];
       if (!Array.isArray(d.items)) d.items = [];
+      if (!Array.isArray(d.guests)) d.guests = [];
+      if (!d.doneMilestones || typeof d.doneMilestones !== 'object') d.doneMilestones = {};
       return d;
     } catch(e){ return blank(); }
   }
@@ -452,8 +587,9 @@
     return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
   function uid(){ return 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
-  function toast(msg){
+  function toast(msg, type){
     var t = $('toast'); t.textContent = msg; t.style.display = 'block';
+    t.className = 'toast' + (type ? ' ' + type : '');
     clearTimeout(t._h); t._h = setTimeout(function(){ t.style.display = 'none'; }, 2600);
   }
   function allCats(){
@@ -503,7 +639,7 @@
     var names = state.setup.names;
     $('hdrTitle').textContent = names ? names + ' — Wedding Budget' : 'Our Wedding Budget';
     var box = $('countdownText');
-    if (!state.setup.date){ box.textContent = 'Set your wedding date below'; return; }
+    if (!state.setup.date){ box.innerHTML = 'Set your wedding date in <a href="#setup" style="color:#FFD9B8">Setup &amp; Data</a>'; return; }
     var today = new Date(); today.setHours(0,0,0,0);
     var parts = state.setup.date.split('-');
     var d = new Date(+parts[0], (+parts[1]) - 1, +parts[2]);
@@ -550,7 +686,7 @@
     if (!used.length){
       $('catBars').innerHTML = '<p class="sub">No items yet — add your first cost below.</p>';
     } else {
-      $('catBars').innerHTML = used.map(function(c){
+      $('catBars').innerHTML = '<div class="catgrid">' + used.map(function(c){
         var d = byCat[c];
         var base = Math.max(d.est, d.act, 1);
         var pctA = Math.min(100, Math.round(d.act / base * 100));
@@ -560,7 +696,7 @@
                 : (d.act > 0 && d.est > 0 ? '<span class="okflag">On track</span>' : '')) +
           '</span><span class="nums">Spent ' + money(d.act) + ' of ' + money(d.est) + ' estimated</span></div>' +
           '<div class="meter"><i class="' + (over ? 'over' : '') + '" style="width:' + pctA + '%"></i></div></div>';
-      }).join('');
+      }).join('') + '</div>';
     }
   }
 
@@ -593,14 +729,14 @@
     var pill = { full:'<span class="pill pill-full">Paid in full</span>', part:'<span class="pill pill-part">Partly paid</span>', none:'<span class="pill pill-none">Nothing paid</span>' };
     $('itemsBody').innerHTML = list.map(function(it){
       var a = effActual(it), p = Math.min(num(it.paid), a), due = a - p;
-      return '<tr><td><div class="itemname">' + esc(it.name) + '</div>' +
+      return '<tr><td data-label="Item"><div class="itemname">' + esc(it.name) + '</div>' +
         (it.vendor ? '<div class="vendor">' + esc(it.vendor) + '</div>' : '') + '</td>' +
-        '<td>' + esc(it.category || 'Other') + '</td>' +
-        '<td class="num">' + money(it.estimated) + '</td>' +
-        '<td class="num">' + money(it.actual) + (num(it.actual) === 0 && num(it.estimated) > 0 ? ' <span class="vendor">(est.)</span>' : '') + '</td>' +
-        '<td class="num">' + money(it.paid) + '</td>' +
-        '<td class="num">' + (due > 0 ? money(due) : '—') + '</td>' +
-        '<td>' + pill[statusOf(it)] + '</td>' +
+        '<td data-label="Category">' + esc(it.category || 'Other') + '</td>' +
+        '<td class="num" data-label="Estimated">' + money(it.estimated) + '</td>' +
+        '<td class="num" data-label="Actual">' + money(it.actual) + (num(it.actual) === 0 && num(it.estimated) > 0 ? ' <span class="vendor">(est.)</span>' : '') + '</td>' +
+        '<td class="num" data-label="Paid">' + money(it.paid) + '</td>' +
+        '<td class="num" data-label="Due">' + (due > 0 ? money(due) : '—') + '</td>' +
+        '<td data-label="Status">' + pill[statusOf(it)] + '</td>' +
         '<td class="no-print" style="white-space:nowrap"><button class="iconbtn" data-edit="' + it.id + '" title="Edit" aria-label="Edit item">✏️</button>' +
         '<button class="iconbtn" data-del="' + it.id + '" title="Delete" aria-label="Delete item">🗑️</button></td></tr>';
     }).join('') || '<tr><td colspan="8" style="color:var(--muted)">No items match this filter.</td></tr>';
@@ -617,7 +753,210 @@
         '<span class="nums"><b style="color:var(--bad)">' + money(x.due) + '</b> still to pay</span></div></div>';
     }).join('') : '<p class="sub">Nothing outstanding. 🎉</p>';
   }
-  function render(){ renderHeader(); renderDashboard(); fillCatSelects(true); renderItems(); renderVendors(); updateSidebar(); }
+  function render(){
+    renderHeader(); renderDashboard(); fillCatSelects(true); renderItems(); renderVendors();
+    renderGuests(); renderTimeline(); renderGlance(); updateSidebar();
+    var nb = $('notice');
+    var tt = totals(state.items), bb = num(state.setup.budget);
+    if (bb && tt.act > bb){
+      nb.textContent = '\u26A0 You are ' + money(tt.act - bb) + ' over your ' + money(bb) + ' budget.';
+      nb.className = 'notice error';
+    } else {
+      nb.className = 'notice hidden'; nb.textContent = '';
+    }
+  }
+
+
+  /* ---------- v2: confirm dialog (replaces native confirm()) ---------- */
+  function confirmDlg(title, text, okLabel){
+    return new Promise(function(resolve){
+      var d = $('confirmDlg');
+      $('confirmTitle').textContent = title;
+      $('confirmText').textContent = text;
+      $('confirmOk').textContent = okLabel || 'Confirm';
+      function onClose(){ d.removeEventListener('close', onClose); resolve(d.returnValue === 'ok'); }
+      d.addEventListener('close', onClose);
+      $('confirmOk').onclick = function(){ d.returnValue = 'ok'; d.close(); };
+      $('confirmCancel').onclick = function(){ d.returnValue = 'cancel'; d.close(); };
+      if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+    });
+  }
+  function fmtDate(iso){
+    if (!iso) return '';
+    var p = iso.split('-');
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return (+p[2]) + ' ' + months[(+p[1]) - 1] + ' ' + p[0];
+  }
+  function datePlus(base, days){
+    var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + days);
+    function p(n){ return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  /* ---------- v2: guests ---------- */
+  function renderGuests(){
+    var box = $('guestBody'); if (!box) return;
+    var g = state.guests || [];
+    var acc = g.filter(function(x){ return x.rsvp === 'accepted'; }).length;
+    var inv = g.filter(function(x){ return x.rsvp === 'invited'; }).length;
+    var dec = g.filter(function(x){ return x.rsvp === 'declined'; }).length;
+    var expected = num(state.setup.guests);
+    $('guestSummary').textContent = g.length
+      ? (g.length + (g.length === 1 ? ' person' : ' people') + ' on your RSVP list' + (expected ? ' \u00B7 ' + expected + ' guests expected overall (from Setup)' : '') + '.')
+      : 'No guests on the list yet \u2014 add your key guests below, or load the demo wedding to see it filled in.';
+    $('guestChips').innerHTML = g.length ? (
+      '<span class="chip green">' + acc + ' accepted</span>' +
+      '<span class="chip">' + inv + ' awaiting reply</span>' +
+      '<span class="chip grey">' + dec + ' declined</span>') : '';
+    $('guestEmpty').classList.toggle('hidden', g.length > 0);
+    $('guestTableWrap').style.display = g.length ? '' : 'none';
+    var rsvpLabel = { accepted: 'Accepted', invited: 'Awaiting reply', declined: 'Declined' };
+    box.innerHTML = g.map(function(x){
+      return '<tr><td data-label="Guest"><div class="itemname">' + esc(x.name) + '</div>' +
+        (x.plusOne ? '<div class="vendor">+ plus-one</div>' : '') + '</td>' +
+        '<td data-label="Side">' + esc(x.side || 'Both') + '</td>' +
+        '<td data-label="RSVP"><select data-rsvp="' + x.id + '" aria-label="RSVP for ' + esc(x.name) + '">' +
+        ['accepted','invited','declined'].map(function(v){
+          return '<option value="' + v + '"' + (x.rsvp === v ? ' selected' : '') + '>' + rsvpLabel[v] + '</option>';
+        }).join('') + '</select></td>' +
+        '<td data-label="Plus-one">' + (x.plusOne ? 'Yes' : '\u2014') + '</td>' +
+        '<td class="no-print" style="white-space:nowrap"><button class="iconbtn" data-gdel="' + x.id + '" title="Remove guest" aria-label="Remove guest">\uD83D\uDDD1\uFE0F</button></td></tr>';
+    }).join('');
+  }
+  $('btnAddGuest').addEventListener('click', function(){
+    var name = $('gName').value.trim();
+    if (!name){ $('guestErr').textContent = 'Please give the guest a name.'; return; }
+    $('guestErr').textContent = '';
+    state.guests.push({ id: uid(), name: name, side: $('gSide').value, rsvp: $('gRsvp').value, plusOne: $('gPlus').checked });
+    $('gName').value = ''; $('gPlus').checked = false;
+    save(); render(); toast('Guest added \u2713', 'success');
+  });
+  $('guestBody').addEventListener('change', function(e){
+    var s = e.target.closest('[data-rsvp]');
+    if (!s) return;
+    var g = state.guests.filter(function(x){ return x.id === s.getAttribute('data-rsvp'); })[0];
+    if (g){ g.rsvp = s.value; save(); render(); toast('RSVP updated \u2713', 'success'); }
+  });
+  $('guestBody').addEventListener('click', function(e){
+    var b = e.target.closest('[data-gdel]');
+    if (!b) return;
+    var id = b.getAttribute('data-gdel');
+    var g = state.guests.filter(function(x){ return x.id === id; })[0];
+    if (!g) return;
+    confirmDlg('Remove this guest?', '"' + g.name + '" will be removed from the guest list.', 'Remove').then(function(ok){
+      if (!ok) return;
+      state.guests = state.guests.filter(function(x){ return x.id !== id; });
+      save(); render(); toast('Guest removed', 'success');
+    });
+  });
+
+  /* ---------- v2: timeline ---------- */
+  var TL_STEPS = [
+    { id:'venue', label:'Book the venue', sub:'Tour venues, compare quotes, pay the deposit', off:365 },
+    { id:'caterer', label:'Choose the caterer', sub:'Tasting, menu and the final per-head price', off:300 },
+    { id:'photo', label:'Book the photographer', sub:'Full-day coverage, album and delivery date', off:270 },
+    { id:'attire', label:'Order the dress & suits', sub:'Fittings booked, alterations scheduled', off:240 },
+    { id:'savedate', label:'Send save-the-dates', sub:'So every guest holds the date', off:180 },
+    { id:'music', label:'Book music & DJ', sub:'Evening entertainment and the first-dance song', off:150 },
+    { id:'cake', label:'Order the cake', sub:'Tasting, design and servings confirmed', off:120 },
+    { id:'invites', label:'Send invitations', sub:'RSVPs due back 6 weeks before the day', off:90 },
+    { id:'finalcount', label:'Final guest count to the caterer', sub:'Taken from your RSVP list', off:42 },
+    { id:'finalpay', label:'Final payments to vendors', sub:'Clear every outstanding balance', off:14 },
+    { id:'day', label:'The wedding day', sub:'Enjoy it \u2014 everything is planned and paid', off:0 }
+  ];
+  function tlDueDate(step){
+    if (!state.setup.date) return '';
+    var p = state.setup.date.split('-');
+    var base = new Date(+p[0], (+p[1]) - 1, +p[2]);
+    return datePlus(base, -step.off);
+  }
+  function openMilestones(){
+    if (!state.setup.date) return 0;
+    var today = new Date(); today.setHours(0,0,0,0);
+    var n = 0;
+    TL_STEPS.forEach(function(s){
+      if (state.doneMilestones[s.id]) return;
+      var due = new Date(tlDueDate(s) + 'T00:00:00');
+      if ((due - today) / 86400000 <= 30) n++;
+    });
+    return n;
+  }
+  function renderTimeline(){
+    var list = $('tlList'); if (!list) return;
+    if (!state.setup.date){
+      $('tlSummary').textContent = 'Set your wedding date in Setup to build your timeline.';
+      $('tlMeter').style.width = '0%';
+      $('tlEmpty').classList.remove('hidden');
+      list.innerHTML = '';
+      return;
+    }
+    $('tlEmpty').classList.add('hidden');
+    var done = TL_STEPS.filter(function(s){ return !!state.doneMilestones[s.id]; }).length;
+    $('tlSummary').textContent = done + ' of ' + TL_STEPS.length + ' jobs done \u00B7 wedding day ' + fmtDate(state.setup.date) + '.';
+    $('tlMeter').style.width = Math.round(done / TL_STEPS.length * 100) + '%';
+    var today = new Date(); today.setHours(0,0,0,0);
+    list.innerHTML = TL_STEPS.map(function(s){
+      var isDone = !!state.doneMilestones[s.id];
+      var dueIso = tlDueDate(s);
+      var due = new Date(dueIso + 'T00:00:00');
+      var days = Math.round((due - today) / 86400000);
+      var dueHtml;
+      if (isDone) dueHtml = '<span class="tl-due">Done \u2713</span>';
+      else if (days < 0) dueHtml = '<span class="tl-due over">Overdue \u00B7 was ' + fmtDate(dueIso) + '</span>';
+      else if (days === 0) dueHtml = '<span class="tl-due soon">Due today</span>';
+      else if (days <= 30) dueHtml = '<span class="tl-due soon">Due in ' + days + ' days</span>';
+      else dueHtml = '<span class="tl-due">Due ' + fmtDate(dueIso) + '</span>';
+      return '<label class="tl-item' + (isDone ? ' done' : '') + '"><input type="checkbox" data-tl="' + s.id + '"' + (isDone ? ' checked' : '') + '>' +
+        '<span class="t"><b>' + esc(s.label) + '</b><span class="sub">' + esc(s.sub) + '</span></span>' + dueHtml + '</label>';
+    }).join('');
+  }
+  $('tlList').addEventListener('change', function(e){
+    var c = e.target.closest('[data-tl]');
+    if (!c) return;
+    state.doneMilestones[c.getAttribute('data-tl')] = c.checked;
+    save(); renderTimeline(); renderGlance(); updateSidebar();
+  });
+  $('btnTlSetup').addEventListener('click', function(){ showView('setup'); });
+
+  /* ---------- v2: dashboard glance ---------- */
+  function renderGlance(){
+    var dueItems = state.items.map(function(it){
+      var a = effActual(it); return { it: it, due: a - Math.min(num(it.paid), a) };
+    }).filter(function(x){ return x.due > 0; }).sort(function(x, y){ return y.due - x.due; });
+    if (dueItems.length){
+      $('glNextPay').textContent = money(dueItems[0].due) + ' due';
+      $('glNextPaySub').textContent = dueItems[0].it.name + (dueItems[0].it.vendor ? ' \u00B7 ' + dueItems[0].it.vendor : '');
+    } else if (state.items.length){
+      $('glNextPay').textContent = 'All paid \u2713';
+      $('glNextPaySub').textContent = 'Nothing outstanding.';
+    } else {
+      $('glNextPay').textContent = 'No costs yet';
+      $('glNextPaySub').textContent = 'Add your first cost in My Budget.';
+    }
+    if (!state.setup.date){
+      $('glNextTl').textContent = 'No date set';
+      $('glNextTlSub').textContent = 'Set the wedding date in Setup.';
+    } else {
+      var next = null;
+      TL_STEPS.forEach(function(s){ if (!state.doneMilestones[s.id] && !next) next = s; });
+      if (next){
+        $('glNextTl').textContent = next.label;
+        $('glNextTlSub').textContent = 'Due ' + fmtDate(tlDueDate(next));
+      } else {
+        $('glNextTl').textContent = 'All jobs done \u2713';
+        $('glNextTlSub').textContent = 'Enjoy the day!';
+      }
+    }
+    var g = state.guests || [];
+    var acc = g.filter(function(x){ return x.rsvp === 'accepted'; }).length;
+    if (g.length){
+      $('glRsvp').textContent = acc + ' of ' + g.length + ' accepted';
+      $('glRsvpSub').textContent = (g.length - acc) + ' still to reply or declined.';
+    } else {
+      $('glRsvp').textContent = 'No RSVPs yet';
+      $('glRsvpSub').textContent = 'Add guests to track replies.';
+    }
+  }
 
   /* ---------- item dialog ---------- */
   var dlg = $('itemDlg');
@@ -651,15 +990,20 @@
     }
     var eff = act > 0 ? act : est;
     if (paid > eff && eff > 0){ $('dlgErr').textContent = 'Paid so far cannot be more than the cost (' + money(eff) + ').'; return; }
-    var data = { name: name, category: $('fCat').value || 'Other', vendor: $('fVendor').value.trim(), estimated: est, actual: act, paid: paid };
-    if (editingId){
-      state.items.forEach(function(it){ if (it.id === editingId) Object.assign(it, data); });
-      toast('Cost updated ✓');
-    } else {
-      data.id = uid(); state.items.unshift(data);
-      toast('Cost added ✓');
-    }
-    save(); closeDlg(); render();
+    var saveBtn = $('btnSaveItem');
+    saveBtn.classList.add('loading'); saveBtn.disabled = true;
+    setTimeout(function(){
+      var data = { name: name, category: $('fCat').value || 'Other', vendor: $('fVendor').value.trim(), estimated: est, actual: act, paid: paid };
+      if (editingId){
+        state.items.forEach(function(it){ if (it.id === editingId) Object.assign(it, data); });
+        toast('Cost updated ✓', 'success');
+      } else {
+        data.id = uid(); state.items.unshift(data);
+        toast('Cost added ✓', 'success');
+      }
+      save(); closeDlg(); render();
+      saveBtn.classList.remove('loading'); saveBtn.disabled = false;
+    }, 350);
   });
   $('itemsBody').addEventListener('click', function(e){
     var eb = e.target.closest('[data-edit]'), db = e.target.closest('[data-del]');
@@ -670,9 +1014,12 @@
     if (db){
       var id = db.getAttribute('data-del');
       var item = state.items.filter(function(x){ return x.id === id; })[0];
-      if (item && confirm('Delete "' + item.name + '"? This cannot be undone.')){
-        state.items = state.items.filter(function(x){ return x.id !== id; });
-        save(); render(); toast('Deleted');
+      if (item){
+        confirmDlg('Delete this cost?', '"' + item.name + '" will be removed. This cannot be undone.', 'Delete').then(function(ok){
+          if (!ok) return;
+          state.items = state.items.filter(function(x){ return x.id !== id; });
+          save(); render(); toast('Deleted', 'success');
+        });
       }
     }
   });
@@ -695,7 +1042,7 @@
   function demoData(){
     var d = blank();
     d.setup.names = 'Emma & James';
-    var dt = new Date(); dt.setDate(dt.getDate() + 45);
+    var dt = new Date(); dt.setDate(dt.getDate() + 300);
     function p(n){ return (n < 10 ? '0' : '') + n; }
     d.setup.date = dt.getFullYear() + '-' + p(dt.getMonth() + 1) + '-' + p(dt.getDate());
     d.setup.budget = 25000; d.setup.guests = 120; d.setup.currency = 'USD';
@@ -714,15 +1061,34 @@
     d.items = rows.map(function(r, i){
       return { id: uid() + i, name: r[0], category: r[1], vendor: r[2], estimated: r[3], actual: r[4], paid: r[5] };
     });
+    var guestRows = [
+      ['Sarah Mitchell','Bride','accepted',true],
+      ['Robert Mitchell','Bride','accepted',false],
+      ['Helen Mitchell','Bride','accepted',false],
+      ['Daniel Carter','Groom','accepted',false],
+      ['Margaret Carter','Groom','accepted',false],
+      ['Sophie Turner','Bride','accepted',false],
+      ['Lucy Bennett','Bride','accepted',false],
+      ['Henry Walsh','Bride','accepted',false],
+      ['Mark Bennett','Both','invited',false],
+      ['Amelia Foster','Bride','invited',false],
+      ['Grace Nolan','Both','invited',false],
+      ['Oliver Grant','Groom','declined',false]
+    ];
+    d.guests = guestRows.map(function(r, i){
+      return { id: uid() + 'g' + i, name: r[0], side: r[1], rsvp: r[2], plusOne: r[3] };
+    });
+    d.doneMilestones = { venue:true, caterer:true, photo:true, attire:true, savedate:true, music:true };
     return d;
   }
   $('btnDemo').addEventListener('click', function(){
     state = demoData(); save(); fillSetup(); render(); toast('Demo wedding loaded — explore, then clear it when you are ready');
   });
   $('btnClear').addEventListener('click', function(){
-    if (confirm('Clear everything — setup, categories and all costs? This cannot be undone. Export a backup first if you need one.')){
-      state = blank(); save(); fillSetup(); render(); toast('All cleared');
-    }
+    confirmDlg('Clear everything?', 'Setup, categories, guests, timeline and all costs will be removed. This cannot be undone. Export a backup first if you need one.', 'Clear everything').then(function(ok){
+      if (!ok) return;
+      state = blank(); save(); fillSetup(); render(); toast('All cleared', 'success');
+    });
   });
   $('btnExport').addEventListener('click', function(){
     var env = { app: 'wedding-budget-planner', by: 'AEUN', version: 1, exportedAt: new Date().toISOString(), data: state };
@@ -742,11 +1108,15 @@
         var env = JSON.parse(rd.result);
         var d = (env && env.data) ? env.data : env;
         if (!d || !Array.isArray(d.items) || !d.setup) throw new Error('bad');
-        if (!confirm('Import this backup? It will replace everything currently in the planner.')) return;
-        state = d;
-        if (!Array.isArray(state.customCats)) state.customCats = [];
-        save(); fillSetup(); render(); toast('Backup imported ✓');
-      } catch(e){ toast('That file is not a Wedding Budget Planner backup.'); }
+        confirmDlg('Import this backup?', 'It will replace everything currently in the planner.', 'Import').then(function(ok){
+          if (!ok) return;
+          state = d;
+          if (!Array.isArray(state.customCats)) state.customCats = [];
+          if (!Array.isArray(state.guests)) state.guests = [];
+          if (!state.doneMilestones || typeof state.doneMilestones !== 'object') state.doneMilestones = {};
+          save(); fillSetup(); render(); toast('Backup imported ✓', 'success');
+        });
+      } catch(e){ toast('That file is not a Wedding Budget Planner backup.', 'error'); }
     };
     rd.readAsText(f);
     this.value = '';
@@ -755,7 +1125,7 @@
 
 
   /* ---------- views (sidebar dashboard) ---------- */
-  var VIEWS = ['dashboard','budget','vendors','payments','setup'];
+  var VIEWS = ['dashboard','budget','guests','vendors','payments','timeline','setup'];
   function viewFromHash(){
     var h = (location.hash || '').replace('#','');
     return VIEWS.indexOf(h) === -1 ? 'dashboard' : h;
@@ -770,6 +1140,12 @@
       a.classList.toggle('active', a.getAttribute('data-view') === v);
     });
     if ((location.hash || '').replace('#','') !== v) history.replaceState(null, '', '#' + v);
+    var mainIn = document.querySelector('.main-in');
+    if (mainIn){
+      mainIn.classList.add('view-loading');
+      clearTimeout(showView._t);
+      showView._t = setTimeout(function(){ mainIn.classList.remove('loading'); mainIn.classList.remove('view-loading'); }, 260);
+    }
     window.scrollTo(0, 0);
   }
   function updateSidebar(){
@@ -783,6 +1159,13 @@
     $('sbItems').textContent = state.items.length + (state.items.length === 1 ? ' item' : ' items');
     var b = $('payBadge');
     if (b){ b.textContent = outstanding; b.style.display = outstanding ? '' : 'none'; }
+    var gb = $('guestBadge');
+    if (gb){
+      var awaiting = (state.guests || []).filter(function(g){ return g.rsvp === 'invited'; }).length;
+      gb.textContent = awaiting; gb.style.display = awaiting ? '' : 'none';
+    }
+    var tb = $('tlBadge');
+    if (tb){ var open = openMilestones(); tb.textContent = open; tb.style.display = open ? '' : 'none'; }
     var days = '—';
     if (state.setup.date){
       var t = $('countdownText').textContent.replace(/\s+/g, ' ').trim();
@@ -825,6 +1208,15 @@
   window.addEventListener('hashchange', function(){ showView(viewFromHash()); });
 
   /* ---------- init ---------- */
+  (function(){
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('demo') === '1'){
+        var existing = load();
+        if (!existing.items.length){ state = demoData(); save(); }
+      }
+    } catch(e){}
+  })();
   fillSetup();
   render();
   showView(viewFromHash());
